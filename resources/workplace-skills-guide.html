@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workplace Social Skills Guide | Spectrum Connect</title>
+    <style>
+        @page { size: A4; margin: 0.75in; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #fff; font-size: 11pt; }
+
+        .cover-page { min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; page-break-after: always; }
+        .cover-page h1 { font-size: 2.8rem; margin-bottom: 1rem; font-weight: 700; }
+        .cover-page .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
+        .cover-page .tagline { font-size: 1.1rem; max-width: 600px; opacity: 0.85; margin-bottom: 3rem; }
+        .cover-page .logo { font-size: 1.2rem; margin-top: 2rem; padding: 1rem 2rem; border: 2px solid rgba(255,255,255,0.5); border-radius: 10px; }
+
+        .section { padding: 2rem; page-break-after: always; }
+        .section-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; margin: -2rem -2rem 2rem -2rem; text-align: center; }
+        .section-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .section-header p { opacity: 0.9; }
+
+        h3 { color: #667eea; font-size: 1.3rem; margin: 1.5rem 0 1rem 0; border-left: 4px solid #667eea; padding-left: 1rem; }
+        h4 { color: #764ba2; font-size: 1.1rem; margin: 1.2rem 0 0.8rem 0; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin: 1rem 0 1rem 2rem; }
+        li { margin-bottom: 0.5rem; }
+
+        .tip-box { background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%); border-left: 4px solid #667eea; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .warning-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .success-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+
+        .skill-card { background: #f8f9ff; border: 1px solid #e0e4f0; border-radius: 10px; padding: 1.5rem; margin: 1rem 0; }
+        .skill-card h4 { margin-top: 0; color: #667eea; }
+
+        .script-box { background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; font-family: 'Georgia', serif; font-style: italic; }
+        .script-box .label { font-family: 'Segoe UI', sans-serif; font-style: normal; font-weight: bold; color: #667eea; margin-bottom: 0.5rem; }
+
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
+
+        .worksheet { background: #fff; border: 2px solid #667eea; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+        .worksheet h4 { color: #667eea; text-align: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #667eea; }
+
+        .checklist-item { display: flex; align-items: flex-start; margin: 0.5rem 0; }
+        .checkbox { width: 18px; height: 18px; border: 2px solid #667eea; border-radius: 3px; margin-right: 0.75rem; flex-shrink: 0; }
+
+        .signal-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .signal-table th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 0.75rem; text-align: left; }
+        .signal-table td { padding: 0.75rem; border-bottom: 1px solid #eee; }
+        .signal-table tr:nth-child(even) { background: #f8f9ff; }
+
+        .footer { text-align: center; padding: 1rem; color: #888; font-size: 0.9rem; border-top: 1px solid #eee; margin-top: 2rem; }
+
+        @media print { .section { page-break-after: always; } }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <h1>Workplace Social Skills Guide</h1>
+        <p class="subtitle">Thriving in Professional Environments</p>
+        <p class="tagline">Navigate office dynamics, communicate with colleagues, and advance your career with confidence. Explicit guidance for autistic professionals.</p>
+        <div class="logo">SPECTRUM CONNECT</div>
+        <p style="margin-top: 3rem; opacity: 0.7;">Bringing your strengths to the workplace</p>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 1: Workplace Culture Fundamentals</h2>
+            <p>Understanding the unwritten rules of work</p>
+        </div>
+
+        <h3>Your Workplace Strengths</h3>
+        <p>Autistic employees often bring valuable qualities to the workplace:</p>
+
+        <div class="success-box">
+            <ul>
+                <li><strong>Deep focus:</strong> Ability to concentrate intensely on tasks</li>
+                <li><strong>Attention to detail:</strong> Catching errors others miss</li>
+                <li><strong>Honesty:</strong> Trustworthy and straightforward communication</li>
+                <li><strong>Loyalty:</strong> Committed to the organization and role</li>
+                <li><strong>Logical thinking:</strong> Strong analytical and problem-solving skills</li>
+                <li><strong>Pattern recognition:</strong> Identifying trends and inconsistencies</li>
+                <li><strong>Consistency:</strong> Reliable performance day after day</li>
+                <li><strong>Expertise:</strong> Deep knowledge in areas of interest</li>
+            </ul>
+        </div>
+
+        <h3>The "Hidden Curriculum" of Work</h3>
+        <p>Every workplace has unwritten rules beyond the employee handbook. These include:</p>
+
+        <div class="skill-card">
+            <h4>Common Unwritten Rules</h4>
+            <ul>
+                <li>How casual or formal to be with different people</li>
+                <li>When to speak up vs. when to stay quiet</li>
+                <li>How to handle disagreements with management</li>
+                <li>What topics are appropriate for work conversation</li>
+                <li>When it's okay to leave for the day</li>
+                <li>How to handle social events</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <h4>Learning Your Workplace Culture</h4>
+            <ul>
+                <li>Observe what colleagues do, not just what they say</li>
+                <li>Find a trusted colleague who can answer questions</li>
+                <li>When unsure, ask: "What's the typical approach here?"</li>
+                <li>Pay attention to what gets praised and what gets corrected</li>
+            </ul>
+        </div>
+
+        <h3>Hierarchy and Relationships</h3>
+
+        <table class="signal-table">
+            <tr>
+                <th>Relationship Type</th>
+                <th>Communication Style</th>
+            </tr>
+            <tr>
+                <td>With supervisors/managers</td>
+                <td>More formal, listen more, be prepared with facts</td>
+            </tr>
+            <tr>
+                <td>With peers/colleagues</td>
+                <td>More casual, collaborative, reciprocal</td>
+            </tr>
+            <tr>
+                <td>With direct reports</td>
+                <td>Clear direction, supportive, open to questions</td>
+            </tr>
+            <tr>
+                <td>With clients/customers</td>
+                <td>Professional, service-oriented, solution-focused</td>
+            </tr>
+            <tr>
+                <td>With executives</td>
+                <td>Brief, results-focused, highly prepared</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 2: Professional Communication</h2>
+            <p>Speaking and writing at work</p>
+        </div>
+
+        <h3>Email Communication</h3>
+
+        <div class="skill-card">
+            <h4>Email Best Practices</h4>
+            <ul>
+                <li><strong>Subject line:</strong> Clear and specific ("Q4 Report - Review Needed by Friday")</li>
+                <li><strong>Opening:</strong> Brief greeting ("Hi Sarah," or "Hello Team,")</li>
+                <li><strong>Body:</strong> Get to the point quickly, use bullets for multiple items</li>
+                <li><strong>Action items:</strong> Clearly state what you need from them</li>
+                <li><strong>Closing:</strong> Thank them, include your name</li>
+                <li><strong>Proofread:</strong> Check before sending</li>
+            </ul>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Sample Email:</div>
+            <strong>Subject:</strong> Project Alpha - Status Update and One Question<br><br>
+            Hi Team,<br><br>
+            Quick update on Project Alpha:<br>
+            • Phase 1 complete (on schedule)<br>
+            • Phase 2 begins Monday<br>
+            • Timeline remains unchanged<br><br>
+            One question: Should we include the marketing team in the Phase 2 kickoff meeting?<br><br>
+            Please let me know by Thursday.<br><br>
+            Thanks,<br>
+            [Your name]
+        </div>
+
+        <h3>Meetings</h3>
+
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Before the Meeting</h4>
+                <ul>
+                    <li>Review the agenda</li>
+                    <li>Prepare any materials needed</li>
+                    <li>Know your role (presenting? listening? deciding?)</li>
+                    <li>Arrive on time or 2-3 minutes early</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>During the Meeting</h4>
+                <ul>
+                    <li>Take notes</li>
+                    <li>Wait for pauses to speak</li>
+                    <li>Keep comments relevant and brief</li>
+                    <li>Ask questions for clarification</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Speaking Up in Meetings</h3>
+
+        <div class="script-box">
+            <div class="label">Ways to Enter a Discussion:</div>
+            "I'd like to add a point to what [Name] said..."<br><br>
+            "Can I share a different perspective on this?"<br><br>
+            "I have a question about the timeline..."<br><br>
+            "Building on that idea, what if we..."
+        </div>
+
+        <div class="tip-box">
+            <h4>If You Need Processing Time</h4>
+            <p>It's okay to say: "That's a good question - let me think about it and get back to you" or "I'd like to process this and follow up via email."</p>
+        </div>
+
+        <h3>Small Talk at Work</h3>
+        <p>Small talk serves a purpose: it builds relationships and eases into business topics.</p>
+
+        <div class="skill-card">
+            <h4>Safe Small Talk Topics</h4>
+            <ul>
+                <li>The weekend ("Do anything fun this weekend?")</li>
+                <li>Weather (yes, really - it's a reliable opener)</li>
+                <li>Local events or news</li>
+                <li>Shared experiences (company events, projects)</li>
+                <li>Pets, hobbies, travel</li>
+                <li>Sports (if you follow them)</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Topics to Avoid</h4>
+            <ul>
+                <li>Politics or controversial issues</li>
+                <li>Religion</li>
+                <li>Salary or compensation</li>
+                <li>Office gossip or criticism of colleagues</li>
+                <li>Personal problems (save for close friends)</li>
+                <li>Health details</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 3: Working with Colleagues</h2>
+            <p>Building positive workplace relationships</p>
+        </div>
+
+        <h3>Being a Good Colleague</h3>
+
+        <div class="checklist-item"><div class="checkbox"></div><span>Be reliable - meet deadlines and commitments</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Communicate proactively about delays or issues</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Offer help when you have capacity</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Acknowledge others' contributions</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Keep shared spaces tidy</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Be mindful of noise and distractions</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Respond to messages in a timely manner</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Share information relevant to others' work</span></div>
+
+        <h3>Giving and Receiving Feedback</h3>
+
+        <div class="skill-card">
+            <h4>Giving Constructive Feedback</h4>
+            <ol>
+                <li>Ask permission: "Can I share some feedback?"</li>
+                <li>Be specific about the behavior, not the person</li>
+                <li>Explain the impact</li>
+                <li>Suggest alternatives</li>
+                <li>End positively</li>
+            </ol>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Feedback Example:</div>
+            "I noticed the report was submitted after the deadline. When that happens, the client presentation gets delayed. In the future, if you're running behind, could you let me know ahead of time so we can adjust? I really appreciate your thorough work otherwise."
+        </div>
+
+        <div class="skill-card">
+            <h4>Receiving Feedback</h4>
+            <ol>
+                <li>Listen without interrupting or defending</li>
+                <li>Ask clarifying questions if needed</li>
+                <li>Thank them for the feedback</li>
+                <li>Take time to process before responding</li>
+                <li>Follow up on actions you'll take</li>
+            </ol>
+        </div>
+
+        <h3>Handling Disagreements</h3>
+
+        <div class="tip-box">
+            <h4>Disagree Professionally</h4>
+            <ul>
+                <li>"I see it differently - can I explain my perspective?"</li>
+                <li>"I understand your point. Here's another way to look at it..."</li>
+                <li>"What if we considered [alternative]?"</li>
+                <li>"I'm not sure I agree, but let me think about it more"</li>
+            </ul>
+            <p>Focus on ideas, not personalities. It's okay to disagree; it's not okay to be dismissive or insulting.</p>
+        </div>
+
+        <h3>When Things Get Difficult</h3>
+
+        <div class="warning-box">
+            <h4>If You're Having Issues with a Colleague</h4>
+            <ol>
+                <li>Try addressing it directly with them first (calmly, privately)</li>
+                <li>Use "I" statements: "I feel confused when..." vs. "You always..."</li>
+                <li>If unresolved, involve your manager or HR</li>
+                <li>Document significant issues</li>
+                <li>Know your company's conflict resolution process</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 4: Managing Up</h2>
+            <p>Building a strong relationship with your boss</p>
+        </div>
+
+        <h3>Understanding Your Manager's Needs</h3>
+        <p>Your manager needs certain things from you:</p>
+
+        <div class="skill-card">
+            <h4>What Managers Want</h4>
+            <ul>
+                <li>Quality work delivered on time</li>
+                <li>Proactive communication about problems</li>
+                <li>Solutions, not just problems</li>
+                <li>To not be surprised (especially with bad news)</li>
+                <li>You to make them look good to their bosses</li>
+                <li>Minimal drama or issues</li>
+            </ul>
+        </div>
+
+        <h3>One-on-One Meetings</h3>
+
+        <div class="skill-card">
+            <h4>Making the Most of 1:1s</h4>
+            <ul>
+                <li>Come prepared with topics to discuss</li>
+                <li>Update on your projects and progress</li>
+                <li>Raise any blockers or concerns</li>
+                <li>Ask for feedback</li>
+                <li>Discuss development goals</li>
+                <li>Take notes on action items</li>
+            </ul>
+        </div>
+
+        <h3>Asking for What You Need</h3>
+
+        <div class="script-box">
+            <div class="label">Requesting Accommodations:</div>
+            "I work best when I can have some uninterrupted focus time. Would it be possible to schedule meetings in the afternoon so I have focused work time in the mornings?"<br><br>
+            "I've noticed I'm more productive when I can work from home on days with lots of detailed work. Would a hybrid arrangement be possible?"<br><br>
+            "I find open office noise distracting. Would it be okay if I wore noise-canceling headphones during heads-down work?"
+        </div>
+
+        <div class="tip-box">
+            <h4>Frame Requests Positively</h4>
+            <p>Instead of focusing on your difficulties, emphasize how the accommodation will help you do better work for the team.</p>
+        </div>
+
+        <h3>Discussing Performance</h3>
+
+        <div class="skill-card">
+            <h4>Performance Review Tips</h4>
+            <ul>
+                <li>Prepare examples of your accomplishments</li>
+                <li>Use metrics and specific outcomes where possible</li>
+                <li>Listen openly to constructive feedback</li>
+                <li>Ask for clarity on expectations</li>
+                <li>Discuss future goals and growth</li>
+                <li>Follow up on any action items in writing</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 5: Office Politics & Social Navigation</h2>
+            <p>The relationship dynamics of work</p>
+        </div>
+
+        <h3>Understanding Office Politics</h3>
+        <p>Office politics exist in every workplace. They're not inherently bad - they're how people navigate relationships and power.</p>
+
+        <div class="skill-card">
+            <h4>Positive Political Skills</h4>
+            <ul>
+                <li>Build genuine relationships across the organization</li>
+                <li>Understand who has influence (not just formal authority)</li>
+                <li>Give credit to others publicly</li>
+                <li>Find common ground with different stakeholders</li>
+                <li>Be known as helpful and reliable</li>
+                <li>Stay neutral in conflicts between others</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Political Mistakes to Avoid</h4>
+            <ul>
+                <li>Publicly criticizing colleagues or managers</li>
+                <li>Taking sides in disputes that don't involve you</li>
+                <li>Sharing confidential information</li>
+                <li>Complaining frequently</li>
+                <li>Going over your manager's head without warning</li>
+                <li>Burning bridges when leaving roles</li>
+            </ul>
+        </div>
+
+        <h3>Work Social Events</h3>
+
+        <div class="skill-card">
+            <h4>Navigating Happy Hours & Team Events</h4>
+            <ul>
+                <li>Attendance is usually optional but noticed</li>
+                <li>You don't need to stay the whole time - 30-60 minutes is fine</li>
+                <li>It's okay to nurse one drink or drink non-alcoholic beverages</li>
+                <li>Use the time to chat with people you don't normally work with</li>
+                <li>Keep conversation light - it's not the time for work complaints</li>
+                <li>Have an exit plan if you get overwhelmed</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <h4>If Social Events Are Overwhelming</h4>
+            <p>You can:</p>
+            <ul>
+                <li>Make a brief appearance and leave early</li>
+                <li>Find a quiet corner or step outside for breaks</li>
+                <li>Position yourself near the exit for easy escape</li>
+                <li>Bring a work friend as support</li>
+                <li>Suggest alternative team activities that work better for you</li>
+            </ul>
+        </div>
+
+        <h3>Lunch and Break Time</h3>
+
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Joining Colleagues</h4>
+                <p>"Mind if I join you?" is all you need to say. Most people will say yes.</p>
+                <p>It's okay to eat together without constant conversation.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Eating Alone</h4>
+                <p>Perfectly acceptable. Many people eat at their desk or prefer solo time.</p>
+                <p>Don't feel pressure to socialize every lunch.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 6: Workplace Accommodations</h2>
+            <p>Setting yourself up for success</p>
+        </div>
+
+        <h3>Your Rights</h3>
+        <p>In many countries, autistic employees have legal rights to reasonable accommodations. In the US, the Americans with Disabilities Act (ADA) protects employees who disclose a disability.</p>
+
+        <div class="tip-box">
+            <h4>Disclosure is Your Choice</h4>
+            <p>You are not required to disclose your autism at work. Consider:</p>
+            <ul>
+                <li><strong>Pros:</strong> Access to formal accommodations, explanation for some behaviors, support from understanding colleagues</li>
+                <li><strong>Cons:</strong> Potential stigma, may affect how some see you, can't be taken back</li>
+            </ul>
+            <p>Many people successfully request accommodations without full disclosure: "I focus better with..." or "I'm most productive when..."</p>
+        </div>
+
+        <h3>Common Helpful Accommodations</h3>
+
+        <table class="signal-table">
+            <tr>
+                <th>Challenge</th>
+                <th>Possible Accommodation</th>
+            </tr>
+            <tr>
+                <td>Sensory overload</td>
+                <td>Noise-canceling headphones, quieter workspace, lighting adjustments</td>
+            </tr>
+            <tr>
+                <td>Processing time</td>
+                <td>Written instructions, agenda before meetings, time to prepare responses</td>
+            </tr>
+            <tr>
+                <td>Executive function</td>
+                <td>Written checklists, project management tools, regular check-ins</td>
+            </tr>
+            <tr>
+                <td>Social fatigue</td>
+                <td>Remote work options, private workspace, limited meeting days</td>
+            </tr>
+            <tr>
+                <td>Communication style</td>
+                <td>Email over phone calls, explicit feedback, written expectations</td>
+            </tr>
+            <tr>
+                <td>Routine needs</td>
+                <td>Consistent schedule, advance notice of changes</td>
+            </tr>
+        </table>
+
+        <h3>How to Request Accommodations</h3>
+
+        <div class="skill-card">
+            <h4>The Request Process</h4>
+            <ol>
+                <li>Identify what you need and why it helps</li>
+                <li>Frame it as beneficial for your work quality</li>
+                <li>Start with your manager or HR</li>
+                <li>Be prepared to discuss alternatives</li>
+                <li>Follow up in writing</li>
+                <li>Know your rights if accommodation is denied</li>
+            </ol>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Sample Request:</div>
+            "I've found that I produce my best analytical work when I can have blocks of uninterrupted time. Would it be possible to have meeting-free mornings on Tuesdays and Thursdays? I'd make sure to be available for any urgent matters and would remain fully available for meetings other times."
+        </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 7: Career Development</h2>
+            <p>Growing and advancing professionally</p>
+        </div>
+
+        <h3>Building Your Professional Network</h3>
+
+        <div class="skill-card">
+            <h4>Networking for Autistic Professionals</h4>
+            <ul>
+                <li><strong>Quality over quantity:</strong> A few genuine connections are more valuable than many superficial ones</li>
+                <li><strong>Start internal:</strong> Build relationships within your organization first</li>
+                <li><strong>Use your interests:</strong> Connect over shared professional interests</li>
+                <li><strong>Follow up:</strong> After meeting someone, send a brief LinkedIn connection or email</li>
+                <li><strong>Provide value:</strong> Share useful articles, make introductions, offer help</li>
+            </ul>
+        </div>
+
+        <h3>Professional Development</h3>
+
+        <div class="checklist-item"><div class="checkbox"></div><span>Seek feedback regularly, not just at reviews</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Identify skills gaps and ways to address them</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Volunteer for stretch assignments</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Find a mentor in your field</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Stay current in your industry</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Document your accomplishments</span></div>
+
+        <h3>Job Interviews</h3>
+
+        <div class="skill-card">
+            <h4>Interview Preparation</h4>
+            <ul>
+                <li>Research the company thoroughly</li>
+                <li>Prepare stories using the STAR method (Situation, Task, Action, Result)</li>
+                <li>Practice common questions out loud</li>
+                <li>Prepare questions to ask them</li>
+                <li>Plan your route and arrive early</li>
+                <li>Bring copies of your resume</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <h4>Interview Accommodations</h4>
+            <p>You can request accommodations for interviews:</p>
+            <ul>
+                <li>Questions in writing ahead of time</li>
+                <li>Additional time to process and respond</li>
+                <li>Video interview instead of phone (seeing faces helps)</li>
+                <li>A quiet interview space</li>
+            </ul>
+        </div>
+
+        <h3>Asking for Promotions or Raises</h3>
+
+        <div class="script-box">
+            <div class="label">Promotion Conversation Starter:</div>
+            "I wanted to discuss my career growth. Over the past year, I've [accomplishments with metrics]. I'm interested in advancing to [next level/role] and would like to understand what I need to do to get there. What are the expectations and timeline for that kind of advancement?"
+        </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 8: Managing Work Stress</h2>
+            <p>Sustainable success strategies</p>
+        </div>
+
+        <h3>Preventing Burnout</h3>
+
+        <div class="warning-box">
+            <h4>Burnout Warning Signs</h4>
+            <ul>
+                <li>Exhaustion that doesn't improve with rest</li>
+                <li>Increased irritability or emotional volatility</li>
+                <li>Reduced work quality or productivity</li>
+                <li>Dreading work consistently</li>
+                <li>Physical symptoms (headaches, sleep issues)</li>
+                <li>Withdrawal from colleagues</li>
+                <li>Loss of interest in previously enjoyed activities</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Burnout Prevention Strategies</h4>
+            <ul>
+                <li>Maintain boundaries between work and personal time</li>
+                <li>Use your vacation days</li>
+                <li>Take breaks during the workday</li>
+                <li>Have activities outside of work that recharge you</li>
+                <li>Limit masking to what's truly necessary</li>
+                <li>Create a recovery routine after demanding work days</li>
+            </ul>
+        </div>
+
+        <h3>Daily Energy Management</h3>
+
+        <div class="skill-card">
+            <h4>Protecting Your Energy</h4>
+            <ul>
+                <li>Schedule demanding tasks when you have most energy</li>
+                <li>Build in breaks between meetings</li>
+                <li>Use headphones or signals to indicate focus time</li>
+                <li>Prep for transitions between tasks</li>
+                <li>Have sensory tools available (fidgets, sunglasses, etc.)</li>
+                <li>Know your limits and respect them</li>
+            </ul>
+        </div>
+
+        <h3>When to Seek Help</h3>
+
+        <div class="success-box">
+            <h4>Resources Available</h4>
+            <ul>
+                <li><strong>Employee Assistance Program (EAP):</strong> Free counseling and support</li>
+                <li><strong>HR:</strong> For accommodation requests or workplace issues</li>
+                <li><strong>Therapist:</strong> For ongoing support and strategies</li>
+                <li><strong>Career coach:</strong> For professional development</li>
+                <li><strong>Autism organizations:</strong> For specific guidance</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Quick Reference Cards</h2>
+            <p>Workplace survival guides</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Email Template</h4>
+            <p><strong>Subject:</strong> Clear, specific topic</p>
+            <p><strong>Opening:</strong> Brief greeting</p>
+            <p><strong>Body:</strong> Get to point quickly, bullets for lists</p>
+            <p><strong>Action:</strong> What you need from them</p>
+            <p><strong>Close:</strong> Thanks + name</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Meeting Survival Guide</h4>
+            <ul>
+                <li>Review agenda beforehand</li>
+                <li>Arrive on time</li>
+                <li>Take notes</li>
+                <li>Wait for pauses to speak</li>
+                <li>Stay relevant and brief</li>
+                <li>Follow up on action items</li>
+            </ul>
+        </div>
+
+        <div class="worksheet">
+            <h4>Difficult Conversation Starters</h4>
+            <p><strong>Disagreeing:</strong> "I see it differently..."</p>
+            <p><strong>Asking for help:</strong> "Could you help me understand..."</p>
+            <p><strong>Giving feedback:</strong> "Can I share an observation?"</p>
+            <p><strong>Requesting accommodation:</strong> "I work best when..."</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Energy Management</h4>
+            <ul>
+                <li>Hard tasks when energy is high</li>
+                <li>Breaks between meetings</li>
+                <li>Quiet space for recovery</li>
+                <li>Sensory tools available</li>
+                <li>Know your limits</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Final Page -->
+    <div class="section" style="text-align: center; padding-top: 3rem;">
+        <h2 style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;">Your Career, Your Way</h2>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto;">Navigating the workplace as an autistic professional comes with unique challenges, but also unique strengths. Focus on roles that leverage your abilities, build genuine relationships, advocate for what you need, and remember that success looks different for everyone.</p>
+
+        <div class="tip-box" style="text-align: left; max-width: 500px; margin: 2rem auto;">
+            <h4>Key Takeaways</h4>
+            <ul>
+                <li>Your strengths are valuable to employers</li>
+                <li>Accommodations help you do your best work</li>
+                <li>Build relationships authentically, at your own pace</li>
+                <li>Advocate for yourself professionally</li>
+                <li>Protect your energy and prevent burnout</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Spectrum Connect</strong></p>
+            <p>Thriving at Work</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Based on workplace research and autism employment best practices.</p>
+        </div>
+    </div>
+</body>
+</html>

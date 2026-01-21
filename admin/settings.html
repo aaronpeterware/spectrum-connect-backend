@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Settings | Spectrum Connect Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#161618",
+                        "spectrum-purple": "#7c3aed",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #137fec;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #137fec;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-surface-dark sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">waves</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-sm font-bold tracking-tight">Spectrum Connect</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Admin Console</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/users.html">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="text-sm">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/analytics.html">
+                    <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    <span class="text-sm">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/community.html">
+                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                    <span class="text-sm">Community</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/billing.html">
+                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                    <span class="text-sm">Billing</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="/admin/settings.html">
+                    <span class="material-symbols-outlined text-[20px]">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/dashboard/">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <span class="text-sm">Back to App</span>
+                </a>
+                <div class="flex items-center gap-3 p-3 mt-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
+                    <div class="size-8 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold" id="adminAvatar">AD</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-xs font-semibold truncate" id="adminName">Admin</p>
+                        <p class="text-[10px] text-slate-500 truncate">Super Admin</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-slate-400 cursor-pointer hover:text-red-500" onclick="logout()">logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
+            <!-- TopNavBar -->
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-surface-dark/50 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-4 flex-1">
+                    <h2 class="text-lg font-semibold">Settings</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative" onclick="toggleTheme()">
+                        <span class="material-symbols-outlined text-[22px]" id="themeIcon">dark_mode</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8 space-y-8 max-w-4xl">
+                <!-- Breadcrumbs & Title -->
+                <div class="flex flex-col gap-1">
+                    <nav class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        <a class="hover:text-primary" href="/admin/">Admin</a>
+                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                        <span class="text-slate-900 dark:text-slate-300">Settings</span>
+                    </nav>
+                    <h2 class="text-2xl font-bold tracking-tight">Platform Settings</h2>
+                    <p class="text-slate-500">Configure your Spectrum Connect platform settings.</p>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex gap-6">
+                        <button class="tab-btn active pb-3 text-sm font-semibold text-primary border-b-2 border-primary" data-tab="general" onclick="switchTab('general')">General</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="notifications" onclick="switchTab('notifications')">Notifications</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="security" onclick="switchTab('security')">Security</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="integrations" onclick="switchTab('integrations')">Integrations</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="data" onclick="switchTab('data')">Data & Privacy</button>
+                    </div>
+                </div>
+
+                <!-- General Settings Tab -->
+                <div id="generalTab" class="tab-content space-y-6">
+                    <!-- Platform Info -->
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Platform Information</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Platform Name</label>
+                                <input type="text" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" value="Spectrum Connect" id="platformName"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Support Email</label>
+                                <input type="email" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" value="support@spectrumconnect.app" id="supportEmail"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Platform Description</label>
+                                <textarea class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50 resize-none" rows="3" id="platformDescription">Social skills and dating training platform designed for individuals on the autism spectrum.</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trial Settings -->
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Trial Settings</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Trial Duration (days)</label>
+                                <input type="number" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" value="7" id="trialDuration"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Modules Available in Trial</label>
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                                        <input type="checkbox" checked class="rounded border-slate-300 text-primary focus:ring-primary"/>
+                                        <span class="text-sm">Conversation Starters</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                                        <input type="checkbox" checked class="rounded border-slate-300 text-primary focus:ring-primary"/>
+                                        <span class="text-sm">Body Language</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                                        <input type="checkbox" checked class="rounded border-slate-300 text-primary focus:ring-primary"/>
+                                        <span class="text-sm">Active Listening</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                                        <input type="checkbox" class="rounded border-slate-300 text-primary focus:ring-primary"/>
+                                        <span class="text-sm">Dating Confidence</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Appearance -->
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Appearance</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Default Theme</label>
+                                <select class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" id="defaultTheme">
+                                    <option value="system">System Default</option>
+                                    <option value="light">Light</option>
+                                    <option value="dark" selected>Dark</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Primary Color</label>
+                                <div class="flex gap-3">
+                                    <button class="size-10 rounded-lg bg-[#137fec] ring-2 ring-offset-2 ring-primary" onclick="setColor('#137fec')"></button>
+                                    <button class="size-10 rounded-lg bg-[#7c3aed]" onclick="setColor('#7c3aed')"></button>
+                                    <button class="size-10 rounded-lg bg-[#10b981]" onclick="setColor('#10b981')"></button>
+                                    <button class="size-10 rounded-lg bg-[#f59e0b]" onclick="setColor('#f59e0b')"></button>
+                                    <button class="size-10 rounded-lg bg-[#ef4444]" onclick="setColor('#ef4444')"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notificationsTab" class="tab-content space-y-6 hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Email Notifications</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">New User Signups</p>
+                                    <p class="text-sm text-slate-500">Get notified when a new user registers</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer" id="notifyNewUsers"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Subscription Changes</p>
+                                    <p class="text-sm text-slate-500">Get notified on upgrades, downgrades, or cancellations</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer" id="notifySubscriptions"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Community Reports</p>
+                                    <p class="text-sm text-slate-500">Get notified when content is flagged</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer" id="notifyReports"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Weekly Summary</p>
+                                    <p class="text-sm text-slate-500">Receive a weekly digest of platform activity</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" id="notifyWeekly"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">User Notifications</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Welcome Email</p>
+                                    <p class="text-sm text-slate-500">Send welcome email to new users</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Trial Expiry Reminder</p>
+                                    <p class="text-sm text-slate-500">Remind users before trial ends</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Progress Milestones</p>
+                                    <p class="text-sm text-slate-500">Celebrate user achievements</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div id="securityTab" class="tab-content space-y-6 hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Authentication</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Two-Factor Authentication</p>
+                                    <p class="text-sm text-slate-500">Require 2FA for admin accounts</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Session Timeout (minutes)</label>
+                                <input type="number" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" value="60"/>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Max Login Attempts</label>
+                                <input type="number" class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50" value="5"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Content Moderation</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Auto-moderate New Posts</p>
+                                    <p class="text-sm text-slate-500">Automatically scan posts for inappropriate content</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Profanity Filter</p>
+                                    <p class="text-sm text-slate-500">Block or censor offensive language</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Admin Access</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold" id="currentAdminAvatar">AD</div>
+                                    <div>
+                                        <p class="font-medium" id="currentAdminName">Admin</p>
+                                        <p class="text-sm text-slate-500">Super Admin</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500">Active</span>
+                            </div>
+                        </div>
+                        <button class="mt-4 px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">person_add</span>
+                            Add Admin User
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Integrations Tab -->
+                <div id="integrationsTab" class="tab-content space-y-6 hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Payment Providers</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-12 rounded-lg bg-[#635bff] flex items-center justify-center text-white font-bold text-lg">S</div>
+                                    <div>
+                                        <p class="font-medium">Stripe</p>
+                                        <p class="text-sm text-slate-500">Credit card & subscription payments</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-12 rounded-lg bg-[#003087] flex items-center justify-center text-white font-bold text-lg">P</div>
+                                    <div>
+                                        <p class="font-medium">PayPal</p>
+                                        <p class="text-sm text-slate-500">Alternative payment method</p>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-1.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">AI Services</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-12 rounded-lg bg-gradient-to-br from-emerald-400 to-blue-500 flex items-center justify-center text-white">
+                                        <span class="material-symbols-outlined">smart_toy</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">OpenAI</p>
+                                        <p class="text-sm text-slate-500">AI-powered conversations & feedback</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-12 rounded-lg bg-black flex items-center justify-center text-white font-bold text-sm">XI</div>
+                                    <div>
+                                        <p class="font-medium">ElevenLabs</p>
+                                        <p class="text-sm text-slate-500">AI voice synthesis</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500">Connected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Analytics & Monitoring</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-12 rounded-lg bg-[#F9AB00] flex items-center justify-center text-white font-bold text-lg">G</div>
+                                    <div>
+                                        <p class="font-medium">Google Analytics</p>
+                                        <p class="text-sm text-slate-500">Website traffic & user behavior</p>
+                                    </div>
+                                </div>
+                                <button class="px-4 py-1.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data & Privacy Tab -->
+                <div id="dataTab" class="tab-content space-y-6 hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Data Management</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Data Retention Period</label>
+                                <select class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2.5 px-4 text-sm focus:ring-2 focus:ring-primary/50">
+                                    <option>6 months</option>
+                                    <option selected>1 year</option>
+                                    <option>2 years</option>
+                                    <option>Forever</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Anonymize Inactive Users</p>
+                                    <p class="text-sm text-slate-500">Automatically anonymize users inactive for 2+ years</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Privacy Settings</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Cookie Consent Banner</p>
+                                    <p class="text-sm text-slate-500">Show GDPR-compliant cookie consent</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">User Data Export</p>
+                                    <p class="text-sm text-slate-500">Allow users to export their data</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                            <div class="flex items-center justify-between p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50">
+                                <div>
+                                    <p class="font-medium">Account Deletion</p>
+                                    <p class="text-sm text-slate-500">Allow users to delete their account</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer"/>
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/50 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-semibold mb-4">Backup & Export</h3>
+                        <div class="flex gap-4">
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" onclick="exportAllData()">
+                                <span class="material-symbols-outlined text-[18px] align-middle mr-1">download</span>
+                                Export All Data
+                            </button>
+                            <button class="px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" onclick="createBackup()">
+                                <span class="material-symbols-outlined text-[18px] align-middle mr-1">backup</span>
+                                Create Backup
+                            </button>
+                        </div>
+                        <p class="mt-4 text-sm text-slate-500">Last backup: Never</p>
+                    </div>
+
+                    <div class="bg-red-50 dark:bg-red-900/20 rounded-xl border border-red-200 dark:border-red-800 p-6">
+                        <h3 class="text-lg font-semibold text-red-600 dark:text-red-400 mb-2">Danger Zone</h3>
+                        <p class="text-sm text-red-600/80 dark:text-red-400/80 mb-4">These actions are irreversible. Please proceed with caution.</p>
+                        <div class="flex gap-4">
+                            <button class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors" onclick="resetPlatform()">
+                                Reset Platform Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="flex justify-end pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <button class="px-6 py-2.5 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors" onclick="saveSettings()">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-primary', 'border-b-2', 'border-primary');
+                btn.classList.add('text-slate-500');
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tab}"]`);
+            activeBtn.classList.add('active', 'text-primary', 'border-b-2', 'border-primary');
+            activeBtn.classList.remove('text-slate-500');
+
+            // Show/hide tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`${tab}Tab`).classList.remove('hidden');
+        }
+
+        function setColor(color) {
+            // Remove ring from all color buttons
+            document.querySelectorAll('[onclick^="setColor"]').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2', 'ring-primary');
+            });
+
+            // Add ring to selected color
+            event.target.classList.add('ring-2', 'ring-offset-2', 'ring-primary');
+
+            // Save to localStorage
+            localStorage.setItem('platformPrimaryColor', color);
+        }
+
+        function saveSettings() {
+            // Gather all settings
+            const settings = {
+                platformName: document.getElementById('platformName').value,
+                supportEmail: document.getElementById('supportEmail').value,
+                platformDescription: document.getElementById('platformDescription').value,
+                trialDuration: document.getElementById('trialDuration').value,
+                defaultTheme: document.getElementById('defaultTheme').value
+            };
+
+            localStorage.setItem('spectrumAdminSettings', JSON.stringify(settings));
+
+            // Show success message
+            alert('Settings saved successfully!');
+        }
+
+        function exportAllData() {
+            // Gather all localStorage data
+            const allData = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('spectrum')) {
+                    allData[key] = JSON.parse(localStorage.getItem(key) || '{}');
+                }
+            }
+
+            const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `spectrum_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+
+        function createBackup() {
+            exportAllData();
+            alert('Backup created and downloaded!');
+        }
+
+        function resetPlatform() {
+            if (confirm('Are you sure you want to reset all platform data? This cannot be undone!')) {
+                if (confirm('This will delete ALL user data, posts, progress, and settings. Type "RESET" to confirm.')) {
+                    const input = prompt('Type RESET to confirm:');
+                    if (input === 'RESET') {
+                        // Clear all spectrum-related localStorage
+                        const keysToRemove = [];
+                        for (let i = 0; i < localStorage.length; i++) {
+                            const key = localStorage.key(i);
+                            if (key.startsWith('spectrum')) {
+                                keysToRemove.push(key);
+                            }
+                        }
+                        keysToRemove.forEach(key => localStorage.removeItem(key));
+                        alert('Platform data has been reset.');
+                        window.location.reload();
+                    }
+                }
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.textContent = 'light_mode';
+                localStorage.setItem('adminTheme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.textContent = 'dark_mode';
+                localStorage.setItem('adminTheme', 'dark');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('adminTheme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            }
+
+            // Load admin name
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            if (onboardingData.name) {
+                document.getElementById('adminName').textContent = onboardingData.name;
+                document.getElementById('adminAvatar').textContent = onboardingData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                document.getElementById('currentAdminName').textContent = onboardingData.name;
+                document.getElementById('currentAdminAvatar').textContent = onboardingData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            }
+
+            // Load saved settings
+            const savedSettings = JSON.parse(localStorage.getItem('spectrumAdminSettings') || '{}');
+            if (savedSettings.platformName) document.getElementById('platformName').value = savedSettings.platformName;
+            if (savedSettings.supportEmail) document.getElementById('supportEmail').value = savedSettings.supportEmail;
+            if (savedSettings.platformDescription) document.getElementById('platformDescription').value = savedSettings.platformDescription;
+            if (savedSettings.trialDuration) document.getElementById('trialDuration').value = savedSettings.trialDuration;
+            if (savedSettings.defaultTheme) document.getElementById('defaultTheme').value = savedSettings.defaultTheme;
+        });
+    </script>
+</body>
+</html>

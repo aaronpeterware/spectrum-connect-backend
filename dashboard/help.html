@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Help & FAQ | Spectrum Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --sidebar-width: 280px;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-100);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-spectrum { color: var(--primary); font-weight: 800; font-size: 1rem; }
+        .logo-connect { color: var(--secondary); font-weight: 800; font-size: 1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-profile:hover {
+            background: var(--gray-50);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            overflow: hidden;
+        }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .user-info { flex: 1; }
+        .user-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-900); }
+        .user-plan { font-size: 0.7rem; color: var(--secondary); }
+
+        /* Main Content */
+        .main-wrapper {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            height: var(--header-height);
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-600);
+            cursor: pointer;
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        /* Content Grid */
+        .help-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-header-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .section-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        /* FAQ Category Tabs */
+        .faq-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            overflow-x: auto;
+        }
+
+        .faq-tab {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .faq-tab:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .faq-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-list {
+            list-style: none;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: var(--gray-50);
+        }
+
+        .faq-question h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-400);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* Sarah Chat Widget */
+        .sarah-chat {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 200px);
+            min-height: 500px;
+            position: sticky;
+            top: calc(var(--header-height) + 2rem);
+        }
+
+        .sarah-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, white 100%);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .sarah-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(123, 91, 152, 0.2);
+        }
+
+        .sarah-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sarah-info {
+            flex: 1;
+        }
+
+        .sarah-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sarah-status {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .sarah-tagline {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .sarah-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sarah-message {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .sarah-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .sarah-message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .sarah-message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sarah-message.user .sarah-message-avatar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        .sarah-bubble {
+            max-width: 80%;
+            padding: 0.875rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .sarah-bubble a.sarah-link,
+        .sarah-bubble a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .sarah-bubble a:hover {
+            text-decoration: underline;
+        }
+
+        .sarah-message:not(.user) .sarah-bubble {
+            background: var(--gray-100);
+            border-bottom-left-radius: 4px;
+        }
+
+        .sarah-message.user .sarah-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.875rem 1rem;
+            background: var(--gray-100);
+            border-radius: 16px;
+            width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+        }
+
+        .sarah-suggestions {
+            padding: 0.75rem 1rem;
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .suggestion-chip {
+            padding: 0.5rem 1rem;
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .sarah-input {
+            padding: 1rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .sarah-input input {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .sarah-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .sarah-send {
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .sarah-send:hover {
+            transform: scale(1.05);
+        }
+
+        /* Quick Topics */
+        .quick-topics {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .quick-topics h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        .quick-topics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .quick-topic {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: all 0.2s;
+        }
+
+        .quick-topic:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .quick-topic-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-topic span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Mobile Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sarah-chat {
+                position: static;
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+
+            .quick-topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .faq-tabs {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard/" class="logo">
+                <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#sidebarPurple)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#sidebarTeal)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="sidebarPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8B85FF"/>
+                            <stop offset="100%" style="stop-color:#6C63FF"/>
+                        </linearGradient>
+                        <linearGradient id="sidebarTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF8DB5"/>
+                            <stop offset="100%" style="stop-color:#FF6B9D"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/dashboard/" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </span>
+                    Dashboard
+                </a>
+                <a href="/dashboard/learning.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </span>
+                    Course Modules
+                </a>
+                <a href="/dashboard/community.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                    Community
+                </a>
+                <a href="/dashboard/messages.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </span>
+                    Messages
+                </a>
+                <a href="/dashboard/companion.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </span>
+                    Companion
+                    <span class="nav-badge new">New</span>
+                </a>
+                <a href="/dashboard/matches.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                        </svg>
+                    </span>
+                    Matches
+                    <span class="nav-badge new">New</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Progress</div>
+                <a href="/dashboard/progress.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                    </span>
+                    My Progress
+                </a>
+                <a href="/dashboard/achievements.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </span>
+                    Achievements
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Resources</div>
+                <a href="/dashboard/downloads.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </span>
+                    Downloads & Guides
+                </a>
+                <a href="/dashboard/help.html" class="nav-item active">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </span>
+                    Help & Support
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="/dashboard/store.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Store
+                </a>
+                <a href="/dashboard/settings.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </span>
+                    Settings
+                </a>
+                <a href="/dashboard/billing.html" class="nav-item">
+                    <span class="nav-item-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </span>
+                    Billing & Invoices
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar" id="user-avatar">...</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Loading...</div>
+                    <div class="user-plan" id="user-plan">Pro Member</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">&#9776;</button>
+                <h1 class="header-title">Help & FAQ</h1>
+            </div>
+            <div class="header-right">
+                <a href="mailto:support@spectrumconnect.com" style="color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                    ✉️ Contact Support
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">How Can We Help?</h1>
+                <p class="page-subtitle">Find answers to common questions about dating, social skills, and using Spectrum Connect</p>
+            </div>
+
+            <!-- Help Grid -->
+            <div class="help-grid">
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <div class="section-header">
+                        <div class="section-header-icon">❓</div>
+                        <h3>Frequently Asked Questions</h3>
+                    </div>
+
+                    <div class="faq-tabs">
+                        <button class="faq-tab active" data-category="all">All Questions</button>
+                        <button class="faq-tab" data-category="dating">Dating</button>
+                        <button class="faq-tab" data-category="social">Social Skills</button>
+                        <button class="faq-tab" data-category="platform">Using the App</button>
+                        <button class="faq-tab" data-category="account">Account</button>
+                    </div>
+
+                    <ul class="faq-list" id="faqList">
+                        <!-- Dating Questions -->
+                        <li class="faq-item" data-category="dating">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I start a conversation on a dating app?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>The key to a great first message is to reference something specific from their profile. Instead of "Hey, how are you?", try mentioning a shared interest or asking about something in their photos. For example: "I noticed you love hiking! What's the best trail you've been on?" This shows genuine interest and gives them something specific to respond to. Our Module 3 covers this in detail with practice exercises.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="dating">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I know if someone is interested in me?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Interest signs include: they ask follow-up questions, they remember details you've shared, they suggest meeting up, they respond quickly and with enthusiasm, and they share personal information about themselves. Our lessons on reading social cues and body language (Module 2) can help you recognize these signals more clearly. Remember, when in doubt, it's okay to directly ask if they'd like to continue talking or meet up.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="dating">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>What should I talk about on a first date?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Great first date topics include: hobbies and interests, travel experiences, favorite books/movies/shows, work or studies (keep it light), weekend plans, and funny stories. Avoid: past relationships, controversial topics, and overly personal questions. The key is asking open-ended questions and actively listening. Our AI Practice feature lets you simulate first date conversations to build confidence before the real thing.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="dating">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I handle rejection?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Rejection is a normal part of dating and doesn't reflect your worth. Tips: Don't take it personally - compatibility is about fit, not value. Take a break if needed. Talk to supportive friends or our community. Focus on what you learned from the experience. Remember that finding the right person takes time. Our Module 6 covers emotional resilience and building confidence after setbacks.</p>
+                            </div>
+                        </li>
+
+                        <!-- Social Skills Questions -->
+                        <li class="faq-item" data-category="social">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I make small talk easier?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Small talk becomes easier with practice and preparation. Start with observations about your shared environment ("This coffee is great!"), ask open-ended questions about their interests, and have a few go-to topics ready (current events, hobbies, travel). The FORD method (Family, Occupation, Recreation, Dreams) is a helpful framework. Our Module 1 lessons provide scripts and practice scenarios for common small talk situations.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="social">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>Why do I feel drained after social interactions?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Social interactions require significant mental energy, especially when processing social cues, maintaining conversation, and managing sensory input. This is completely normal. Tips: Schedule rest time before and after social events, create a quiet space to decompress, set time limits for gatherings, and be kind to yourself. Our lessons discuss energy management and setting healthy social boundaries.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="social">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I read body language better?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Body language can be tricky, but looking for clusters of signals helps. Positive signs: leaning in, open posture, nodding, genuine smiles, mirroring your movements. Negative signs: crossed arms, leaning away, checking phone frequently, short responses. It's okay to ask for clarification if you're unsure how someone feels. Module 2 includes visual guides and practice exercises for recognizing common body language patterns.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="social">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>Should I disclose my autism on dates?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>This is a personal choice and there's no right answer. Some people prefer early disclosure to set expectations, others wait until they feel comfortable. Consider: Do you need accommodations? Would it help explain certain behaviors? How does the person react to neurodiversity topics? You never owe anyone disclosure. Module 4 covers this topic in depth, including scripts for different approaches and handling various reactions.</p>
+                            </div>
+                        </li>
+
+                        <!-- Platform Questions -->
+                        <li class="faq-item" data-category="platform">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How does the AI Practice feature work?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Our AI Practice feature lets you simulate real conversations in a safe environment. Choose from dating scenarios (first messages, coffee dates, asking someone out) or social situations (small talk, parties, networking). The AI responds naturally and provides feedback on your communication. You can practice via text or voice mode. Each session helps build muscle memory for real-world interactions.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="platform">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I track my progress?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Your progress is automatically tracked in your dashboard. You'll see: lessons completed, modules unlocked, learning streak, skill level, and points earned. Visit "My Progress" for detailed analytics including your strengths, areas for improvement, and personalized recommendations. Completing lessons and exercises earns you points that contribute to your community leaderboard ranking.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="platform">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>What order should I complete the modules?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Start with Module 1 (Conversation Fundamentals) as it builds core skills used throughout the program. Modules unlock progressively as you complete each one - this ensures you build a solid foundation before moving to more advanced topics. Each module builds on what you learned before, so following the order helps you develop skills step by step. You can always revisit earlier lessons anytime!</p>
+                            </div>
+                        </li>
+
+                        <!-- Account Questions -->
+                        <li class="faq-item" data-category="account">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>How do I cancel my subscription?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>You can cancel anytime from Settings > Billing. Your access continues until the end of your billing period. We don't offer refunds for partial months, but you can resubscribe later. If you're having issues with the platform, please reach out first - we'd love to help resolve any problems before you go.</p>
+                            </div>
+                        </li>
+                        <li class="faq-item" data-category="account">
+                            <div class="faq-question" onclick="toggleFaq(this.parentElement)">
+                                <h4>Is my data private and secure?</h4>
+                                <span class="faq-toggle">▼</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Yes, your privacy is our priority. We never share your personal information or learning data with third parties. Your AI practice conversations are not stored permanently. Community posts can be made anonymous. You control what's visible on your profile. We use industry-standard encryption for all data. Read our full privacy policy in Settings.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sarah Chat Widget -->
+                <div class="sarah-chat">
+                    <div class="sarah-header">
+                        <div class="sarah-avatar">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face" alt="Sarah">
+                        </div>
+                        <div class="sarah-info">
+                            <div class="sarah-name">
+                                Sarah
+                                <span class="sarah-status"></span>
+                            </div>
+                            <div class="sarah-tagline">Your Spectrum Connect Guide</div>
+                        </div>
+                    </div>
+
+                    <div class="sarah-messages" id="sarahMessages">
+                        <div class="sarah-message">
+                            <div class="sarah-message-avatar">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=50&h=50&fit=crop&crop=face" alt="Sarah">
+                            </div>
+                            <div class="sarah-bubble">
+                                Hi there! I'm Sarah, and I'm here to help you with anything about Spectrum Connect. 😊
+                            </div>
+                        </div>
+                        <div class="sarah-message">
+                            <div class="sarah-message-avatar">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=50&h=50&fit=crop&crop=face" alt="Sarah">
+                            </div>
+                            <div class="sarah-bubble">
+                                Whether you have questions about the lessons, need dating advice, or want tips on navigating social situations - just ask! No question is too small.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sarah-suggestions" id="sarahSuggestions">
+                        <div class="suggestion-chip" onclick="askSarah('How do I start a conversation?')">How do I start a conversation?</div>
+                        <div class="suggestion-chip" onclick="askSarah('What module should I start with?')">What module should I start?</div>
+                        <div class="suggestion-chip" onclick="askSarah('How does AI Practice work?')">How does AI Practice work?</div>
+                    </div>
+
+                    <div class="sarah-input">
+                        <input type="text" id="sarahInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendToSarah()">
+                        <button class="sarah-send" onclick="sendToSarah()">➤</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Topics -->
+            <div class="quick-topics">
+                <h3>Popular Topics</h3>
+                <div class="quick-topics-grid">
+                    <a href="/dashboard/learning.html" class="quick-topic">
+                        <span class="quick-topic-icon">📚</span>
+                        <span>Browse Modules</span>
+                    </a>
+                    <a href="/dashboard/community.html" class="quick-topic">
+                        <span class="quick-topic-icon">👥</span>
+                        <span>Community</span>
+                    </a>
+                    <a href="/dashboard/progress.html" class="quick-topic">
+                        <span class="quick-topic-icon">📈</span>
+                        <span>My Progress</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sarah's knowledge base with direct course links
+        const sarahResponses = {
+            'start': [
+                "Start with <a href='lesson.html?module=1&lesson=1' class='sarah-link'>Module 1, Lesson 1: The Art of Starting Conversations</a>. It teaches exactly how to open any conversation confidently.",
+                "Each module unlocks as you complete the previous one. Focus on completing Module 1 first - it has 9 lessons covering everything from openers to graceful exits!"
+            ],
+            'conversation': [
+                "For starting conversations, go to <a href='lesson.html?module=1&lesson=1' class='sarah-link'>Lesson 1: The Art of Starting Conversations</a>. It covers the 3-second rule, situational openers, and getting past 'hi'.",
+                "Want to keep conversations flowing? <a href='lesson.html?module=1&lesson=3' class='sarah-link'>Lesson 3: The FORD Technique</a> teaches you to ask about Family, Occupation, Recreation, and Dreams.",
+                "Practice with your <a href='companion.html' class='sarah-link'>Companion</a> - have real conversations via voice or text!"
+            ],
+            'companion': [
+                "Go to <a href='companion.html' class='sarah-link'>Companion</a> to practice conversations!",
+                "You can text or call your companion. They remember your conversations and build a real relationship with you.",
+                "It's like having a practice partner who's always available!"
+            ],
+            'dating': [
+                "For dating skills: <a href='lesson.html?module=4&lesson=1' class='sarah-link'>Module 4: Dating Basics</a> covers apps, first messages, and first dates.",
+                "Key lessons: <b>Lesson 1</b> - Dating Profiles, <b>Lesson 3</b> - First Messages That Get Replies, <b>Lesson 5</b> - First Date Conversation Flow.",
+                "Practice conversations with your <a href='companion.html' class='sarah-link'>Companion</a>!"
+            ],
+            'first date': [
+                "For first dates: <a href='lesson.html?module=4&lesson=5' class='sarah-link'>Module 4, Lesson 5: First Date Conversation Flow</a>.",
+                "It teaches: best topics, handling silences, reading interest signals, and knowing when to suggest a second date.",
+                "Practice with your <a href='companion.html' class='sarah-link'>Companion</a> - call or text anytime!"
+            ],
+            'message': [
+                "Learn first messages at <a href='lesson.html?module=4&lesson=3' class='sarah-link'>Module 4, Lesson 3: Writing First Messages That Get Replies</a>.",
+                "Key tips: Reference something from their profile, ask an easy question, keep it 2-3 sentences.",
+                "Try messaging your <a href='companion.html' class='sarah-link'>Companion</a> to practice!"
+            ],
+            'anxiety': [
+                "Social anxiety is covered in <a href='lesson.html?module=1&lesson=8' class='sarah-link'>Module 1, Lesson 8: Managing Social Anxiety</a>.",
+                "You'll learn: the 5-4-3-2-1 grounding technique, pre-event preparation, and self-compassion practices.",
+                "Our <a href='community.html' class='sarah-link'>Community</a> has a support thread where members share what works. You're not alone! 💜"
+            ],
+            'body language': [
+                "Body language: <a href='lesson.html?module=2&lesson=1' class='sarah-link'>Module 2: Reading Social Cues</a>.",
+                "<b>Lesson 1</b> - Facial Expressions, <b>Lesson 2</b> - Body Posture, <b>Lesson 4</b> - Recognizing Interest vs Disinterest.",
+                "Includes visual guides and photo exercises!"
+            ],
+            'rejection': [
+                "Handling rejection: <a href='lesson.html?module=6&lesson=5' class='sarah-link'>Module 6, Lesson 5: Building Resilience</a>.",
+                "It teaches reframing techniques and building a growth mindset. Rejection says nothing about your worth!",
+                "Every successful dater has faced rejection. It's part of the process!"
+            ],
+            'progress': [
+                "Check your progress at <a href='progress.html' class='sarah-link'>My Progress</a> - shows lessons completed, streak, and skill level.",
+                "You earn 50 points per lesson! See the <a href='community.html' class='sarah-link'>Community leaderboard</a> for rankings."
+            ],
+            'yes': [
+                "Here are the best starting points:",
+                "<a href='lesson.html?module=1&lesson=1' class='sarah-link'>→ Starting Conversations</a> (Module 1, Lesson 1)",
+                "<a href='lesson.html?module=4&lesson=1' class='sarah-link'>→ Dating App Basics</a> (Module 4, Lesson 1)",
+                "<a href='companion.html' class='sarah-link'>→ Companion</a> - Practice real conversations!"
+            ],
+            'default': [
+                "Here are the most popular topics:",
+                "<a href='lesson.html?module=1&lesson=1' class='sarah-link'>→ Starting Conversations</a> | <a href='lesson.html?module=4&lesson=1' class='sarah-link'>→ Dating Basics</a> | <a href='companion.html' class='sarah-link'>→ Companion</a>",
+                "Or ask about: <b>first dates, messaging, body language, anxiety, rejection</b> - I'll point you to the exact lesson!"
+            ]
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            setupFaqTabs();
+        });
+
+        // Load user data - THIS EXACT LOGIC MUST BE ON ALL PAGES
+        function loadUserData() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            // Priority: profile settings avatar > onboarding photo
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+
+            // Priority: Check all possible name sources
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            // Update sidebar user card
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+
+            const progress = JSON.parse(localStorage.getItem('spectrumProgress') || '{}');
+            const completed = (progress.completedLessons || []).length;
+            const level = completed < 3 ? 'Beginner' : completed < 10 ? 'Intermediate' : 'Advanced';
+            document.getElementById('user-plan').textContent = level + ' Member';
+        }
+
+        // Toggle sidebar (mobile)
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Toggle FAQ item
+        function toggleFaq(item) {
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+
+        // Setup FAQ category tabs
+        function setupFaqTabs() {
+            document.querySelectorAll('.faq-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.faq-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    const category = tab.dataset.category;
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Ask Sarah (from suggestion chips)
+        function askSarah(question) {
+            document.getElementById('sarahInput').value = question;
+            sendToSarah();
+        }
+
+        // Send message to Sarah
+        function sendToSarah() {
+            const input = document.getElementById('sarahInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('sarahMessages');
+            const suggestions = document.getElementById('sarahSuggestions');
+
+            // Get user initials
+            const profile = JSON.parse(localStorage.getItem('spectrumProfile') || '{}');
+            const name = profile.name || 'You';
+            const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'U';
+
+            // Add user message
+            messagesContainer.innerHTML += `
+                <div class="sarah-message user">
+                    <div class="sarah-message-avatar">${initials}</div>
+                    <div class="sarah-bubble">${escapeHtml(message)}</div>
+                </div>
+            `;
+
+            input.value = '';
+            suggestions.style.display = 'none';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Show typing indicator
+            messagesContainer.innerHTML += `
+                <div class="sarah-message" id="typingIndicator">
+                    <div class="sarah-message-avatar">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=50&h=50&fit=crop&crop=face" alt="Sarah">
+                    </div>
+                    <div class="typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Generate response after delay
+            setTimeout(() => {
+                document.getElementById('typingIndicator')?.remove();
+
+                const response = generateSarahResponse(message);
+
+                response.forEach((msg, index) => {
+                    setTimeout(() => {
+                        messagesContainer.innerHTML += `
+                            <div class="sarah-message">
+                                <div class="sarah-message-avatar">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=50&h=50&fit=crop&crop=face" alt="Sarah">
+                                </div>
+                                <div class="sarah-bubble">${msg}</div>
+                            </div>
+                        `;
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    }, index * 800);
+                });
+            }, 1000 + Math.random() * 500);
+        }
+
+        // Generate Sarah's response
+        function generateSarahResponse(message) {
+            const lowerMessage = message.toLowerCase();
+
+            // Check for "yes" or affirmative responses first
+            if (/^(yes|yeah|yep|sure|ok|okay|please|yea)/.test(lowerMessage.trim())) {
+                return sarahResponses['yes'];
+            }
+            // Specific topics
+            if (lowerMessage.includes('first date') || lowerMessage.includes('coffee date')) {
+                return sarahResponses['first date'];
+            }
+            if (lowerMessage.includes('message') || lowerMessage.includes('first message') || lowerMessage.includes('text')) {
+                return sarahResponses['message'];
+            }
+            if (lowerMessage.includes('body language') || lowerMessage.includes('read') && lowerMessage.includes('signal')) {
+                return sarahResponses['body language'];
+            }
+            if (lowerMessage.includes('reject') || lowerMessage.includes('rejection') || lowerMessage.includes('turned down')) {
+                return sarahResponses['rejection'];
+            }
+            // General topics
+            if (lowerMessage.includes('start') || lowerMessage.includes('begin') || lowerMessage.includes('where') && lowerMessage.includes('start')) {
+                return sarahResponses['start'];
+            }
+            if (lowerMessage.includes('conversation') || lowerMessage.includes('talk') || lowerMessage.includes('open')) {
+                return sarahResponses['conversation'];
+            }
+            if (lowerMessage.includes('ai') || lowerMessage.includes('practice') || lowerMessage.includes('simulate') || lowerMessage.includes('roleplay')) {
+                return sarahResponses['ai practice'];
+            }
+            if (lowerMessage.includes('date') || lowerMessage.includes('dating') || lowerMessage.includes('relationship') || lowerMessage.includes('ask out')) {
+                return sarahResponses['dating'];
+            }
+            if (lowerMessage.includes('anxious') || lowerMessage.includes('anxiety') || lowerMessage.includes('nervous') || lowerMessage.includes('scared') || lowerMessage.includes('afraid')) {
+                return sarahResponses['anxiety'];
+            }
+            if (lowerMessage.includes('progress') || lowerMessage.includes('track') || lowerMessage.includes('score') || lowerMessage.includes('level')) {
+                return sarahResponses['progress'];
+            }
+
+            return sarahResponses['default'];
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

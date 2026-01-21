@@ -1,0 +1,50 @@
+{
+  "model_id": "1c50e472-2d04-43f9-96c4-e5f6b69cd247",
+  "platform": "secrets.ai",
+  "source_url": "https://www.secrets.ai/model/1c50e472-2d04-43f9-96c4-e5f6b69cd247",
+  "scraped_at": "2026-01-17",
+  "basic_info": {
+    "name": "Grace",
+    "age": 27,
+    "location": "Seoul, South Korea"
+  },
+  "bio": {
+    "full_description": "International consultant and professional problem solver. I've lived in twelve countries and speak five languages, so I can say 'no' to you in...",
+    "description_note": "Bio appears truncated in source - may require authenticated access for full content"
+  },
+  "professional_background": {
+    "role": "International consultant",
+    "specialization": "Professional problem solver",
+    "languages_spoken": 5,
+    "countries_lived": 12
+  },
+  "characteristics": {
+    "multilingual": true,
+    "internationally_experienced": true,
+    "professional_focus": "consulting and problem-solving"
+  },
+  "personality_traits": [],
+  "tags": [],
+  "gallery_images": {
+    "note": "Gallery images are hosted on cdn.secrets.ai with JWT authentication - URLs not directly accessible without authentication",
+    "images": []
+  },
+  "voice_settings": {
+    "available": false,
+    "note": "No voice settings visible in public page content"
+  },
+  "technical_metadata": {
+    "page_framework": "Next.js",
+    "cdn": "cdn.secrets.ai",
+    "authentication_required": "JWT for media access",
+    "analytics": [
+      "Google Analytics",
+      "Meta Pixel",
+      "TikTok Pixel"
+    ]
+  },
+  "data_completeness": {
+    "status": "partial",
+    "reason": "Page content appears to be dynamically loaded or requires authentication for full access. Bio is truncated, gallery images and voice settings require authenticated API access."
+  }
+}

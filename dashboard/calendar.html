@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Calendar | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-100);
+        }
+
+        /* Sidebar - Light Theme */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #7B5B98; font-weight: 400; font-size: 1.1rem; }
+        .logo-connect { color: #3B9B90; font-weight: 700; font-size: 1.1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section { margin-bottom: 1.5rem; }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-card:hover { background: var(--gray-100); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            overflow: hidden;
+        }
+
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-plan { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Calendar Layout */
+        .calendar-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.5rem;
+        }
+
+        /* Calendar Card */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Calendar Navigation */
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .calendar-nav-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--gray-200);
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calendar-nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .calendar-month {
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        /* Calendar Grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            padding: 0.75rem 0;
+            text-transform: uppercase;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day:hover {
+            background: var(--gray-50);
+        }
+
+        .calendar-day.other-month {
+            color: var(--gray-300);
+        }
+
+        .calendar-day.today {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .calendar-day.selected {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .calendar-day.today.has-event::after {
+            background: white;
+        }
+
+        /* Upcoming Events */
+        .events-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-date-header {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .event-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .event-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .event-item.study { border-left-color: var(--primary); }
+        .event-item.practice { border-left-color: var(--accent); }
+        .event-item.reminder { border-left-color: var(--warning); }
+        .event-item.community { border-left-color: var(--secondary); }
+
+        .event-time {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            min-width: 50px;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-description {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* Schedule Suggestions */
+        .suggestions-card {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #fce7f3 100%);
+            border: 1px solid var(--primary-light);
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+        }
+
+        .suggestion-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .suggestion-icon.morning { background: #fef3c7; }
+        .suggestion-icon.afternoon { background: #dbeafe; }
+        .suggestion-icon.evening { background: #fce7f3; }
+
+        .suggestion-text {
+            flex: 1;
+            font-size: 0.85rem;
+        }
+
+        .suggestion-text strong {
+            display: block;
+            color: var(--gray-900);
+        }
+
+        .suggestion-text span {
+            color: var(--gray-500);
+        }
+
+        .add-schedule-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* Empty state */
+        .empty-events {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray-500);
+        }
+
+        .empty-events-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .calendar-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#9B7BB8"/>
+                            <stop offset="100%" style="stop-color:#7B5B98"/>
+                        </linearGradient>
+                        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5BBBB0"/>
+                            <stop offset="100%" style="stop-color:#3B9B90"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/dashboard/" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="/dashboard/learning.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Course Modules
+                </a>
+                <a href="/dashboard/calendar.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Calendar
+                </a>
+                <a href="/dashboard/community.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Community
+                </a>
+                <a href="/dashboard/messages.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Messages
+                </a>
+                <a href="/dashboard/companion.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Companion
+                </a>
+                <a href="/dashboard/matches.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Matches
+                    <span class="nav-badge new">New</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Progress</div>
+                <a href="/dashboard/progress.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    My Progress
+                </a>
+                <a href="/dashboard/achievements.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    Achievements
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Resources</div>
+                <a href="/dashboard/resources.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Downloads & Guides
+                </a>
+                <a href="/dashboard/help.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Help & Support
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="/dashboard/store.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Store
+                </a>
+                <a href="/dashboard/settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card" onclick="window.location.href='/dashboard/settings.html'">
+                <div class="user-avatar" id="user-avatar">SC</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Welcome!</div>
+                    <div class="user-plan" id="user-plan">Pro Trial</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1>Study Calendar</h1>
+                <p>Plan your learning sessions and stay on track</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" onclick="showToday()">Today</button>
+                <button class="btn btn-primary" onclick="addEvent()">+ Add Session</button>
+            </div>
+        </div>
+
+        <div class="calendar-layout">
+            <!-- Calendar -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" onclick="previousMonth()">&lt;</button>
+                        <span class="calendar-month" id="currentMonth">January 2026</span>
+                        <button class="calendar-nav-btn" onclick="nextMonth()">&gt;</button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Day headers -->
+                    <div class="calendar-day-header">Sun</div>
+                    <div class="calendar-day-header">Mon</div>
+                    <div class="calendar-day-header">Tue</div>
+                    <div class="calendar-day-header">Wed</div>
+                    <div class="calendar-day-header">Thu</div>
+                    <div class="calendar-day-header">Fri</div>
+                    <div class="calendar-day-header">Sat</div>
+                    <!-- Days generated by JS -->
+                </div>
+            </div>
+
+            <!-- Events Sidebar -->
+            <div class="events-sidebar">
+                <!-- Upcoming Events -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Upcoming Sessions</h3>
+                    </div>
+                    <div id="upcomingEvents">
+                        <div class="event-date-header">Today</div>
+                        <div class="event-list">
+                            <div class="event-item study">
+                                <div class="event-time">9:00 AM</div>
+                                <div class="event-info">
+                                    <div class="event-title">Module 1: Lesson 3</div>
+                                    <div class="event-description">Conversation Fundamentals</div>
+                                </div>
+                            </div>
+                            <div class="event-item practice">
+                                <div class="event-time">2:00 PM</div>
+                                <div class="event-info">
+                                    <div class="event-title">Practice Session</div>
+                                    <div class="event-description">Role-play exercises</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-date-header" style="margin-top: 1.5rem;">Tomorrow</div>
+                        <div class="event-list">
+                            <div class="event-item community">
+                                <div class="event-time">4:00 PM</div>
+                                <div class="event-info">
+                                    <div class="event-title">Community Chat</div>
+                                    <div class="event-description">Weekly group discussion</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduling Suggestions -->
+                <div class="card suggestions-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Suggested Study Times</h3>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--gray-600); margin-bottom: 1rem;">
+                        Based on your activity, these times work best for you:
+                    </p>
+                    <div class="suggestion-item">
+                        <div class="suggestion-icon morning">&#9728;&#65039;</div>
+                        <div class="suggestion-text">
+                            <strong>Morning (9-10 AM)</strong>
+                            <span>Best for new content</span>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <div class="suggestion-icon afternoon">&#9729;&#65039;</div>
+                        <div class="suggestion-text">
+                            <strong>Afternoon (2-3 PM)</strong>
+                            <span>Great for practice</span>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <div class="suggestion-icon evening">&#127769;</div>
+                        <div class="suggestion-text">
+                            <strong>Evening (7-8 PM)</strong>
+                            <span>Review & reflection</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary add-schedule-btn" onclick="autoSchedule()">
+                        Auto-Schedule This Week
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentDate = new Date();
+        let selectedDate = new Date();
+
+        // Sample events data
+        const events = {
+            '2026-01-18': [
+                { time: '9:00 AM', title: 'Module 1: Lesson 3', type: 'study' },
+                { time: '2:00 PM', title: 'Practice Session', type: 'practice' }
+            ],
+            '2026-01-19': [
+                { time: '4:00 PM', title: 'Community Chat', type: 'community' }
+            ],
+            '2026-01-22': [
+                { time: '10:00 AM', title: 'Module 2: Lesson 1', type: 'study' }
+            ],
+            '2026-01-25': [
+                { time: '3:00 PM', title: 'Weekly Review', type: 'reminder' }
+            ]
+        };
+
+        // Load user profile
+        function loadUserProfile() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+        }
+
+        // Render calendar
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthDisplay = document.getElementById('currentMonth');
+
+            // Clear existing days (keep headers)
+            const headers = grid.querySelectorAll('.calendar-day-header');
+            grid.innerHTML = '';
+            headers.forEach(h => grid.appendChild(h));
+
+            // Update month display
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+            monthDisplay.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+
+            // Get first day of month and total days
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const startingDay = firstDay.getDay();
+            const totalDays = lastDay.getDate();
+
+            // Previous month days
+            const prevLastDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 0).getDate();
+            for (let i = startingDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = prevLastDay - i;
+                grid.appendChild(day);
+            }
+
+            // Current month days
+            const today = new Date();
+            for (let i = 1; i <= totalDays; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+
+                const dateStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+
+                // Check if today
+                if (today.getDate() === i &&
+                    today.getMonth() === currentDate.getMonth() &&
+                    today.getFullYear() === currentDate.getFullYear()) {
+                    day.classList.add('today');
+                }
+
+                // Check if has events
+                if (events[dateStr]) {
+                    day.classList.add('has-event');
+                }
+
+                // Click handler
+                day.onclick = () => selectDate(i);
+
+                grid.appendChild(day);
+            }
+
+            // Next month days
+            const remainingCells = 42 - (startingDay + totalDays);
+            for (let i = 1; i <= remainingCells; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = i;
+                grid.appendChild(day);
+            }
+        }
+
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function showToday() {
+            currentDate = new Date();
+            renderCalendar();
+        }
+
+        function selectDate(day) {
+            selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            renderCalendar();
+            // Highlight selected
+            const days = document.querySelectorAll('.calendar-day:not(.other-month)');
+            days.forEach(d => {
+                if (parseInt(d.textContent) === day) {
+                    d.classList.add('selected');
+                }
+            });
+        }
+
+        function addEvent() {
+            alert('Add Study Session feature coming soon!\n\nYou will be able to:\n- Schedule study sessions\n- Set reminders\n- Sync with your calendar');
+        }
+
+        function autoSchedule() {
+            alert('Auto-Schedule feature coming soon!\n\nThis will automatically create study sessions based on:\n- Your preferred times\n- Your learning goals\n- Optimal spaced repetition');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            renderCalendar();
+        });
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

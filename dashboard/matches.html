@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
+    <title>Find Matches | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --pink: #FF6B9D;
+            --pink-light: #FF8DB5;
+            --teal: #5BBBB0;
+            --purple: #9B7BB8;
+            --red: #ef4444;
+            --green: #10b981;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-area-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #f8f4ff 0%, #fff5f8 100%);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            color: var(--gray-900);
+            overflow-x: hidden;
+        }
+
+        .matches-app {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header - consistent with other pages */
+        .matches-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            padding-top: calc(12px + var(--safe-area-top));
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-back {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 12px;
+            background: var(--gray-100);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: background 0.2s;
+        }
+
+        .header-back:active {
+            background: var(--gray-200);
+        }
+
+        .header-back svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gray-700);
+        }
+
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 12px;
+            background: var(--gray-100);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            transition: background 0.2s;
+        }
+
+        .header-btn:active {
+            background: var(--gray-200);
+        }
+
+        .header-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gray-700);
+        }
+
+        /* Main Content Area */
+        .matches-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 16px;
+            padding-bottom: calc(100px + var(--safe-area-bottom));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Card Stack Container */
+        .card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        /* Match Card - Swipeable */
+        .match-card {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform;
+            position: relative;
+        }
+
+        .match-card.dragging {
+            transition: none;
+            cursor: grabbing;
+        }
+
+        .match-card.animating {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+        }
+
+        .match-card.swiping-left {
+            transform: translateX(-150%) rotate(-30deg);
+            opacity: 0;
+        }
+
+        .match-card.swiping-right {
+            transform: translateX(150%) rotate(30deg);
+            opacity: 0;
+        }
+
+        .match-card.entering {
+            animation: cardEnter 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEnter {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Swipe Indicators */
+        .swipe-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .swipe-indicator.like {
+            right: 16px;
+            color: var(--green);
+            border: 3px solid var(--green);
+            transform: translateY(-50%) rotate(15deg);
+        }
+
+        .swipe-indicator.nope {
+            left: 16px;
+            color: var(--red);
+            border: 3px solid var(--red);
+            transform: translateY(-50%) rotate(-15deg);
+        }
+
+        .match-card.show-like .swipe-indicator.like { opacity: 1; }
+        .match-card.show-nope .swipe-indicator.nope { opacity: 1; }
+
+        /* AI Match Header */
+        .ai-match-header {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .ai-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .ai-match-text {
+            flex: 1;
+        }
+
+        .ai-match-label {
+            font-size: 0.65rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-match-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Profile Photo */
+        .match-photo-container {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            overflow: hidden;
+            background: var(--gray-100);
+        }
+
+        .match-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .match-photo.loading {
+            opacity: 0;
+        }
+
+        .match-photo.loaded {
+            opacity: 1;
+        }
+
+        /* Photo Loading Skeleton */
+        .photo-skeleton {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-50) 50%, var(--gray-100) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .match-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--green);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .match-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.5));
+            pointer-events: none;
+        }
+
+        /* Profile Info */
+        .match-info {
+            padding: 16px;
+        }
+
+        .match-name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .match-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .match-age {
+            font-size: 1.2rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .match-bio {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Shared Interests */
+        .shared-interests {
+            margin-bottom: 4px;
+        }
+
+        .shared-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .shared-label .heart {
+            color: var(--pink);
+        }
+
+        .interests-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .interest-tag {
+            padding: 6px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .interest-tag.shared {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.15) 0%, rgba(108, 99, 255, 0.15) 100%);
+            color: var(--primary);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+
+        .interest-tag.other {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        /* Action Buttons - Large Touch Targets */
+        .match-actions {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            padding-top: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-height: 56px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .action-btn.pass {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .action-btn.pass:active {
+            background: var(--gray-200);
+            transform: scale(0.97);
+        }
+
+        .action-btn.like {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--primary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.35);
+        }
+
+        .action-btn.like:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        /* Match Counter */
+        .match-counter {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* Scanning Animation */
+        .scanning-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .scanning-state.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scanning-animation {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .scanning-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: var(--pink);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .scanning-circle:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: var(--primary);
+            animation-duration: 1.2s;
+            animation-direction: reverse;
+        }
+
+        .scanning-circle:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: var(--teal);
+            animation-duration: 0.9s;
+        }
+
+        .scanning-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .scanning-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .scanning-subtext {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+        }
+
+        /* No More Matches */
+        .no-matches {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .no-matches.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .no-matches-icon {
+            font-size: 72px;
+            margin-bottom: 24px;
+        }
+
+        .no-matches-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .no-matches-text {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            margin-bottom: 28px;
+            max-width: 280px;
+            line-height: 1.5;
+        }
+
+        .no-matches-btn {
+            min-height: 52px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.35);
+        }
+
+        .no-matches-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Setup Prompt */
+        .setup-prompt {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .setup-prompt.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .setup-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .setup-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+
+        .setup-text {
+            font-size: 1rem;
+            color: var(--gray-500);
+            max-width: 300px;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .setup-btn {
+            min-height: 52px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--primary) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .setup-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Sara Tip */
+        .sara-corner-tip {
+            position: fixed;
+            bottom: calc(90px + var(--safe-area-bottom));
+            left: 16px;
+            right: 16px;
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            display: none;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideUp 0.4s ease;
+            z-index: 50;
+        }
+
+        .sara-corner-tip.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .sara-tip-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .sara-tip-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sara-tip-content {
+            flex: 1;
+        }
+
+        .sara-tip-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+        }
+
+        .sara-tip-text {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.4;
+        }
+
+        .sara-tip-close {
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 4px;
+            line-height: 1;
+            -webkit-tap-highlight-color: transparent;
+            min-width: 32px;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Match Success Animation */
+        .match-success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.95) 0%, rgba(108, 99, 255, 0.95) 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            color: white;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .match-success-overlay.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .match-success-hearts {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .match-success-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .match-success-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .match-success-btn {
+            min-height: 52px;
+            padding: 16px 40px;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .match-success-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Swipe hint animation */
+        .swipe-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            animation: swipeHint 2s ease-in-out infinite;
+        }
+
+        @keyframes swipeHint {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%); }
+            50% { opacity: 1; transform: translateX(calc(-50% + 5px)); }
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .match-actions {
+                padding: 12px;
+                gap: 10px;
+            }
+            .action-btn {
+                padding: 14px 16px;
+                font-size: 0.9rem;
+                min-height: 52px;
+            }
+        }
+
+        /* Desktop: hide mobile nav handled elsewhere */
+        @media (min-width: 769px) {
+            .matches-content {
+                padding-bottom: 24px;
+            }
+            .sara-corner-tip {
+                bottom: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matches-app" data-no-mobile-header>
+        <!-- Header -->
+        <header class="matches-header">
+            <button class="header-back" onclick="window.location.href='community.html'" aria-label="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+            <h1 class="header-title">Find Matches</h1>
+            <button class="header-btn" onclick="window.location.href='messages.html'" aria-label="Messages">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <div class="matches-content">
+            <!-- Setup Prompt (if not set up) -->
+            <div class="setup-prompt" id="setupPrompt">
+                <div class="setup-icon">💜</div>
+                <h2 class="setup-title">Ready to Find Your Match?</h2>
+                <p class="setup-text">Set up your dating profile and we'll connect you with compatible people in the community.</p>
+                <button class="setup-btn" onclick="window.location.href='dating-setup.html'">Set Up Profile</button>
+            </div>
+
+            <!-- Scanning State -->
+            <div class="scanning-state" id="scanningState">
+                <div class="scanning-animation">
+                    <div class="scanning-circle"></div>
+                    <div class="scanning-circle"></div>
+                    <div class="scanning-circle"></div>
+                    <div class="scanning-heart">💜</div>
+                </div>
+                <div class="scanning-text">Finding compatible matches...</div>
+                <div class="scanning-subtext">Analyzing your interests</div>
+            </div>
+
+            <!-- Match Card Container -->
+            <div id="matchContainer" style="display: none; width: 100%;">
+                <div class="match-counter" id="matchCounter"></div>
+                <div class="card-stack">
+                    <div class="match-card" id="matchCard">
+                        <!-- Swipe Indicators -->
+                        <div class="swipe-indicator like">LIKE</div>
+                        <div class="swipe-indicator nope">NOPE</div>
+                        <!-- Card content filled by JS -->
+                    </div>
+                    <div class="swipe-hint" id="swipeHint">
+                        <span>Swipe or tap buttons</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No More Matches -->
+            <div class="no-matches" id="noMatches">
+                <div class="no-matches-icon">🎉</div>
+                <h3 class="no-matches-title">You've seen all your matches!</h3>
+                <p class="no-matches-text">Check your messages to chat with people you've connected with, or check back later for new matches.</p>
+                <button class="no-matches-btn" onclick="window.location.href='messages.html'">Go to Messages</button>
+            </div>
+        </div>
+
+        <!-- Sara Tip -->
+        <div class="sara-corner-tip" id="saraTip">
+            <div class="sara-tip-avatar">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face" alt="Sara">
+            </div>
+            <div class="sara-tip-content">
+                <div class="sara-tip-name">Sara, Dating Coach</div>
+                <div class="sara-tip-text" id="saraTipText">Swipe right to connect, or left to pass. Look at shared interests for conversation starters!</div>
+            </div>
+            <button class="sara-tip-close" onclick="closeSaraTip()" aria-label="Close tip">&times;</button>
+        </div>
+
+        <!-- Match Success Overlay -->
+        <div class="match-success-overlay" id="matchSuccessOverlay">
+            <div class="match-success-hearts">💕</div>
+            <div class="match-success-title">It's a Match!</div>
+            <div class="match-success-subtitle" id="matchSuccessName">You connected with Emma</div>
+            <button class="match-success-btn" onclick="goToMessages()">Send a Message</button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <script>
+        // Sample matches - AI has already matched these
+        const allPotentialMatches = [
+            // Women
+            {
+                id: 'emma',
+                name: 'Emma',
+                age: 27,
+                gender: 'woman',
+                seekingGender: ['men', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=600&fit=crop&crop=face',
+                bio: "Software engineer who loves gaming and cozy nights in. Looking for someone who understands that sometimes the best dates are staying home and playing co-op games together.",
+                interests: ['gaming', 'technology', 'coding', 'cats', 'movies', 'anime'],
+                verified: true
+            },
+            {
+                id: 'sofia',
+                name: 'Sofia',
+                age: 25,
+                gender: 'woman',
+                seekingGender: ['men', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&h=600&fit=crop&crop=face',
+                bio: "Artist and nature lover. I find peace in hiking trails and painting. My perfect date is a museum followed by a quiet coffee shop.",
+                interests: ['art', 'nature', 'hiking', 'coffee', 'photography', 'music'],
+                verified: true
+            },
+            {
+                id: 'mia',
+                name: 'Mia',
+                age: 29,
+                gender: 'woman',
+                seekingGender: ['men', 'women', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=600&fit=crop&crop=face',
+                bio: "Book nerd and podcast enthusiast. I have an encyclopedic knowledge of sci-fi and fantasy. Looking for someone who appreciates deep conversations and comfortable silences.",
+                interests: ['reading', 'podcasts', 'movies', 'science', 'coffee', 'space'],
+                verified: true
+            },
+            // Men
+            {
+                id: 'alex',
+                name: 'Alex',
+                age: 28,
+                gender: 'man',
+                seekingGender: ['women', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=face',
+                bio: "Software developer who loves deep conversations about technology and philosophy. Looking for someone to share comfortable silences with.",
+                interests: ['gaming', 'technology', 'coding', 'cats', 'movies', 'science'],
+                verified: true
+            },
+            {
+                id: 'james',
+                name: 'James',
+                age: 26,
+                gender: 'man',
+                seekingGender: ['women', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&h=600&fit=crop&crop=face',
+                bio: "Nature photographer and hiking enthusiast. I believe the best conversations happen on mountain trails or over a warm cup of coffee.",
+                interests: ['photography', 'nature', 'hiking', 'coffee', 'travel', 'dogs'],
+                verified: true
+            },
+            {
+                id: 'ryan',
+                name: 'Ryan',
+                age: 30,
+                gender: 'man',
+                seekingGender: ['men', 'women', 'everyone'],
+                photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=600&fit=crop&crop=face',
+                bio: "Board game collector and LEGO enthusiast. Yes, I have a dedicated LEGO room. Looking for someone who values honesty and doesn't mind my deep dives into hobbies.",
+                interests: ['board-games', 'lego', 'puzzles', 'gaming', 'collecting', 'movies'],
+                verified: false
+            }
+        ];
+
+        let aiMatches = [];
+        let currentMatchIndex = 0;
+        let userProfile = null;
+
+        const saraTips = [
+            "Swipe right to connect, or left to pass. Look at shared interests for conversation starters!",
+            "Take your time reading their bio. It tells you a lot about what they value.",
+            "If you connect, I'll help you with some great opening lines!",
+            "Quality connections matter more than quantity. Choose people you genuinely connect with.",
+            "Shared interests are highlighted - they make great first message topics!"
+        ];
+
+        // Touch/Swipe variables
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let isDragging = false;
+        let cardElement = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkProfile();
+        });
+
+        function checkProfile() {
+            const datingProfile = localStorage.getItem('spectrum_dating_profile');
+
+            if (!datingProfile) {
+                document.getElementById('setupPrompt').classList.add('active');
+                return;
+            }
+
+            userProfile = JSON.parse(datingProfile);
+            aiMatches = filterMatches(userProfile);
+
+            // Show scanning animation
+            document.getElementById('scanningState').classList.add('active');
+
+            // Simulate AI matching process
+            setTimeout(() => {
+                document.getElementById('scanningState').classList.remove('active');
+                showCurrentMatch();
+            }, 2000);
+        }
+
+        function filterMatches(profile) {
+            const userGender = profile.gender;
+            const userSeeking = profile.preference;
+
+            return allPotentialMatches.filter(match => {
+                let genderMatch = false;
+                if (userSeeking === 'everyone') {
+                    genderMatch = true;
+                } else if (userSeeking === 'men' && match.gender === 'man') {
+                    genderMatch = true;
+                } else if (userSeeking === 'women' && match.gender === 'woman') {
+                    genderMatch = true;
+                }
+
+                let mutualMatch = false;
+                if (match.seekingGender.includes('everyone')) {
+                    mutualMatch = true;
+                } else if (userGender === 'man' && match.seekingGender.includes('men')) {
+                    mutualMatch = true;
+                } else if (userGender === 'woman' && match.seekingGender.includes('women')) {
+                    mutualMatch = true;
+                } else if (userGender === 'nonbinary') {
+                    mutualMatch = match.seekingGender.includes('everyone');
+                }
+
+                return genderMatch && mutualMatch;
+            });
+        }
+
+        function showCurrentMatch() {
+            if (currentMatchIndex >= aiMatches.length) {
+                showNoMoreMatches();
+                return;
+            }
+
+            const match = aiMatches[currentMatchIndex];
+            const container = document.getElementById('matchContainer');
+            const card = document.getElementById('matchCard');
+            const counter = document.getElementById('matchCounter');
+
+            // Find shared interests
+            const userInterests = userProfile.interests || [];
+            const sharedInterests = match.interests.filter(i => userInterests.includes(i));
+            const otherInterests = match.interests.filter(i => !userInterests.includes(i));
+
+            counter.textContent = `Match ${currentMatchIndex + 1} of ${aiMatches.length}`;
+
+            // Build card HTML with loading skeleton
+            card.innerHTML = `
+                <div class="swipe-indicator like">LIKE</div>
+                <div class="swipe-indicator nope">NOPE</div>
+                <div class="ai-match-header">
+                    <div class="ai-icon">✨</div>
+                    <div class="ai-match-text">
+                        <div class="ai-match-label">AI Match</div>
+                        <div class="ai-match-title">We think you'll connect!</div>
+                    </div>
+                </div>
+                <div class="match-photo-container">
+                    <div class="photo-skeleton" id="photoSkeleton"></div>
+                    <img class="match-photo loading" id="matchPhoto" src="${match.photo}" alt="${match.name}" onload="imageLoaded()" onerror="imageError()">
+                    ${match.verified ? '<div class="match-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Verified</div>' : ''}
+                    <div class="match-gradient"></div>
+                </div>
+                <div class="match-info">
+                    <div class="match-name-row">
+                        <span class="match-name">${match.name}</span>
+                        <span class="match-age">${match.age}</span>
+                    </div>
+                    <p class="match-bio">${match.bio}</p>
+                    ${sharedInterests.length > 0 ? `
+                    <div class="shared-interests">
+                        <div class="shared-label"><span class="heart">💜</span> ${sharedInterests.length} shared interest${sharedInterests.length > 1 ? 's' : ''}</div>
+                        <div class="interests-list">
+                            ${sharedInterests.map(i => `<span class="interest-tag shared">${getInterestIcon(i)} ${formatInterest(i)}</span>`).join('')}
+                            ${otherInterests.slice(0, 2).map(i => `<span class="interest-tag other">${getInterestIcon(i)} ${formatInterest(i)}</span>`).join('')}
+                        </div>
+                    </div>
+                    ` : `
+                    <div class="shared-interests">
+                        <div class="shared-label">Interests</div>
+                        <div class="interests-list">
+                            ${match.interests.slice(0, 4).map(i => `<span class="interest-tag other">${getInterestIcon(i)} ${formatInterest(i)}</span>`).join('')}
+                        </div>
+                    </div>
+                    `}
+                </div>
+                <div class="match-actions">
+                    <button class="action-btn pass" onclick="handlePass()">
+                        Maybe Later
+                    </button>
+                    <button class="action-btn like" onclick="handleLike()">
+                        💜 Connect
+                    </button>
+                </div>
+            `;
+
+            container.style.display = 'block';
+
+            // Reset card state
+            card.classList.remove('swiping-left', 'swiping-right', 'animating', 'show-like', 'show-nope');
+            card.style.transform = '';
+            card.classList.add('entering');
+
+            // Hide swipe hint after first card
+            if (currentMatchIndex > 0) {
+                const hint = document.getElementById('swipeHint');
+                if (hint) hint.style.display = 'none';
+            }
+
+            // Setup touch handlers
+            cardElement = card;
+            setupSwipeHandlers(card);
+
+            // Show Sara tip on first match or occasionally
+            if (currentMatchIndex === 0) {
+                setTimeout(() => showSaraTip(), 1500);
+            } else if (Math.random() > 0.7) {
+                setTimeout(() => showSaraTip(), 2000);
+            }
+        }
+
+        function imageLoaded() {
+            const photo = document.getElementById('matchPhoto');
+            const skeleton = document.getElementById('photoSkeleton');
+            if (photo) {
+                photo.classList.remove('loading');
+                photo.classList.add('loaded');
+            }
+            if (skeleton) skeleton.style.display = 'none';
+        }
+
+        function imageError() {
+            const photo = document.getElementById('matchPhoto');
+            if (photo) {
+                photo.src = 'https://images.unsplash.com/photo-1511367461989-f85a21fda167?w=600&h=600&fit=crop';
+            }
+        }
+
+        function setupSwipeHandlers(card) {
+            // Remove old listeners if any
+            card.removeEventListener('touchstart', handleTouchStart);
+            card.removeEventListener('touchmove', handleTouchMove);
+            card.removeEventListener('touchend', handleTouchEnd);
+
+            card.addEventListener('touchstart', handleTouchStart, { passive: true });
+            card.addEventListener('touchmove', handleTouchMove, { passive: false });
+            card.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+            // Mouse events for desktop
+            card.addEventListener('mousedown', handleMouseDown);
+        }
+
+        function handleTouchStart(e) {
+            if (e.target.closest('.action-btn')) return;
+            const card = document.getElementById('matchCard');
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            isDragging = true;
+            card.classList.add('dragging');
+            card.classList.remove('entering', 'animating');
+        }
+
+        function handleTouchMove(e) {
+            if (!isDragging) return;
+
+            const touchX = e.touches[0].clientX;
+            const touchY = e.touches[0].clientY;
+            currentX = touchX - startX;
+            const deltaY = Math.abs(touchY - startY);
+
+            // Only handle horizontal swipes
+            if (Math.abs(currentX) > deltaY) {
+                e.preventDefault();
+                const card = document.getElementById('matchCard');
+                updateCardPosition(card, currentX);
+            }
+        }
+
+        function handleTouchEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const card = document.getElementById('matchCard');
+            card.classList.remove('dragging');
+            finalizeSwipe(card, currentX);
+            currentX = 0;
+        }
+
+        function handleMouseDown(e) {
+            if (e.target.closest('.action-btn')) return;
+            const card = document.getElementById('matchCard');
+            startX = e.clientX;
+            isDragging = true;
+            card.classList.add('dragging');
+            card.classList.remove('entering', 'animating');
+
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+        }
+
+        function handleMouseMove(e) {
+            if (!isDragging) return;
+            currentX = e.clientX - startX;
+            const card = document.getElementById('matchCard');
+            if (card) updateCardPosition(card, currentX);
+        }
+
+        function handleMouseUp() {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const card = document.getElementById('matchCard');
+            if (card) {
+                card.classList.remove('dragging');
+                finalizeSwipe(card, currentX);
+            }
+            currentX = 0;
+
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+        }
+
+        function updateCardPosition(card, deltaX) {
+            const rotation = deltaX * 0.08;
+            const maxRotation = 25;
+            const clampedRotation = Math.max(-maxRotation, Math.min(maxRotation, rotation));
+
+            card.style.transform = `translateX(${deltaX}px) rotate(${clampedRotation}deg)`;
+
+            // Show indicators
+            const threshold = 40;
+            card.classList.remove('show-like', 'show-nope');
+            if (deltaX > threshold) {
+                card.classList.add('show-like');
+            } else if (deltaX < -threshold) {
+                card.classList.add('show-nope');
+            }
+        }
+
+        function finalizeSwipe(card, deltaX) {
+            const swipeThreshold = 80;
+
+            card.classList.add('animating');
+            card.classList.remove('show-like', 'show-nope');
+
+            if (deltaX > swipeThreshold) {
+                // Swipe right - Like
+                card.classList.add('swiping-right');
+                setTimeout(() => handleLike(true), 250);
+            } else if (deltaX < -swipeThreshold) {
+                // Swipe left - Pass
+                card.classList.add('swiping-left');
+                setTimeout(() => handlePass(true), 250);
+            } else {
+                // Reset position
+                card.style.transform = '';
+            }
+        }
+
+        function getInterestIcon(interest) {
+            const icons = {
+                'gaming': '🎮', 'anime': '🎌', 'technology': '💻', 'coding': '👨‍💻',
+                'art': '🎨', 'music': '🎵', 'writing': '✍️', 'photography': '📷',
+                'nature': '🌿', 'hiking': '🥾', 'fishing': '🎣', 'gardening': '🌱',
+                'movies': '🎬', 'tv-shows': '📺', 'reading': '📚', 'podcasts': '🎙️',
+                'collecting': '🎁', 'puzzles': '🧩', 'board-games': '🎲', 'lego': '🧱',
+                'science': '🔬', 'history': '🏛️', 'space': '🚀', 'languages': '🗣️',
+                'cooking': '🍳', 'baking': '🧁', 'fitness': '💪', 'yoga': '🧘',
+                'cats': '🐱', 'dogs': '🐕', 'animals': '🦋', 'coffee': '☕',
+                'travel': '✈️', 'crafts': '🎀'
+            };
+            return icons[interest] || '✨';
+        }
+
+        function formatInterest(interest) {
+            return interest.split('-').map(word =>
+                word.charAt(0).toUpperCase() + word.slice(1)
+            ).join(' ');
+        }
+
+        function handleLike(fromSwipe = false) {
+            const match = aiMatches[currentMatchIndex];
+
+            // Save to accepted matches
+            const matches = JSON.parse(localStorage.getItem('spectrum_matches') || '[]');
+            matches.push({
+                id: match.id,
+                name: match.name,
+                photo: match.photo,
+                bio: match.bio,
+                interests: match.interests,
+                matchedAt: new Date().toISOString()
+            });
+            localStorage.setItem('spectrum_matches', JSON.stringify(matches));
+
+            // Add to conversations
+            const existingConvos = JSON.parse(localStorage.getItem('spectrum_dm_conversations') || '[]');
+            if (!existingConvos.find(c => c.id === match.id)) {
+                existingConvos.unshift({
+                    id: match.id,
+                    name: match.name,
+                    photo: match.photo,
+                    lastMessage: "You connected! Say hi! 💜",
+                    time: 'Just now',
+                    unread: 1,
+                    isNewMatch: true,
+                    interests: match.interests,
+                    messages: []
+                });
+                localStorage.setItem('spectrum_dm_conversations', JSON.stringify(existingConvos));
+            }
+
+            // Vibrate on match (if supported)
+            if (navigator.vibrate) {
+                navigator.vibrate([50, 50, 100]);
+            }
+
+            // Show match success animation
+            document.getElementById('matchSuccessName').textContent = `You connected with ${match.name}`;
+            document.getElementById('matchSuccessOverlay').classList.add('active');
+            localStorage.setItem('openConversation', match.id);
+
+            closeSaraTip();
+        }
+
+        function handlePass(fromSwipe = false) {
+            const card = document.getElementById('matchCard');
+
+            if (!fromSwipe) {
+                card.classList.add('animating', 'swiping-left');
+            }
+
+            closeSaraTip();
+
+            setTimeout(() => {
+                currentMatchIndex++;
+                const card = document.getElementById('matchCard');
+                if (card) {
+                    card.style.transform = '';
+                    card.classList.remove('animating', 'swiping-left', 'swiping-right', 'entering');
+                }
+                showCurrentMatch();
+            }, fromSwipe ? 50 : 350);
+        }
+
+        function goToMessages() {
+            window.location.href = 'messages.html';
+        }
+
+        function showNoMoreMatches() {
+            document.getElementById('matchContainer').style.display = 'none';
+            document.getElementById('noMatches').classList.add('active');
+            closeSaraTip();
+        }
+
+        function showSaraTip() {
+            const tip = document.getElementById('saraTip');
+            const text = document.getElementById('saraTipText');
+            text.textContent = saraTips[Math.floor(Math.random() * saraTips.length)];
+            tip.classList.add('active');
+
+            // Auto-hide after 6 seconds
+            setTimeout(() => {
+                tip.classList.remove('active');
+            }, 6000);
+        }
+
+        function closeSaraTip() {
+            document.getElementById('saraTip').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

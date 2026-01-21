@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Members | Spectrum Connect</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --online: #22c55e;
+            --offline: #94a3b8;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --vh: 1vh;
+        }
+
+        html, body {
+            height: 100%;
+            height: calc(var(--vh, 1vh) * 100);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.5;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           TOP HEADER BAR
+           ======================================== */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            padding-top: env(safe-area-inset-top, 0px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hamburger-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .hamburger-btn:active {
+            background: var(--gray-100);
+        }
+
+        .hamburger-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gray-700);
+            flex-shrink: 0;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .header-logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-logo-text {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .header-btn:active {
+            background: var(--gray-100);
+        }
+
+        .header-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gray-700);
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           TAB NAVIGATION
+           ======================================== */
+        .tab-nav {
+            position: fixed;
+            top: calc(56px + env(safe-area-inset-top, 0px));
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: white;
+            display: flex;
+            align-items: stretch;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            z-index: 999;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-item {
+            flex: 1;
+            min-width: fit-content;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab-item.active {
+            color: var(--gray-900);
+            border-bottom-color: var(--gray-900);
+        }
+
+        .tab-item:active {
+            background: var(--gray-50);
+        }
+
+        /* ========================================
+           MAIN CONTENT
+           ======================================== */
+        .main-content {
+            padding-top: calc(56px + 48px + env(safe-area-inset-top, 0px) + 16px);
+            padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px) + 16px);
+            padding-left: 16px;
+            padding-right: 16px;
+            min-height: 100vh;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 12px 16px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-number.online {
+            color: var(--online);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Search Box */
+        .search-box {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .search-box svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-400);
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            color: var(--gray-900);
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: var(--gray-400);
+        }
+
+        /* Filter Pills */
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding-bottom: 4px;
+        }
+
+        .filter-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            background: white;
+            color: var(--gray-600);
+        }
+
+        .filter-pill.active {
+            background: var(--gray-900);
+            color: white;
+        }
+
+        /* Members List */
+        .members-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .member-card:active {
+            transform: scale(0.98);
+            background: var(--gray-50);
+        }
+
+        .member-avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--gray-200);
+        }
+
+        .member-status {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .member-status.online {
+            background: var(--online);
+        }
+
+        .member-status.offline {
+            background: var(--offline);
+        }
+
+        .member-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .member-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .member-badge {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .member-badge.admin {
+            background: var(--primary);
+            color: white;
+        }
+
+        .member-badge.moderator {
+            background: var(--accent);
+            color: white;
+        }
+
+        .member-badge.new {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .member-tagline {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .member-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .member-location {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .member-location svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .member-joined {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .member-arrow {
+            color: var(--gray-300);
+            flex-shrink: 0;
+        }
+
+        .member-arrow svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ========================================
+           MEMBER PROFILE MODAL
+           ======================================== */
+        .profile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 2000;
+        }
+
+        .profile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .profile-modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-height: 90vh;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 2001;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-modal.active {
+            transform: translateY(0);
+        }
+
+        .profile-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--gray-300);
+            border-radius: 2px;
+            margin: 12px auto;
+        }
+
+        .profile-header {
+            position: relative;
+            padding: 0 20px 20px;
+        }
+
+        .profile-close {
+            position: absolute;
+            top: 0;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .profile-close svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-600);
+        }
+
+        .profile-avatar-section {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .profile-name-section {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-status-text {
+            font-size: 0.85rem;
+            color: var(--online);
+            font-weight: 500;
+        }
+
+        .profile-status-text.offline {
+            color: var(--gray-500);
+        }
+
+        .profile-location {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .profile-location svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .profile-action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .profile-action-btn.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .profile-action-btn.secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .profile-action-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .profile-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 20px;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+        }
+
+        .profile-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .interest-tag {
+            padding: 6px 12px;
+            background: var(--gray-100);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .profile-stat {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .profile-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .profile-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Image Gallery */
+        .profile-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .gallery-image {
+            aspect-ratio: 1;
+            object-fit: cover;
+            width: 100%;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-image:active {
+            opacity: 0.8;
+        }
+
+        /* Image Viewer Modal */
+        .image-viewer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-viewer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .image-viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 3001;
+        }
+
+        .image-viewer-close svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .image-viewer-img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* ========================================
+           BOTTOM NAVIGATION
+           CRITICAL: Fixed at bottom with safe-area handling
+           ======================================== */
+        .bottom-nav {
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            height: auto !important;
+            min-height: 56px;
+            background: white !important;
+            display: flex;
+            align-items: flex-start;
+            padding-top: 8px;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            border-top: 1px solid var(--gray-200);
+            z-index: 9999 !important;
+            /* GPU acceleration to prevent detachment */
+            -webkit-transform: translate3d(0, 0, 0) !important;
+            transform: translate3d(0, 0, 0) !important;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-item-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--gray-500);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 4px 8px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .nav-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: 0;
+            right: 50%;
+            transform: translateX(100%);
+            background: var(--error);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 600;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========================================
+           SLIDE-OUT MENU
+           ======================================== */
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1100;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            max-width: 80vw;
+            background: white;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-out;
+            z-index: 1101;
+            display: flex;
+            flex-direction: column;
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        .slide-menu.active {
+            transform: translateX(0);
+        }
+
+        .menu-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .menu-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-user-info {
+            flex: 1;
+        }
+
+        .menu-user-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+        }
+
+        .menu-user-level {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .menu-nav {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .menu-item:active {
+            background: var(--gray-100);
+        }
+
+        .menu-item svg {
+            width: 22px;
+            height: 22px;
+            color: var(--gray-500);
+            flex-shrink: 0;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 8px 0;
+        }
+
+        .menu-footer {
+            padding: 16px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .logout-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 10px;
+            color: var(--gray-700);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .logout-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         TOP HEADER
+         ======================================== -->
+    <header class="top-header">
+        <div class="header-left">
+            <button class="hamburger-btn" onclick="openSlideMenu()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <a href="" class="header-logo">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                    <path d="M10 16.5C10 14 12 12 16 12C20 12 22 14 22 16.5C22 19 20 21 16 21C12 21 10 19 10 16.5Z" fill="white" opacity="0.9"/>
+                    <circle cx="13" cy="16" r="1.5" fill="#6C63FF"/>
+                    <circle cx="19" cy="16" r="1.5" fill="#6C63FF"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#6C63FF"/>
+                            <stop offset="1" stop-color="#FF6B9D"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="header-logo-text">Spectrum</span>
+            </a>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" onclick="focusSearch()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================
+         TAB NAVIGATION
+         ======================================== -->
+    <nav class="tab-nav">
+        <a href="community.html" class="tab-item">Community</a>
+        <a href="learning.html" class="tab-item">Classroom</a>
+        <a href="calendar.html" class="tab-item">Calendar</a>
+        <a href="members.html" class="tab-item active">Members</a>
+    </nav>
+
+    <!-- ========================================
+         MAIN CONTENT
+         ======================================== -->
+    <main class="main-content">
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number" id="totalMembers">0</div>
+                <div class="stat-label">Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number online" id="onlineCount">0</div>
+                <div class="stat-label">Online Now</div>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search members..." oninput="filterMembers()">
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all" onclick="setFilter('all')">All</button>
+            <button class="filter-pill" data-filter="online" onclick="setFilter('online')">Online</button>
+            <button class="filter-pill" data-filter="admins" onclick="setFilter('admins')">Admins</button>
+            <button class="filter-pill" data-filter="moderators" onclick="setFilter('moderators')">Moderators</button>
+            <button class="filter-pill" data-filter="new" onclick="setFilter('new')">New Members</button>
+        </div>
+
+        <!-- Members List -->
+        <div class="members-list" id="membersList">
+            <!-- Members will be rendered here -->
+        </div>
+    </main>
+
+    <!-- Bottom navigation handled by mobile.js -->
+
+    <!-- ========================================
+         SLIDE-OUT MENU
+         ======================================== -->
+    <div class="menu-overlay" id="menuOverlay" onclick="closeSlideMenu()"></div>
+    <div class="slide-menu" id="slideMenu">
+        <div class="menu-header">
+            <div class="menu-user">
+                <div class="menu-avatar" id="menuAvatar">SC</div>
+                <div class="menu-user-info">
+                    <div class="menu-user-name" id="menuUserName">User</div>
+                    <div class="menu-user-level">Level 3 Member</div>
+                </div>
+            </div>
+        </div>
+        <nav class="menu-nav">
+            <a href="community.html" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                Home
+            </a>
+            <a href="learning.html" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                Classroom
+            </a>
+            <a href="companion.html" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                AI Companion
+            </a>
+            <div class="menu-divider"></div>
+            <a href="settings.html" class="menu-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Settings
+            </a>
+        </nav>
+        <div class="menu-footer">
+            <button class="logout-btn" onclick="logout()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Sign Out
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MEMBER PROFILE MODAL
+         ======================================== -->
+    <div class="profile-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-handle"></div>
+        <div class="profile-header">
+            <button class="profile-close" onclick="closeProfile()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="profile-avatar-section">
+                <img class="profile-avatar-large" id="profileAvatar" src="" alt="Member profile photo">
+                <div class="profile-name-section">
+                    <div class="profile-name" id="profileName"></div>
+                    <div class="profile-status-text" id="profileStatus"></div>
+                    <div class="profile-location" id="profileLocation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="profile-action-btn primary" onclick="messageMember()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    Message
+                </button>
+                <button class="profile-action-btn secondary" onclick="followMember()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    Follow
+                </button>
+            </div>
+        </div>
+        <div class="profile-body">
+            <div class="profile-section">
+                <div class="profile-section-title">About</div>
+                <p class="profile-bio" id="profileBio"></p>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title">Interests</div>
+                <div class="profile-interests" id="profileInterests"></div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title">Activity</div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="profilePosts">0</div>
+                        <div class="profile-stat-label">Posts</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="profileComments">0</div>
+                        <div class="profile-stat-label">Comments</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value" id="profileLikes">0</div>
+                        <div class="profile-stat-label">Likes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-section">
+                <div class="profile-section-title">Photos</div>
+                <div class="profile-gallery" id="profileGallery"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         IMAGE VIEWER
+         ======================================== -->
+    <div class="image-viewer-overlay" id="imageViewer" onclick="closeImageViewer()">
+        <button class="image-viewer-close" onclick="closeImageViewer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <img class="image-viewer-img" id="viewerImage" src="" alt="Full size image">
+    </div>
+
+    <script>
+        // ==========================================
+        // COMMUNITY MEMBERS DATA
+        // ==========================================
+        const members = [
+            {
+                id: 'sarah_admin',
+                name: 'Sarah Chen',
+                role: 'admin',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face',
+                location: 'San Francisco, CA',
+                tagline: 'Community founder & autism advocate',
+                bio: 'Mom of two amazing kids on the spectrum. Founded Spectrum Connect to create the supportive community I wished existed. Passionate about neurodiversity acceptance and helping families thrive.',
+                interests: ['Parenting', 'Advocacy', 'Art Therapy', 'Mindfulness'],
+                joinedDate: 'Jan 2024',
+                posts: 156,
+                comments: 892,
+                likes: 2340,
+                images: [
+                    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'marcus_mod',
+                name: 'Marcus Johnson',
+                role: 'moderator',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face',
+                location: 'Austin, TX',
+                tagline: 'Here to help & share experiences',
+                bio: 'Diagnosed at 32, finally understanding myself. Software developer by day, community support by night. I love helping others navigate their journey and find their strengths.',
+                interests: ['Tech', 'Gaming', 'Music Production', 'Cooking'],
+                joinedDate: 'Mar 2024',
+                posts: 89,
+                comments: 456,
+                likes: 1203,
+                images: [
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'emma_mod',
+                name: 'Emma Rodriguez',
+                role: 'moderator',
+                isOnline: false,
+                avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face',
+                location: 'Miami, FL',
+                tagline: 'Special education teacher',
+                bio: 'Special education teacher with 12 years of experience. I specialize in creating inclusive learning environments and love sharing strategies that work in and out of the classroom.',
+                interests: ['Education', 'Reading', 'Yoga', 'Beach Walks'],
+                joinedDate: 'Feb 2024',
+                posts: 67,
+                comments: 312,
+                likes: 890,
+                images: [
+                    'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'alex_member',
+                name: 'Alex Thompson',
+                role: 'member',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&h=200&fit=crop&crop=face',
+                location: 'Seattle, WA',
+                tagline: 'Artist & nature lover',
+                bio: 'Visual artist exploring the world through my unique perspective. I find peace in painting and hiking. Always happy to connect with fellow creatives!',
+                interests: ['Art', 'Hiking', 'Photography', 'Coffee'],
+                joinedDate: 'Apr 2024',
+                posts: 34,
+                comments: 156,
+                likes: 567,
+                images: [
+                    'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'jordan_member',
+                name: 'Jordan Williams',
+                role: 'member',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop&crop=face',
+                location: 'Denver, CO',
+                tagline: 'Music is my language',
+                bio: 'Musician and music therapist. I use music to help others express what words cannot. Currently learning to play 5 instruments. Let\'s jam!',
+                interests: ['Music', 'Therapy', 'Dogs', 'Vinyl Records'],
+                joinedDate: 'May 2024',
+                posts: 28,
+                comments: 89,
+                likes: 345,
+                images: [
+                    'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'mike_member',
+                name: 'Mike Patterson',
+                role: 'member',
+                isOnline: false,
+                avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face',
+                location: 'Chicago, IL',
+                tagline: 'Dad learning every day',
+                bio: 'Father of a wonderful 8-year-old on the spectrum. Learning alongside my son every day. Here to share experiences and learn from other parents.',
+                interests: ['Parenting', 'Sports', 'Cooking', 'Board Games'],
+                joinedDate: 'Jun 2024',
+                posts: 45,
+                comments: 234,
+                likes: 678,
+                images: [
+                    'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'lisa_member',
+                name: 'Lisa Chang',
+                role: 'member',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face',
+                location: 'Portland, OR',
+                tagline: 'Occupational therapist',
+                bio: 'OT specializing in sensory processing. I help kids and adults develop strategies for daily life. Ask me anything about sensory-friendly solutions!',
+                interests: ['Therapy', 'Sensory Play', 'Gardening', 'Tea'],
+                joinedDate: 'Jul 2024',
+                posts: 56,
+                comments: 289,
+                likes: 823,
+                images: [
+                    'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'david_new',
+                name: 'David Kim',
+                role: 'new',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=200&h=200&fit=crop&crop=face',
+                location: 'Boston, MA',
+                tagline: 'Just diagnosed, finding my way',
+                bio: 'Recently diagnosed at 28. Still processing but excited to connect with others who understand. Software engineer who loves building things.',
+                interests: ['Coding', 'Sci-Fi', 'Board Games', 'Running'],
+                joinedDate: 'Jan 2026',
+                posts: 3,
+                comments: 12,
+                likes: 45,
+                images: [
+                    'https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'rachel_member',
+                name: 'Rachel Martinez',
+                role: 'member',
+                isOnline: false,
+                avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face',
+                location: 'Phoenix, AZ',
+                tagline: 'Speech therapist & advocate',
+                bio: 'Speech-language pathologist with a focus on AAC and social communication. I believe everyone deserves a voice. Let\'s chat about communication strategies!',
+                interests: ['Speech Therapy', 'AAC', 'Hiking', 'Baking'],
+                joinedDate: 'Aug 2024',
+                posts: 78,
+                comments: 345,
+                likes: 912,
+                images: [
+                    'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'chris_member',
+                name: 'Chris Anderson',
+                role: 'member',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=200&h=200&fit=crop&crop=face',
+                location: 'Nashville, TN',
+                tagline: 'Musician & mentor',
+                bio: 'Professional musician who found my calling through music. I mentor young adults on the spectrum who want to pursue creative careers. Music saved my life.',
+                interests: ['Music', 'Guitar', 'Mentoring', 'Coffee'],
+                joinedDate: 'Sep 2024',
+                posts: 42,
+                comments: 198,
+                likes: 567,
+                images: [
+                    'https://images.unsplash.com/photo-1463453091185-61582044d556?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'nina_new',
+                name: 'Nina Patel',
+                role: 'new',
+                isOnline: false,
+                avatar: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=200&h=200&fit=crop&crop=face',
+                location: 'New York, NY',
+                tagline: 'Exploring neurodiversity',
+                bio: 'Writer and researcher exploring neurodiversity in the workplace. Just joined to learn from this amazing community and share insights.',
+                interests: ['Writing', 'Research', 'Coffee', 'Museums'],
+                joinedDate: 'Jan 2026',
+                posts: 1,
+                comments: 5,
+                likes: 23,
+                images: [
+                    'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face'
+                ]
+            },
+            {
+                id: 'tom_member',
+                name: 'Tom Wilson',
+                role: 'member',
+                isOnline: true,
+                avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face',
+                location: 'San Diego, CA',
+                tagline: 'Entrepreneur & speaker',
+                bio: 'Founded a tech startup and speak about neurodiversity in business. I believe our different way of thinking is a superpower. Let\'s connect!',
+                interests: ['Business', 'Public Speaking', 'Surfing', 'Reading'],
+                joinedDate: 'Oct 2024',
+                posts: 67,
+                comments: 278,
+                likes: 1045,
+                images: [
+                    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face',
+                    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&crop=face'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // STATE
+        // ==========================================
+        let currentFilter = 'all';
+        let currentMember = null;
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            initializePage();
+            renderMembers();
+            updateStats();
+        });
+
+        function initializePage() {
+            // Load user profile
+            const profile = JSON.parse(localStorage.getItem('spectrum_user_profile') || '{}');
+            const initials = getInitials(profile.fullName || profile.name || 'User');
+
+            document.querySelectorAll('#navAvatar, #menuAvatar').forEach(el => {
+                el.textContent = initials;
+            });
+
+            const menuUserName = document.getElementById('menuUserName');
+            if (menuUserName) {
+                menuUserName.textContent = profile.fullName || profile.name || 'User';
+            }
+
+            // Fix viewport height for mobile
+            const setVH = () => {
+                document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+            };
+            setVH();
+            window.addEventListener('resize', setVH);
+        }
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) || 'SC';
+        }
+
+        // ==========================================
+        // RENDERING
+        // ==========================================
+        function renderMembers() {
+            const container = document.getElementById('membersList');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            let filteredMembers = members.filter(member => {
+                // Search filter
+                if (searchTerm && !member.name.toLowerCase().includes(searchTerm) &&
+                    !member.tagline.toLowerCase().includes(searchTerm) &&
+                    !member.location.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+
+                // Category filter
+                switch (currentFilter) {
+                    case 'online':
+                        return member.isOnline;
+                    case 'admins':
+                        return member.role === 'admin';
+                    case 'moderators':
+                        return member.role === 'moderator';
+                    case 'new':
+                        return member.role === 'new';
+                    default:
+                        return true;
+                }
+            });
+
+            // Sort: online first, then by role, then by name
+            filteredMembers.sort((a, b) => {
+                if (a.isOnline !== b.isOnline) return b.isOnline ? 1 : -1;
+                const roleOrder = { admin: 0, moderator: 1, new: 3, member: 2 };
+                if (roleOrder[a.role] !== roleOrder[b.role]) return roleOrder[a.role] - roleOrder[b.role];
+                return a.name.localeCompare(b.name);
+            });
+
+            container.innerHTML = filteredMembers.map(member => `
+                <div class="member-card" onclick="openProfile('${member.id}')">
+                    <div class="member-avatar-wrap">
+                        <img class="member-avatar" src="${member.avatar}" alt="${member.name}" loading="lazy">
+                        <div class="member-status ${member.isOnline ? 'online' : 'offline'}"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">
+                            ${member.name}
+                            ${getBadgeHtml(member.role)}
+                        </div>
+                        <div class="member-tagline">${member.tagline}</div>
+                        <div class="member-meta">
+                            <div class="member-location">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                ${member.location}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getBadgeHtml(role) {
+            switch (role) {
+                case 'admin':
+                    return '<span class="member-badge admin">Admin</span>';
+                case 'moderator':
+                    return '<span class="member-badge moderator">Mod</span>';
+                case 'new':
+                    return '<span class="member-badge new">New</span>';
+                default:
+                    return '';
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalMembers').textContent = members.length;
+            document.getElementById('onlineCount').textContent = members.filter(m => m.isOnline).length;
+        }
+
+        // ==========================================
+        // FILTERING
+        // ==========================================
+        function setFilter(filter) {
+            currentFilter = filter;
+
+            // Update pill styles
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.filter === filter);
+            });
+
+            renderMembers();
+        }
+
+        function filterMembers() {
+            renderMembers();
+        }
+
+        function focusSearch() {
+            document.getElementById('searchInput').focus();
+        }
+
+        // ==========================================
+        // PROFILE MODAL
+        // ==========================================
+        function openProfile(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+
+            currentMember = member;
+
+            // Populate profile
+            document.getElementById('profileAvatar').src = member.avatar;
+            document.getElementById('profileName').innerHTML = `${member.name} ${getBadgeHtml(member.role)}`;
+            document.getElementById('profileStatus').textContent = member.isOnline ? 'Online now' : 'Offline';
+            document.getElementById('profileStatus').className = `profile-status-text ${member.isOnline ? '' : 'offline'}`;
+            document.getElementById('profileLocation').querySelector('span').textContent = member.location;
+            document.getElementById('profileBio').textContent = member.bio;
+            document.getElementById('profilePosts').textContent = member.posts;
+            document.getElementById('profileComments').textContent = member.comments;
+            document.getElementById('profileLikes').textContent = member.likes;
+
+            // Interests
+            document.getElementById('profileInterests').innerHTML = member.interests.map(interest =>
+                `<span class="interest-tag">${interest}</span>`
+            ).join('');
+
+            // Gallery
+            document.getElementById('profileGallery').innerHTML = member.images.map((img, index) =>
+                `<img class="gallery-image" src="${img}" alt="Gallery photo ${index + 1}" onclick="event.stopPropagation(); openImageViewer('${img}')" loading="lazy">`
+            ).join('');
+
+            // Show modal
+            document.getElementById('profileOverlay').classList.add('active');
+            document.getElementById('profileModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProfile() {
+            document.getElementById('profileOverlay').classList.remove('active');
+            document.getElementById('profileModal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentMember = null;
+        }
+
+        function messageMember() {
+            if (currentMember) {
+                // Would navigate to messages with this member
+                alert(`Opening chat with ${currentMember.name}...`);
+                closeProfile();
+            }
+        }
+
+        function followMember() {
+            if (currentMember) {
+                alert(`Now following ${currentMember.name}!`);
+            }
+        }
+
+        // ==========================================
+        // IMAGE VIEWER
+        // ==========================================
+        function openImageViewer(imageUrl) {
+            document.getElementById('viewerImage').src = imageUrl;
+            document.getElementById('imageViewer').classList.add('active');
+        }
+
+        function closeImageViewer() {
+            document.getElementById('imageViewer').classList.remove('active');
+        }
+
+        // ==========================================
+        // SLIDE MENU
+        // ==========================================
+        function openSlideMenu() {
+            document.getElementById('menuOverlay').classList.add('active');
+            document.getElementById('slideMenu').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSlideMenu() {
+            document.getElementById('menuOverlay').classList.remove('active');
+            document.getElementById('slideMenu').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to sign out?')) {
+                localStorage.removeItem('spectrum_user_profile');
+                window.location.href = '/';
+            }
+        }
+    </script>
+    <!-- Mobile navigation component -->
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

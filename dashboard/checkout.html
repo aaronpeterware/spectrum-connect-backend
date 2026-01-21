@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Start Your Free Trial | Spectrum Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="manifest" href="/manifest.json">
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id=Aa59ui0VLy8Jw9qrS0IM7nfCH7uOHln36uWzem2KtuTShGVaDkD0NsfWhmMOjV0ncUwLsGlYxJ0z60CJ&currency=USD&intent=subscription&vault=true"></script>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout', {
+        content_name: 'Spectrum Connect Pro Plan',
+        value: 14.99,
+        currency: 'USD'
+    });
+    </script>
+
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-bg: #f5f3ff;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 3rem;
+            min-height: 100vh;
+        }
+
+        /* Left Column - Reviews & Trust */
+        .checkout-left {
+            padding: 2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .checkout-hero {
+            margin-bottom: 2.5rem;
+        }
+
+        .checkout-hero h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .checkout-hero p {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .trust-badge-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--success-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 0.8rem;
+        }
+
+        /* Features List */
+        .features-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .features-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .feature-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            margin-bottom: 2rem;
+        }
+
+        .reviews-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reviews-stars {
+            display: flex;
+            gap: 0.25rem;
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+
+        .reviews-count {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--primary-bg);
+        }
+
+        .review-author {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            font-size: 0.95rem;
+        }
+
+        .review-meta {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-verified {
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .review-result {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            background: var(--success-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #059669;
+        }
+
+        /* Right Column - Checkout Card */
+        .checkout-right {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .checkout-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .checkout-card-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .trial-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .checkout-card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .checkout-card-header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .checkout-card-body {
+            padding: 1.5rem;
+        }
+
+        /* Price Display */
+        .price-display {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--gray-50);
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-original {
+            font-size: 1rem;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-current {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--gray-900);
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .price-savings {
+            display: inline-block;
+            background: #dcfce7;
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-top: 0.75rem;
+        }
+
+        .trial-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--success-light);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trial-info-icon {
+            font-size: 2rem;
+        }
+
+        .trial-info-text h4 {
+            font-weight: 700;
+            color: var(--gray-900);
+            font-size: 1rem;
+        }
+
+        .trial-info-text p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .trial-info-text span {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.75rem;
+        }
+
+        .payment-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-tab {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .payment-tab:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .payment-tab.active {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .payment-tab img {
+            height: 24px;
+            width: auto;
+        }
+
+        .payment-content {
+            display: none;
+        }
+
+        .payment-content.active {
+            display: block;
+        }
+
+        /* Stripe Button */
+        .btn-checkout {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            border: none;
+        }
+
+        .btn-stripe {
+            background: linear-gradient(135deg, #635bff 0%, #5851db 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 91, 255, 0.3);
+        }
+
+        .btn-stripe:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 91, 255, 0.4);
+        }
+
+        .btn-stripe:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* PayPal Container */
+        #paypal-button-container {
+            min-height: 55px;
+        }
+
+        /* Guarantee */
+        .guarantee-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .guarantee-icon {
+            font-size: 2rem;
+        }
+
+        .guarantee-text {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .guarantee-text strong {
+            color: var(--gray-900);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Security Badges */
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .security-badge svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-400);
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .checkout-left {
+                order: 2;
+            }
+
+            .checkout-right {
+                order: 1;
+                position: relative;
+                top: 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .checkout-container {
+                padding: 1rem;
+            }
+
+            .checkout-hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .price-amount {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <!-- Left Column - Trust & Reviews -->
+        <div class="checkout-left">
+            <a href="/" class="logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+
+            <a href="/dashboard/onboarding.html" class="back-link">
+                &#8592; Back to onboarding
+            </a>
+
+            <div class="checkout-hero">
+                <h1>Join 500+ Nurses Who Passed IELTS</h1>
+                <p>Get unlimited access to AI-powered speaking practice, instant writing feedback, and comprehensive test prep.</p>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">&#10003;</div>
+                    <span>7-day free trial</span>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">&#10003;</div>
+                    <span>Cancel anytime</span>
+                </div>
+                <div class="trust-badge">
+                    <div class="trust-badge-icon">&#10003;</div>
+                    <span>Pass guarantee</span>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h3 class="features-title">Everything you need to pass IELTS:</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">&#127908;</span>
+                        <span class="feature-text">Unlimited AI Speaking Practice 24/7</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#9997;&#65039;</span>
+                        <span class="feature-text">Instant Writing Feedback & Scoring</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#127911;</span>
+                        <span class="feature-text">Full Listening Test Simulations</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128214;</span>
+                        <span class="feature-text">Timed Reading Practice Tests</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128138;</span>
+                        <span class="feature-text">500+ Medical Vocabulary Terms</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">&#128202;</span>
+                        <span class="feature-text">Progress Tracking & Analytics</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-section">
+                <div class="reviews-header">
+                    <div class="reviews-stars">
+                        &#9733;&#9733;&#9733;&#9733;&#9733;
+                    </div>
+                    <span class="reviews-count">4.9/5 from 500+ nurses</span>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop&crop=face" alt="Maria Santos" class="review-avatar">
+                        <div class="review-author">
+                            <div class="review-name">Maria Santos, RN</div>
+                            <div class="review-meta">
+                                <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                <span class="review-verified">&#10003; Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"I failed IELTS twice before finding Spectrum Connect. The AI speaking practice was a game-changer - it felt like practicing with a real examiner but without the pressure. I finally got my Band 7!"</p>
+                    <div class="review-result">
+                        &#127942; Achieved Band 7.0 - Now working at Royal Melbourne Hospital
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face" alt="Priya Sharma" class="review-avatar">
+                        <div class="review-author">
+                            <div class="review-name">Priya Sharma, RN</div>
+                            <div class="review-meta">
+                                <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                <span class="review-verified">&#10003; Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"The healthcare-specific vocabulary section helped me so much. I went from Band 6.0 to 7.5 in just 6 weeks! The writing feedback was incredibly detailed and helped me improve my task response."</p>
+                    <div class="review-result">
+                        &#127942; Achieved Band 7.5 - AHPRA registration approved
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=100&h=100&fit=crop&crop=face" alt="James Okonkwo" class="review-avatar">
+                        <div class="review-author">
+                            <div class="review-name">James Okonkwo, RN</div>
+                            <div class="review-meta">
+                                <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                <span class="review-verified">&#10003; Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"As someone working night shifts, I needed flexible study options. Being able to practice speaking at 2am with the AI tutor was perfect. The personalized study plan kept me on track."</p>
+                    <div class="review-result">
+                        &#127942; Achieved Band 7.0 - Working in Sydney ICU
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Checkout Card -->
+        <div class="checkout-right">
+            <div class="checkout-card">
+                <div class="checkout-card-header">
+                    <div class="trial-badge">
+                        &#127881; Limited Time Offer
+                    </div>
+                    <h2>Pro Plan</h2>
+                    <p>Unlimited access to all IELTS prep features</p>
+                </div>
+
+                <div class="checkout-card-body">
+                    <div class="price-display">
+                        <div class="price-original">$14.99 USD/month</div>
+                        <div class="price-current">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">9.99</span>
+                            <span class="price-period">USD/month</span>
+                        </div>
+                        <div class="price-savings">Save 33% - Annual Plan</div>
+                        <div class="local-price" id="local-price" style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.5rem;"></div>
+                    </div>
+
+                    <div class="trial-info">
+                        <div class="trial-info-icon">&#128274;</div>
+                        <div class="trial-info-text">
+                            <h4>7-Day Free Trial</h4>
+                            <p>You won't be charged until <span id="trial-end-date"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <div class="payment-method-label">Choose payment method:</div>
+                        <div class="payment-tabs">
+                            <button class="payment-tab active" data-method="stripe" onclick="selectPayment('stripe')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z"/></svg>
+                                Card
+                            </button>
+                            <button class="payment-tab" data-method="paypal" onclick="selectPayment('paypal')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="#003087"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>
+                                PayPal
+                            </button>
+                        </div>
+
+                        <div class="payment-content active" id="stripe-content">
+                            <button class="btn-checkout btn-stripe" id="stripe-btn" onclick="startStripeCheckout()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                                Start 7-Day Free Trial
+                            </button>
+                        </div>
+
+                        <div class="payment-content" id="paypal-content">
+                            <div id="paypal-button-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="guarantee-box">
+                        <div class="guarantee-icon">&#128737;</div>
+                        <div class="guarantee-text">
+                            <strong>30-Day Money Back Guarantee</strong>
+                            If you're not satisfied, we'll refund your payment - no questions asked.
+                        </div>
+                    </div>
+
+                    <div class="security-badges">
+                        <div class="security-badge">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                            <span>SSL Secure</span>
+                        </div>
+                        <div class="security-badge">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                            <span>Encrypted</span>
+                        </div>
+                        <div class="security-badge">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Stripe Price IDs - Replace these with actual IDs from setup-stripe-products.js
+        const STRIPE_PRICE_IDS = {
+            // Pro Plan
+            pro_monthly: 'price_1Sqsu4RZGd3SDyjp2Hfx4fbU',
+            pro_quarterly: 'price_1Sqsu5RZGd3SDyjpRxBz6Nhr',
+            pro_annual: 'price_1Sqsu6RZGd3SDyjpzeDAiEyz',
+            // Premium Plan
+            premium_monthly: 'price_1Sqsu7RZGd3SDyjppaW89dKm',
+            premium_quarterly: 'price_1Sqsu7RZGd3SDyjp8wnICck0',
+            premium_annual: 'price_1Sqsu8RZGd3SDyjpZlxECl48',
+            // Credit Packages
+            credits_500: 'price_1Sqsu9RZGd3SDyjplbspGXXb',
+            credits_1200: 'price_1SqsuARZGd3SDyjpYJ9zw8uX',
+            credits_3000: 'price_1SqsuARZGd3SDyjpjvb1YsBh',
+            credits_8000: 'price_1SqsuBRZGd3SDyjp0BTt3onB',
+            credits_20000: 'price_1SqsuBRZGd3SDyjpkLI8RYtL'
+        };
+
+        // Plan pricing information
+        const PLAN_PRICING = {
+            pro: {
+                monthly: { price: 14.99, period: 'month', priceId: 'pro_monthly' },
+                quarterly: { price: 38.97, period: '3 months', priceId: 'pro_quarterly', savings: '13%' },
+                annual: { price: 119.88, period: 'year', priceId: 'pro_annual', savings: '33%' }
+            },
+            premium: {
+                monthly: { price: 29.99, period: 'month', priceId: 'premium_monthly' },
+                quarterly: { price: 74.97, period: '3 months', priceId: 'premium_quarterly', savings: '17%' },
+                annual: { price: 239.88, period: 'year', priceId: 'premium_annual', savings: '33%' }
+            }
+        };
+
+        // Credit packages
+        const CREDIT_PACKAGES = {
+            '500': { price: 4.99, credits: 500, priceId: 'credits_500' },
+            '1200': { price: 9.99, credits: 1200, priceId: 'credits_1200', bonus: '20% bonus' },
+            '3000': { price: 19.99, credits: 3000, priceId: 'credits_3000', bonus: '50% bonus' },
+            '8000': { price: 49.99, credits: 8000, priceId: 'credits_8000', bonus: '60% bonus' },
+            '20000': { price: 99.99, credits: 20000, priceId: 'credits_20000', bonus: '100% bonus' }
+        };
+
+        // Currently selected plan
+        let selectedPlan = 'pro';
+        let selectedBillingCycle = 'monthly';
+
+        // Currency conversion rates (approximate, updated periodically)
+        const exchangeRates = {
+            'USD': 1,
+            'AUD': 1.53,
+            'EUR': 0.92,
+            'GBP': 0.79,
+            'CAD': 1.36,
+            'INR': 83.12,
+            'PHP': 55.89,
+            'NZD': 1.64,
+            'SGD': 1.34,
+            'PKR': 278.50,
+            'NPR': 133.20,
+            'KES': 154.00,
+            'NGN': 1550.00,
+            'ZAR': 18.50,
+            'GHS': 12.50,
+            'BDT': 109.50,
+            'LKR': 323.00
+        };
+
+        const currencySymbols = {
+            'USD': '$', 'AUD': 'A$', 'EUR': '€', 'GBP': '£', 'CAD': 'C$',
+            'INR': '₹', 'PHP': '₱', 'NZD': 'NZ$', 'SGD': 'S$', 'PKR': 'Rs',
+            'NPR': 'Rs', 'KES': 'KSh', 'NGN': '₦', 'ZAR': 'R', 'GHS': '₵',
+            'BDT': '৳', 'LKR': 'Rs'
+        };
+
+        // PayPal Plan ID (will be fetched from API)
+        let paypalPlanId = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Parse URL parameters from billing page
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlPlan = urlParams.get('plan');
+            const urlPeriod = urlParams.get('period');
+            const urlType = urlParams.get('type');
+            const urlCredits = urlParams.get('amount');
+            const urlPriceId = urlParams.get('priceId');
+
+            // If coming from billing page with plan selection
+            if (urlPlan && ['pro', 'premium'].includes(urlPlan)) {
+                selectedPlan = urlPlan;
+            }
+            if (urlPeriod && ['monthly', 'quarterly', 'annual'].includes(urlPeriod)) {
+                selectedBillingCycle = urlPeriod;
+            }
+
+            // If buying credits, show credit-specific checkout
+            if (urlType === 'credits' && urlCredits && urlPriceId) {
+                showCreditCheckout(parseInt(urlCredits), parseFloat(urlParams.get('price')), urlPriceId);
+            }
+
+            // Update UI to reflect selected plan
+            updateCheckoutDisplay();
+
+            // Set trial end date
+            const trialEndDate = new Date();
+            trialEndDate.setDate(trialEndDate.getDate() + 7);
+            const options = { month: 'long', day: 'numeric', year: 'numeric' };
+            const trialEndEl = document.getElementById('trial-end-date');
+            if (trialEndEl) {
+                trialEndEl.textContent = trialEndDate.toLocaleDateString('en-US', options);
+            }
+
+            // Show local currency
+            showLocalCurrency();
+
+            // Fetch PayPal plan ID
+            try {
+                const response = await fetch('/api/paypal-subscription');
+                const data = await response.json();
+                if (data.success && data.planId) {
+                    paypalPlanId = data.planId;
+                    initPayPalButtons();
+                }
+            } catch (e) {
+                console.log('PayPal plan fetch error:', e);
+                initPayPalButtons(); // Try anyway
+            }
+        });
+
+        // Show credit checkout mode
+        function showCreditCheckout(amount, price, priceId) {
+            // Update header
+            const pageTitle = document.querySelector('.checkout-section h2');
+            if (pageTitle) {
+                pageTitle.textContent = `Buy ${amount.toLocaleString()} Credits`;
+            }
+
+            // Update price display
+            const priceEl = document.querySelector('.price-amount');
+            if (priceEl) {
+                priceEl.textContent = `$${price.toFixed(2)}`;
+            }
+
+            // Store for checkout
+            window.creditCheckout = { amount, price, priceId };
+        }
+
+        // Update checkout display based on selection
+        function updateCheckoutDisplay() {
+            const planData = PLAN_PRICING[selectedPlan]?.[selectedBillingCycle];
+            if (planData) {
+                const priceEl = document.querySelector('.price-amount');
+                if (priceEl) {
+                    priceEl.textContent = `$${planData.price.toFixed(2)}`;
+                }
+            }
+        }
+
+        // Show price in local currency
+        async function showLocalCurrency() {
+            try {
+                // Try to detect user's country/currency
+                const profile = JSON.parse(localStorage.getItem('ielts_user_profile') || '{}');
+                let currency = 'USD';
+
+                // Map country to currency
+                const countryToCurrency = {
+                    'australia': 'AUD', 'philippines': 'PHP', 'india': 'INR',
+                    'nepal': 'NPR', 'kenya': 'KES', 'nigeria': 'NGN',
+                    'uk': 'GBP', 'ireland': 'EUR', 'pakistan': 'PKR',
+                    'bangladesh': 'BDT', 'sri-lanka': 'LKR', 'zimbabwe': 'USD',
+                    'south-africa': 'ZAR', 'ghana': 'GHS', 'malaysia': 'USD',
+                    'singapore': 'SGD', 'usa': 'USD', 'canada': 'CAD'
+                };
+
+                if (profile.country && countryToCurrency[profile.country]) {
+                    currency = countryToCurrency[profile.country];
+                }
+
+                if (currency !== 'USD' && exchangeRates[currency]) {
+                    const localPrice = (9.99 * exchangeRates[currency]).toFixed(0);
+                    const symbol = currencySymbols[currency] || currency;
+                    document.getElementById('local-price').textContent = `≈ ${symbol}${localPrice} ${currency}`;
+                }
+            } catch (e) {
+                console.log('Currency conversion error:', e);
+            }
+        }
+
+        // Payment method selection
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-method="${method}"]`).classList.add('active');
+
+            document.querySelectorAll('.payment-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${method}-content`).classList.add('active');
+        }
+
+        // Get the current price ID based on selected plan and billing cycle
+        function getCurrentPriceId() {
+            // Check if this is a credit purchase
+            if (window.creditCheckout) {
+                return window.creditCheckout.priceId;
+            }
+            const priceKey = PLAN_PRICING[selectedPlan][selectedBillingCycle].priceId;
+            return STRIPE_PRICE_IDS[priceKey];
+        }
+
+        // Get the current price amount
+        function getCurrentPrice() {
+            // Check if this is a credit purchase
+            if (window.creditCheckout) {
+                return window.creditCheckout.price;
+            }
+            return PLAN_PRICING[selectedPlan][selectedBillingCycle].price;
+        }
+
+        // Stripe Checkout
+        async function startStripeCheckout() {
+            const btn = document.getElementById('stripe-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Processing...';
+
+            const priceId = getCurrentPriceId();
+            const priceAmount = getCurrentPrice();
+            const isCredits = !!window.creditCheckout;
+
+            // Fire InitiateCheckout event
+            if (typeof fbq !== 'undefined') {
+                const contentName = isCredits
+                    ? `Spectrum Connect ${window.creditCheckout.amount} Credits`
+                    : `Spectrum Connect ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan - ${selectedBillingCycle}`;
+                fbq('track', 'InitiateCheckout', {
+                    content_name: contentName,
+                    value: priceAmount,
+                    currency: 'USD'
+                });
+            }
+
+            try {
+                const profile = JSON.parse(localStorage.getItem('ielts_user_profile') || localStorage.getItem('spectrum_user_profile') || '{}');
+
+                // Different endpoint/mode for credits vs subscription
+                const endpoint = isCredits ? '/api/create-subscription' : '/api/create-subscription';
+                const body = isCredits ? {
+                    email: profile.email || null,
+                    priceId: priceId,
+                    mode: 'payment', // One-time payment for credits
+                    credits: window.creditCheckout.amount
+                } : {
+                    email: profile.email || null,
+                    priceId: priceId,
+                    plan: selectedPlan,
+                    billingCycle: selectedBillingCycle,
+                    mode: 'subscription'
+                };
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.url) {
+                    // Update user status in database
+                    if (!isCredits) {
+                        try {
+                            await fetch('/api/save-user', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    email: profile.email,
+                                    status: 'trial',
+                                    payment_method: 'stripe'
+                                })
+                            });
+                        } catch (e) {
+                            console.log('Failed to update user status:', e);
+                        }
+                    }
+
+                    window.location.href = data.url;
+                } else {
+                    throw new Error(data.error || 'Failed to create checkout session');
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                alert('Unable to start checkout. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = isCredits
+                    ? '💎 Buy Credits'
+                    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg> Start 7-Day Free Trial';
+            }
+        }
+
+        // Initialize PayPal Buttons
+        function initPayPalButtons() {
+            if (typeof paypal === 'undefined') return;
+
+            paypal.Buttons({
+                style: {
+                    shape: 'rect',
+                    color: 'gold',
+                    layout: 'vertical',
+                    label: 'subscribe'
+                },
+                createSubscription: async function(data, actions) {
+                    const priceAmount = getCurrentPrice();
+
+                    // Fire InitiateCheckout event
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'InitiateCheckout', {
+                            content_name: `Spectrum Connect ${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} Plan - ${selectedBillingCycle}`,
+                            value: priceAmount,
+                            currency: 'USD'
+                        });
+                    }
+
+                    // If we have a plan ID, use it
+                    if (paypalPlanId) {
+                        return actions.subscription.create({
+                            'plan_id': paypalPlanId
+                        });
+                    }
+
+                    // Otherwise, try to get it from API
+                    try {
+                        const response = await fetch('/api/paypal-subscription');
+                        const result = await response.json();
+                        if (result.planId) {
+                            return actions.subscription.create({
+                                'plan_id': result.planId
+                            });
+                        }
+                    } catch (e) {
+                        console.error('Failed to get PayPal plan:', e);
+                    }
+
+                    throw new Error('PayPal subscription not configured');
+                },
+                onApprove: async function(data, actions) {
+                    const profile = JSON.parse(localStorage.getItem('ielts_user_profile') || '{}');
+
+                    // Update user status to trial in database
+                    try {
+                        await fetch('/api/save-user', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                email: profile.email,
+                                status: 'trial',
+                                payment_method: 'paypal',
+                                subscription_id: data.subscriptionID
+                            })
+                        });
+                    } catch (e) {
+                        console.log('Failed to update user status:', e);
+                    }
+
+                    // StartTrial fires in dashboard after redirect
+
+                    profile.onboardingComplete = true;
+                    profile.paymentComplete = true;
+                    profile.paymentMethod = 'paypal';
+                    profile.subscriptionId = data.subscriptionID;
+                    localStorage.setItem('ielts_user_profile', JSON.stringify(profile));
+
+                    window.location.href = '/dashboard/?payment=success';
+                },
+                onError: function(err) {
+                    console.error('PayPal error:', err);
+                    alert('PayPal payment failed. Please try again or use card payment.');
+                }
+            }).render('#paypal-button-container');
+        }
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Vercel
+.vercel
+
+# Environment files
+.env*.local
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# Mobile app (has its own repo)
+spectrum-app/
+
+# Next.js web app (has its own repo)
+app/
+
+# OS files
+.DS_Store
+
+# Logs
+*.log

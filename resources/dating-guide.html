@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dating & Relationships Guide | Spectrum Connect</title>
+    <style>
+        @page { size: A4; margin: 0.75in; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #fff; font-size: 11pt; }
+
+        .cover-page { min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; page-break-after: always; }
+        .cover-page h1 { font-size: 3rem; margin-bottom: 1rem; font-weight: 700; }
+        .cover-page .subtitle { font-size: 1.5rem; opacity: 0.9; margin-bottom: 2rem; }
+        .cover-page .tagline { font-size: 1.1rem; max-width: 600px; opacity: 0.85; margin-bottom: 3rem; }
+        .cover-page .logo { font-size: 1.2rem; margin-top: 2rem; padding: 1rem 2rem; border: 2px solid rgba(255,255,255,0.5); border-radius: 10px; }
+
+        .toc { padding: 2rem; page-break-after: always; }
+        .toc h2 { color: #667eea; font-size: 2rem; margin-bottom: 2rem; border-bottom: 3px solid #667eea; padding-bottom: 0.5rem; }
+        .toc-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px dotted #ddd; }
+
+        .section { padding: 2rem; page-break-after: always; }
+        .section-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; margin: -2rem -2rem 2rem -2rem; text-align: center; }
+        .section-header h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .section-header p { opacity: 0.9; }
+
+        h3 { color: #667eea; font-size: 1.3rem; margin: 1.5rem 0 1rem 0; border-left: 4px solid #667eea; padding-left: 1rem; }
+        h4 { color: #764ba2; font-size: 1.1rem; margin: 1.2rem 0 0.8rem 0; }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin: 1rem 0 1rem 2rem; }
+        li { margin-bottom: 0.5rem; }
+
+        .tip-box { background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%); border-left: 4px solid #667eea; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .warning-box { background: #fff3e0; border-left: 4px solid #ff9800; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+        .success-box { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 1rem 1.5rem; margin: 1.5rem 0; border-radius: 0 8px 8px 0; }
+
+        .skill-card { background: #f8f9ff; border: 1px solid #e0e4f0; border-radius: 10px; padding: 1.5rem; margin: 1rem 0; }
+        .skill-card h4 { margin-top: 0; color: #667eea; }
+
+        .script-box { background: #f5f5f5; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; font-family: 'Georgia', serif; font-style: italic; }
+        .script-box .label { font-family: 'Segoe UI', sans-serif; font-style: normal; font-weight: bold; color: #667eea; margin-bottom: 0.5rem; }
+
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
+
+        .worksheet { background: #fff; border: 2px solid #667eea; border-radius: 10px; padding: 1.5rem; margin: 1.5rem 0; }
+        .worksheet h4 { color: #667eea; text-align: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #667eea; }
+
+        .checklist-item { display: flex; align-items: flex-start; margin: 0.5rem 0; }
+        .checkbox { width: 18px; height: 18px; border: 2px solid #667eea; border-radius: 3px; margin-right: 0.75rem; flex-shrink: 0; }
+
+        .footer { text-align: center; padding: 1rem; color: #888; font-size: 0.9rem; border-top: 1px solid #eee; margin-top: 2rem; }
+
+        @media print { .section { page-break-after: always; } }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <h1>Dating & Relationships Guide</h1>
+        <p class="subtitle">Finding Love on Your Terms</p>
+        <p class="tagline">A comprehensive guide to dating, flirting, and building romantic relationships. Clear, explicit guidance designed for autistic adults.</p>
+        <div class="logo">SPECTRUM CONNECT</div>
+        <p style="margin-top: 3rem; opacity: 0.7;">Based on UCLA PEERS Dating Program and research-backed strategies</p>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <div class="toc-item"><span>Chapter 1: Understanding Romantic Relationships</span><span>3</span></div>
+        <div class="toc-item"><span>Chapter 2: Where to Meet Potential Partners</span><span>8</span></div>
+        <div class="toc-item"><span>Chapter 3: The Art of Flirting</span><span>14</span></div>
+        <div class="toc-item"><span>Chapter 4: Asking Someone Out</span><span>20</span></div>
+        <div class="toc-item"><span>Chapter 5: First Date Success</span><span>26</span></div>
+        <div class="toc-item"><span>Chapter 6: Building the Relationship</span><span>32</span></div>
+        <div class="toc-item"><span>Chapter 7: Communication in Relationships</span><span>38</span></div>
+        <div class="toc-item"><span>Chapter 8: Handling Challenges</span><span>44</span></div>
+        <div class="toc-item"><span>Appendix: Quick Reference Cards</span><span>50</span></div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 1: Understanding Romantic Relationships</h2>
+            <p>Building the foundation for love</p>
+        </div>
+
+        <h3>What the Research Says</h3>
+        <p>A 2016 study found that 73% of high-functioning autistic individuals have had romantic experiences, and only 7% reported no desire for a relationship. Research also shows that autistic couples often experience higher relationship satisfaction compared to mixed neurotype relationships.</p>
+
+        <div class="tip-box">
+            <h4>Key Insight</h4>
+            <p>Wanting romantic connection is completely normal and healthy. The challenges you may face are not about your worth as a partner - they're about learning skills that weren't explicitly taught.</p>
+        </div>
+
+        <h3>Your Unique Strengths in Dating</h3>
+        <p>Autistic individuals bring valuable qualities to relationships:</p>
+        <div class="success-box">
+            <ul>
+                <li><strong>Honesty:</strong> Partners know they can trust what you say</li>
+                <li><strong>Loyalty:</strong> When you commit, you're genuinely committed</li>
+                <li><strong>Deep connection:</strong> You don't do superficial - you want real intimacy</li>
+                <li><strong>Passion:</strong> Your enthusiasm for interests can be contagious</li>
+                <li><strong>Authenticity:</strong> You're not playing games or being fake</li>
+                <li><strong>Attention to detail:</strong> You notice and remember things that matter</li>
+            </ul>
+        </div>
+
+        <h3>Common Challenges (And Solutions)</h3>
+
+        <div class="skill-card">
+            <h4>Reading Social Cues</h4>
+            <p><strong>Challenge:</strong> Difficulty knowing if someone is interested in you</p>
+            <p><strong>Solution:</strong> Learn explicit signals (covered in Chapter 3) and when in doubt, ask directly but appropriately</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Sensory Considerations</h4>
+            <p><strong>Challenge:</strong> Dating environments (bars, restaurants) can be overwhelming</p>
+            <p><strong>Solution:</strong> Choose comfortable settings, communicate your needs, take breaks when needed</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Timing and Pacing</h4>
+            <p><strong>Challenge:</strong> Knowing how fast to move in a relationship</p>
+            <p><strong>Solution:</strong> Follow explicit guidelines (this guide) and communicate openly with your partner</p>
+        </div>
+
+        <h3>Different Relationship Styles</h3>
+        <p>There's no one-size-fits-all approach to relationships. Valid options include:</p>
+        <ul>
+            <li>Traditional dating leading to committed relationship</li>
+            <li>Taking things very slowly with lots of friendship first</li>
+            <li>Long-distance relationships (can work well for some autistic people)</li>
+            <li>Relationships with other neurodivergent individuals</li>
+            <li>Non-traditional arrangements (discuss openly with potential partners)</li>
+        </ul>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 2: Where to Meet Potential Partners</h2>
+            <p>Finding your people in the right places</p>
+        </div>
+
+        <h3>Interest-Based Meeting Places</h3>
+        <p>The best places to meet potential partners are where you naturally enjoy spending time:</p>
+
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Hobbies & Activities</h4>
+                <ul>
+                    <li>Gaming communities</li>
+                    <li>Book clubs</li>
+                    <li>Art or music classes</li>
+                    <li>Sports leagues</li>
+                    <li>Maker spaces</li>
+                    <li>Photography groups</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>Learning & Growth</h4>
+                <ul>
+                    <li>Classes and workshops</li>
+                    <li>Conferences and meetups</li>
+                    <li>Volunteer organizations</li>
+                    <li>Religious/spiritual groups</li>
+                    <li>Support groups</li>
+                    <li>Professional associations</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Online Dating</h3>
+        <p>Online dating can be particularly good for autistic individuals:</p>
+        <div class="success-box">
+            <h4>Advantages</h4>
+            <ul>
+                <li>Time to compose messages thoughtfully</li>
+                <li>Can learn about someone before meeting in person</li>
+                <li>Control over your environment while chatting</li>
+                <li>Can be explicit about who you are and what you want</li>
+                <li>Less pressure than approaching strangers in person</li>
+            </ul>
+        </div>
+
+        <h3>Dating Apps and Platforms</h3>
+
+        <div class="skill-card">
+            <h4>Neurodivergent-Specific Apps</h4>
+            <ul>
+                <li><strong>Hiki:</strong> Designed specifically for autistic, ADHD, and neurodivergent individuals</li>
+                <li><strong>Aspie Singles:</strong> For people on the autism spectrum</li>
+                <li><strong>SpectrumSingles:</strong> Another autism-focused platform</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Mainstream Apps</h4>
+            <p>Many autistic people successfully use mainstream apps. Tips:</p>
+            <ul>
+                <li>Be upfront about being autistic in your profile (optional but can help)</li>
+                <li>Use clear, recent photos</li>
+                <li>Be specific about your interests and what you're looking for</li>
+                <li>Mention sensory preferences if relevant ("prefer quiet cafes to loud bars")</li>
+            </ul>
+        </div>
+
+        <h3>Creating a Dating Profile</h3>
+
+        <div class="tip-box">
+            <h4>Profile Writing Tips</h4>
+            <ul>
+                <li>Be authentic - genuine profiles attract compatible people</li>
+                <li>Show, don't just tell: "I love astronomy" → "I can name all the constellations visible in our hemisphere"</li>
+                <li>Include conversation starters related to your interests</li>
+                <li>Mention what kind of dates you enjoy</li>
+                <li>Avoid negativity or listing what you DON'T want</li>
+            </ul>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Sample Profile Opening:</div>
+            "Software developer by day, amateur astronomer by night. I'm happiest when I'm learning something new or sharing a great meal with good company. Looking for someone who appreciates both deep conversations and comfortable silences. Bonus points if you want to see my telescope collection."
+        </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 3: The Art of Flirting</h2>
+            <p>Showing romantic interest clearly</p>
+        </div>
+
+        <h3>What Is Flirting?</h3>
+        <p>Flirting is a way of showing someone you're interested in them romantically or attracted to them. It's different from regular friendly conversation because it includes subtle (and sometimes not-so-subtle) signals of interest.</p>
+
+        <h3>The PEERS Flirting Method</h3>
+        <p>From UCLA's research-validated PEERS Dating program:</p>
+
+        <div class="skill-card">
+            <h4>Non-Verbal Flirting Across the Room</h4>
+            <ol>
+                <li><strong>Make brief eye contact</strong> (about 2-3 seconds)</li>
+                <li><strong>Smile slightly</strong> (not a huge grin, just a small smile)</li>
+                <li><strong>Look away</strong> (this creates intrigue)</li>
+                <li><strong>Look back</strong> and repeat the cycle</li>
+            </ol>
+            <p>If they return your gaze and smile, that's a signal of interest!</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Flirting in Conversation</h4>
+            <ul>
+                <li><strong>Give genuine compliments:</strong> "I like your perspective on that" or "You have a great sense of humor"</li>
+                <li><strong>Show focused attention:</strong> Face them, lean in slightly, maintain eye contact</li>
+                <li><strong>Light teasing:</strong> Playful jokes (never mean-spirited)</li>
+                <li><strong>Find excuses to be near them:</strong> Natural proximity</li>
+                <li><strong>Remember and reference things they've said:</strong> Shows you listen</li>
+            </ul>
+        </div>
+
+        <h3>Signs Someone Is Interested in You</h3>
+        <p>Look for these signals that someone may be romantically interested:</p>
+
+        <div class="success-box">
+            <h4>Positive Signs</h4>
+            <ul>
+                <li>They find reasons to talk to you or be near you</li>
+                <li>They ask you questions about yourself</li>
+                <li>They laugh at your jokes (even when they're not that funny)</li>
+                <li>They touch their hair or face while talking to you</li>
+                <li>They lean in when you speak</li>
+                <li>They maintain eye contact and smile</li>
+                <li>They remember details about you from previous conversations</li>
+                <li>They text you first or respond quickly to your messages</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Signs They're NOT Interested</h4>
+            <ul>
+                <li>Short, closed responses to your messages</li>
+                <li>Looking around the room or at their phone while you talk</li>
+                <li>Creating physical distance or turning away</li>
+                <li>Not initiating contact or plans</li>
+                <li>Mentioning a partner or saying "we're just friends"</li>
+                <li>Making excuses to leave conversations</li>
+            </ul>
+        </div>
+
+        <h3>What NOT to Do</h3>
+        <div class="warning-box">
+            <h4>Flirting Mistakes to Avoid</h4>
+            <ul>
+                <li>Staring intensely without looking away</li>
+                <li>Giving physical compliments too early ("You have beautiful eyes")</li>
+                <li>Standing too close before you've established rapport</li>
+                <li>Continuing to pursue after clear signals of disinterest</li>
+                <li>Making sexual comments or jokes early on</li>
+                <li>Over-complimenting (it feels insincere)</li>
+            </ul>
+        </div>
+
+        <h3>Practice Exercise</h3>
+        <div class="worksheet">
+            <h4>Flirting Self-Check</h4>
+            <p>Before approaching someone you're interested in:</p>
+            <div class="checklist-item"><div class="checkbox"></div><span>Do they seem open to conversation? (Not busy, not with someone else)</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Have they given any positive signals? (Returned a smile, made eye contact)</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Do I have something genuine to say? (Not just "you're pretty")</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Am I prepared to gracefully accept if they're not interested?</span></div>
+        </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 4: Asking Someone Out</h2>
+            <p>Making your move with confidence</p>
+        </div>
+
+        <h3>Timing: When to Ask</h3>
+        <p>The right moment to ask someone out:</p>
+        <ul>
+            <li>After you've had positive interactions (conversation has gone well)</li>
+            <li>When they've shown signs of interest (from Chapter 3)</li>
+            <li>In a private-ish moment (not in front of their whole friend group)</li>
+            <li>When neither of you is rushed</li>
+        </ul>
+
+        <h3>The Ask: How to Do It</h3>
+
+        <div class="skill-card">
+            <h4>The Formula</h4>
+            <ol>
+                <li><strong>Express interest:</strong> "I've really enjoyed talking with you"</li>
+                <li><strong>Make a specific suggestion:</strong> "Would you want to grab coffee sometime?"</li>
+                <li><strong>Be clear it's a date:</strong> Context usually makes this clear, but you can say "I'd love to take you out"</li>
+            </ol>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Sample Scripts:</div>
+            <strong>In Person:</strong> "I've had a great time talking with you tonight. Would you want to continue this over dinner sometime this week?"<br><br>
+            <strong>Via Text (after meeting):</strong> "Hey! I really enjoyed meeting you at [event]. Would you be interested in grabbing coffee this weekend?"<br><br>
+            <strong>On Dating App:</strong> "I've loved chatting with you about [topic]. I'd love to meet in person - any interest in [specific activity] this week?"
+        </div>
+
+        <h3>Handling the Response</h3>
+
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>If They Say Yes</h4>
+                <ul>
+                    <li>Suggest 2-3 specific date/time options</li>
+                    <li>Exchange contact info if you haven't</li>
+                    <li>Confirm the plan the day before</li>
+                    <li>Express genuine enthusiasm: "Great! I'm looking forward to it"</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>If They Say No</h4>
+                <ul>
+                    <li>Stay calm and gracious</li>
+                    <li>Say "No problem" or "I understand"</li>
+                    <li>Don't ask why or try to convince them</li>
+                    <li>Change the subject or politely exit</li>
+                    <li>Process your feelings later</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <h4>The "Maybe" Response</h4>
+            <p>Sometimes people say "maybe" or "I'm busy but some other time." If they're genuinely interested, they'll suggest an alternative. If they don't, take it as a soft no and move on. You can try once more after some time, but if they're still vague, accept it's not happening.</p>
+        </div>
+
+        <h3>Choosing a First Date Activity</h3>
+
+        <div class="success-box">
+            <h4>Good First Date Ideas</h4>
+            <ul>
+                <li><strong>Coffee or tea:</strong> Low pressure, easy to extend or cut short</li>
+                <li><strong>Walk in a nice area:</strong> Good for conversation, free</li>
+                <li><strong>Activity-based:</strong> Museum, mini golf, arcade (takes pressure off conversation)</li>
+                <li><strong>Casual meal:</strong> Lunch is lower pressure than dinner</li>
+                <li><strong>Shared interest:</strong> Something you both enjoy (board game cafe, book reading, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>First Date Cautions</h4>
+            <ul>
+                <li><strong>Avoid movie theaters:</strong> No conversation opportunity</li>
+                <li><strong>Skip fancy dinners:</strong> Too much pressure for first meeting</li>
+                <li><strong>Don't plan multi-hour activities:</strong> Keep it to 1-2 hours max</li>
+                <li><strong>Avoid your home or theirs:</strong> Meet in public first</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 5: First Date Success</h2>
+            <p>Making a great first impression</p>
+        </div>
+
+        <h3>Preparation</h3>
+
+        <div class="skill-card">
+            <h4>Before the Date</h4>
+            <ul>
+                <li>Confirm plans the day before</li>
+                <li>Know where you're going and how to get there</li>
+                <li>Dress appropriately for the venue (clean, neat, comfortable)</li>
+                <li>Have topics prepared to discuss (without scripting the whole conversation)</li>
+                <li>Eat a snack if you tend to get anxious on an empty stomach</li>
+                <li>Arrive on time (5 minutes early is good)</li>
+            </ul>
+        </div>
+
+        <h3>During the Date</h3>
+
+        <div class="skill-card">
+            <h4>The Opening</h4>
+            <ul>
+                <li>Greet warmly: smile, say their name, brief hug or handshake (read their cues)</li>
+                <li>Make a positive comment: "Great to see you" or "You look nice"</li>
+                <li>Move to get settled (order drinks, find seats, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Conversation Guidelines</h4>
+            <ul>
+                <li><strong>Ask questions about them:</strong> Show genuine interest</li>
+                <li><strong>Share about yourself:</strong> Keep the balance 50/50</li>
+                <li><strong>Listen actively:</strong> Nod, react, follow up on what they say</li>
+                <li><strong>Keep it positive:</strong> Avoid heavy topics, complaints, or negativity</li>
+                <li><strong>Be present:</strong> Phone away, focused attention</li>
+            </ul>
+        </div>
+
+        <h3>Good First Date Topics</h3>
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Safe Topics</h4>
+                <ul>
+                    <li>Hobbies and interests</li>
+                    <li>Travel experiences</li>
+                    <li>Favorite movies, books, music</li>
+                    <li>Pets</li>
+                    <li>Weekend activities</li>
+                    <li>Food preferences</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>Topics to Avoid</h4>
+                <ul>
+                    <li>Ex-partners</li>
+                    <li>Political debates</li>
+                    <li>Salary or finances</li>
+                    <li>Deeply personal trauma</li>
+                    <li>Marriage/children (too soon)</li>
+                    <li>Complaints about life</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Ending the Date</h3>
+
+        <div class="script-box">
+            <div class="label">When You Want to See Them Again:</div>
+            "I had a really great time tonight. I'd love to do this again - maybe [suggest specific idea]?"
+        </div>
+
+        <div class="script-box">
+            <div class="label">When You're Not Sure:</div>
+            "This was fun! Thanks for meeting up with me." (Keep it warm but non-committal)
+        </div>
+
+        <div class="script-box">
+            <div class="label">When You're Not Interested:</div>
+            "Thanks for a nice evening. Take care!" (Polite but doesn't suggest future plans)
+        </div>
+
+        <h3>After the Date</h3>
+        <div class="tip-box">
+            <h4>The Follow-Up</h4>
+            <ul>
+                <li>If you're interested, text within 24 hours</li>
+                <li>Reference something specific from the date</li>
+                <li>Express that you had a good time</li>
+                <li>Suggest a second date if it felt mutual</li>
+            </ul>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Follow-Up Text Example:</div>
+            "Hey! I had a great time last night. That story about [something they shared] was hilarious. I'd love to check out that [place/thing they mentioned] together sometime if you're interested!"
+        </div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 6: Building the Relationship</h2>
+            <p>From dating to partnership</p>
+        </div>
+
+        <h3>The Dating Phase</h3>
+        <p>Early dating typically involves:</p>
+        <ul>
+            <li>Getting to know each other through dates</li>
+            <li>Regular communication between dates</li>
+            <li>Gradually sharing more personal information</li>
+            <li>Physical affection progressing at a pace both are comfortable with</li>
+            <li>Introducing to friends (after several dates)</li>
+        </ul>
+
+        <h3>Understanding Relationship Pacing</h3>
+
+        <div class="skill-card">
+            <h4>Typical Relationship Timeline</h4>
+            <p><strong>First few dates:</strong> Getting to know each other, keeping things light</p>
+            <p><strong>1-2 months:</strong> More regular contact, beginning to share deeper topics</p>
+            <p><strong>2-3 months:</strong> Often time to discuss exclusivity</p>
+            <p><strong>3-6 months:</strong> Meeting friends/family, more integration into each other's lives</p>
+            <p><em>Note: This varies widely - some move faster, some slower. Communication is key.</em></p>
+        </div>
+
+        <h3>The Exclusivity Conversation</h3>
+        <p>At some point, you may want to clarify if you're exclusive (only dating each other).</p>
+
+        <div class="script-box">
+            <div class="label">How to Bring It Up:</div>
+            "I've really been enjoying getting to know you, and I'm not interested in seeing anyone else. I was wondering how you're feeling about things between us?"
+        </div>
+
+        <h3>Disclosing Autism</h3>
+        <p>Deciding when and how to share that you're autistic is personal.</p>
+
+        <div class="tip-box">
+            <h4>Options for Disclosure</h4>
+            <ul>
+                <li><strong>In your dating profile:</strong> Filters for accepting people from the start</li>
+                <li><strong>Early in dating:</strong> "So you know, I'm on the autism spectrum"</li>
+                <li><strong>When relevant:</strong> If sensory issues or communication styles come up naturally</li>
+                <li><strong>After some connection:</strong> Once you've established trust and rapport</li>
+            </ul>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Sample Disclosure:</div>
+            "I want to share something with you. I'm autistic, which means I might process things a bit differently sometimes - like needing quiet time to recharge, or being very direct in how I communicate. It doesn't change how I feel about you, but I wanted you to know."
+        </div>
+
+        <h3>Physical Intimacy</h3>
+
+        <div class="warning-box">
+            <h4>The Cardinal Rule: Consent</h4>
+            <p>Always get clear consent before physical intimacy. It's completely okay (and often appreciated) to ask directly:</p>
+            <ul>
+                <li>"Can I kiss you?"</li>
+                <li>"Is this okay?"</li>
+                <li>"Would you like to [activity]?"</li>
+            </ul>
+            <p>Look for enthusiastic "yes" responses. If someone seems hesitant, slow down and check in.</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Sensory Considerations in Intimacy</h4>
+            <p>Many autistic people have specific sensory needs around physical touch:</p>
+            <ul>
+                <li>It's okay to communicate preferences about pressure, textures, locations</li>
+                <li>Some may prefer deep pressure over light touch</li>
+                <li>Certain sensations may be overwhelming - communicate boundaries</li>
+                <li>Taking breaks is normal and healthy</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 7: Communication in Relationships</h2>
+            <p>The foundation of lasting love</p>
+        </div>
+
+        <h3>Direct Communication</h3>
+        <p>Many autistic people communicate more directly than neurotypical people expect. This can be a strength:</p>
+
+        <div class="success-box">
+            <h4>Using Direct Communication Positively</h4>
+            <ul>
+                <li>Tell your partner you appreciate directness and would like them to be direct too</li>
+                <li>When something is bothering you, say so clearly (but kindly)</li>
+                <li>Express your needs explicitly: "I need some alone time" rather than hoping they'll notice</li>
+                <li>Ask for clarification when you're unsure what they mean</li>
+            </ul>
+        </div>
+
+        <h3>Understanding Your Partner's Communication</h3>
+
+        <div class="tip-box">
+            <h4>Bridging Communication Styles</h4>
+            <p>If your partner communicates less directly:</p>
+            <ul>
+                <li>Ask them to tell you directly when something is wrong</li>
+                <li>Learn their typical indirect signals over time</li>
+                <li>Check in regularly: "How are you feeling about things?"</li>
+                <li>When in doubt, ask: "I'm having trouble reading the situation. Are you upset?"</li>
+            </ul>
+        </div>
+
+        <h3>Expressing Love</h3>
+        <p>Everyone expresses and receives love differently. The "Five Love Languages" framework can help:</p>
+
+        <div class="skill-card">
+            <h4>The Five Love Languages</h4>
+            <ol>
+                <li><strong>Words of Affirmation:</strong> Verbal expressions of love and appreciation</li>
+                <li><strong>Quality Time:</strong> Undivided attention and presence</li>
+                <li><strong>Acts of Service:</strong> Doing helpful things for your partner</li>
+                <li><strong>Physical Touch:</strong> Hugs, holding hands, physical affection</li>
+                <li><strong>Receiving Gifts:</strong> Thoughtful presents that show you thought of them</li>
+            </ol>
+            <p>Ask your partner which makes them feel most loved, and share yours!</p>
+        </div>
+
+        <h3>Having Difficult Conversations</h3>
+
+        <div class="skill-card">
+            <h4>The DEARMAN Approach</h4>
+            <p><strong>D</strong>escribe the situation factually</p>
+            <p><strong>E</strong>xpress your feelings using "I" statements</p>
+            <p><strong>A</strong>ssert what you need or want</p>
+            <p><strong>R</strong>einforce why it matters/the positive outcome</p>
+            <p><strong>M</strong>indful - stay focused on this issue</p>
+            <p><strong>A</strong>ppear confident (even if nervous)</p>
+            <p><strong>N</strong>egotiate - be willing to find middle ground</p>
+        </div>
+
+        <div class="script-box">
+            <div class="label">Example:</div>
+            "When you change our plans at the last minute [Describe], I feel anxious and overwhelmed [Express]. I need more advance notice when plans change [Assert]. It would really help me feel more secure and relaxed when we're together [Reinforce]."
+        </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 8: Handling Challenges</h2>
+            <p>Navigating the hard parts</p>
+        </div>
+
+        <h3>Dealing with Rejection</h3>
+        <p>Rejection is a universal experience. Every person who dates will face it.</p>
+
+        <div class="tip-box">
+            <h4>Healthy Responses to Rejection</h4>
+            <ul>
+                <li>Allow yourself to feel disappointed - it's natural</li>
+                <li>Remember it's usually not personal - compatibility is complex</li>
+                <li>Don't ask for reasons or try to change their mind</li>
+                <li>Take time before putting yourself back out there</li>
+                <li>Talk to supportive friends or a therapist</li>
+                <li>Know that rejection gets easier with practice</li>
+            </ul>
+        </div>
+
+        <h3>When Things Aren't Working</h3>
+
+        <div class="skill-card">
+            <h4>Signs a Relationship Isn't Healthy</h4>
+            <ul>
+                <li>You feel worse about yourself than before</li>
+                <li>They dismiss your needs or make you feel bad for having them</li>
+                <li>There's consistent criticism without appreciation</li>
+                <li>You feel like you can't be yourself</li>
+                <li>They're controlling or jealous</li>
+                <li>They pressure you to do things you're uncomfortable with</li>
+            </ul>
+        </div>
+
+        <h3>Breaking Up</h3>
+        <p>If you need to end a relationship:</p>
+        <ul>
+            <li>Do it in person when possible (phone call if in-person isn't safe)</li>
+            <li>Be honest but kind: "This isn't working for me"</li>
+            <li>Don't blame or criticize excessively</li>
+            <li>Be clear it's final (if it is)</li>
+            <li>Take space to heal before trying to be friends</li>
+        </ul>
+
+        <div class="script-box">
+            <div class="label">Breaking Up Script:</div>
+            "I've been thinking a lot about our relationship, and I've realized this isn't working for me. I care about you, but I don't think we're right for each other in the long run. I think we should end things."
+        </div>
+
+        <h3>Resources and Support</h3>
+        <div class="success-box">
+            <h4>When to Seek Help</h4>
+            <ul>
+                <li><strong>Therapists:</strong> Many specialize in relationships and/or autism</li>
+                <li><strong>Dating coaches:</strong> Can provide personalized guidance</li>
+                <li><strong>Support groups:</strong> Connect with others who understand</li>
+                <li><strong>PEERS programs:</strong> Evidence-based social skills training</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Quick Reference Cards</h2>
+            <p>Pocket reminders for dating success</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Flirting Checklist</h4>
+            <ol>
+                <li>Brief eye contact (2-3 seconds)</li>
+                <li>Small smile</li>
+                <li>Look away</li>
+                <li>Look back - repeat</li>
+            </ol>
+            <p style="margin-top: 1rem;"><strong>In Conversation:</strong> Genuine compliments, focused attention, playful tone</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>First Date Survival Card</h4>
+            <ul>
+                <li>Arrive on time</li>
+                <li>Ask questions about them</li>
+                <li>Share about yourself (50/50 balance)</li>
+                <li>Stay positive and present</li>
+                <li>Phone away</li>
+                <li>If interested: suggest seeing them again</li>
+                <li>Follow up within 24 hours</li>
+            </ul>
+        </div>
+
+        <div class="worksheet">
+            <h4>Signs of Interest</h4>
+            <p><strong>They ARE interested:</strong> Ask questions, lean in, laugh, remember details, initiate contact</p>
+            <p><strong>They're NOT interested:</strong> Short responses, create distance, don't initiate, mention partner, make excuses</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Relationship Communication Card</h4>
+            <ul>
+                <li>Be direct but kind</li>
+                <li>Use "I feel..." statements</li>
+                <li>Ask for what you need explicitly</li>
+                <li>Check in when unsure</li>
+                <li>Listen to understand, not to respond</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Final Page -->
+    <div class="section" style="text-align: center; padding-top: 3rem;">
+        <h2 style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;">Love Is Possible</h2>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto;">Finding and building romantic relationships takes practice, patience, and courage. You deserve love and connection just as much as anyone else. Keep putting yourself out there, learn from each experience, and trust that the right person will appreciate exactly who you are.</p>
+
+        <div class="tip-box" style="text-align: left; max-width: 500px; margin: 2rem auto;">
+            <h4>Remember</h4>
+            <ul>
+                <li>Your worth isn't determined by your relationship status</li>
+                <li>The right person will value your authentic self</li>
+                <li>Rejection says more about compatibility than your value</li>
+                <li>Every relationship teaches you something</li>
+                <li>Love comes in many forms and timelines</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Spectrum Connect</strong></p>
+            <p>Finding Love on Your Terms</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Based on UCLA PEERS Dating Program, Hiki research, and evidence-based relationship science.</p>
+        </div>
+    </div>
+</body>
+</html>

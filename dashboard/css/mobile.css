@@ -1,0 +1,3276 @@
+/* ========================================
+   SPECTRUM CONNECT - MOBILE FIRST CSS
+   ======================================== */
+
+/* CSS Custom Properties for Mobile */
+:root {
+    --mobile-nav-height: 48px;
+    --mobile-header-height: 60px;
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-area-top: env(safe-area-inset-top, 0px);
+}
+
+/* ========================================
+   HEADER ICON FIX - PREVENTS ICONS FROM SHRINKING
+   This section ensures all header icons maintain
+   consistent sizes across all dashboard pages
+   ======================================== */
+
+/* Universal header icon button protection */
+.top-header,
+.mobile-header,
+.mobile-top-header,
+.settings-header,
+.matches-header,
+.conv-list-header,
+.chat-header,
+.notifications-header,
+[class*="-header"] {
+    min-height: 56px;
+}
+
+/* All header icon buttons - consistent sizing */
+.top-header button,
+.mobile-header button,
+.mobile-top-header button,
+.settings-header button,
+.matches-header button,
+.header-left button,
+.header-right button,
+.header-actions button,
+.header-btn,
+.hamburger-btn,
+.back-btn,
+.header-back-btn,
+.mobile-hamburger-btn,
+.mobile-header-btn,
+.chat-back-btn,
+.mobile-chat-back,
+.new-chat-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+/* All header SVG icons - consistent sizing */
+.top-header svg,
+.mobile-header svg,
+.mobile-top-header svg,
+.settings-header svg,
+.matches-header svg,
+.header-left svg,
+.header-right svg,
+.header-actions svg,
+.header-btn svg,
+.hamburger-btn svg,
+.back-btn svg,
+.header-back-btn svg,
+.mobile-hamburger-btn svg,
+.mobile-header-btn svg,
+.chat-back-btn svg,
+.mobile-chat-back svg,
+.new-chat-btn svg {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Header logo icons - slightly larger */
+.header-logo svg,
+.mobile-logo svg,
+.logo svg,
+.sidebar-logo svg {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Ensure header flex containers don't cause shrinking */
+.header-left,
+.header-right,
+.header-actions,
+.mobile-header-left,
+.mobile-header-actions,
+.mobile-header-right {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    gap: 8px !important;
+}
+
+/* Profile avatars in headers - consistent sizing */
+.header-avatar,
+.mobile-nav-avatar,
+.user-avatar-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+}
+
+/* Chat header avatars */
+.chat-header-avatar,
+.chat-user-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Base Mobile Reset */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    overscroll-behavior-y: contain;
+}
+
+/* ========================================
+   MOBILE SIDEBAR MENU
+   Styles for the slide-out sidebar navigation
+   ======================================== */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9990;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    height: 100dvh;
+    background: white;
+    z-index: 9991;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+    padding-top: env(safe-area-inset-top, 0px);
+    overflow: hidden;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+.mobile-menu-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--gray-200, #e2e8f0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.mobile-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-menu-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.mobile-menu-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-menu-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mobile-menu-name {
+    font-weight: 600;
+    color: var(--gray-900, #0f172a);
+    font-size: 0.95rem;
+}
+
+.mobile-menu-level {
+    font-size: 0.8rem;
+    color: var(--gray-500, #64748b);
+}
+
+.mobile-menu-close {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    border: none;
+    background: var(--gray-100, #f1f5f9);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--gray-600, #475569);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+}
+
+.mobile-menu-close:active {
+    background: var(--gray-200, #e2e8f0);
+    transform: scale(0.95);
+}
+
+.mobile-menu-nav {
+    flex: 1;
+    padding: 8px 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: var(--gray-700, #334155);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.mobile-menu-item:active {
+    background: var(--gray-100, #f1f5f9);
+}
+
+.mobile-menu-item.active {
+    background: rgba(108, 99, 255, 0.1);
+    color: var(--primary, #6C63FF);
+    border-left-color: var(--primary, #6C63FF);
+}
+
+.mobile-menu-item svg {
+    width: 22px;
+    height: 22px;
+    color: var(--gray-500, #64748b);
+    flex-shrink: 0;
+}
+
+.mobile-menu-item.active svg {
+    color: var(--primary, #6C63FF);
+}
+
+.mobile-menu-item-highlight {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(108, 99, 255, 0.1) 100%);
+    border-radius: 8px;
+    margin: 4px 8px;
+    border-left: none;
+}
+
+.mobile-menu-divider {
+    height: 1px;
+    background: var(--gray-200, #e2e8f0);
+    margin: 8px 16px;
+}
+
+.mobile-menu-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-400, #94a3b8);
+    padding: 12px 16px 6px;
+}
+
+.mobile-menu-footer {
+    padding: 16px;
+    border-top: 1px solid var(--gray-200, #e2e8f0);
+    flex-shrink: 0;
+}
+
+.mobile-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background: var(--gray-100, #f1f5f9);
+    border: none;
+    border-radius: 10px;
+    color: var(--gray-700, #334155);
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-logout-btn:active {
+    background: var(--gray-200, #e2e8f0);
+}
+
+.mobile-logout-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Hide mobile menu elements on desktop */
+@media (min-width: 769px) {
+    .mobile-menu,
+    .mobile-menu-overlay {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   MOBILE HEADER
+   Note: Styles now primarily managed by mobile.js
+   This file provides fallback/base styles only
+   ======================================== */
+.mobile-header {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: white;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 12px;
+    padding-top: var(--safe-area-top);
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.mobile-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.mobile-header .logo svg {
+    width: 36px;
+    height: 36px;
+}
+
+.mobile-header .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.mobile-header .logo-spectrum {
+    color: #7B5B98;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.mobile-header .logo-connect {
+    color: #3B9B90;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mobile-header-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.mobile-header-btn svg {
+    width: 26px;
+    height: 26px;
+    color: var(--gray-600);
+}
+
+.mobile-header-btn .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 24px;
+    height: 24px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    padding: 0 6px;
+}
+
+/* ========================================
+   MOBILE BOTTOM NAVIGATION
+   Note: Styles now primarily managed by mobile.js
+   CRITICAL: This ensures bottom nav is ALWAYS fixed at bottom
+   ======================================== */
+.mobile-nav {
+    display: none;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: auto !important;
+    min-height: 48px;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    background: white !important;
+    border-top: 1px solid var(--gray-100);
+    z-index: 9999 !important;
+    /* GPU acceleration for smooth rendering */
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+    contain: layout style;
+}
+
+.mobile-nav-inner {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--gray-400);
+    font-size: 0.6rem;
+    font-weight: 500;
+    padding: 0.375rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+    min-width: 52px;
+    position: relative;
+}
+
+.mobile-nav-item svg {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0;
+    stroke-width: 1.75;
+}
+
+.mobile-nav-item.active {
+    color: var(--primary);
+}
+
+.mobile-nav-item.active svg {
+    transform: scale(1.1);
+}
+
+.mobile-nav-item .nav-badge {
+    position: absolute;
+    top: 0;
+    right: 6px;
+    min-width: 16px;
+    height: 16px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+
+/* Companion button - special styling */
+.mobile-nav-item.companion-btn {
+    position: relative;
+}
+
+.mobile-nav-item.companion-btn::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+    border-radius: 50%;
+    z-index: -1;
+    box-shadow: 0 2px 10px rgba(108, 99, 255, 0.3);
+}
+
+.mobile-nav-item.companion-btn svg {
+    color: white;
+}
+
+.mobile-nav-item.companion-btn span {
+    display: none;
+}
+
+/* ========================================
+   UNIVERSAL BOTTOM NAV FIX
+   Catch-all for all bottom nav variants across all pages
+   ======================================== */
+.bottom-nav,
+.mobile-bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 56px;
+    background: white !important;
+    z-index: 9999 !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    /* GPU acceleration to prevent detachment */
+    -webkit-transform: translate3d(0, 0, 0) !important;
+    transform: translate3d(0, 0, 0) !important;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   MOBILE CONTENT ADJUSTMENTS
+   ======================================== */
+@media (max-width: 768px) {
+    /* Show mobile elements - mobile.js handles display via !important */
+    .mobile-header {
+        display: flex !important;
+    }
+    .mobile-nav,
+    .bottom-nav,
+    .mobile-bottom-nav {
+        display: block !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+    }
+
+    /* Make notification icons larger and more tappable on mobile */
+    .header-btn {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .header-btn svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .notification-count {
+        min-width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+        top: 0px;
+        right: 0px;
+        padding: 0 6px;
+        border-radius: 12px;
+    }
+
+    .notification-dot {
+        width: 14px;
+        height: 14px;
+        top: 4px;
+        right: 4px;
+    }
+
+    /* Hide desktop sidebar */
+    .sidebar {
+        display: none !important;
+    }
+
+    /* Adjust main content - exclude messages-container which has its own layout */
+    .main-content,
+    .app-container > *:not(.sidebar):not(.mobile-header):not(.mobile-nav):not(.messages-container) {
+        margin-left: 0 !important;
+        padding-top: calc(var(--mobile-header-height) + 1rem) !important;
+        padding-bottom: calc(var(--mobile-nav-height) + var(--safe-area-bottom) + 1rem) !important;
+    }
+
+    /* Messages container has its own specific layout rules in messages.html */
+    .messages-container {
+        margin-left: 0 !important;
+    }
+
+    /* Page headers */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.85rem;
+    }
+
+    /* Cards and containers */
+    .card,
+    .widget,
+    .module-card,
+    .post-card {
+        border-radius: 16px;
+        margin: 0 0.5rem 1rem;
+    }
+
+    /* Grid layouts */
+    .stats-grid,
+    .quick-actions,
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    /* Forms */
+    input, textarea, select {
+        font-size: 16px !important; /* Prevents zoom on iOS */
+    }
+
+    /* Buttons */
+    .btn, button {
+        min-height: 44px; /* Touch-friendly size */
+        padding: 0.75rem 1.25rem;
+    }
+
+    /* Modals */
+    .modal-overlay {
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 90vh;
+        border-radius: 24px 24px 0 0;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .modal-body {
+        max-height: 70vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE (iPhone SE, etc.)
+   ======================================== */
+@media (max-width: 375px) {
+    .mobile-nav-item {
+        min-width: 50px;
+        font-size: 0.6rem;
+    }
+
+    .mobile-nav-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .stats-grid,
+    .quick-actions {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+}
+
+/* ========================================
+   TOUCH INTERACTIONS
+   ======================================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .card:hover,
+    .btn:hover,
+    .nav-item:hover,
+    .post-card:hover {
+        transform: none;
+    }
+
+    /* Add active states instead */
+    .card:active,
+    .btn:active,
+    .mobile-nav-item:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+
+    /* Larger touch targets */
+    .clickable,
+    [onclick],
+    a,
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* ========================================
+   PULL TO REFRESH INDICATOR
+   ======================================== */
+.pull-refresh-indicator {
+    position: fixed;
+    top: calc(var(--mobile-header-height) + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    transition: transform 0.3s;
+    z-index: 999;
+}
+
+.pull-refresh-indicator.visible {
+    transform: translateX(-50%) translateY(0);
+}
+
+.pull-refresh-indicator .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-200);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   SWIPE GESTURES
+   ======================================== */
+.swipeable {
+    touch-action: pan-y;
+}
+
+.swipe-actions {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.2s;
+}
+
+.swipe-action {
+    height: 100%;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+.swipe-action.delete {
+    background: #ef4444;
+}
+
+.swipe-action.archive {
+    background: #f59e0b;
+}
+
+/* ========================================
+   FLOATING ACTION BUTTON
+   ======================================== */
+.fab {
+    position: fixed;
+    bottom: calc(var(--mobile-nav-height) + var(--safe-area-bottom) + 20px);
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.fab:active {
+    transform: scale(0.95);
+}
+
+.fab svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ========================================
+   LOADING STATES
+   ======================================== */
+.skeleton {
+    background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+.toast-container {
+    position: fixed;
+    top: calc(var(--mobile-header-height) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: calc(100vw - 2rem);
+}
+
+.toast {
+    background: var(--gray-900);
+    color: white;
+    padding: 0.875rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: toast-in 0.3s ease;
+}
+
+.toast.success {
+    background: #10b981;
+}
+
+.toast.error {
+    background: #ef4444;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   EMPTY STATES
+   ======================================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-text {
+    color: var(--gray-500);
+    font-size: 0.9rem;
+    max-width: 280px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   IMAGE HANDLING
+   ======================================== */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.img-cover {
+    object-fit: cover;
+}
+
+.img-contain {
+    object-fit: contain;
+}
+
+/* Lazy loading placeholder */
+.img-lazy {
+    background: var(--gray-100);
+    transition: opacity 0.3s;
+}
+
+.img-lazy.loaded {
+    opacity: 1;
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Screen reader only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ========================================
+   COMMUNITY PAGE - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* ========================================
+       NEW POST MODAL - MOBILE FULL SCREEN FIX
+       ======================================== */
+    /* Modal overlay must be above bottom navigation */
+    .modal-overlay {
+        z-index: 10000 !important;
+        padding: 0 !important;
+        align-items: stretch !important;
+    }
+
+    /* When modal is active, ensure it covers everything including bottom nav */
+    .modal-overlay.active {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 10000 !important;
+    }
+
+    /* Full screen modal on mobile */
+    .modal-overlay .modal.skool-post-modal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* Modal header with close button */
+    .skool-post-modal .skool-post-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.875rem 1rem !important;
+        padding-top: calc(0.875rem + env(safe-area-inset-top, 0px)) !important;
+        border-bottom: 1px solid var(--gray-100) !important;
+        flex-shrink: 0 !important;
+        background: white !important;
+    }
+
+    /* Close button for modal (X button in header) */
+    .skool-post-modal .modal-close,
+    .skool-post-modal .skool-close-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1.5rem !important;
+        background: var(--gray-100) !important;
+        border: none !important;
+        border-radius: 50% !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    /* Community Layout - Stack to single column */
+    .community-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+        padding: 0 !important;
+    }
+
+    /* Hide community sidebar on mobile */
+    .community-sidebar {
+        display: none !important;
+    }
+
+    /* Posts Section - Full width */
+    .posts-section {
+        width: 100% !important;
+        padding: 0 0.75rem !important;
+    }
+
+    /* Write Post Bar - Mobile optimized */
+    .write-post-bar {
+        padding: 0.875rem 1rem !important;
+        margin: 0 0 1rem 0 !important;
+        border-radius: 12px !important;
+        gap: 0.75rem !important;
+    }
+
+    .write-post-avatar {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .write-post-input {
+        font-size: 0.9rem !important;
+    }
+
+    .write-post-actions {
+        gap: 0.25rem !important;
+    }
+
+    .write-action-btn {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.8rem !important;
+        border-radius: 16px !important;
+    }
+
+    .write-action-btn svg {
+        width: 14px !important;
+        height: 14px !important;
+    }
+
+    /* Categories - Horizontal scrollable */
+    .categories {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        padding: 0 0 0.75rem 0 !important;
+        margin: 0 0 1rem 0 !important;
+        gap: 0.5rem !important;
+    }
+
+    .categories::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .category-btn {
+        flex-shrink: 0 !important;
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+        border-radius: 20px !important;
+        white-space: nowrap !important;
+        min-height: 36px !important;
+    }
+
+    /* Posts List */
+    .posts-list {
+        gap: 0.75rem !important;
+    }
+
+    /* Post Card - Mobile layout */
+    .post-card {
+        padding: 1rem !important;
+        margin: 0 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Post Header - User info */
+    .post-header {
+        gap: 0.625rem !important;
+        margin-bottom: 0.625rem !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .post-avatar {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .post-level-badge {
+        width: 18px !important;
+        height: 18px !important;
+        font-size: 0.55rem !important;
+        bottom: -1px !important;
+        right: -1px !important;
+    }
+
+    .post-meta {
+        flex: 1 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .post-author {
+        font-size: 0.875rem !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 0.375rem !important;
+    }
+
+    .author-level {
+        font-size: 0.65rem !important;
+        padding: 0.1rem 0.4rem !important;
+    }
+
+    .post-time {
+        font-size: 0.75rem !important;
+    }
+
+    .post-category {
+        padding: 0.25rem 0.625rem !important;
+        font-size: 0.7rem !important;
+        flex-shrink: 0 !important;
+        align-self: flex-start !important;
+        margin-left: auto !important;
+    }
+
+    /* Post Content */
+    .post-title {
+        font-size: 1rem !important;
+        line-height: 1.35 !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .post-preview {
+        font-size: 0.85rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 0.75rem !important;
+        -webkit-line-clamp: 3 !important;
+    }
+
+    /* Post Media - Images, GIFs, Videos */
+    .post-media {
+        margin: 0.75rem 0 !important;
+        border-radius: 10px !important;
+    }
+
+    .post-media img.post-gif {
+        max-height: 220px !important;
+        width: 100% !important;
+    }
+
+    .post-media.post-images {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 3px !important;
+    }
+
+    .post-media.post-images img {
+        height: 120px !important;
+    }
+
+    .post-media iframe.post-video {
+        height: 200px !important;
+    }
+
+    /* Poll styling */
+    .post-poll {
+        padding: 0.875rem !important;
+        margin: 0.75rem 0 !important;
+        border-radius: 10px !important;
+    }
+
+    .poll-question {
+        font-size: 0.9rem !important;
+        margin-bottom: 0.625rem !important;
+    }
+
+    .poll-option {
+        padding: 0.625rem 0.875rem !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    /* Post Footer - Actions */
+    .post-footer {
+        gap: 0.25rem !important;
+        padding-top: 0.625rem !important;
+        flex-wrap: wrap !important;
+    }
+
+    .post-action {
+        padding: 0.5rem 0.625rem !important;
+        font-size: 0.8rem !important;
+        gap: 0.3rem !important;
+        border-radius: 6px !important;
+        min-height: 36px !important;
+    }
+
+    .post-action svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    /* ========================================
+       NEW POST MODAL - MOBILE STYLES
+       ======================================== */
+    .skool-post-modal {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .skool-post-header {
+        padding: 0.875rem 1rem !important;
+        gap: 0.625rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .skool-post-logo {
+        width: 24px !important;
+        height: 24px !important;
+    }
+
+    .skool-post-info {
+        font-size: 0.85rem !important;
+    }
+
+    .skool-post-body {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .skool-title-input {
+        padding: 0.875rem 1rem !important;
+        font-size: 1.25rem !important;
+    }
+
+    .skool-content-input {
+        min-height: 150px !important;
+        padding: 0 1rem 1rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Attachment Preview */
+    .attachment-preview {
+        padding: 0.875rem 1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .attachment-item {
+        padding: 0.375rem !important;
+        margin-right: 0.375rem !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .attachment-item img {
+        width: 64px !important;
+        height: 64px !important;
+    }
+
+    .attachment-item .gif-preview {
+        width: 100px !important;
+        height: 75px !important;
+    }
+
+    .attachment-remove {
+        width: 22px !important;
+        height: 22px !important;
+        top: -5px !important;
+        right: -5px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* Post Toolbar - Mobile optimized with safe area padding */
+    .skool-post-toolbar {
+        flex-direction: column !important;
+        padding: 0.75rem !important;
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 20px)) !important;
+        gap: 0.75rem !important;
+        flex-shrink: 0 !important;
+        position: relative !important;
+        background: var(--gray-50) !important;
+        border-top: 1px solid var(--gray-200) !important;
+        margin-top: auto !important;
+    }
+
+    .skool-toolbar-left {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        padding: 0.25rem 0 !important;
+        border-bottom: 1px solid var(--gray-100) !important;
+        padding-bottom: 0.75rem !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .skool-tool-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    .skool-tool-btn:active {
+        background: var(--gray-200) !important;
+        transform: scale(0.95) !important;
+    }
+
+    .skool-tool-btn svg {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .skool-toolbar-right {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .skool-category-select {
+        flex: 1 !important;
+        min-width: 0 !important;
+        padding: 0.625rem 0.75rem !important;
+        font-size: 0.85rem !important;
+        background: var(--gray-100) !important;
+        border-radius: 8px !important;
+        min-height: 44px !important;
+        border: 1px solid var(--gray-200) !important;
+        -webkit-appearance: none !important;
+        appearance: none !important;
+    }
+
+    .skool-cancel-btn {
+        padding: 0.625rem 1rem !important;
+        font-size: 0.85rem !important;
+        min-height: 44px !important;
+        flex-shrink: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+    }
+
+    .skool-post-btn {
+        padding: 0.75rem 1.5rem !important;
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        min-height: 44px !important;
+        border-radius: 10px !important;
+        flex-shrink: 0 !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    .skool-post-btn.active {
+        background: var(--primary) !important;
+        color: white !important;
+    }
+
+    .skool-post-btn.active:active {
+        transform: scale(0.98) !important;
+        opacity: 0.9 !important;
+    }
+
+    /* ========================================
+       POPUPS (Emoji, GIF, Link, Video, Poll)
+       ======================================== */
+    #emojiPicker,
+    #linkInput,
+    #videoInput,
+    #pollCreator,
+    #gifPicker {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 20px 20px 0 0 !important;
+        max-height: 70vh !important;
+        overflow-y: auto !important;
+        z-index: 100000 !important;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 20px)) !important;
+        box-shadow: 0 -10px 40px rgba(0,0,0,0.3) !important;
+    }
+
+    #emojiGrid {
+        grid-template-columns: repeat(7, 1fr) !important;
+        height: 250px !important;
+    }
+
+    #gifGrid {
+        height: 250px !important;
+    }
+
+    .gif-item {
+        height: 90px !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    /* ========================================
+       POST VIEW MODAL - MOBILE STYLES
+       ======================================== */
+    /* Post view modal also needs full screen on mobile */
+    .modal-overlay .modal.post-view-modal {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .post-view-modal {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .post-view-modal .modal-header {
+        padding: 1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .post-view-modal .modal-title {
+        font-size: 1rem !important;
+        line-height: 1.3 !important;
+        max-width: calc(100% - 50px) !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    .post-view-modal .modal-close {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 1.75rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .post-view-modal .modal-body {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 1rem !important;
+    }
+
+    .post-view-header {
+        gap: 0.75rem !important;
+        margin-bottom: 1rem !important;
+        flex-wrap: wrap !important;
+    }
+
+    .post-view-avatar {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1rem !important;
+    }
+
+    .post-view-content {
+        font-size: 0.95rem !important;
+        line-height: 1.7 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Post View Actions */
+    .post-view-actions {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+        padding: 0.875rem 0 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .post-view-action {
+        padding: 0.5rem 0.875rem !important;
+        font-size: 0.85rem !important;
+        min-height: 40px !important;
+        flex: 1 1 auto !important;
+        justify-content: center !important;
+    }
+
+    /* ========================================
+       COMMENTS SECTION - MOBILE STYLES
+       ======================================== */
+    .comments-section {
+        margin-top: 0.75rem !important;
+    }
+
+    .comments-header {
+        font-size: 0.95rem !important;
+        margin-bottom: 0.875rem !important;
+    }
+
+    .comment-input-wrapper {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .comment-input-avatar {
+        display: none !important;
+    }
+
+    .comment-input-field {
+        width: 100% !important;
+        gap: 0.5rem !important;
+    }
+
+    .comment-input {
+        padding: 0.75rem 1rem !important;
+        font-size: 0.9rem !important;
+        border-radius: 24px !important;
+        min-height: 44px !important;
+    }
+
+    .comment-submit {
+        padding: 0.75rem 1.25rem !important;
+        font-size: 0.85rem !important;
+        border-radius: 24px !important;
+        min-height: 44px !important;
+        white-space: nowrap !important;
+    }
+
+    .comments-list {
+        gap: 0.75rem !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+    }
+
+    .comment-item {
+        padding: 0.875rem !important;
+        border-radius: 10px !important;
+        gap: 0.625rem !important;
+    }
+
+    .comment-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .comment-content {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .comment-author {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .comment-author span {
+        font-size: 0.75rem !important;
+        margin-left: 0.375rem !important;
+    }
+
+    .comment-text {
+        font-size: 0.85rem !important;
+        line-height: 1.45 !important;
+        word-wrap: break-word !important;
+    }
+
+    .comment-actions {
+        gap: 0.75rem !important;
+        margin-top: 0.375rem !important;
+    }
+
+    .comment-action {
+        font-size: 0.7rem !important;
+        min-height: 28px !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    /* ========================================
+       WIDGETS (Sidebar items - if shown)
+       ======================================== */
+    .widget {
+        padding: 1rem !important;
+        border-radius: 12px !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .widget-title {
+        font-size: 0.9rem !important;
+        margin-bottom: 0.875rem !important;
+    }
+
+    /* Leaderboard */
+    .leaderboard-list {
+        gap: 0.5rem !important;
+    }
+
+    .leaderboard-item {
+        padding: 0.625rem !important;
+        border-radius: 10px !important;
+        gap: 0.5rem !important;
+    }
+
+    .leaderboard-rank {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .leaderboard-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.75rem !important;
+    }
+
+    .leaderboard-name {
+        font-size: 0.8rem !important;
+    }
+
+    .leaderboard-level {
+        font-size: 0.65rem !important;
+    }
+
+    .leaderboard-points {
+        font-size: 0.8rem !important;
+    }
+
+    /* Online Users */
+    .online-list {
+        gap: 0.375rem !important;
+    }
+
+    .online-user {
+        gap: 0.5rem !important;
+    }
+
+    .online-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .online-dot {
+        width: 8px !important;
+        height: 8px !important;
+    }
+
+    .online-name {
+        font-size: 0.8rem !important;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        gap: 0.5rem !important;
+    }
+
+    .stat-item {
+        padding: 0.625rem !important;
+        border-radius: 8px !important;
+    }
+
+    .stat-value {
+        font-size: 1.1rem !important;
+    }
+
+    .stat-label {
+        font-size: 0.65rem !important;
+    }
+
+    /* Points Card */
+    .points-card {
+        padding: 1.25rem !important;
+        border-radius: 14px !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .points-value {
+        font-size: 2rem !important;
+    }
+
+    .points-label {
+        font-size: 0.85rem !important;
+    }
+
+    .points-level {
+        padding: 0.375rem 0.875rem !important;
+        margin-top: 0.75rem !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE COMMUNITY ADJUSTMENTS
+   ======================================== */
+@media (max-width: 375px) {
+    .write-post-bar {
+        padding: 0.75rem !important;
+    }
+
+    .write-post-avatar {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .write-action-btn {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .write-action-btn svg {
+        display: none !important;
+    }
+
+    .category-btn {
+        padding: 0.4rem 0.75rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .post-card {
+        padding: 0.875rem !important;
+    }
+
+    .post-avatar {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+
+    .post-title {
+        font-size: 0.95rem !important;
+    }
+
+    .post-preview {
+        font-size: 0.8rem !important;
+    }
+
+    .post-action {
+        padding: 0.4rem 0.5rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    .skool-title-input {
+        font-size: 1.1rem !important;
+    }
+
+    .skool-content-input {
+        font-size: 0.9rem !important;
+    }
+
+    .skool-tool-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
+
+    /* Small mobile toolbar adjustments */
+    .skool-toolbar-right {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+
+    .skool-category-select {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        order: 1 !important;
+    }
+
+    .skool-cancel-btn {
+        flex: 1 !important;
+        order: 2 !important;
+        text-align: center !important;
+    }
+
+    .skool-post-btn {
+        flex: 1 !important;
+        order: 3 !important;
+        padding: 0.75rem 1rem !important;
+        text-align: center !important;
+    }
+
+    .post-view-action {
+        padding: 0.4rem 0.625rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    .comment-item {
+        padding: 0.75rem !important;
+    }
+
+    .comment-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+    }
+
+    .comment-author {
+        font-size: 0.8rem !important;
+    }
+
+    .comment-text {
+        font-size: 0.8rem !important;
+    }
+
+    #emojiGrid {
+        grid-template-columns: repeat(6, 1fr) !important;
+    }
+}
+
+/* ========================================
+   COMMUNITY PAGE - ADDITIONAL MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Mention Dropdown - Mobile */
+    .mention-dropdown {
+        position: fixed !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        bottom: auto !important;
+        max-height: 200px !important;
+        min-width: auto !important;
+        width: calc(100% - 1rem) !important;
+    }
+
+    .mention-item {
+        padding: 0.625rem 0.875rem !important;
+        gap: 0.625rem !important;
+    }
+
+    .mention-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.75rem !important;
+    }
+
+    .mention-name {
+        font-size: 0.85rem !important;
+    }
+
+    /* Coach Badge - Mobile */
+    .coach-badge {
+        font-size: 0.6rem !important;
+        padding: 0.15rem 0.4rem !important;
+        margin-left: 0.375rem !important;
+    }
+
+    .coach-avatar {
+        border-width: 2px !important;
+    }
+
+    /* Welcome Post - Mobile */
+    .welcome-post {
+        border-left-width: 3px !important;
+    }
+
+    .welcome-gif {
+        border-radius: 10px !important;
+        margin-top: 0.75rem !important;
+    }
+
+    /* Coach Tips - Mobile */
+    .coach-tips {
+        padding: 0.875rem !important;
+        margin-top: 0.75rem !important;
+        border-radius: 10px !important;
+    }
+
+    .coach-tips h4 {
+        font-size: 0.85rem !important;
+        margin-bottom: 0.625rem !important;
+    }
+
+    .coach-tips li {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0 !important;
+        padding-left: 1.25rem !important;
+    }
+
+    /* Message Sara Button - Mobile */
+    .message-sara-btn {
+        padding: 0.625rem 1rem !important;
+        font-size: 0.8rem !important;
+        gap: 0.375rem !important;
+        margin-top: 0.75rem !important;
+        min-height: 44px !important;
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* No Comments State */
+    .no-comments {
+        padding: 1.5rem 1rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Page Header for Community - Mobile */
+    .main-content .page-header {
+        padding: 0 0.75rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .main-content .page-title {
+        font-size: 1.375rem !important;
+    }
+
+    .main-content .page-subtitle {
+        font-size: 0.8rem !important;
+    }
+
+    /* Notification Badge in Sidebar - Mobile */
+    .notification-badge {
+        min-width: 16px !important;
+        height: 16px !important;
+        font-size: 0.6rem !important;
+        top: -2px !important;
+        right: -2px !important;
+    }
+
+    /* Modal Overlay - Mobile adjustments */
+    .modal-overlay {
+        padding: 0 !important;
+    }
+
+    /* Mark All Read button - Mobile */
+    .mark-all-read {
+        padding: 0.5rem 0.875rem !important;
+        font-size: 0.8rem !important;
+        min-height: 40px !important;
+    }
+}
+
+/* Very Small Screen - Community Additional */
+@media (max-width: 375px) {
+    .mention-dropdown {
+        max-height: 160px !important;
+    }
+
+    .mention-item {
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    .mention-avatar {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .coach-badge {
+        font-size: 0.55rem !important;
+        padding: 0.125rem 0.35rem !important;
+    }
+
+    .coach-tips li {
+        font-size: 0.75rem !important;
+    }
+
+    .message-sara-btn {
+        font-size: 0.75rem !important;
+        padding: 0.5rem 0.875rem !important;
+    }
+
+    .main-content .page-title {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* ========================================
+   MESSAGES PAGE - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Messages container adjustments */
+    .messages-container {
+        margin-left: 0 !important;
+        padding-top: calc(var(--mobile-header-height) + 0.5rem) !important;
+        padding-bottom: calc(var(--mobile-nav-height) + var(--safe-area-bottom)) !important;
+        height: calc(100vh - var(--mobile-header-height)) !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Conversation list - full width on mobile */
+    .conversations-list {
+        width: 100% !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-right: none !important;
+    }
+
+    .conversations-list.hidden {
+        display: none !important;
+    }
+
+    /* Conversations header */
+    .conversations-header {
+        padding: 1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .conversations-header h2 {
+        font-size: 1.25rem !important;
+    }
+
+    /* Search box */
+    .search-box {
+        padding: 0.5rem 1rem 0.75rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .search-input {
+        font-size: 16px !important; /* Prevents iOS zoom */
+        padding: 0.75rem 1rem !important;
+        border-radius: 10px !important;
+    }
+
+    /* Conversations list scroll */
+    .conversations {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+    }
+
+    /* Conversation items - touch-friendly */
+    .conversation-item {
+        padding: 1rem !important;
+        min-height: 72px !important;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+        border-bottom: 1px solid var(--gray-100) !important;
+    }
+
+    .conversation-item:active {
+        background: var(--gray-100) !important;
+    }
+
+    .conversation-avatar {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        font-size: 1rem !important;
+    }
+
+    .conversation-name {
+        font-size: 0.95rem !important;
+    }
+
+    .conversation-preview {
+        font-size: 0.85rem !important;
+        max-width: calc(100vw - 120px) !important;
+    }
+
+    .conversation-time {
+        font-size: 0.7rem !important;
+    }
+
+    .unread-badge {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* Chat area - fullscreen on mobile */
+    .chat-area {
+        display: none !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        top: var(--mobile-header-height) !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: var(--mobile-nav-height) !important;
+        background: var(--gray-50) !important;
+        z-index: 500 !important;
+    }
+
+    .chat-area.active {
+        display: flex !important;
+    }
+
+    /* Chat header */
+    .chat-header {
+        padding: 0.75rem 1rem !important;
+        flex-shrink: 0 !important;
+        gap: 0.75rem !important;
+    }
+
+    .chat-user-avatar {
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .chat-user-name {
+        font-size: 1rem !important;
+    }
+
+    .chat-user-status {
+        font-size: 0.75rem !important;
+    }
+
+    /* Mobile back button */
+    .mobile-chat-back {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        border-radius: 50% !important;
+        background: var(--gray-100) !important;
+        border: none !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+    }
+
+    .mobile-chat-back:active {
+        background: var(--gray-200) !important;
+        transform: scale(0.95) !important;
+    }
+
+    .mobile-chat-back svg {
+        width: 20px !important;
+        height: 20px !important;
+        color: var(--gray-600) !important;
+    }
+
+    /* Messages area */
+    .messages-area {
+        flex: 1 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        touch-action: pan-y !important;
+        padding: 1rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    /* Message bubbles */
+    .message {
+        max-width: 85% !important;
+        gap: 0.5rem !important;
+    }
+
+    .message-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        font-size: 0.65rem !important;
+    }
+
+    .message-bubble {
+        padding: 0.625rem 0.875rem !important;
+        font-size: 0.9rem !important;
+        border-radius: 14px !important;
+    }
+
+    .message-time {
+        font-size: 0.65rem !important;
+    }
+
+    /* Message input area */
+    .message-input-area {
+        flex-shrink: 0 !important;
+        padding: 0.75rem 1rem !important;
+        padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)) !important;
+        background: white !important;
+        border-top: 1px solid var(--gray-200) !important;
+    }
+
+    .message-input-wrapper {
+        gap: 0.5rem !important;
+        padding: 0.375rem !important;
+        border-radius: 24px !important;
+    }
+
+    .message-input {
+        font-size: 16px !important; /* Prevents iOS zoom */
+        padding: 0.5rem 0.75rem !important;
+        min-height: 40px !important;
+    }
+
+    .send-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 50% !important;
+        font-size: 1.1rem !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+        position: relative !important;
+        z-index: 5 !important;
+        flex-shrink: 0 !important;
+        cursor: pointer !important;
+    }
+
+    .send-btn:active {
+        transform: scale(0.95) !important;
+        opacity: 0.9 !important;
+    }
+
+    /* Empty state */
+    .empty-state {
+        padding: 2rem 1.5rem !important;
+    }
+
+    .empty-icon {
+        font-size: 3rem !important;
+    }
+
+    .empty-title {
+        font-size: 1.1rem !important;
+    }
+
+    .empty-text {
+        font-size: 0.85rem !important;
+    }
+
+    /* New message button */
+    .new-message-btn {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.5rem !important;
+        -webkit-tap-highlight-color: transparent !important;
+        touch-action: manipulation !important;
+    }
+
+    .new-message-btn:active {
+        transform: scale(0.95) !important;
+    }
+}
+
+/* Small mobile - Messages page */
+@media (max-width: 375px) {
+    .conversation-item {
+        padding: 0.875rem !important;
+    }
+
+    .conversation-avatar {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+    }
+
+    .conversation-name {
+        font-size: 0.9rem !important;
+    }
+
+    .conversation-preview {
+        font-size: 0.8rem !important;
+    }
+
+    .message {
+        max-width: 90% !important;
+    }
+
+    .message-bubble {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    .chat-user-name {
+        font-size: 0.95rem !important;
+    }
+}
+
+/* ========================================
+   INDEX.HTML / DASHBOARD - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Prevent horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+    }
+
+    /* Page content */
+    .page-content {
+        padding: 1rem !important;
+        padding-top: calc(var(--mobile-header-height) + 1rem) !important;
+        padding-bottom: calc(var(--mobile-nav-height) + var(--safe-area-bottom) + 1rem) !important;
+    }
+
+    /* Welcome section */
+    .welcome-section {
+        margin-bottom: 1rem !important;
+    }
+
+    .welcome-title {
+        font-size: 1.35rem !important;
+        line-height: 1.3 !important;
+        word-wrap: break-word !important;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.85rem !important;
+    }
+
+    /* Trial banner - stack vertically */
+    .trial-banner {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        gap: 1rem !important;
+        padding: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    .trial-banner-content {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+    }
+
+    .trial-banner-icon {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        font-size: 1.1rem !important;
+        border-radius: 10px !important;
+    }
+
+    .trial-banner h3 {
+        font-size: 0.9rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .trial-banner p {
+        font-size: 0.8rem !important;
+        line-height: 1.4 !important;
+    }
+
+    .trial-banner-btn {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 0.75rem 1rem !important;
+        min-height: 44px !important;
+        font-size: 0.9rem !important;
+        border-radius: 10px !important;
+    }
+
+    /* Quick actions - single column on mobile */
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .action-card {
+        padding: 1.25rem !important;
+        border-radius: 14px !important;
+    }
+
+    .action-card-icon {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.25rem !important;
+        border-radius: 12px !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .action-card h3 {
+        font-size: 1rem !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .action-card p {
+        font-size: 0.8rem !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Stats grid - 2 columns on mobile */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .stat-card {
+        padding: 1rem !important;
+        border-radius: 10px !important;
+    }
+
+    .stat-card-label {
+        font-size: 0.7rem !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .stat-card-value {
+        font-size: 1.35rem !important;
+    }
+
+    .stat-card-change {
+        font-size: 0.7rem !important;
+    }
+
+    /* Section headers */
+    .section-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .section-title {
+        font-size: 1.1rem !important;
+    }
+
+    .section-link {
+        font-size: 0.85rem !important;
+    }
+
+    /* Modules grid - single column on mobile */
+    .modules-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .module-card {
+        padding: 1rem !important;
+        border-radius: 12px !important;
+        gap: 0.75rem !important;
+    }
+
+    .module-number {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 1rem !important;
+        border-radius: 10px !important;
+    }
+
+    .module-title {
+        font-size: 0.95rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .module-meta {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.375rem !important;
+    }
+
+    .module-progress {
+        height: 5px !important;
+    }
+
+    /* Three column layout - single column on mobile */
+    .page-content > div[style*="grid-template-columns: 1fr 1fr 300px"],
+    .page-content > div[style*="grid-template-columns"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    /* Goals card */
+    .goals-card {
+        padding: 1rem !important;
+        border-radius: 12px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .goals-card .section-header {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .goals-card .section-title {
+        font-size: 1rem !important;
+    }
+
+    .goal-item {
+        padding: 0.75rem 0 !important;
+        gap: 0.75rem !important;
+    }
+
+    .goal-checkbox {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        min-height: 28px !important;
+    }
+
+    .goal-title {
+        font-size: 0.9rem !important;
+    }
+
+    .goal-meta {
+        font-size: 0.75rem !important;
+    }
+
+    /* Scratch card */
+    .scratch-card {
+        padding: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    .scratch-header h3 {
+        font-size: 0.85rem !important;
+    }
+
+    .tip-content {
+        padding: 1rem !important;
+        min-height: 80px !important;
+    }
+
+    .tip-content p {
+        font-size: 0.85rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .scratch-hint {
+        font-size: 0.8rem !important;
+    }
+
+    .scratch-instruction-text {
+        font-size: 0.8rem !important;
+    }
+
+    /* Weather widget */
+    .weather-widget {
+        border-radius: 12px !important;
+    }
+
+    .weather-header {
+        padding: 1rem !important;
+    }
+
+    .weather-location {
+        font-size: 0.65rem !important;
+    }
+
+    .weather-icon {
+        font-size: 2rem !important;
+    }
+
+    .weather-temp {
+        font-size: 1.5rem !important;
+    }
+
+    .weather-desc {
+        font-size: 0.75rem !important;
+    }
+
+    .weather-details {
+        padding: 0.75rem 1rem !important;
+        gap: 0.5rem !important;
+    }
+
+    .weather-detail-label {
+        font-size: 0.6rem !important;
+    }
+
+    .weather-detail-value {
+        font-size: 0.8rem !important;
+    }
+
+    /* Top header adjustments */
+    .top-header {
+        padding: 0.75rem 1rem !important;
+    }
+
+    .search-bar {
+        display: none !important; /* Hide search on mobile, can use menu */
+    }
+
+    .mobile-nav-toggle {
+        display: flex !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    .header-actions {
+        gap: 0.5rem !important;
+    }
+
+    /* Notification dropdown - mobile optimized */
+    .notification-dropdown {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: 70vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        z-index: 10001 !important;
+    }
+
+    .notification-dropdown.active {
+        animation: slideUpNotif 0.3s ease;
+    }
+
+    @keyframes slideUpNotif {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+
+    .notification-header {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .notification-header h4 {
+        font-size: 1.1rem !important;
+    }
+
+    .notification-list {
+        max-height: 50vh !important;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .notification-item {
+        padding: 1rem !important;
+        gap: 0.75rem !important;
+        min-height: 64px !important;
+    }
+
+    .notification-avatar {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.25rem !important;
+    }
+
+    .notification-text {
+        font-size: 0.9rem !important;
+    }
+
+    .notification-time {
+        font-size: 0.75rem !important;
+    }
+}
+
+/* Extra small screens - Dashboard */
+@media (max-width: 375px) {
+    .page-content {
+        padding: 0.75rem !important;
+    }
+
+    .welcome-title {
+        font-size: 1.2rem !important;
+    }
+
+    .stats-grid {
+        gap: 0.375rem !important;
+    }
+
+    .stat-card {
+        padding: 0.75rem !important;
+    }
+
+    .stat-card-label {
+        font-size: 0.65rem !important;
+    }
+
+    .stat-card-value {
+        font-size: 1.2rem !important;
+    }
+
+    .action-card {
+        padding: 1rem !important;
+    }
+
+    .action-card-icon {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .action-card h3 {
+        font-size: 0.95rem !important;
+    }
+
+    .module-number {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .module-title {
+        font-size: 0.9rem !important;
+    }
+
+    .goal-title {
+        font-size: 0.85rem !important;
+    }
+
+    .goal-checkbox {
+        width: 26px !important;
+        height: 26px !important;
+    }
+
+    .tip-content p {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ========================================
+   MATCHES.HTML - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Matches app container */
+    .matches-app {
+        max-width: 100% !important;
+    }
+
+    /* Matches header */
+    .matches-header {
+        padding: 12px 16px !important;
+        padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+    }
+
+    .header-back,
+    .matches-header .header-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+
+    .header-title {
+        font-size: 1.15rem !important;
+    }
+
+    /* Matches content */
+    .matches-content {
+        padding: 16px !important;
+        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Match card */
+    .match-card {
+        max-width: 100% !important;
+        border-radius: 20px !important;
+    }
+
+    .ai-match-header {
+        padding: 14px 16px !important;
+        gap: 10px !important;
+    }
+
+    .ai-icon {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1.1rem !important;
+    }
+
+    .ai-match-label {
+        font-size: 0.7rem !important;
+    }
+
+    .ai-match-title {
+        font-size: 0.9rem !important;
+    }
+
+    .match-photo-container {
+        height: 240px !important;
+    }
+
+    .match-badge {
+        padding: 5px 10px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .match-info {
+        padding: 16px !important;
+    }
+
+    .match-name {
+        font-size: 1.35rem !important;
+    }
+
+    .match-age {
+        font-size: 1.1rem !important;
+    }
+
+    .match-bio {
+        font-size: 0.9rem !important;
+        line-height: 1.45 !important;
+    }
+
+    .shared-label {
+        font-size: 0.75rem !important;
+    }
+
+    .interest-tag {
+        padding: 5px 10px !important;
+        font-size: 0.75rem !important;
+    }
+
+    .match-actions {
+        padding: 0 16px 16px !important;
+        gap: 10px !important;
+    }
+
+    .action-btn {
+        padding: 14px !important;
+        font-size: 0.95rem !important;
+        border-radius: 12px !important;
+        min-height: 50px !important;
+    }
+
+    /* Setup prompt */
+    .setup-prompt {
+        padding: 32px 20px !important;
+    }
+
+    .setup-icon {
+        font-size: 64px !important;
+    }
+
+    .setup-title {
+        font-size: 1.35rem !important;
+    }
+
+    .setup-text {
+        font-size: 0.9rem !important;
+        max-width: 280px !important;
+    }
+
+    .setup-btn {
+        padding: 14px 32px !important;
+        font-size: 0.95rem !important;
+        min-height: 48px !important;
+    }
+
+    /* Scanning state */
+    .scanning-animation {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .scanning-heart {
+        font-size: 28px !important;
+    }
+
+    .scanning-text {
+        font-size: 1.1rem !important;
+    }
+
+    .scanning-subtext {
+        font-size: 0.85rem !important;
+    }
+
+    /* No matches state */
+    .no-matches-icon {
+        font-size: 56px !important;
+    }
+
+    .no-matches-title {
+        font-size: 1.1rem !important;
+    }
+
+    .no-matches-text {
+        font-size: 0.85rem !important;
+        max-width: 260px !important;
+    }
+
+    .no-matches-btn {
+        padding: 12px 28px !important;
+        min-height: 46px !important;
+    }
+
+    /* Sara tip */
+    .sara-corner-tip {
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        left: 12px !important;
+        right: 12px !important;
+        padding: 12px 14px !important;
+        border-radius: 14px !important;
+    }
+
+    .sara-tip-avatar {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .sara-tip-name {
+        font-size: 0.8rem !important;
+    }
+
+    .sara-tip-text {
+        font-size: 0.85rem !important;
+    }
+
+    .sara-tip-close {
+        font-size: 1.1rem !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+    }
+
+    /* Match counter */
+    .match-counter {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Extra small screens - Matches */
+@media (max-width: 375px) {
+    .match-photo-container {
+        height: 200px !important;
+    }
+
+    .match-name {
+        font-size: 1.25rem !important;
+    }
+
+    .match-bio {
+        font-size: 0.85rem !important;
+    }
+
+    .interest-tag {
+        padding: 4px 8px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .action-btn {
+        padding: 12px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .setup-title {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* ========================================
+   COMPANION.HTML - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Companion specific adjustments */
+    .companion-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .companion-card {
+        border-radius: 14px !important;
+    }
+
+    .companion-image {
+        min-height: 340px !important;
+        aspect-ratio: 3/4 !important;
+    }
+
+    /* Gender filter */
+    .gender-filter {
+        max-width: 100% !important;
+        margin: 0 0 12px 0 !important;
+    }
+
+    .gender-btn {
+        padding: 10px 16px !important;
+        font-size: 0.85rem !important;
+        min-height: 44px !important;
+    }
+
+    /* Browse view */
+    .browse-view {
+        padding: 12px !important;
+        padding-top: calc(56px + 12px) !important;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    }
+
+    /* Page header */
+    .page-header-top {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    .moments-badge {
+        padding: 8px 12px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Mobile header buttons */
+    .hamburger-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+}
+
+/* Extra small screens - Companion */
+@media (max-width: 375px) {
+    .companion-image {
+        min-height: 300px !important;
+    }
+
+    .gender-btn {
+        padding: 8px 12px !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ========================================
+   LEARNING.HTML - MOBILE STYLES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Learning page specific */
+    .modules-list {
+        gap: 0.75rem !important;
+    }
+
+    /* Overall progress box */
+    .overall-progress {
+        margin-top: 0.75rem !important;
+        padding: 1rem !important;
+    }
+
+    .progress-stats {
+        justify-content: space-between !important;
+        gap: 0.25rem !important;
+    }
+
+    .progress-stat {
+        flex: none !important;
+        min-width: 0 !important;
+        padding: 0 0.25rem !important;
+    }
+
+    /* Module card adjustments */
+    .module-card.learning-module {
+        margin: 0 !important;
+        border-radius: 14px !important;
+    }
+
+    .module-header {
+        padding: 1rem !important;
+    }
+
+    /* Lesson items - ensure touch-friendly */
+    .lesson-item {
+        min-height: 48px !important;
+        padding: 0.75rem !important;
+    }
+
+    .lesson-status {
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+    }
+
+    .lesson-title {
+        font-size: 0.85rem !important;
+    }
+
+    .lesson-duration {
+        font-size: 0.75rem !important;
+    }
+
+    /* Module CTA */
+    .module-cta .btn {
+        min-height: 48px !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* Extra small screens - Learning */
+@media (max-width: 375px) {
+    .module-header {
+        padding: 0.875rem !important;
+    }
+
+    .lesson-item {
+        padding: 0.625rem !important;
+    }
+}
+
+/* ========================================
+   GLOBAL MOBILE FIXES
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Ensure all buttons are touch-friendly */
+    button,
+    .btn,
+    a.btn,
+    [role="button"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Text sizing minimum */
+    body {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    /* Prevent text from being too small */
+    p, span, div {
+        min-height: auto;
+    }
+
+    /* Ensure proper padding on all pages */
+    .main-content {
+        overflow-x: hidden !important;
+    }
+
+    /* Fix any potential horizontal overflow */
+    img, video, iframe {
+        max-width: 100%;
+        height: auto;
+    }
+}

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Store | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --secondary: #3B9B90;
+            --secondary-light: #5BBBB0;
+            --accent: #00D4AA;
+            --pink: #FF6B9D;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            padding-bottom: 100px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1rem;
+            padding-top: 80px;
+            padding-bottom: 120px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Toggle Tabs */
+        .store-tabs {
+            display: flex;
+            background: var(--gray-200);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .store-tab {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .store-tab.active {
+            background: white;
+            color: var(--gray-900);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Section Content */
+        .store-section {
+            display: none;
+        }
+
+        .store-section.active {
+            display: block;
+        }
+
+        /* Moments Balance */
+        .moments-balance {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .balance-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .balance-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+        .balance-text h3 {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .balance-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-badge {
+            background: var(--pink);
+            color: white;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .section-toggle {
+            color: var(--gray-400);
+            transition: transform 0.3s;
+        }
+
+        .section-toggle.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        /* Bundle Cards */
+        .bundles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bundle-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bundle-card:active {
+            transform: scale(0.98);
+        }
+
+        .bundle-card.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .bundle-card.featured {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(255, 107, 157, 0.1) 100%);
+            border: 2px solid var(--primary);
+        }
+
+        .bundle-discount {
+            position: absolute;
+            top: -8px;
+            right: 12px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .bundle-radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .bundle-card.selected .bundle-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .bundle-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .bundle-card.selected .bundle-radio::after {
+            opacity: 1;
+        }
+
+        .bundle-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bundle-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.15rem;
+        }
+
+        .bundle-moments {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .bundle-moments span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .bundle-price-wrap {
+            text-align: right;
+        }
+
+        .bundle-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .bundle-price-per {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+
+        /* Checkout Bar */
+        .checkout-bar {
+            position: fixed;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--gray-200);
+            padding: 1rem;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        .checkout-bar.visible {
+            display: block;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Subscription Section */
+        .subscription-section {
+            margin-top: 0;
+        }
+
+        .call-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 12px;
+            padding: 0.875rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .call-info svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .call-info strong {
+            color: var(--primary);
+        }
+
+        /* Full Width Plan Cards */
+        .plan-card-full {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--gray-200);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .plan-card-full.current {
+            border-color: var(--gray-300);
+        }
+
+        .plan-card-full.recommended {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05) 0%, rgba(255, 107, 157, 0.05) 100%);
+        }
+
+        .plan-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .plan-badge-inline {
+            display: inline-block;
+            background: var(--gray-500);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+        }
+
+        .plan-badge-inline.best {
+            background: var(--gradient);
+        }
+
+        .plan-card-full .plan-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .plan-price-right {
+            text-align: right;
+        }
+
+        .plan-price-right .plan-amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .plan-price-right .plan-amount span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .plan-features-horizontal {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .plan-features-horizontal li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        .plan-features-horizontal li svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .plan-card-full .plan-btn {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .plan-card-full .plan-btn.primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .plan-card-full .plan-btn.disabled {
+            background: var(--gray-200);
+            color: var(--gray-500);
+            cursor: default;
+        }
+
+        .plans-container {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .plans-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .plan-card {
+            flex: 0 0 calc(50% - 0.375rem);
+            min-width: calc(50% - 0.375rem);
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem 1rem;
+            position: relative;
+            border: 2px solid var(--gray-200);
+            scroll-snap-align: start;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .plan-card.current {
+            border-color: var(--gray-300);
+            opacity: 0.8;
+        }
+
+        .plan-card.recommended {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05) 0%, rgba(255, 107, 157, 0.05) 100%);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .plan-card.current .plan-badge {
+            background: var(--gray-500);
+        }
+
+        .plan-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .plan-price {
+            margin-bottom: 1rem;
+        }
+
+        .plan-amount {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .plan-amount span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.35rem 0;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        .plan-features li svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .plan-features li.disabled {
+            color: var(--gray-400);
+        }
+
+        .plan-features li.disabled svg {
+            color: var(--gray-300);
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .plan-btn.primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .plan-btn.primary:active {
+            transform: scale(0.98);
+        }
+
+        .plan-btn.disabled {
+            background: var(--gray-200);
+            color: var(--gray-500);
+            cursor: default;
+        }
+
+        /* Collapsible Sections */
+        .collapsible-content {
+            overflow: hidden;
+            max-height: 2000px;
+            transition: max-height 0.5s ease;
+        }
+
+        .collapsible-content.collapsed {
+            max-height: 0;
+        }
+
+        /* Desktop Sidebar */
+        @media (min-width: 769px) {
+            .main-content {
+                margin-left: 280px;
+                padding-top: 2rem;
+                max-width: 700px;
+            }
+
+            .checkout-bar {
+                left: 280px;
+                bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Toggle Tabs -->
+        <div class="store-tabs">
+            <button class="store-tab active" onclick="switchTab('moments')">Moments</button>
+            <button class="store-tab" onclick="switchTab('subscribe')">Subscribe</button>
+        </div>
+
+        <!-- MOMENTS SECTION -->
+        <div class="store-section active" id="momentsSection">
+            <!-- Moments Balance -->
+            <div class="moments-balance">
+                <div class="balance-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </div>
+                <div class="balance-text">
+                    <h3>Your Moments</h3>
+                    <div class="balance-amount"><span id="userMoments">0</span></div>
+                </div>
+            </div>
+
+            <!-- Featured Bundles -->
+            <div class="bundles-section">
+                <div class="section-header" onclick="toggleSection('featured')">
+                    <h2 class="section-title">
+                        Featured
+                        <span class="section-badge">SALE</span>
+                    </h2>
+                    <svg class="section-toggle" id="featuredToggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+                <div class="collapsible-content" id="featuredContent">
+                    <div class="bundles-grid">
+                        <div class="bundle-card" data-bundle="small" data-moments="10000" data-price="19.99" onclick="selectBundle(this)">
+                            <span class="bundle-discount">SAVE 20%</span>
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Starter Pack</div>
+                                <div class="bundle-moments">10,000 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$19.99</div>
+                            </div>
+                        </div>
+                        <div class="bundle-card" data-bundle="medium" data-moments="22000" data-price="39.99" onclick="selectBundle(this)">
+                            <span class="bundle-discount">SAVE 30%</span>
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Heart to Heart</div>
+                                <div class="bundle-moments">22,000 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$39.99</div>
+                            </div>
+                        </div>
+                        <div class="bundle-card" data-bundle="large" data-moments="45000" data-price="74.99" onclick="selectBundle(this)">
+                            <span class="bundle-discount">SAVE 40%</span>
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Deep Dive</div>
+                                <div class="bundle-moments">45,000 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$74.99</div>
+                            </div>
+                        </div>
+                        <div class="bundle-card featured" data-bundle="mega" data-moments="200000" data-price="249.99" onclick="selectBundle(this)">
+                            <span class="bundle-discount">SAVE 50%</span>
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Unlimited</div>
+                                <div class="bundle-moments">200,000 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$249.99</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standard Bundles -->
+            <div class="bundles-section">
+                <div class="section-header" onclick="toggleSection('standard')">
+                    <h2 class="section-title">Standard</h2>
+                    <svg class="section-toggle" id="standardToggle" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+                <div class="collapsible-content" id="standardContent">
+                    <div class="bundles-grid">
+                        <div class="bundle-card" data-bundle="intro" data-moments="1800" data-price="5.99" onclick="selectBundle(this)">
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Quick Chat</div>
+                                <div class="bundle-moments">1,800 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$5.99</div>
+                            </div>
+                        </div>
+                        <div class="bundle-card" data-bundle="starter" data-moments="4000" data-price="11.99" onclick="selectBundle(this)">
+                            <div class="bundle-radio"></div>
+                            <div class="bundle-info">
+                                <div class="bundle-name">Chat Pack</div>
+                                <div class="bundle-moments">4,000 <span>moments</span></div>
+                            </div>
+                            <div class="bundle-price-wrap">
+                                <div class="bundle-price">$11.99</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUBSCRIBE SECTION -->
+        <div class="store-section" id="subscribeSection">
+            <div class="subscription-section">
+                <!-- Call Cost Info -->
+                <div class="call-info">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <span>Calls use <strong>100 moments/min</strong>. Buy more moment packs anytime!</span>
+                </div>
+
+                <!-- Pro Plan (Current) -->
+                <div class="plan-card-full current">
+                    <div class="plan-card-header">
+                        <div>
+                            <span class="plan-badge-inline">CURRENT PLAN</span>
+                            <div class="plan-name">Pro</div>
+                        </div>
+                        <div class="plan-price-right">
+                            <div class="plan-amount">$14.99<span>/mo</span></div>
+                        </div>
+                    </div>
+                    <ul class="plan-features-horizontal">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Community access
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Dating tips
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Courses
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            100 responses/day
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            1,000 moments/month
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Voice calls
+                        </li>
+                    </ul>
+                    <button class="plan-btn disabled">Current Plan</button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="plan-card-full recommended">
+                    <div class="plan-card-header">
+                        <div>
+                            <span class="plan-badge-inline best">BEST VALUE</span>
+                            <div class="plan-name">Premium</div>
+                        </div>
+                        <div class="plan-price-right">
+                            <div class="plan-amount">$29.99<span>/mo</span></div>
+                        </div>
+                    </div>
+                    <ul class="plan-features-horizontal">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Everything in Pro
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Unlimited messaging
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            Voice calls
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            8,000 moments/month
+                        </li>
+                    </ul>
+                    <button class="plan-btn primary" onclick="upgradeToPremium()">Upgrade to Premium</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Checkout Bar -->
+    <div class="checkout-bar" id="checkoutBar">
+        <button class="checkout-btn" id="checkoutBtn" onclick="proceedToCheckout()">
+            Buy <span id="checkoutMoments">0</span> moments for <span id="checkoutPrice">$0.00</span>
+        </button>
+    </div>
+
+    <script src="/dashboard/js/mobile.js"></script>
+    <script>
+        // State
+        let selectedBundle = null;
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+        });
+
+        function loadUserData() {
+            const moments = parseInt(localStorage.getItem('spectrum_moments') || '0');
+            document.getElementById('userMoments').textContent = moments.toLocaleString();
+        }
+
+        function switchTab(tab) {
+            // Update tabs
+            document.querySelectorAll('.store-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.store-tab[onclick="switchTab('${tab}')"]`).classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.store-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(tab + 'Section').classList.add('active');
+
+            // Hide checkout bar when switching to subscribe
+            if (tab === 'subscribe') {
+                document.getElementById('checkoutBar').classList.remove('visible');
+            }
+        }
+
+        function selectBundle(card) {
+            // Remove previous selection
+            document.querySelectorAll('.bundle-card').forEach(c => c.classList.remove('selected'));
+
+            // Select new
+            card.classList.add('selected');
+            selectedBundle = {
+                name: card.querySelector('.bundle-name').textContent,
+                moments: parseInt(card.dataset.moments),
+                price: parseFloat(card.dataset.price)
+            };
+
+            // Show checkout bar
+            const checkoutBar = document.getElementById('checkoutBar');
+            checkoutBar.classList.add('visible');
+
+            document.getElementById('checkoutMoments').textContent = selectedBundle.moments.toLocaleString();
+            document.getElementById('checkoutPrice').textContent = '$' + selectedBundle.price.toFixed(2);
+        }
+
+        function toggleSection(section) {
+            const content = document.getElementById(section + 'Content');
+            const toggle = document.getElementById(section + 'Toggle');
+
+            content.classList.toggle('collapsed');
+            toggle.classList.toggle('collapsed');
+        }
+
+        function proceedToCheckout() {
+            if (!selectedBundle) return;
+
+            // Store selection
+            localStorage.setItem('spectrum_selected_bundle', JSON.stringify(selectedBundle));
+
+            // Navigate to checkout
+            window.location.href = '/dashboard/store-checkout.html?type=bundle&moments=' + selectedBundle.moments + '&price=' + selectedBundle.price + '&name=' + encodeURIComponent(selectedBundle.name);
+        }
+
+        function upgradeToPremium() {
+            // Store selection
+            localStorage.setItem('spectrum_selected_plan', JSON.stringify({
+                plan: 'premium',
+                price: 29.99
+            }));
+
+            // Navigate to checkout
+            window.location.href = '/dashboard/store-checkout.html?type=subscription&plan=premium&price=29.99';
+        }
+    </script>
+</body>
+</html>

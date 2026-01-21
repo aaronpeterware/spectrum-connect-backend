@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Subscription | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --secondary: #3B9B90;
+            --secondary-light: #5BBBB0;
+            --accent: #00D4AA;
+            --pink: #FF6B9D;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #7B5B98; font-weight: 400; font-size: 1.1rem; }
+        .logo-connect { color: #3B9B90; font-weight: 700; font-size: 1.1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section { margin-bottom: 1.5rem; }
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover { background: var(--gray-50); color: var(--primary); }
+        .nav-item.active { background: rgba(108, 99, 255, 0.1); color: var(--primary); border-left-color: var(--primary); }
+        .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--pink);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .nav-badge.new { background: var(--accent); }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-card:hover { background: var(--gray-100); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-plan { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 1200px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title { font-size: 1.75rem; font-weight: 800; color: var(--gray-900); }
+        .page-subtitle { color: var(--gray-500); margin-top: 0.25rem; }
+
+        /* Moments Balance Card */
+        .moments-card {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .moments-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .moments-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .moments-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .moments-info h2 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .moments-balance {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .moments-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .moments-label {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .moments-icon {
+            font-size: 4rem;
+            opacity: 0.3;
+            position: relative;
+            z-index: 1;
+        }
+
+        .moments-usage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .usage-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .usage-item-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .usage-item-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+
+        .usage-item-cost {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Top Up Section */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .topup-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .topup-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .topup-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(108, 99, 255, 0.15);
+        }
+
+        .topup-card.popular {
+            border-color: var(--primary);
+        }
+
+        .topup-card.popular::before {
+            content: 'Best Value';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .topup-moments {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .topup-moments span:first-child {
+            font-size: 1.5rem;
+        }
+
+        .topup-moments-amount {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .topup-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .topup-permoment {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .topup-bonus {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Subscription Plans */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(108, 99, 255, 0.15);
+        }
+
+        .plan-card.current {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.05) 0%, rgba(0, 212, 170, 0.02) 100%);
+        }
+
+        .plan-card.popular {
+            border-color: var(--primary);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .plan-badge.popular { background: var(--primary); }
+        .plan-badge.current { background: var(--accent); }
+
+        .plan-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--gray-900);
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .plan-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .plan-period {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .plan-save {
+            color: var(--success);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            min-height: 1.2rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            width: 18px;
+            height: 18px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .plan-moments {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .plan-moments-amount {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .plan-moments-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-current {
+            background: var(--gray-100);
+            color: var(--gray-500);
+            cursor: default;
+        }
+
+        .btn-danger {
+            background: white;
+            color: var(--error);
+            border: 2px solid var(--error);
+        }
+
+        .btn-danger:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Subscription Management */
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .management-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .management-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .management-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .subscription-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .status-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .status-icon.active { background: rgba(16, 185, 129, 0.1); }
+        .status-icon.trial { background: rgba(245, 158, 11, 0.1); }
+        .status-icon.expired { background: rgba(239, 68, 68, 0.1); }
+
+        .status-details h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.125rem;
+        }
+
+        .status-details p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* Transaction History */
+        .history-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .transaction-list {
+            margin-top: 1rem;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .transaction-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-100);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .transaction-details h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.125rem;
+        }
+
+        .transaction-details p {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .transaction-amount {
+            text-align: right;
+        }
+
+        .transaction-amount .amount {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .transaction-amount .moments {
+            font-size: 0.75rem;
+            color: var(--success);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gray-400);
+        }
+
+        .empty-state-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0 1rem;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .mobile-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .mobile-header .logo svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .mobile-header .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mobile-back-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border-radius: 8px;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Cancel Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+        }
+
+        /* Billing Tabs */
+        .billing-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 0.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .billing-tab {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .billing-tab:hover {
+            color: var(--gray-700);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .billing-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-icon {
+            font-size: 1.1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Billing Period Toggle */
+        .billing-period-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 0.4rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .period-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.75rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .period-btn:hover {
+            color: var(--gray-700);
+        }
+
+        .period-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .period-save {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        .period-save.best {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Plan Cards Enhanced */
+        .plan-tagline {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .plan-billed {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        .plan-original {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        .save-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .plan-credits-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(255, 107, 157, 0.1));
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .premium-card {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #6C63FF, #FF6B9D) border-box;
+        }
+
+        .plan-badge.premium {
+            background: linear-gradient(135deg, #FF6B9D, #6C63FF);
+            color: white;
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        /* Credits Info Box */
+        .credits-info-box {
+            max-width: 700px;
+            margin: 2rem auto 0;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.05), rgba(255, 107, 157, 0.05));
+            border: 1px solid rgba(108, 99, 255, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .credits-info-box h4 {
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .credits-info-box p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .credits-usage-mini {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .credits-usage-mini span {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        /* Credits Tab Styles */
+        .credits-balance-card {
+            background: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .credits-balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .credits-balance-header h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .credits-amount {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .credits-number {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .credits-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .credits-icon {
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+
+        .credits-usage-bar {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .credits-usage-bar .usage-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .credits-usage-bar .usage-icon {
+            font-size: 1.2rem;
+        }
+
+        .credits-usage-bar .usage-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .credits-usage-bar .usage-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .credits-usage-bar .usage-cost {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Credit Packages Grid */
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .credit-package {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .credit-package:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.15);
+        }
+
+        .credit-package.popular {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.03), rgba(255, 107, 157, 0.03));
+        }
+
+        .credit-package.mega {
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #FFD700, #FFA500) border-box;
+        }
+
+        .package-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .package-badge.mega {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #333;
+        }
+
+        .package-bonus {
+            color: var(--success);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-amount {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-amount .diamond {
+            font-size: 1.2rem;
+        }
+
+        .package-amount .amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-800);
+        }
+
+        .package-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .package-per {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-save {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .credits-note {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .credits-note p {
+            margin: 0;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .credits-grid { grid-template-columns: repeat(3, 1fr); }
+            .topup-grid { grid-template-columns: repeat(2, 1fr); }
+            .plans-grid { grid-template-columns: 1fr; }
+            .management-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-header { display: flex; }
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 1rem; padding-top: 80px; }
+            .moments-usage { grid-template-columns: 1fr; }
+            .topup-grid { grid-template-columns: 1fr 1fr; }
+            .plans-grid { grid-template-columns: 1fr !important; max-width: 400px !important; }
+            .credits-grid { grid-template-columns: repeat(2, 1fr); }
+            .billing-tabs { max-width: 100%; }
+            .billing-tab span:not(.tab-icon) { display: none; }
+            .billing-tab { padding: 1rem; }
+            .tab-icon { font-size: 1.3rem; }
+            .credits-usage-bar { flex-wrap: wrap; gap: 1rem; }
+            .billing-period-toggle { max-width: 100%; }
+            .period-btn { padding: 0.6rem 0.5rem; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .topup-grid { grid-template-columns: 1fr; }
+            .moments-amount { font-size: 2.5rem; }
+            .credits-grid { grid-template-columns: 1fr; }
+            .credits-number { font-size: 2.5rem; }
+            .plan-original { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <a href="/dashboard/" class="logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                      stroke="url(#purpleGradMobile)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                      stroke="url(#tealGradMobile)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                <defs>
+                    <linearGradient id="purpleGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#8B85FF"/>
+                        <stop offset="100%" style="stop-color:#6C63FF"/>
+                    </linearGradient>
+                    <linearGradient id="tealGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FF8DB5"/>
+                        <stop offset="100%" style="stop-color:#FF6B9D"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="logo-text">Spectrum Connect</span>
+        </a>
+        <a href="/dashboard/" class="mobile-back-btn">← Back</a>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard/" class="sidebar-logo">
+                    <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                              stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                              stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                        <defs>
+                            <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#9B7BB8"/>
+                                <stop offset="100%" style="stop-color:#7B5B98"/>
+                            </linearGradient>
+                            <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#5BBBB0"/>
+                                <stop offset="100%" style="stop-color:#3B9B90"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="logo-text">
+                        <span class="logo-spectrum">Spectrum</span>
+                        <span class="logo-connect">Connect</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="/dashboard/" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="/dashboard/learning.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Course Modules
+                    </a>
+                    <a href="/dashboard/community.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Community
+                    </a>
+                    <a href="/dashboard/messages.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Messages
+                    </a>
+                    <a href="/dashboard/companion.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        Companion
+                        <span class="nav-badge new">New</span>
+                    </a>
+                    <a href="/dashboard/matches.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        Matches
+                        <span class="nav-badge new">New</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Progress</div>
+                    <a href="/dashboard/progress.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                        My Progress
+                    </a>
+                    <a href="/dashboard/achievements.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        Achievements
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Resources</div>
+                    <a href="/dashboard/resources.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Downloads & Guides
+                    </a>
+                    <a href="/dashboard/help.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        Help & Support
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <a href="/dashboard/store.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Store
+                </a>
+                <a href="/dashboard/settings.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </a>
+                    <a href="/dashboard/billing.html" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        Billing & Credits
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card" onclick="window.location.href='/dashboard/settings.html'">
+                    <div class="user-avatar" id="user-avatar">--</div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">User</div>
+                        <div class="user-plan" id="user-plan">Pro Trial</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Subscription</h1>
+                <p class="page-subtitle">Choose your plan and unlock your potential</p>
+            </div>
+
+            <!-- Main Tabs -->
+            <div class="billing-tabs">
+                <button class="billing-tab active" onclick="switchTab('plans')">
+                    <span class="tab-icon">📋</span>
+                    <span>Plans</span>
+                </button>
+                <button class="billing-tab" onclick="switchTab('credits')">
+                    <span class="tab-icon">💎</span>
+                    <span>Buy Credits</span>
+                </button>
+                <button class="billing-tab" onclick="switchTab('manage')">
+                    <span class="tab-icon">⚙️</span>
+                    <span>Manage</span>
+                </button>
+            </div>
+
+            <!-- PLANS TAB -->
+            <div id="tab-plans" class="tab-content active">
+                <!-- Billing Period Toggle -->
+                <div class="billing-period-toggle">
+                    <button class="period-btn" data-period="monthly" onclick="setBillingPeriod('monthly')">Monthly</button>
+                    <button class="period-btn" data-period="quarterly" onclick="setBillingPeriod('quarterly')">
+                        Quarterly
+                        <span class="period-save">Save 15%</span>
+                    </button>
+                    <button class="period-btn active" data-period="annual" onclick="setBillingPeriod('annual')">
+                        Annual
+                        <span class="period-save best">Save 33%</span>
+                    </button>
+                </div>
+
+                <!-- Plans Grid -->
+                <div class="plans-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto;">
+                    <!-- Pro Plan -->
+                    <div class="plan-card" id="plan-pro">
+                        <span class="plan-badge popular">Most Popular</span>
+                        <h3 class="plan-name">Pro</h3>
+                        <p class="plan-tagline">Complete Learning Platform</p>
+                        <div class="plan-price">
+                            <span class="plan-amount" id="pro-price">$9.99</span>
+                            <span class="plan-period">/month</span>
+                        </div>
+                        <div class="plan-billed" id="pro-billed">Billed $119.88 annually</div>
+                        <div class="plan-original" id="pro-original">
+                            <span class="original-price">$14.99/mo</span>
+                            <span class="save-badge">Save $60/year</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li>All 6 course modules</li>
+                            <li>Step-by-step lessons</li>
+                            <li>Practice exercises</li>
+                            <li>Community access</li>
+                            <li>Message other members</li>
+                            <li>Progress tracking</li>
+                            <li>Achievements & badges</li>
+                            <li>Email support</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="selectPlan('pro')">Get Pro Access</button>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="plan-card premium-card" id="plan-premium">
+                        <span class="plan-badge premium">AI Companion</span>
+                        <h3 class="plan-name">Premium</h3>
+                        <p class="plan-tagline">Everything in Pro + AI Partner</p>
+                        <div class="plan-price">
+                            <span class="plan-amount" id="premium-price">$19.99</span>
+                            <span class="plan-period">/month</span>
+                        </div>
+                        <div class="plan-billed" id="premium-billed">Billed $239.88 annually</div>
+                        <div class="plan-original" id="premium-original">
+                            <span class="original-price">$29.99/mo</span>
+                            <span class="save-badge">Save $120/year</span>
+                        </div>
+                        <div class="plan-credits-badge">
+                            <span>💎</span>
+                            <span>5,000 credits/month</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><strong>Everything in Pro, plus:</strong></li>
+                            <li>AI Girlfriend or Boyfriend</li>
+                            <li>Practice conversations 24/7</li>
+                            <li>Voice calls with companion</li>
+                            <li>Companion remembers you</li>
+                            <li>Roleplay scenarios</li>
+                            <li>Priority support</li>
+                        </ul>
+                        <button class="btn btn-premium" onclick="selectPlan('premium')">Get Premium</button>
+                    </div>
+                </div>
+
+                <!-- What are credits info -->
+                <div class="credits-info-box">
+                    <h4>💎 What are Credits?</h4>
+                    <p>Credits power your AI companion experience. Premium members get 5,000 credits monthly.</p>
+                    <div class="credits-usage-mini">
+                        <span><strong>1</strong> credit = 1 chat message</span>
+                        <span><strong>10</strong> credits = 1 min voice call</span>
+                        <span><strong>5</strong> credits = text-to-speech</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREDITS TAB -->
+            <div id="tab-credits" class="tab-content">
+                <!-- Credits Balance -->
+                <div class="credits-balance-card">
+                    <div class="credits-balance-header">
+                        <div>
+                            <h2>Your Credit Balance</h2>
+                            <div class="credits-amount">
+                                <span class="credits-number" id="moments-balance">0</span>
+                                <span class="credits-label">credits</span>
+                            </div>
+                        </div>
+                        <div class="credits-icon">💎</div>
+                    </div>
+                    <div class="credits-usage-bar">
+                        <div class="usage-item">
+                            <div class="usage-icon">💬</div>
+                            <div class="usage-text">
+                                <span class="usage-label">Chat</span>
+                                <span class="usage-cost">1 credit/msg</span>
+                            </div>
+                        </div>
+                        <div class="usage-item">
+                            <div class="usage-icon">📞</div>
+                            <div class="usage-text">
+                                <span class="usage-label">Voice</span>
+                                <span class="usage-cost">10 credits/min</span>
+                            </div>
+                        </div>
+                        <div class="usage-item">
+                            <div class="usage-icon">🔊</div>
+                            <div class="usage-text">
+                                <span class="usage-label">TTS</span>
+                                <span class="usage-cost">5 credits/msg</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit Packages -->
+                <h2 class="section-title">Buy Credit Packages</h2>
+                <p class="section-subtitle">Credits never expire. Buy once, use anytime.</p>
+
+                <div class="credits-grid">
+                    <div class="credit-package" onclick="buyCredits(500, 4.99)">
+                        <div class="package-amount">
+                            <span class="diamond">💎</span>
+                            <span class="amount">500</span>
+                        </div>
+                        <div class="package-price">$4.99</div>
+                        <div class="package-per">$0.010 / credit</div>
+                    </div>
+
+                    <div class="credit-package" onclick="buyCredits(1200, 9.99)">
+                        <div class="package-bonus">+200 bonus!</div>
+                        <div class="package-amount">
+                            <span class="diamond">💎</span>
+                            <span class="amount">1,200</span>
+                        </div>
+                        <div class="package-price">$9.99</div>
+                        <div class="package-per">$0.008 / credit</div>
+                        <div class="package-save">Save 20%</div>
+                    </div>
+
+                    <div class="credit-package popular" onclick="buyCredits(3000, 19.99)">
+                        <div class="package-badge">Best Value</div>
+                        <div class="package-bonus">+500 bonus!</div>
+                        <div class="package-amount">
+                            <span class="diamond">💎</span>
+                            <span class="amount">3,000</span>
+                        </div>
+                        <div class="package-price">$19.99</div>
+                        <div class="package-per">$0.007 / credit</div>
+                        <div class="package-save">Save 30%</div>
+                    </div>
+
+                    <div class="credit-package" onclick="buyCredits(8000, 49.99)">
+                        <div class="package-bonus">+2,000 bonus!</div>
+                        <div class="package-amount">
+                            <span class="diamond">💎</span>
+                            <span class="amount">8,000</span>
+                        </div>
+                        <div class="package-price">$49.99</div>
+                        <div class="package-per">$0.006 / credit</div>
+                        <div class="package-save">Save 40%</div>
+                    </div>
+
+                    <div class="credit-package mega" onclick="buyCredits(20000, 99.99)">
+                        <div class="package-badge mega">Mega Pack</div>
+                        <div class="package-bonus">+5,000 bonus!</div>
+                        <div class="package-amount">
+                            <span class="diamond">💎</span>
+                            <span class="amount">20,000</span>
+                        </div>
+                        <div class="package-price">$99.99</div>
+                        <div class="package-per">$0.005 / credit</div>
+                        <div class="package-save">Save 50%</div>
+                    </div>
+                </div>
+
+                <div class="credits-note">
+                    <p>💡 <strong>Premium members</strong> get 10% bonus on all credit purchases!</p>
+                </div>
+            </div>
+
+            <!-- MANAGE TAB -->
+            <div id="tab-manage" class="tab-content">
+
+            <!-- Subscription Management -->
+            <h2 class="section-title">⚙️ Subscription Management</h2>
+            <div class="management-grid">
+                <div class="management-card">
+                    <div class="management-card-header">
+                        <h3 class="management-card-title">Current Subscription</h3>
+                    </div>
+                    <div class="subscription-status">
+                        <div class="status-icon trial" id="status-icon">⏰</div>
+                        <div class="status-details">
+                            <h4 id="subscription-status">Free Trial</h4>
+                            <p id="subscription-details">7 days remaining in your trial</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="showCancelModal()" id="cancel-btn" style="display: none;">Cancel Subscription</button>
+                </div>
+
+                <div class="management-card">
+                    <div class="management-card-header">
+                        <h3 class="management-card-title">Payment Method</h3>
+                        <button class="btn btn-outline" style="width: auto; padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="addPaymentMethod()">Add Card</button>
+                    </div>
+                    <div id="payment-method">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">💳</div>
+                            <p>No payment method on file</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="history-card">
+                <div class="management-card-header">
+                    <h3 class="management-card-title">Transaction History</h3>
+                </div>
+                <div class="transaction-list" id="transaction-list">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📄</div>
+                        <p>No transactions yet</p>
+                    </div>
+                </div>
+            </div>
+            </div><!-- End tab-manage -->
+        </main>
+    </div>
+
+    <!-- Cancel Modal -->
+    <div class="modal-overlay" id="cancelModal">
+        <div class="modal">
+            <div class="modal-icon">😢</div>
+            <h3>Cancel Subscription?</h3>
+            <p>You'll lose access to your monthly moments and premium features at the end of your billing period. Your progress and moments balance will be saved.</p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeCancelModal()">Keep Subscription</button>
+                <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pricing data
+        const PRICING = {
+            pro: {
+                monthly: { price: 14.99, billed: 14.99, save: 0 },
+                quarterly: { price: 12.99, billed: 38.97, save: 15 },
+                annual: { price: 9.99, billed: 119.88, save: 33 }
+            },
+            premium: {
+                monthly: { price: 29.99, billed: 29.99, save: 0 },
+                quarterly: { price: 24.99, billed: 74.97, save: 15 },
+                annual: { price: 19.99, billed: 239.88, save: 33 }
+            }
+        };
+
+        let currentBillingPeriod = 'annual';
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.billing-tab').forEach(tab => tab.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Billing period toggle
+        function setBillingPeriod(period) {
+            currentBillingPeriod = period;
+
+            // Update button states
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.period === period);
+            });
+
+            // Update prices
+            updatePrices();
+        }
+
+        // Update displayed prices based on billing period
+        function updatePrices() {
+            const proData = PRICING.pro[currentBillingPeriod];
+            const premiumData = PRICING.premium[currentBillingPeriod];
+
+            // Pro plan
+            document.getElementById('pro-price').textContent = '$' + proData.price.toFixed(2);
+            if (currentBillingPeriod === 'monthly') {
+                document.getElementById('pro-billed').textContent = 'Billed monthly';
+                document.getElementById('pro-original').style.display = 'none';
+            } else if (currentBillingPeriod === 'quarterly') {
+                document.getElementById('pro-billed').textContent = 'Billed $' + proData.billed.toFixed(2) + ' every 3 months';
+                document.getElementById('pro-original').style.display = 'flex';
+                document.getElementById('pro-original').innerHTML = `
+                    <span class="original-price">$14.99/mo</span>
+                    <span class="save-badge">Save ${proData.save}%</span>
+                `;
+            } else {
+                document.getElementById('pro-billed').textContent = 'Billed $' + proData.billed.toFixed(2) + ' annually';
+                document.getElementById('pro-original').style.display = 'flex';
+                document.getElementById('pro-original').innerHTML = `
+                    <span class="original-price">$14.99/mo</span>
+                    <span class="save-badge">Save $60/year</span>
+                `;
+            }
+
+            // Premium plan
+            document.getElementById('premium-price').textContent = '$' + premiumData.price.toFixed(2);
+            if (currentBillingPeriod === 'monthly') {
+                document.getElementById('premium-billed').textContent = 'Billed monthly';
+                document.getElementById('premium-original').style.display = 'none';
+            } else if (currentBillingPeriod === 'quarterly') {
+                document.getElementById('premium-billed').textContent = 'Billed $' + premiumData.billed.toFixed(2) + ' every 3 months';
+                document.getElementById('premium-original').style.display = 'flex';
+                document.getElementById('premium-original').innerHTML = `
+                    <span class="original-price">$29.99/mo</span>
+                    <span class="save-badge">Save ${premiumData.save}%</span>
+                `;
+            } else {
+                document.getElementById('premium-billed').textContent = 'Billed $' + premiumData.billed.toFixed(2) + ' annually';
+                document.getElementById('premium-original').style.display = 'flex';
+                document.getElementById('premium-original').innerHTML = `
+                    <span class="original-price">$29.99/mo</span>
+                    <span class="save-badge">Save $120/year</span>
+                `;
+            }
+        }
+
+        // Buy credits - redirect to Stripe checkout
+        function buyCredits(amount, price) {
+            const priceId = STRIPE_PRICE_IDS.credits[amount];
+
+            if (!priceId) {
+                alert('Invalid credit package');
+                return;
+            }
+
+            // Redirect to checkout with credit package info
+            const params = new URLSearchParams({
+                type: 'credits',
+                amount: amount,
+                price: price,
+                priceId: priceId
+            });
+
+            window.location.href = `/dashboard/checkout.html?${params.toString()}`;
+        }
+
+        // Load user data
+        function loadUserData() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+
+            // Priority: Check all possible name sources
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+        }
+
+        // Load moments/credits balance
+        function loadMoments() {
+            const moments = parseInt(localStorage.getItem('spectrum_moments') || '0');
+            const balanceEl = document.getElementById('moments-balance');
+            if (balanceEl) {
+                balanceEl.textContent = moments.toLocaleString();
+            }
+        }
+
+        // Load subscription data
+        function loadSubscription() {
+            const subscription = JSON.parse(localStorage.getItem('spectrum_subscription') || '{}');
+            const plan = subscription.plan || null;
+
+            // Update UI
+            const statusIcon = document.getElementById('status-icon');
+            const statusText = document.getElementById('subscription-status');
+            const statusDetails = document.getElementById('subscription-details');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const userPlan = document.getElementById('user-plan');
+
+            if (plan === 'pro') {
+                statusIcon.textContent = '✨';
+                statusIcon.className = 'status-icon active';
+                statusText.textContent = 'Pro Plan';
+                statusDetails.textContent = 'Next billing: ' + getNextBillingDate();
+                userPlan.textContent = 'Pro Member';
+                cancelBtn.style.display = 'block';
+                updatePlanButtons('pro');
+            } else if (plan === 'premium') {
+                statusIcon.textContent = '👑';
+                statusIcon.className = 'status-icon active';
+                statusText.textContent = 'Premium Plan';
+                statusDetails.textContent = 'Next billing: ' + getNextBillingDate();
+                userPlan.textContent = 'Premium Member';
+                cancelBtn.style.display = 'block';
+                updatePlanButtons('premium');
+            } else {
+                statusIcon.textContent = '⏰';
+                statusIcon.className = 'status-icon trial';
+                statusText.textContent = 'No Active Plan';
+                statusDetails.textContent = 'Choose a plan to get started';
+                userPlan.textContent = 'No Plan';
+                cancelBtn.style.display = 'none';
+            }
+
+            // Load transaction history
+            loadTransactions();
+        }
+
+        function updatePlanButtons(currentPlan) {
+            if (currentPlan === 'pro') {
+                document.getElementById('plan-pro').classList.add('current');
+                document.getElementById('plan-pro').querySelector('.btn').textContent = 'Current Plan';
+                document.getElementById('plan-pro').querySelector('.btn').className = 'btn btn-current';
+                document.getElementById('plan-pro').querySelector('.btn').disabled = true;
+                document.getElementById('plan-pro').querySelector('.plan-badge').className = 'plan-badge current';
+                document.getElementById('plan-pro').querySelector('.plan-badge').textContent = 'Current';
+                // Update Premium button to show upgrade option
+                document.getElementById('plan-premium').querySelector('.btn').textContent = 'Upgrade to Premium';
+            } else if (currentPlan === 'premium') {
+                document.getElementById('plan-premium').classList.add('current');
+                document.getElementById('plan-premium').querySelector('.btn').textContent = 'Current Plan';
+                document.getElementById('plan-premium').querySelector('.btn').className = 'btn btn-current';
+                document.getElementById('plan-premium').querySelector('.btn').disabled = true;
+                document.getElementById('plan-premium').querySelector('.plan-badge').textContent = 'Current';
+                document.getElementById('plan-premium').querySelector('.plan-badge').style.background = 'var(--success)';
+                // Update Pro button
+                document.getElementById('plan-pro').querySelector('.btn').textContent = 'Downgrade';
+                document.getElementById('plan-pro').querySelector('.btn').className = 'btn btn-outline';
+            }
+        }
+
+        function getNextBillingDate() {
+            const date = new Date();
+            date.setMonth(date.getMonth() + 1);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        // Load transaction history
+        function loadTransactions() {
+            const transactions = JSON.parse(localStorage.getItem('spectrum_transactions') || '[]');
+            const container = document.getElementById('transaction-list');
+
+            if (transactions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📄</div>
+                        <p>No transactions yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = transactions.map(t => `
+                <div class="transaction-item">
+                    <div class="transaction-info">
+                        <div class="transaction-icon">${t.type === 'credits' || t.type === 'moments' ? '💎' : '📋'}</div>
+                        <div class="transaction-details">
+                            <h4>${t.description}</h4>
+                            <p>${t.date}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-amount">
+                        <div class="amount">$${typeof t.amount === 'number' ? t.amount.toFixed(2) : t.amount}</div>
+                        ${t.credits ? `<div class="moments">+${t.credits.toLocaleString()} credits</div>` : ''}
+                        ${t.moments && !t.credits ? `<div class="moments">+${t.moments.toLocaleString()} credits</div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buy moments
+        function buyMoments(amount, price) {
+            // In production, this would open Stripe checkout
+            if (confirm(`Purchase ${amount.toLocaleString()} moments for $${price}?`)) {
+                // Add moments
+                const currentMoments = parseInt(localStorage.getItem('spectrum_moments') || '500');
+                localStorage.setItem('spectrum_moments', currentMoments + amount);
+
+                // Add transaction
+                const transactions = JSON.parse(localStorage.getItem('spectrum_transactions') || '[]');
+                transactions.unshift({
+                    type: 'moments',
+                    description: `${amount.toLocaleString()} Moments`,
+                    amount: price,
+                    moments: amount,
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                });
+                localStorage.setItem('spectrum_transactions', JSON.stringify(transactions));
+
+                // Reload UI
+                loadMoments();
+                loadTransactions();
+
+                alert(`Successfully added ${amount.toLocaleString()} moments to your account!`);
+            }
+        }
+
+        // Stripe Price IDs
+        const STRIPE_PRICE_IDS = {
+            pro: {
+                monthly: 'price_1Sqsu4RZGd3SDyjp2Hfx4fbU',
+                quarterly: 'price_1Sqsu5RZGd3SDyjpRxBz6Nhr',
+                annual: 'price_1Sqsu6RZGd3SDyjpzeDAiEyz'
+            },
+            premium: {
+                monthly: 'price_1Sqsu7RZGd3SDyjppaW89dKm',
+                quarterly: 'price_1Sqsu7RZGd3SDyjp8wnICck0',
+                annual: 'price_1Sqsu8RZGd3SDyjpZlxECl48'
+            },
+            credits: {
+                500: 'price_1Sqsu9RZGd3SDyjplbspGXXb',
+                1200: 'price_1SqsuARZGd3SDyjpYJ9zw8uX',
+                3000: 'price_1SqsuARZGd3SDyjpjvb1YsBh',
+                8000: 'price_1SqsuBRZGd3SDyjp0BTt3onB',
+                20000: 'price_1SqsuBRZGd3SDyjpkLI8RYtL'
+            }
+        };
+
+        // Select plan - redirect to checkout
+        function selectPlan(plan) {
+            const priceId = STRIPE_PRICE_IDS[plan][currentBillingPeriod];
+            const planNames = { pro: 'Pro', premium: 'Premium' };
+
+            // Redirect to checkout with plan info
+            const params = new URLSearchParams({
+                plan: plan,
+                period: currentBillingPeriod,
+                priceId: priceId
+            });
+
+            window.location.href = `/dashboard/checkout.html?${params.toString()}`;
+        }
+
+        // Add payment method - redirect to Stripe portal or checkout
+        function addPaymentMethod() {
+            // For now, redirect to checkout to add payment method during subscription
+            window.location.href = '/dashboard/checkout.html';
+        }
+
+        // Cancel subscription
+        function showCancelModal() {
+            document.getElementById('cancelModal').classList.add('active');
+        }
+
+        function closeCancelModal() {
+            document.getElementById('cancelModal').classList.remove('active');
+        }
+
+        function confirmCancel() {
+            localStorage.setItem('spectrum_subscription', JSON.stringify({ plan: 'free' }));
+            closeCancelModal();
+            alert('Your subscription has been cancelled. You will retain access until the end of your billing period.');
+            location.reload();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadMoments();
+            loadSubscription();
+            updatePrices();
+        });
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

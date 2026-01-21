@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Post View | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-bg: #f5f3ff;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--gray-900);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-800);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-item-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item-badge {
+            margin-left: auto;
+            background: var(--error);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.125rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-800);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-profile:hover {
+            background: var(--gray-800);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .user-level {
+            font-size: 0.7rem;
+            color: var(--primary-light);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+            max-width: 1200px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray-400);
+        }
+
+        /* Post Not Found */
+        .post-not-found {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .post-not-found h2 {
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+        }
+
+        .post-not-found p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Post Card */
+        .post-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .post-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .post-category {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .post-category.tips { background: #dbeafe; color: #1d4ed8; }
+        .post-category.success { background: #d1fae5; color: #059669; }
+        .post-category.partners { background: #fce7f3; color: #db2777; }
+        .post-category.questions { background: #fef3c7; color: #d97706; }
+        .post-category.writing { background: #e0e7ff; color: #4f46e5; }
+
+        .post-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .author-badge {
+            padding: 0.125rem 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .verified-badge {
+            padding: 0.125rem 0.5rem;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        .author-details {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .post-time {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+
+        /* Post Content */
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-body {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--gray-700);
+        }
+
+        .post-body p {
+            margin-bottom: 1rem;
+        }
+
+        .post-body h2, .post-body h3 {
+            color: var(--gray-900);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .post-body ul, .post-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .post-body blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .post-tag {
+            padding: 0.375rem 0.75rem;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .post-tag:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        /* Post Actions */
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--gray-50);
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            border: 2px solid var(--gray-200);
+            background: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.active {
+            background: var(--primary-bg);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.helpful {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            border: none;
+        }
+
+        .action-btn.helpful:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .action-btn.helpful.liked {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .action-spacer {
+            flex: 1;
+        }
+
+        .action-btn.report {
+            color: var(--gray-400);
+            border-color: transparent;
+        }
+
+        .action-btn.report:hover {
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .comments-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comments-header h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .comments-count {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .comments-sort {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sort-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .sort-btn:hover, .sort-btn.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        /* Comment Form */
+        .comment-form {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .comment-form-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .comment-form-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .comment-input-wrapper {
+            flex: 1;
+        }
+
+        .comment-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.2s;
+        }
+
+        .comment-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .comment-form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+        }
+
+        .form-tips {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Comments List */
+        .comments-list {
+            list-style: none;
+        }
+
+        .no-comments {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--gray-500);
+        }
+
+        .comment {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .comment:last-child {
+            border-bottom: none;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .comment-meta {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .comment-level-badge {
+            font-size: 0.65rem;
+            padding: 0.125rem 0.375rem;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .best-answer-badge {
+            font-size: 0.65rem;
+            padding: 0.125rem 0.375rem;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .op-badge {
+            font-size: 0.65rem;
+            padding: 0.125rem 0.375rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .comment-time {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .comment-body {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--gray-700);
+            margin-bottom: 0.75rem;
+            white-space: pre-wrap;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .comment-action {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .comment-action:hover {
+            color: var(--primary);
+        }
+
+        .comment-action.liked {
+            color: var(--error);
+        }
+
+        /* Nested Replies */
+        .replies {
+            margin-left: 3rem;
+            margin-top: 1rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--gray-200);
+        }
+
+        .reply {
+            padding: 0.75rem 0;
+        }
+
+        .reply-form {
+            margin-top: 0.75rem;
+            display: none;
+        }
+
+        .reply-form.active {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .reply-textarea {
+            flex: 1;
+            padding: 0.625rem 0.875rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            resize: none;
+        }
+
+        .reply-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .reply-submit {
+            padding: 0.625rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reply-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Related Posts */
+        .related-posts {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .related-posts h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--gray-800);
+        }
+
+        .related-post-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.2s;
+        }
+
+        .related-post-item:last-child {
+            border-bottom: none;
+        }
+
+        .related-post-item:hover {
+            background: var(--gray-50);
+        }
+
+        .related-post-item .post-category {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .related-post-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 0.25rem;
+        }
+
+        .related-post-meta {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* XP Notification */
+        .xp-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .xp-toast.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Share Modal */
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-content {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .share-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .share-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .share-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: var(--gray-50);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .share-option:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .share-option span:first-child {
+            font-size: 1.5rem;
+        }
+
+        .share-link-wrapper {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .share-link-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .copy-btn {
+            padding: 0.75rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Report Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .report-options {
+            list-style: none;
+        }
+
+        .report-option {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .report-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .report-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .post-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .post-actions {
+                flex-wrap: wrap;
+            }
+            .comment-form {
+                flex-direction: column;
+            }
+            .comment-form-avatar {
+                display: none;
+            }
+            .replies {
+                margin-left: 1rem;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+
+                        <nav>
+                <div class="nav-section">
+                    <div class="nav-section-title">Learn</div>
+                    <a href="index.html" class="nav-item">
+                        <span class="nav-item-icon">📊</span>
+                        Dashboard
+                    </a>
+                    <a href="learning.html" class="nav-item">
+                        <span class="nav-item-icon">📚</span>
+                        Modules
+                    </a>
+                    
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Community</div>
+                    <a href="community.html" class="nav-item">
+                        <span class="nav-item-icon">👥</span>
+                        Community
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Progress</div>
+                    <a href="progress.html" class="nav-item">
+                        <span class="nav-item-icon">📈</span>
+                        My Progress
+                    </a>
+                    <a href="achievements.html" class="nav-item">
+                        <span class="nav-item-icon">🏆</span>
+                        Achievements
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Account</div>
+                    <a href="settings.html" class="nav-item">
+                        <span class="nav-item-icon">⚙️</span>
+                        Settings
+                    </a>
+                    <a href="billing.html" class="nav-item">
+                        <span class="nav-item-icon">💳</span>
+                        Billing
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">...</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-level" id="userLevel">Pro Member</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb">
+                <a href="community.html">Community</a>
+                <span>/</span>
+                <a href="community.html" id="categoryLink">All Posts</a>
+                <span>/</span>
+                <span style="color: var(--gray-700);">Post</span>
+            </nav>
+
+            <!-- Post Container (dynamically loaded) -->
+            <div id="postContainer">
+                <!-- Loading state -->
+                <div class="post-card" style="text-align: center; padding: 3rem;">
+                    <p style="color: var(--gray-500);">Loading post...</p>
+                </div>
+            </div>
+
+            <!-- Related Posts -->
+            <div class="related-posts" id="relatedPosts" style="display: none;">
+                <h3>Related Posts</h3>
+                <div id="relatedPostsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <h3 class="share-title">Share this post</h3>
+            <div class="share-options">
+                <button class="share-option" onclick="shareVia('twitter')">
+                    <span>X</span>
+                    <span>Twitter</span>
+                </button>
+                <button class="share-option" onclick="shareVia('facebook')">
+                    <span>f</span>
+                    <span>Facebook</span>
+                </button>
+                <button class="share-option" onclick="shareVia('linkedin')">
+                    <span>in</span>
+                    <span>LinkedIn</span>
+                </button>
+                <button class="share-option" onclick="shareVia('whatsapp')">
+                    <span>W</span>
+                    <span>WhatsApp</span>
+                </button>
+            </div>
+            <div class="share-link-wrapper">
+                <input type="text" class="share-link-input" id="shareLink" readonly>
+                <button class="copy-btn" onclick="copyLink()">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Report Post</h2>
+                <button class="modal-close" onclick="closeReportModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--gray-600); margin-bottom: 1rem; font-size: 0.9rem;">Please select a reason for reporting this post:</p>
+                <ul class="report-options">
+                    <li class="report-option" onclick="selectReportReason(this)">Spam or advertising</li>
+                    <li class="report-option" onclick="selectReportReason(this)">Inappropriate content</li>
+                    <li class="report-option" onclick="selectReportReason(this)">Harassment or bullying</li>
+                    <li class="report-option" onclick="selectReportReason(this)">Misinformation</li>
+                    <li class="report-option" onclick="selectReportReason(this)">Other</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeReportModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitReport()">Submit Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- XP Toast -->
+    <div class="xp-toast" id="xpToast">
+        <span>*</span>
+        <span id="xpMessage">+5 XP for helping!</span>
+    </div>
+
+    <script>
+        // Current user info - load from localStorage
+        function getCurrentUser() {
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+            const datingProfile = JSON.parse(localStorage.getItem('spectrum_dating_profile') || '{}');
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+
+            const fullName = profileData.fullName || profileData.name || localStorage.getItem('spectrum_user_name') || onboardingData.name || 'User';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2) || 'SC';
+
+            // Check all possible photo locations
+            let userPhoto = profileData.avatar || null;
+            if (!userPhoto && datingProfile.photos && datingProfile.photos.length > 0) {
+                userPhoto = datingProfile.photos[0];
+            }
+            if (!userPhoto && onboardingData.photo) {
+                userPhoto = onboardingData.photo;
+            }
+
+            return {
+                id: 'user_current',
+                name: fullName,
+                initials: initials,
+                avatar: userPhoto,
+                level: 1,
+                specialty: 'Member',
+                postsCount: 0,
+                helpedCount: 0
+            };
+        }
+
+        const currentUser = getCurrentUser();
+
+        // Category labels
+        const categoryLabels = {
+            tips: 'Tips & Strategies',
+            success: 'Success Story',
+            partners: 'Study Partners',
+            questions: 'Questions',
+            writing: 'Writing Feedback'
+        };
+
+        // Get post ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const postId = urlParams.get('id');
+
+        // Current post data
+        let currentPost = null;
+        let communityData = null;
+
+        // Initialize localStorage with sample data if needed
+        function initializeData() {
+            const stored = localStorage.getItem('ielts_community_data');
+            if (stored) {
+                communityData = JSON.parse(stored);
+            } else {
+                // Create sample data if none exists
+                const samplePosts = getSamplePosts();
+                communityData = {
+                    posts: samplePosts,
+                    lastUpdated: new Date().toISOString()
+                };
+                localStorage.setItem('ielts_community_data', JSON.stringify(communityData));
+            }
+        }
+
+        // Sample posts data (same structure as community.html)
+        function getSamplePosts() {
+            return [
+                {
+                    id: 'post_1',
+                    title: 'I finally passed with Band 7.5! Here\'s exactly what I did',
+                    content: `After 3 attempts and countless hours of preparation, I finally achieved my target score of Band 7.5! I want to share my complete study plan and the resources that actually worked for me.
+
+<h2>My IELTS Journey</h2>
+<p>I first took the IELTS test in January 2024 and scored Band 6.0 overall. I was devastated because I needed Band 7.0 in all modules for AHPRA registration. Here's what went wrong and how I fixed it:</p>
+
+<h3>First Attempt: Band 6.0</h3>
+<ul>
+<li>Listening: 6.5</li>
+<li>Reading: 6.0</li>
+<li>Writing: 5.5 (my weakest area)</li>
+<li>Speaking: 6.0</li>
+</ul>
+
+<p>I realized I was making several mistakes:</p>
+<ol>
+<li>Using generic study materials instead of nursing-focused content</li>
+<li>Not practicing speaking enough (I was too shy)</li>
+<li>Writing essays without getting feedback</li>
+</ol>
+
+<h3>What Changed Everything</h3>
+<blockquote>The AI speaking tutor on this platform was a game-changer. I could practice anytime without feeling embarrassed, and the feedback was incredibly detailed.</blockquote>
+
+<p>Here's my revised study plan that worked:</p>
+
+<h3>Daily Routine (3 months)</h3>
+<ul>
+<li><strong>Morning (1 hour):</strong> Reading practice with medical articles</li>
+<li><strong>Afternoon (1 hour):</strong> Listening practice with healthcare podcasts</li>
+<li><strong>Evening (1 hour):</strong> AI speaking practice - at least 3 full mock tests</li>
+<li><strong>Night (1 hour):</strong> Writing one essay and reviewing feedback</li>
+</ul>
+
+<h3>Final Scores: Band 7.5</h3>
+<ul>
+<li>Listening: 8.0 (+1.5 improvement!)</li>
+<li>Reading: 7.5</li>
+<li>Writing: 7.0 (finally hit target!)</li>
+<li>Speaking: 7.5</li>
+</ul>
+
+<p>If you're struggling, don't give up! It took me 3 attempts but I got there. The community here was incredibly supportive - thank you to everyone who helped review my essays and practice speaking with me.</p>
+
+<p>Feel free to ask any questions in the comments. I'm happy to share more specific tips!</p>`,
+                    category: 'success',
+                    author: {
+                        id: 'user_priya',
+                        name: 'Priya R.',
+                        initials: 'PR',
+                        level: 15,
+                        specialty: 'ICU Nurse from India',
+                        postsCount: 156,
+                        helpedCount: 89,
+                        verified: true
+                    },
+                    tags: ['Success Story', 'Band 7+', 'Study Tips', 'Speaking', 'Writing', 'ICU Nurse'],
+                    likes: 156,
+                    likedBy: [],
+                    comments: [
+                        {
+                            id: 'comment_1',
+                            authorId: 'user_kari',
+                            author: 'Nurse Kari',
+                            initials: 'NK',
+                            level: 20,
+                            content: `Congratulations Priya! This is such an inspiring story. Your PAST framework for speaking is brilliant - I've shared it with my study group and everyone found it helpful.
+
+One tip I'd add: for the writing section, try to learn 3-4 topic-specific vocabulary words for common themes (healthcare, education, technology). It makes your essays sound more sophisticated.
+
+Keep inspiring others!`,
+                            timestamp: new Date(Date.now() - 3600000).toISOString(),
+                            likes: 34,
+                            likedBy: ['user_maria'],
+                            isBestAnswer: true,
+                            replies: [
+                                {
+                                    id: 'reply_1',
+                                    authorId: 'user_priya',
+                                    author: 'Priya R.',
+                                    initials: 'PR',
+                                    level: 15,
+                                    content: `Thank you so much @Nurse Kari! That's a great addition about topic-specific vocabulary. I actually kept a vocabulary notebook organized by topic - healthcare, environment, technology, etc. Made a huge difference!`,
+                                    timestamp: new Date(Date.now() - 2700000).toISOString(),
+                                    likes: 12,
+                                    likedBy: []
+                                }
+                            ]
+                        },
+                        {
+                            id: 'comment_2',
+                            authorId: 'user_juan',
+                            author: 'Juan M.',
+                            initials: 'JM',
+                            level: 8,
+                            content: `This gives me so much hope! I'm currently at Band 6.5 and need to reach 7.0. The AI speaking practice is amazing - I've been too shy to practice with real people but the AI doesn't judge!
+
+Question: How long did it take you to see improvement in your writing? That's my weakest area too.`,
+                            timestamp: new Date(Date.now() - 5400000).toISOString(),
+                            likes: 18,
+                            likedBy: [],
+                            replies: [
+                                {
+                                    id: 'reply_2',
+                                    authorId: 'user_priya',
+                                    author: 'Priya R.',
+                                    initials: 'PR',
+                                    level: 15,
+                                    content: `@Juan M. Great question! I saw improvement after about 4-6 weeks of daily practice. The key was getting feedback on EVERY essay and actually implementing the suggestions. The instant AI feedback helped a lot because I could see my mistakes right away instead of waiting days. Keep going, you're so close to 7.0!`,
+                                    timestamp: new Date(Date.now() - 3600000).toISOString(),
+                                    likes: 8,
+                                    likedBy: []
+                                }
+                            ]
+                        },
+                        {
+                            id: 'comment_3',
+                            authorId: 'user_aisha',
+                            author: 'Aisha C.',
+                            initials: 'AC',
+                            level: 12,
+                            content: `Saving this post! The PAST framework is exactly what I needed. I always struggle with Part 2 speaking because I run out of things to say after 1 minute.
+
+Would you be open to doing a mock speaking session together sometime? I'd love to practice with someone who's achieved Band 7.5!`,
+                            timestamp: new Date(Date.now() - 7200000).toISOString(),
+                            likes: 15,
+                            likedBy: [],
+                            replies: []
+                        },
+                        {
+                            id: 'comment_4',
+                            authorId: 'user_sarah',
+                            author: 'Sarah M.',
+                            initials: 'SM',
+                            level: 5,
+                            content: `Congratulations! This is so motivating. I just started my IELTS journey and posts like this make me believe it's possible. Thank you for sharing your experience in such detail!`,
+                            timestamp: new Date(Date.now() - 7200000).toISOString(),
+                            likes: 22,
+                            likedBy: [],
+                            replies: []
+                        }
+                    ],
+                    bookmarkedBy: [],
+                    createdAt: new Date(Date.now() - 7200000).toISOString()
+                },
+                {
+                    id: 'post_2',
+                    title: 'Looking for a speaking partner - Band 6.5 aiming for 7.0',
+                    content: `<p>Hi everyone! I'm currently scoring around Band 6.5 in my mock tests and really need to push to 7.0 for my nursing registration.</p>
+
+<p>I'm looking for someone who:</p>
+<ul>
+<li>Is at a similar level (Band 6-7)</li>
+<li>Can practice 2-3 times a week</li>
+<li>Prefers evening practice times (I'm in EST timezone)</li>
+<li>Is also in healthcare (bonus if you're a nurse!)</li>
+</ul>
+
+<p>I've been using the AI speaking practice which is great, but I think practicing with a real person would help with the spontaneity aspect.</p>
+
+<p>Comment below or DM me if you're interested!</p>`,
+                    category: 'partners',
+                    author: {
+                        id: 'user_aisha',
+                        name: 'Aisha C.',
+                        initials: 'AC',
+                        level: 12,
+                        specialty: 'Emergency Nurse',
+                        postsCount: 34,
+                        helpedCount: 28
+                    },
+                    tags: ['Speaking Partner', 'Band 7', 'Practice', 'EST Timezone'],
+                    likes: 23,
+                    likedBy: [],
+                    comments: [
+                        {
+                            id: 'comment_5',
+                            authorId: 'user_maria',
+                            author: 'Maria R.',
+                            initials: 'MR',
+                            level: 12,
+                            content: `I'm interested! I'm at Band 6.5 too and also need 7.0. I'm in a similar timezone - let's connect!`,
+                            timestamp: new Date(Date.now() - 1800000).toISOString(),
+                            likes: 5,
+                            likedBy: [],
+                            replies: []
+                        }
+                    ],
+                    bookmarkedBy: [],
+                    createdAt: new Date(Date.now() - 10800000).toISOString()
+                },
+                {
+                    id: 'post_3',
+                    title: 'My top 5 tips for the Listening section',
+                    content: `<p>After months of practice, I improved my Listening score from 6.0 to 8.5! Here are my top strategies:</p>
+
+<h3>1. Predict Before You Listen</h3>
+<p>Use the time before each section to predict what kind of answers you need. Is it a name? A number? A date?</p>
+
+<h3>2. Don't Get Stuck</h3>
+<p>If you miss an answer, move on immediately. Getting stuck means missing more answers.</p>
+
+<h3>3. Practice with Healthcare Audio</h3>
+<p>There are great medical podcasts and healthcare documentaries that use similar vocabulary to what appears in nursing-focused IELTS.</p>
+
+<h3>4. Watch for Distractors</h3>
+<p>The test often mentions something and then corrects it. Always wait for confirmation before writing your answer.</p>
+
+<h3>5. Review Your Mistakes</h3>
+<p>After each practice test, go back and listen again to the questions you got wrong. Understand WHY you missed them.</p>
+
+<p>What strategies work for you? Share in the comments!</p>`,
+                    category: 'tips',
+                    author: {
+                        id: 'user_kari',
+                        name: 'Nurse Kari',
+                        initials: 'NK',
+                        level: 20,
+                        specialty: 'Registered Nurse, Australia',
+                        postsCount: 89,
+                        helpedCount: 234,
+                        verified: true
+                    },
+                    tags: ['Listening', 'Tips', 'Band 8+', 'Study Strategy'],
+                    likes: 89,
+                    likedBy: [],
+                    comments: [],
+                    bookmarkedBy: [],
+                    createdAt: new Date(Date.now() - 86400000).toISOString()
+                },
+                {
+                    id: 'post_4',
+                    title: 'Need feedback on my Task 2 essay about healthcare systems',
+                    content: `<p>Hi everyone, I wrote this essay as practice and would love some feedback. The prompt was:</p>
+
+<blockquote>"Some people believe that healthcare should be free for everyone, while others think people should pay for their own medical care. Discuss both views and give your opinion."</blockquote>
+
+<p>Here's my essay:</p>
+
+<p>Healthcare accessibility remains one of the most debated topics in modern society. While some advocate for universal free healthcare, others argue that individuals should bear the cost of their medical expenses. This essay will examine both perspectives before presenting my own viewpoint.</p>
+
+<p>On one hand, proponents of free healthcare argue that medical services are a basic human right that should be accessible to all citizens regardless of their financial status. Countries like Canada and the United Kingdom have implemented universal healthcare systems that ensure everyone receives necessary medical attention. This approach reduces social inequality and prevents situations where people avoid seeking treatment due to financial constraints.</p>
+
+<p>On the other hand, those who support paid healthcare contend that free systems often lead to longer waiting times and potentially lower quality of service. Additionally, they argue that when individuals pay for their healthcare, they become more responsible about their lifestyle choices and preventive care. Private healthcare systems also encourage innovation and competition among providers.</p>
+
+<p>In my opinion, a balanced approach would be most effective. Essential and emergency healthcare should be freely available to everyone, while additional services could remain in the private sector for those who can afford them. This hybrid model, similar to Australia's system, ensures basic care for all while maintaining quality and innovation.</p>
+
+<p>In conclusion, while both systems have merits, a combination approach best serves the diverse needs of society.</p>
+
+<p>Word count: 248</p>
+
+<p>Please let me know what I can improve! Particularly feedback on vocabulary, coherence, and task response would be helpful.</p>`,
+                    category: 'writing',
+                    author: {
+                        id: 'user_juan',
+                        name: 'Juan M.',
+                        initials: 'JM',
+                        level: 8,
+                        specialty: 'Nurse from Philippines',
+                        postsCount: 15,
+                        helpedCount: 12
+                    },
+                    tags: ['Writing', 'Task 2', 'Essay Feedback', 'Healthcare Topic'],
+                    likes: 34,
+                    likedBy: [],
+                    comments: [],
+                    bookmarkedBy: [],
+                    createdAt: new Date(Date.now() - 172800000).toISOString()
+                },
+                {
+                    id: 'post_5',
+                    title: 'How long to prepare for Band 7 if starting from Band 5?',
+                    content: `<p>I just got my diagnostic test results and I'm at Band 5 overall. I need Band 7 for AHPRA registration.</p>
+
+<p>My breakdown:</p>
+<ul>
+<li>Listening: 5.5</li>
+<li>Reading: 5.0</li>
+<li>Writing: 4.5</li>
+<li>Speaking: 5.5</li>
+</ul>
+
+<p>I work full-time as a nurse aide, so I can study about 2-3 hours per day. Is 6 months realistic? Or should I plan for longer?</p>
+
+<p>Any advice from people who made a similar jump would be really appreciated!</p>`,
+                    category: 'questions',
+                    author: {
+                        id: 'user_fatima',
+                        name: 'Fatima A.',
+                        initials: 'FA',
+                        level: 3,
+                        specialty: 'Nurse Aide',
+                        postsCount: 5,
+                        helpedCount: 2
+                    },
+                    tags: ['Beginner', 'Study Plan', 'Timeline', 'Band 7 Goal'],
+                    likes: 45,
+                    likedBy: [],
+                    comments: [],
+                    bookmarkedBy: [],
+                    createdAt: new Date(Date.now() - 259200000).toISOString()
+                }
+            ];
+        }
+
+        // Format time ago
+        function formatTimeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+
+            if (diff < 60) return 'Just now';
+            if (diff < 3600) return `${Math.floor(diff / 60)} min ago`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)} hours ago`;
+            if (diff < 604800) return `${Math.floor(diff / 86400)} days ago`;
+            return date.toLocaleDateString();
+        }
+
+        // Load post data
+        function loadPost() {
+            initializeData();
+
+            if (!postId) {
+                showPostNotFound();
+                return;
+            }
+
+            // Find the post
+            currentPost = communityData.posts.find(p => p.id === postId);
+
+            if (!currentPost) {
+                showPostNotFound();
+                return;
+            }
+
+            renderPost();
+            loadRelatedPosts();
+        }
+
+        // Show post not found
+        function showPostNotFound() {
+            document.getElementById('postContainer').innerHTML = `
+                <div class="post-not-found">
+                    <h2>Post Not Found</h2>
+                    <p>The post you're looking for doesn't exist or may have been removed.</p>
+                    <a href="community.html" class="btn btn-primary">Back to Community</a>
+                </div>
+            `;
+        }
+
+        // Render the post
+        function renderPost() {
+            const post = currentPost;
+            const categoryLabel = categoryLabels[post.category] || post.category;
+            const hasLiked = post.likedBy && post.likedBy.includes(currentUser.id);
+            const hasBookmarked = post.bookmarkedBy && post.bookmarkedBy.includes(currentUser.id);
+
+            // Update breadcrumb
+            document.getElementById('categoryLink').href = `community.html?category=${post.category}`;
+            document.getElementById('categoryLink').textContent = categoryLabel;
+
+            // Render post
+            document.getElementById('postContainer').innerHTML = `
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-category ${post.category}">${categoryLabel}</span>
+                        <h1 class="post-title">${escapeHtml(post.title)}</h1>
+                        <div class="post-meta">
+                            <div class="author-avatar">${post.author.initials}</div>
+                            <div class="author-info">
+                                <div class="author-name">
+                                    ${escapeHtml(post.author.name)}
+                                    <span class="author-badge">Level ${post.author.level}</span>
+                                    ${post.author.verified ? '<span class="verified-badge">Verified</span>' : ''}
+                                </div>
+                                <div class="author-details">
+                                    <span>${escapeHtml(post.author.specialty)}</span>
+                                    <span>|</span>
+                                    <span>${post.author.postsCount} posts</span>
+                                    <span>|</span>
+                                    <span>Helped ${post.author.helpedCount} nurses</span>
+                                </div>
+                            </div>
+                            <div class="post-time">Posted ${formatTimeAgo(post.createdAt)}</div>
+                        </div>
+                    </div>
+
+                    <div class="post-content">
+                        <div class="post-body">
+                            ${post.content}
+                        </div>
+
+                        ${post.tags && post.tags.length > 0 ? `
+                            <div class="post-tags">
+                                ${post.tags.map(tag => `<span class="post-tag" onclick="goToTag('${escapeHtml(tag)}')">${escapeHtml(tag)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="post-actions">
+                        <button class="action-btn helpful ${hasLiked ? 'liked' : ''}" onclick="toggleHelpful()">
+                            <span>${hasLiked ? '!' : '+'}</span>
+                            <span>Helpful</span>
+                            <span id="helpfulCount">${post.likes}</span>
+                        </button>
+                        <button class="action-btn ${hasBookmarked ? 'active' : ''}" onclick="toggleBookmark(this)" id="bookmarkBtn">
+                            <span>B</span>
+                            <span>${hasBookmarked ? 'Saved' : 'Save'}</span>
+                        </button>
+                        <button class="action-btn" onclick="openShareModal()">
+                            <span>S</span>
+                            <span>Share</span>
+                        </button>
+                        <div class="action-spacer"></div>
+                        <button class="action-btn report" onclick="openReportModal()">
+                            <span>!</span>
+                            <span>Report</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Comments Section -->
+                <section class="comments-section">
+                    <div class="comments-header">
+                        <h2>Comments <span class="comments-count" id="commentsCount">(${post.comments ? post.comments.length : 0})</span></h2>
+                        <div class="comments-sort">
+                            <button class="sort-btn active" onclick="sortComments('top')">Top</button>
+                            <button class="sort-btn" onclick="sortComments('newest')">Newest</button>
+                            <button class="sort-btn" onclick="sortComments('oldest')">Oldest</button>
+                        </div>
+                    </div>
+
+                    <!-- Comment Form -->
+                    <div class="comment-form">
+                        <div class="comment-form-avatar">${currentUser.avatar ? `<img src="${currentUser.avatar}" alt="Profile">` : currentUser.initials}</div>
+                        <div class="comment-input-wrapper">
+                            <textarea class="comment-textarea" id="commentInput" placeholder="Share your thoughts or ask a question... (Earn 5 XP for helpful comments!)"></textarea>
+                            <div class="comment-form-actions">
+                                <span class="form-tips">Use @username to mention someone</span>
+                                <button class="btn btn-primary" onclick="submitComment()">Post Comment</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comments List -->
+                    <ul class="comments-list" id="commentsList">
+                        ${renderComments(post.comments || [])}
+                    </ul>
+                </section>
+            `;
+        }
+
+        // Render comments
+        function renderComments(comments) {
+            if (!comments || comments.length === 0) {
+                return '<li class="no-comments">No comments yet. Be the first to share your thoughts!</li>';
+            }
+
+            return comments.map(comment => {
+                const hasLiked = comment.likedBy && comment.likedBy.includes(currentUser.id);
+                const isOP = comment.authorId === currentPost.author.id;
+
+                return `
+                    <li class="comment" data-comment-id="${comment.id}">
+                        <div class="comment-header">
+                            <div class="comment-avatar">${comment.initials}</div>
+                            <div class="comment-meta">
+                                <div class="comment-author">
+                                    ${escapeHtml(comment.author)}
+                                    <span class="comment-level-badge">Level ${comment.level}</span>
+                                    ${comment.isBestAnswer ? '<span class="best-answer-badge">Best Answer</span>' : ''}
+                                    ${isOP ? '<span class="op-badge">OP</span>' : ''}
+                                </div>
+                                <span class="comment-time">${formatTimeAgo(comment.timestamp)}</span>
+                            </div>
+                        </div>
+                        <div class="comment-body">${escapeHtml(comment.content)}</div>
+                        <div class="comment-actions">
+                            <button class="comment-action ${hasLiked ? 'liked' : ''}" onclick="toggleCommentLike('${comment.id}', this)">
+                                <span>${hasLiked ? '!' : '+'}</span>
+                                <span class="like-count">${comment.likes}</span>
+                            </button>
+                            <button class="comment-action" onclick="toggleReplyForm('${comment.id}')">
+                                <span>R</span>
+                                <span>Reply</span>
+                            </button>
+                        </div>
+
+                        ${comment.replies && comment.replies.length > 0 ? `
+                            <div class="replies">
+                                ${comment.replies.map(reply => {
+                                    const replyHasLiked = reply.likedBy && reply.likedBy.includes(currentUser.id);
+                                    const replyIsOP = reply.authorId === currentPost.author.id;
+                                    return `
+                                        <div class="reply" data-reply-id="${reply.id}">
+                                            <div class="comment-header">
+                                                <div class="comment-avatar">${reply.initials}</div>
+                                                <div class="comment-meta">
+                                                    <div class="comment-author">
+                                                        ${escapeHtml(reply.author)}
+                                                        <span class="comment-level-badge">Level ${reply.level}</span>
+                                                        ${replyIsOP ? '<span class="op-badge">OP</span>' : ''}
+                                                    </div>
+                                                    <span class="comment-time">${formatTimeAgo(reply.timestamp)}</span>
+                                                </div>
+                                            </div>
+                                            <div class="comment-body">${escapeHtml(reply.content)}</div>
+                                            <div class="comment-actions">
+                                                <button class="comment-action ${replyHasLiked ? 'liked' : ''}" onclick="toggleReplyLike('${comment.id}', '${reply.id}', this)">
+                                                    <span>${replyHasLiked ? '!' : '+'}</span>
+                                                    <span class="like-count">${reply.likes}</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="reply-form" id="replyForm_${comment.id}">
+                            <textarea class="reply-textarea" placeholder="Write a reply..."></textarea>
+                            <button class="reply-submit" onclick="submitReply('${comment.id}')">Reply</button>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Toggle helpful/like on post
+        function toggleHelpful() {
+            if (!currentPost.likedBy) currentPost.likedBy = [];
+
+            const index = currentPost.likedBy.indexOf(currentUser.id);
+            if (index === -1) {
+                currentPost.likedBy.push(currentUser.id);
+                currentPost.likes++;
+                showXPToast('+10 XP for marking helpful!');
+            } else {
+                currentPost.likedBy.splice(index, 1);
+                currentPost.likes--;
+            }
+
+            saveData();
+            renderPost();
+        }
+
+        // Toggle bookmark
+        function toggleBookmark(btn) {
+            if (!currentPost.bookmarkedBy) currentPost.bookmarkedBy = [];
+
+            const index = currentPost.bookmarkedBy.indexOf(currentUser.id);
+            if (index === -1) {
+                currentPost.bookmarkedBy.push(currentUser.id);
+                btn.classList.add('active');
+                btn.innerHTML = '<span>B</span><span>Saved</span>';
+                showXPToast('+5 XP for saving post!');
+            } else {
+                currentPost.bookmarkedBy.splice(index, 1);
+                btn.classList.remove('active');
+                btn.innerHTML = '<span>B</span><span>Save</span>';
+            }
+
+            saveData();
+        }
+
+        // Toggle comment like
+        function toggleCommentLike(commentId, btn) {
+            const comment = currentPost.comments.find(c => c.id === commentId);
+            if (!comment) return;
+
+            if (!comment.likedBy) comment.likedBy = [];
+
+            const index = comment.likedBy.indexOf(currentUser.id);
+            if (index === -1) {
+                comment.likedBy.push(currentUser.id);
+                comment.likes++;
+            } else {
+                comment.likedBy.splice(index, 1);
+                comment.likes--;
+            }
+
+            saveData();
+
+            // Update UI
+            btn.classList.toggle('liked');
+            btn.querySelector('.like-count').textContent = comment.likes;
+            btn.querySelector('span:first-child').textContent = comment.likedBy.includes(currentUser.id) ? '!' : '+';
+        }
+
+        // Toggle reply like
+        function toggleReplyLike(commentId, replyId, btn) {
+            const comment = currentPost.comments.find(c => c.id === commentId);
+            if (!comment || !comment.replies) return;
+
+            const reply = comment.replies.find(r => r.id === replyId);
+            if (!reply) return;
+
+            if (!reply.likedBy) reply.likedBy = [];
+
+            const index = reply.likedBy.indexOf(currentUser.id);
+            if (index === -1) {
+                reply.likedBy.push(currentUser.id);
+                reply.likes++;
+            } else {
+                reply.likedBy.splice(index, 1);
+                reply.likes--;
+            }
+
+            saveData();
+
+            // Update UI
+            btn.classList.toggle('liked');
+            btn.querySelector('.like-count').textContent = reply.likes;
+            btn.querySelector('span:first-child').textContent = reply.likedBy.includes(currentUser.id) ? '!' : '+';
+        }
+
+        // Toggle reply form
+        function toggleReplyForm(commentId) {
+            const form = document.getElementById(`replyForm_${commentId}`);
+            if (form) {
+                form.classList.toggle('active');
+                if (form.classList.contains('active')) {
+                    form.querySelector('.reply-textarea').focus();
+                }
+            }
+        }
+
+        // Submit comment
+        function submitComment() {
+            const input = document.getElementById('commentInput');
+            const content = input.value.trim();
+
+            if (!content) {
+                alert('Please enter a comment');
+                return;
+            }
+
+            if (!currentPost.comments) currentPost.comments = [];
+
+            const newComment = {
+                id: 'comment_' + Date.now(),
+                authorId: currentUser.id,
+                author: currentUser.name,
+                initials: currentUser.initials,
+                level: currentUser.level,
+                content: content,
+                timestamp: new Date().toISOString(),
+                likes: 0,
+                likedBy: [],
+                replies: []
+            };
+
+            currentPost.comments.unshift(newComment);
+            saveData();
+
+            showXPToast('+5 XP for commenting!');
+            input.value = '';
+
+            // Re-render comments
+            document.getElementById('commentsList').innerHTML = renderComments(currentPost.comments);
+            document.getElementById('commentsCount').textContent = `(${currentPost.comments.length})`;
+        }
+
+        // Submit reply
+        function submitReply(commentId) {
+            const form = document.getElementById(`replyForm_${commentId}`);
+            const textarea = form.querySelector('.reply-textarea');
+            const content = textarea.value.trim();
+
+            if (!content) {
+                alert('Please enter a reply');
+                return;
+            }
+
+            const comment = currentPost.comments.find(c => c.id === commentId);
+            if (!comment) return;
+
+            if (!comment.replies) comment.replies = [];
+
+            const newReply = {
+                id: 'reply_' + Date.now(),
+                authorId: currentUser.id,
+                author: currentUser.name,
+                initials: currentUser.initials,
+                level: currentUser.level,
+                content: content,
+                timestamp: new Date().toISOString(),
+                likes: 0,
+                likedBy: []
+            };
+
+            comment.replies.push(newReply);
+            saveData();
+
+            showXPToast('+5 XP for helping!');
+            form.classList.remove('active');
+            textarea.value = '';
+
+            // Re-render comments
+            document.getElementById('commentsList').innerHTML = renderComments(currentPost.comments);
+        }
+
+        // Sort comments
+        function sortComments(order) {
+            // Update active button
+            document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (!currentPost.comments || currentPost.comments.length === 0) return;
+
+            let sorted = [...currentPost.comments];
+
+            switch (order) {
+                case 'top':
+                    sorted.sort((a, b) => b.likes - a.likes);
+                    break;
+                case 'newest':
+                    sorted.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                    break;
+                case 'oldest':
+                    sorted.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+                    break;
+            }
+
+            document.getElementById('commentsList').innerHTML = renderComments(sorted);
+        }
+
+        // Load related posts
+        function loadRelatedPosts() {
+            if (!currentPost) return;
+
+            // Find posts in the same category (excluding current post)
+            const related = communityData.posts
+                .filter(p => p.id !== currentPost.id && p.category === currentPost.category)
+                .slice(0, 3);
+
+            if (related.length === 0) return;
+
+            const container = document.getElementById('relatedPosts');
+            const list = document.getElementById('relatedPostsList');
+
+            list.innerHTML = related.map(post => `
+                <a href="post.html?id=${post.id}" class="related-post-item">
+                    <div>
+                        <span class="post-category ${post.category}">${categoryLabels[post.category]}</span>
+                    </div>
+                    <div>
+                        <div class="related-post-title">${escapeHtml(post.title)}</div>
+                        <div class="related-post-meta">By ${escapeHtml(post.author.name)} - ${post.likes} likes - ${post.comments ? post.comments.length : 0} comments</div>
+                    </div>
+                </a>
+            `).join('');
+
+            container.style.display = 'block';
+        }
+
+        // Go to tag search
+        function goToTag(tag) {
+            window.location.href = `community.html?search=${encodeURIComponent(tag)}`;
+        }
+
+        // Share functionality
+        function openShareModal() {
+            document.getElementById('shareLink').value = window.location.href;
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        function shareVia(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(currentPost.title);
+            let shareUrl = '';
+
+            switch (platform) {
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${title}&url=${url}`;
+                    break;
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+                    break;
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${title}%20${url}`;
+                    break;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+            closeShareModal();
+        }
+
+        function copyLink() {
+            const input = document.getElementById('shareLink');
+            input.select();
+            document.execCommand('copy');
+            showXPToast('Link copied to clipboard!');
+            closeShareModal();
+        }
+
+        // Report modal
+        function openReportModal() {
+            document.getElementById('reportModal').classList.add('active');
+        }
+
+        function closeReportModal() {
+            document.getElementById('reportModal').classList.remove('active');
+            document.querySelectorAll('.report-option').forEach(opt => opt.classList.remove('selected'));
+        }
+
+        function selectReportReason(option) {
+            document.querySelectorAll('.report-option').forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+        }
+
+        function submitReport() {
+            const selected = document.querySelector('.report-option.selected');
+            if (!selected) {
+                alert('Please select a reason');
+                return;
+            }
+
+            console.log('Report submitted:', selected.textContent, 'for post:', postId);
+            alert('Thank you for your report. Our moderation team will review it.');
+            closeReportModal();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            // Update the post in the posts array
+            const postIndex = communityData.posts.findIndex(p => p.id === currentPost.id);
+            if (postIndex !== -1) {
+                communityData.posts[postIndex] = currentPost;
+            }
+            communityData.lastUpdated = new Date().toISOString();
+            localStorage.setItem('ielts_community_data', JSON.stringify(communityData));
+        }
+
+        // XP Toast
+        function showXPToast(message) {
+            const toast = document.getElementById('xpToast');
+            document.getElementById('xpMessage').textContent = message;
+            toast.classList.add('active');
+
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPost();
+        });
+
+        // Close modals on overlay click
+        document.getElementById('reportModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReportModal();
+            }
+        });
+
+        document.getElementById('shareModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeShareModal();
+            }
+        });
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+            const datingProfile = JSON.parse(localStorage.getItem('spectrum_dating_profile') || '{}');
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+
+            const fullName = profileData.fullName || profileData.name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            // Check all possible photo locations
+            let userPhoto = profileData.avatar || null;
+            if (!userPhoto && datingProfile.photos && datingProfile.photos.length > 0) {
+                userPhoto = datingProfile.photos[0];
+            }
+            if (!userPhoto && onboardingData.photo) {
+                userPhoto = onboardingData.photo;
+            }
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) {
+                if (userPhoto) {
+                    avatarEl.innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+                } else {
+                    avatarEl.textContent = initials;
+                }
+            }
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - Pro Member`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

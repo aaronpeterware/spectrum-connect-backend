@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety Management Toolkit | Spectrum Connect</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary-purple: #667eea;
+            --secondary-purple: #764ba2;
+            --dark-purple: #4a3f6b;
+            --light-purple: #e8e4f3;
+            --soft-lavender: #f5f3fa;
+            --text-dark: #2d2d2d;
+            --text-medium: #555555;
+            --text-light: #777777;
+            --white: #ffffff;
+            --success-green: #4caf50;
+            --calm-blue: #5c9ece;
+            --warm-orange: #f5a623;
+            --soft-pink: #f8e1e7;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm 15mm 25mm 15mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 10pt;
+                line-height: 1.5;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            .no-break {
+                page-break-inside: avoid;
+            }
+
+            .cover-page {
+                page-break-after: always;
+            }
+
+            footer {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                text-align: center;
+                font-size: 9pt;
+                color: var(--text-light);
+                padding: 10px;
+                border-top: 1px solid var(--light-purple);
+            }
+
+            .page-number::before {
+                content: counter(page);
+            }
+
+            .worksheet-box, .exercise-box, .tip-box, .reflection-box {
+                break-inside: avoid;
+            }
+        }
+
+        /* Cover Page */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 18pt;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--white);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+        }
+
+        .cover-title {
+            font-size: 42pt;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cover-subtitle {
+            font-size: 18pt;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cover-tagline {
+            font-size: 13pt;
+            font-weight: 400;
+            max-width: 500px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 60px;
+        }
+
+        .cover-edition {
+            font-size: 11pt;
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+
+        /* Table of Contents */
+        .toc-page {
+            padding: 40px 30px;
+            min-height: 100vh;
+        }
+
+        .toc-title {
+            font-size: 28pt;
+            color: var(--primary-purple);
+            margin-bottom: 40px;
+            font-weight: 600;
+            border-bottom: 3px solid var(--primary-purple);
+            padding-bottom: 15px;
+        }
+
+        .toc-section {
+            margin-bottom: 30px;
+        }
+
+        .toc-section-title {
+            font-size: 14pt;
+            color: var(--secondary-purple);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--light-purple);
+        }
+
+        .toc-item-title {
+            font-size: 11pt;
+            color: var(--text-dark);
+        }
+
+        .toc-item-page {
+            font-size: 11pt;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Content Pages */
+        .content-page {
+            padding: 40px 30px 60px;
+            min-height: 100vh;
+        }
+
+        /* Section Headers */
+        .section-header {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            padding: 40px 30px;
+            margin: -40px -30px 40px;
+            text-align: center;
+        }
+
+        .section-number {
+            font-size: 14pt;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: 26pt;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 12pt;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24pt;
+            color: var(--primary-purple);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 18pt;
+            color: var(--secondary-purple);
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 14pt;
+            color: var(--dark-purple);
+            margin: 25px 0 12px;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 12pt;
+            color: var(--text-dark);
+            margin: 20px 0 10px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Special Boxes */
+        .intro-box {
+            background: var(--soft-lavender);
+            border-left: 4px solid var(--primary-purple);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .intro-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            border: 1px solid #a5d6a7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tip-box-title {
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 12pt;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-box-title::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #4caf50;
+            border-radius: 50%;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border: 1px solid #ffcc80;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box-title {
+            color: #e65100;
+            font-weight: 600;
+            font-size: 12pt;
+            margin-bottom: 10px;
+        }
+
+        .calm-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #e8eaf6 100%);
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .calm-box-title {
+            color: #1565c0;
+            font-weight: 600;
+            font-size: 12pt;
+            margin-bottom: 10px;
+        }
+
+        /* Worksheets and Exercises */
+        .worksheet-box {
+            border: 2px solid var(--primary-purple);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            background: var(--white);
+        }
+
+        .worksheet-title {
+            background: var(--primary-purple);
+            color: var(--white);
+            padding: 12px 20px;
+            margin: -25px -25px 20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 14pt;
+            font-weight: 600;
+        }
+
+        .worksheet-instructions {
+            font-style: italic;
+            color: var(--text-medium);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-purple);
+        }
+
+        .exercise-box {
+            background: var(--soft-lavender);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .exercise-title {
+            color: var(--secondary-purple);
+            font-size: 14pt;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .exercise-steps {
+            counter-reset: exercise-step;
+            list-style: none;
+        }
+
+        .exercise-steps li {
+            counter-increment: exercise-step;
+            padding: 12px 0 12px 45px;
+            position: relative;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .exercise-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-steps li::before {
+            content: counter(exercise-step);
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 30px;
+            height: 30px;
+            background: var(--primary-purple);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12pt;
+        }
+
+        /* Input Fields */
+        .input-line {
+            border: none;
+            border-bottom: 1px solid var(--text-light);
+            width: 100%;
+            padding: 8px 0;
+            margin: 5px 0 15px;
+            background: transparent;
+        }
+
+        .input-box {
+            border: 1px solid var(--light-purple);
+            border-radius: 8px;
+            min-height: 80px;
+            padding: 15px;
+            margin: 10px 0 20px;
+            background: var(--white);
+        }
+
+        .input-large {
+            min-height: 120px;
+        }
+
+        /* Tables and Trackers */
+        .tracker-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .tracker-table th,
+        .tracker-table td {
+            border: 1px solid var(--light-purple);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .tracker-table th {
+            background: var(--primary-purple);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .tracker-table tr:nth-child(even) {
+            background: var(--soft-lavender);
+        }
+
+        .tracker-table .checkbox-cell {
+            text-align: center;
+            width: 40px;
+        }
+
+        .checkbox {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-purple);
+            border-radius: 4px;
+        }
+
+        /* Rating Scales */
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px 0;
+        }
+
+        .rating-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .rating-circle {
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-purple);
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary-purple);
+        }
+
+        .rating-label {
+            font-size: 9pt;
+            color: var(--text-medium);
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .bullet-list li {
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-purple);
+            border-radius: 50%;
+        }
+
+        /* Quote Boxes */
+        .quote-box {
+            background: var(--soft-lavender);
+            border-left: 4px solid var(--secondary-purple);
+            padding: 20px 25px;
+            margin: 25px 0;
+            font-style: italic;
+            font-size: 12pt;
+        }
+
+        .quote-attribution {
+            text-align: right;
+            margin-top: 10px;
+            font-style: normal;
+            font-weight: 500;
+            color: var(--secondary-purple);
+        }
+
+        /* Reflection Box */
+        .reflection-box {
+            background: #fce4ec;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .reflection-title {
+            color: #c2185b;
+            font-weight: 600;
+            font-size: 13pt;
+            margin-bottom: 15px;
+        }
+
+        /* Quick Reference Card */
+        .quick-ref-card {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .quick-ref-title {
+            font-size: 16pt;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .quick-ref-list {
+            list-style: none;
+        }
+
+        .quick-ref-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .quick-ref-list li:last-child {
+            border-bottom: none;
+        }
+
+        .quick-ref-number {
+            background: rgba(255,255,255,0.2);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: var(--light-purple);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-purple), var(--secondary-purple));
+            border-radius: 6px;
+        }
+
+        /* Grid Layouts */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        /* Card Styles */
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--light-purple);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+
+        .info-card-title {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 12pt;
+            margin-bottom: 10px;
+        }
+
+        /* Emergency Section */
+        .emergency-box {
+            background: linear-gradient(135deg, #ffebee 0%, #fce4ec 100%);
+            border: 2px solid #e91e63;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .emergency-title {
+            color: #c2185b;
+            font-size: 16pt;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Footer */
+        .page-footer {
+            position: fixed;
+            bottom: 15mm;
+            left: 15mm;
+            right: 15mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid var(--light-purple);
+            font-size: 9pt;
+            color: var(--text-light);
+        }
+
+        .footer-brand {
+            color: var(--primary-purple);
+            font-weight: 500;
+        }
+
+        /* Breathing Animation Visual */
+        .breath-visual {
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .breath-circle {
+            width: 120px;
+            height: 120px;
+            border: 4px solid var(--primary-purple);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14pt;
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        /* Sensory Checklist */
+        .sensory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .sensory-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--soft-lavender);
+            border-radius: 8px;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--light-purple), transparent);
+            margin: 30px 0;
+        }
+
+        /* Acknowledgment Section */
+        .acknowledgment {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-medium);
+            font-style: italic;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+        <div class="cover-content">
+            <div class="logo-icon"></div>
+            <div class="logo">Spectrum Connect</div>
+            <h1 class="cover-title">Anxiety<br>Management<br>Toolkit</h1>
+            <p class="cover-subtitle">A Practical Guide for Navigating Social Anxiety</p>
+            <p class="cover-tagline">
+                Evidence-based strategies, grounding techniques, and practical exercises
+                designed specifically for autistic individuals developing social confidence
+            </p>
+            <p class="cover-edition">Comprehensive Edition</p>
+        </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-page page-break">
+        <h1 class="toc-title">Contents</h1>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part One: Understanding Your Anxiety</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Welcome and How to Use This Toolkit</span>
+                    <span class="toc-item-page">3</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Understanding Social Anxiety in Autism</span>
+                    <span class="toc-item-page">4</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">How Anxiety Shows Up in Your Body and Mind</span>
+                    <span class="toc-item-page">6</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Identifying Your Personal Anxiety Triggers</span>
+                    <span class="toc-item-page">8</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part Two: Preparation Strategies</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Pre-Event Preparation: Setting Yourself Up for Success</span>
+                    <span class="toc-item-page">10</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Creating Your Social Situation Plan</span>
+                    <span class="toc-item-page">12</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Managing Sensory Needs Before Social Events</span>
+                    <span class="toc-item-page">14</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part Three: Grounding and Calming Techniques</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">The 5-4-3-2-1 Grounding Technique</span>
+                    <span class="toc-item-page">16</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Breathing Exercises for Calm</span>
+                    <span class="toc-item-page">18</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Body-Based Calming Strategies</span>
+                    <span class="toc-item-page">20</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part Four: In-the-Moment Coping</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Quick Strategies When Anxiety Rises</span>
+                    <span class="toc-item-page">22</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">When to Take Breaks and How</span>
+                    <span class="toc-item-page">24</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Communicating Your Needs to Others</span>
+                    <span class="toc-item-page">25</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part Five: Recovery and Growth</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Recovery After Difficult Social Situations</span>
+                    <span class="toc-item-page">26</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Self-Compassion Practices</span>
+                    <span class="toc-item-page">28</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Building a Gradual Exposure Plan</span>
+                    <span class="toc-item-page">30</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Part Six: Building Your Support System</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Identifying Your Support Network</span>
+                    <span class="toc-item-page">32</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">How to Ask for Help</span>
+                    <span class="toc-item-page">33</span>
+                </li>
+                <li class="toc-item">
+                    <span class="toc-item-title">Tracking Progress and Celebrating Wins</span>
+                    <span class="toc-item-page">34</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="toc-section">
+            <div class="toc-section-title">Quick Reference</div>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <span class="toc-item-title">Emergency Anxiety Toolkit (Quick Reference Card)</span>
+                    <span class="toc-item-page">36</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- WELCOME PAGE -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">INTRODUCTION</div>
+            <h1 class="section-title">Welcome</h1>
+            <p class="section-subtitle">Your journey toward social confidence starts here</p>
+        </div>
+
+        <div class="intro-box">
+            <p><strong>This toolkit belongs to you.</strong> It is designed to be a practical, compassionate companion as you navigate social situations. There is no right or wrong way to use it. You might work through it from beginning to end, or jump to the sections that feel most relevant right now.</p>
+        </div>
+
+        <h2>How to Use This Toolkit</h2>
+
+        <p>This toolkit has been created with you in mind. As an autistic individual, you may experience social anxiety differently than neurotypical people, and that is okay. Your experiences are valid, and the strategies in this guide have been adapted to honor the unique ways your mind and body work.</p>
+
+        <h3>Some suggestions for getting the most from this toolkit:</h3>
+
+        <ul class="bullet-list">
+            <li><strong>Go at your own pace.</strong> There is no timeline. Some sections might take days or weeks to work through, and that is perfectly fine.</li>
+            <li><strong>Personalize everything.</strong> The worksheets and exercises are starting points. Adapt them to fit your specific needs, preferences, and sensory profile.</li>
+            <li><strong>Be patient with yourself.</strong> Managing anxiety is a skill that develops over time. Celebrate small victories along the way.</li>
+            <li><strong>Use it as a reference.</strong> Keep this toolkit somewhere accessible. Return to it whenever you need support or a reminder of your strategies.</li>
+            <li><strong>Share if helpful.</strong> If you have trusted people in your life, consider sharing relevant sections so they can better support you.</li>
+        </ul>
+
+        <div class="quote-box">
+            "The goal is not to eliminate anxiety entirely, but to develop tools that help you navigate social situations in ways that honor who you are while expanding your comfort zone at a pace that feels manageable."
+        </div>
+
+        <h3>A Note on Language</h3>
+        <p>Throughout this toolkit, we use identity-first language ("autistic individual") as preferred by many in the autistic community. We recognize that language preferences vary, and we respect whatever terminology feels right to you.</p>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Getting Started Tip</div>
+            <p>Before diving in, take a moment to acknowledge yourself for taking this step. Opening this toolkit shows courage and a commitment to your own wellbeing. That matters.</p>
+        </div>
+    </div>
+
+    <!-- UNDERSTANDING SOCIAL ANXIETY -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART ONE</div>
+            <h1 class="section-title">Understanding Social Anxiety in Autism</h1>
+            <p class="section-subtitle">Making sense of what you experience</p>
+        </div>
+
+        <h2>What Is Social Anxiety?</h2>
+
+        <p>Social anxiety is an intense fear or worry about social situations. For autistic individuals, this anxiety often has additional layers that are important to understand and validate.</p>
+
+        <p>You might experience social anxiety as:</p>
+        <ul class="bullet-list">
+            <li>Intense worry before social events, sometimes days or weeks in advance</li>
+            <li>Fear of being misunderstood or judged by others</li>
+            <li>Physical symptoms like a racing heart, sweating, or stomach discomfort</li>
+            <li>Difficulty knowing what to say or how to respond in conversations</li>
+            <li>Feeling exhausted after social interactions</li>
+            <li>Replaying social situations in your mind, analyzing what went wrong</li>
+            <li>Avoiding social situations altogether</li>
+        </ul>
+
+        <h2>Why Social Anxiety Is Common in Autistic Individuals</h2>
+
+        <p>Research shows that autistic adults experience social anxiety at much higher rates than neurotypical individuals. This is not because there is something wrong with you. Rather, it often develops as a natural response to navigating a world designed for neurotypical people.</p>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Communication Differences</div>
+                <p>Interpreting nonverbal cues, understanding unwritten social rules, and processing conversations in real-time can require significant cognitive effort. This mental load can contribute to anxiety.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Past Experiences</div>
+                <p>Many autistic individuals have experienced misunderstanding, rejection, or bullying. These experiences can create a heightened awareness of potential social threats.</p>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Sensory Considerations</div>
+                <p>Social situations often involve sensory challenges: noisy environments, bright lights, crowds. When your nervous system is overwhelmed, anxiety naturally increases.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Masking Fatigue</div>
+                <p>Many autistic people learn to "mask" or camouflage their natural behaviors to fit in. This constant effort is exhausting and can increase anxiety about being "discovered."</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>The Anxiety-Avoidance Cycle</h2>
+
+        <p>When we feel anxious about something, it is natural to want to avoid it. However, avoidance often makes anxiety stronger over time. Understanding this cycle can help you break free from it gradually.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">The Cycle Explained</div>
+            <ol class="exercise-steps">
+                <li><strong>Trigger:</strong> You anticipate or encounter a social situation</li>
+                <li><strong>Anxiety Response:</strong> Your mind and body react with fear, worry, or physical symptoms</li>
+                <li><strong>Avoidance:</strong> You cancel plans, leave early, or stay silent to reduce discomfort</li>
+                <li><strong>Relief:</strong> Anxiety temporarily decreases when you avoid the situation</li>
+                <li><strong>Reinforcement:</strong> Your brain learns that avoidance "works," making future anxiety stronger</li>
+            </ol>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Remember</div>
+            <p>Breaking this cycle does not mean forcing yourself into overwhelming situations. It means gradually expanding your comfort zone in ways that feel manageable, with proper support and strategies in place.</p>
+        </div>
+    </div>
+
+    <!-- HOW ANXIETY SHOWS UP -->
+    <div class="content-page page-break">
+        <h1>How Anxiety Shows Up in Your Body and Mind</h1>
+
+        <p>Anxiety is not just a feeling. It is a full-body experience that affects your thoughts, physical sensations, emotions, and behaviors. Learning to recognize your unique anxiety signals is the first step to managing them effectively.</p>
+
+        <h2>Physical Signs of Anxiety</h2>
+
+        <p>Your body has its own language for expressing anxiety. Some common physical signs include:</p>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">Heart and Breathing</div>
+                <ul>
+                    <li>Racing heart</li>
+                    <li>Chest tightness</li>
+                    <li>Shallow breathing</li>
+                    <li>Feeling breathless</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Digestive System</div>
+                <ul>
+                    <li>Stomach discomfort</li>
+                    <li>Nausea</li>
+                    <li>Loss of appetite</li>
+                    <li>Digestive changes</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Muscles and Energy</div>
+                <ul>
+                    <li>Muscle tension</li>
+                    <li>Trembling or shaking</li>
+                    <li>Feeling weak</li>
+                    <li>Restlessness</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">Temperature</div>
+                <ul>
+                    <li>Sweating</li>
+                    <li>Feeling hot or cold</li>
+                    <li>Flushed face</li>
+                    <li>Chills</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Sensory Changes</div>
+                <ul>
+                    <li>Heightened sensory sensitivity</li>
+                    <li>Feeling overwhelmed by sounds/lights</li>
+                    <li>Dizziness</li>
+                    <li>Feeling disconnected</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Other Signs</div>
+                <ul>
+                    <li>Dry mouth</li>
+                    <li>Headaches</li>
+                    <li>Difficulty sleeping</li>
+                    <li>Fatigue</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Thoughts and Mental Patterns</h2>
+
+        <p>Anxiety often comes with specific thought patterns. These thoughts can feel very real and true in the moment, even when they are not accurate reflections of reality.</p>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Common Anxious Thoughts</div>
+                <ul>
+                    <li>"Everyone will notice I am nervous"</li>
+                    <li>"I will say something wrong"</li>
+                    <li>"They are judging me"</li>
+                    <li>"I do not belong here"</li>
+                    <li>"Something bad will happen"</li>
+                    <li>"I cannot handle this"</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Thinking Patterns</div>
+                <ul>
+                    <li><strong>Catastrophizing:</strong> Expecting the worst outcome</li>
+                    <li><strong>Mind-reading:</strong> Assuming you know what others think</li>
+                    <li><strong>Fortune-telling:</strong> Predicting negative outcomes</li>
+                    <li><strong>Filtering:</strong> Focusing only on negatives</li>
+                    <li><strong>All-or-nothing:</strong> Seeing things as perfect or terrible</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">Worksheet: My Anxiety Profile</div>
+            <p class="worksheet-instructions">Take some time to reflect on how anxiety typically shows up for you. The more you understand your personal patterns, the easier it becomes to recognize anxiety early and respond effectively.</p>
+
+            <h4>My most common physical symptoms when anxious:</h4>
+            <div class="input-box"></div>
+
+            <h4>Thoughts that often run through my mind before or during social situations:</h4>
+            <div class="input-box"></div>
+
+            <h4>Behaviors I notice when I am feeling anxious (e.g., pacing, stimming, avoiding eye contact):</h4>
+            <div class="input-box"></div>
+
+            <h4>On a scale of 1-10, where is my baseline anxiety most days?</h4>
+            <div class="rating-scale">
+                <div class="rating-item"><div class="rating-circle">1</div><div class="rating-label">Very calm</div></div>
+                <div class="rating-item"><div class="rating-circle">2</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">3</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">4</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">5</div><div class="rating-label">Moderate</div></div>
+                <div class="rating-item"><div class="rating-circle">6</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">7</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">8</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">9</div><div class="rating-label"></div></div>
+                <div class="rating-item"><div class="rating-circle">10</div><div class="rating-label">Very anxious</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IDENTIFYING TRIGGERS -->
+    <div class="content-page page-break">
+        <h1>Identifying Your Personal Anxiety Triggers</h1>
+
+        <p>A trigger is anything that activates your anxiety response. Triggers are personal. What causes intense anxiety for one person might not affect another at all. Understanding your specific triggers gives you valuable information for managing anxiety.</p>
+
+        <h2>Common Social Anxiety Triggers</h2>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Situational Triggers</div>
+                <ul>
+                    <li>Large gatherings or parties</li>
+                    <li>Meeting new people</li>
+                    <li>Job interviews</li>
+                    <li>Speaking in groups</li>
+                    <li>Dating situations</li>
+                    <li>Making phone calls</li>
+                    <li>Conflict or disagreements</li>
+                    <li>Being the center of attention</li>
+                    <li>Unexpected social interactions</li>
+                    <li>Small talk</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Environmental Triggers</div>
+                <ul>
+                    <li>Loud or crowded spaces</li>
+                    <li>Bright or flickering lights</li>
+                    <li>Strong smells</li>
+                    <li>Unfamiliar locations</li>
+                    <li>Temperature extremes</li>
+                    <li>Uncomfortable seating</li>
+                    <li>No clear exit route</li>
+                    <li>Cluttered or chaotic environments</li>
+                    <li>Time pressure</li>
+                    <li>Unpredictable schedules</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Internal Triggers</h2>
+
+        <p>Sometimes anxiety is triggered by internal experiences rather than external situations:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Fatigue or sleep deprivation:</strong> When you are tired, your nervous system is more reactive</li>
+            <li><strong>Hunger or blood sugar drops:</strong> Physical needs affect emotional regulation</li>
+            <li><strong>Already feeling stressed:</strong> Anxiety builds on existing stress</li>
+            <li><strong>Physical illness:</strong> Being unwell makes everything harder</li>
+            <li><strong>Hormonal changes:</strong> These can affect anxiety levels</li>
+            <li><strong>Memories of past negative experiences:</strong> Reminders of difficult situations</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">Worksheet: My Trigger Map</div>
+            <p class="worksheet-instructions">Use this worksheet to identify and rate your personal triggers. This awareness will help you prepare for challenging situations and know when to use your coping strategies.</p>
+
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th>Trigger</th>
+                        <th style="width: 120px;">Anxiety Level (1-10)</th>
+                        <th>What happens for me</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td style="height: 50px;"></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>My top three most challenging triggers:</h4>
+            <p>1. <span class="input-line"></span></p>
+            <p>2. <span class="input-line"></span></p>
+            <p>3. <span class="input-line"></span></p>
+
+            <h4>Situations I currently avoid because of anxiety:</h4>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- PRE-EVENT PREPARATION -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART TWO</div>
+            <h1 class="section-title">Pre-Event Preparation</h1>
+            <p class="section-subtitle">Setting yourself up for success</p>
+        </div>
+
+        <p>One of the most powerful ways to manage social anxiety is thorough preparation. When you feel prepared, your nervous system can relax because it knows what to expect. This section provides strategies for preparing before social situations.</p>
+
+        <h2>The Power of Preparation</h2>
+
+        <p>Preparation is not about eliminating all uncertainty. It is about giving yourself the best possible foundation for navigating social situations. Good preparation includes:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Gathering information:</strong> Learning what to expect reduces uncertainty</li>
+            <li><strong>Planning logistics:</strong> Knowing the practical details frees up mental energy</li>
+            <li><strong>Preparing conversation topics:</strong> Having ideas ready reduces pressure in the moment</li>
+            <li><strong>Arranging sensory supports:</strong> Ensuring your sensory needs are addressed</li>
+            <li><strong>Building in exit strategies:</strong> Knowing you can leave gives you a sense of control</li>
+            <li><strong>Taking care of your body:</strong> Ensuring you are well-rested and fed</li>
+        </ul>
+
+        <h2>Information Gathering</h2>
+
+        <p>Before a social event, try to learn as much as you can about:</p>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">The Event</div>
+                <ul>
+                    <li>What type of event is it?</li>
+                    <li>What is the purpose?</li>
+                    <li>What typically happens?</li>
+                    <li>How long will it last?</li>
+                    <li>Is there a schedule?</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">The Location</div>
+                <ul>
+                    <li>Where exactly is it?</li>
+                    <li>What does it look like?</li>
+                    <li>Is there parking/transit?</li>
+                    <li>Are there quiet spaces?</li>
+                    <li>Where are exits located?</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">The People</div>
+                <ul>
+                    <li>Who will be there?</li>
+                    <li>How many people?</li>
+                    <li>Will you know anyone?</li>
+                    <li>What are common interests?</li>
+                    <li>Is there a host to greet?</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Conversation Preparation</h2>
+
+        <p>Having some conversation ideas ready can reduce anxiety about what to say. Consider preparing:</p>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Opening Lines</div>
+                <ul>
+                    <li>"How do you know [host/organizer]?"</li>
+                    <li>"Is this your first time at one of these?"</li>
+                    <li>"I noticed your [item]. Can you tell me about it?"</li>
+                    <li>"What brings you here today?"</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Topics to Discuss</div>
+                <ul>
+                    <li>The event itself</li>
+                    <li>Current events (neutral topics)</li>
+                    <li>Hobbies and interests</li>
+                    <li>Work or projects</li>
+                    <li>Shared experiences</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Conversation Tip</div>
+            <p>Asking questions takes the pressure off you to talk. Most people enjoy talking about themselves. Phrases like "Tell me more about that" or "How did you get into that?" can keep conversations going naturally.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Physical Preparation</h2>
+
+        <p>Your body affects your mind. In the hours and days before a social event:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Prioritize sleep:</strong> Aim for adequate rest the night before</li>
+            <li><strong>Eat nourishing food:</strong> Avoid going to events hungry or with blood sugar swings</li>
+            <li><strong>Limit caffeine:</strong> Caffeine can increase physical symptoms of anxiety</li>
+            <li><strong>Move your body:</strong> Exercise can help release nervous energy</li>
+            <li><strong>Dress comfortably:</strong> Choose clothing that feels good on your body</li>
+            <li><strong>Arrive prepared:</strong> Have water, snacks, and any sensory tools you need</li>
+        </ul>
+    </div>
+
+    <!-- SOCIAL SITUATION PLAN WORKSHEET -->
+    <div class="content-page page-break">
+        <h1>Creating Your Social Situation Plan</h1>
+
+        <p>Use this comprehensive planning worksheet before challenging social situations. Having a clear plan can significantly reduce anticipatory anxiety.</p>
+
+        <div class="worksheet-box">
+            <div class="worksheet-title">Social Situation Planning Worksheet</div>
+
+            <h4>Event Information</h4>
+            <p><strong>What is the event?</strong> <span class="input-line"></span></p>
+            <p><strong>Date and time:</strong> <span class="input-line"></span></p>
+            <p><strong>Location:</strong> <span class="input-line"></span></p>
+            <p><strong>Expected duration:</strong> <span class="input-line"></span></p>
+
+            <h4>Logistics</h4>
+            <p><strong>How will I get there?</strong> <span class="input-line"></span></p>
+            <p><strong>What time should I arrive?</strong> <span class="input-line"></span></p>
+            <p><strong>What should I wear?</strong> <span class="input-line"></span></p>
+            <p><strong>What should I bring?</strong> <span class="input-line"></span></p>
+
+            <h4>Social Information</h4>
+            <p><strong>Who will be there that I know?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Who can I reach out to if I need support during the event?</strong></p>
+            <div class="input-box"></div>
+
+            <h4>Sensory Considerations</h4>
+            <p><strong>What sensory challenges might I encounter?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What sensory supports will I bring or use?</strong></p>
+            <div class="input-box"></div>
+
+            <h4>Exit Strategy</h4>
+            <p><strong>Where can I go if I need a break?</strong> <span class="input-line"></span></p>
+            <p><strong>What is my signal that it is time to leave?</strong> <span class="input-line"></span></p>
+            <p><strong>What is my exit phrase?</strong> (e.g., "It was great seeing you. I need to head out now.")</p>
+            <div class="input-box"></div>
+
+            <h4>Coping Strategies I Will Use</h4>
+            <p><strong>Before the event:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>During the event:</strong></p>
+            <div class="input-box"></div>
+
+            <h4>Self-Compassion Statement</h4>
+            <p><strong>What will I remind myself if things do not go perfectly?</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- MANAGING SENSORY NEEDS -->
+    <div class="content-page page-break">
+        <h1>Managing Sensory Needs Before Social Events</h1>
+
+        <p>As an autistic individual, your sensory experiences play a significant role in your anxiety levels. Preparing your sensory system before social events can make a meaningful difference in how you feel.</p>
+
+        <h2>Understanding Your Sensory Profile</h2>
+
+        <p>Everyone has different sensory sensitivities. Some people are more sensitive to sound, others to light, touch, smell, or other sensory input. Knowing your specific sensitivities helps you plan effectively.</p>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Sensory Profile</div>
+            <p class="worksheet-instructions">Rate your sensitivity in each area and note what helps you manage each sense.</p>
+
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th>Sense</th>
+                        <th style="width: 150px;">Sensitivity Level<br>(Low/Medium/High)</th>
+                        <th>What helps me</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sound</strong><br>Noise, music, voices</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Light</strong><br>Brightness, flickering</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Touch</strong><br>Textures, physical contact</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Smell</strong><br>Fragrances, food odors</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Taste</strong><br>Foods, drinks</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Movement</strong><br>Balance, motion</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Crowds/Proximity</strong><br>Personal space needs</td>
+                        <td></td>
+                        <td style="height: 60px;"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Building Your Sensory Toolkit</h2>
+
+        <p>Consider keeping a portable "sensory kit" that you can bring to social events. This might include:</p>
+
+        <div class="sensory-grid">
+            <div class="sensory-item"><span class="checkbox"></span> Earplugs or noise-canceling headphones</div>
+            <div class="sensory-item"><span class="checkbox"></span> Sunglasses</div>
+            <div class="sensory-item"><span class="checkbox"></span> Fidget toys or stress balls</div>
+            <div class="sensory-item"><span class="checkbox"></span> Comfort object</div>
+            <div class="sensory-item"><span class="checkbox"></span> Pleasant-scented item (essential oil, hand cream)</div>
+            <div class="sensory-item"><span class="checkbox"></span> Gum or mints</div>
+            <div class="sensory-item"><span class="checkbox"></span> Comfortable clothing layers</div>
+            <div class="sensory-item"><span class="checkbox"></span> Water bottle</div>
+            <div class="sensory-item"><span class="checkbox"></span> Snacks</div>
+            <div class="sensory-item"><span class="checkbox"></span> Phone with calming apps or music</div>
+        </div>
+
+        <h2>Pre-Event Sensory Regulation</h2>
+
+        <p>Before attending a social event, spend time regulating your sensory system:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Deep pressure:</strong> Use a weighted blanket, get a tight hug, or do wall push-ups</li>
+            <li><strong>Movement:</strong> Go for a walk, stretch, or do light exercise</li>
+            <li><strong>Calming input:</strong> Listen to soothing music, take a warm bath, or do breathing exercises</li>
+            <li><strong>Reduce stimulation:</strong> Spend time in a quiet, dim space before leaving</li>
+        </ul>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Sensory Strategy</div>
+            <p>If you know you will be in a sensory-challenging environment, consider "sensory budgeting" - intentionally reducing sensory input earlier in the day to save capacity for the event.</p>
+        </div>
+    </div>
+
+    <!-- GROUNDING TECHNIQUES -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART THREE</div>
+            <h1 class="section-title">Grounding and Calming Techniques</h1>
+            <p class="section-subtitle">Tools to bring you back to the present moment</p>
+        </div>
+
+        <p>Grounding techniques help you connect with the present moment when anxiety pulls you into worrying thoughts about the past or future. These techniques work by engaging your senses and redirecting your attention away from anxious thoughts.</p>
+
+        <h2>The 5-4-3-2-1 Grounding Technique</h2>
+
+        <p>This is one of the most effective grounding techniques. It uses all five senses to anchor you in the present moment. You can do this anywhere, anytime, without anyone knowing.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">How to Practice 5-4-3-2-1</div>
+            <ol class="exercise-steps">
+                <li><strong>5 THINGS YOU CAN SEE</strong><br>Look around and notice 5 things you can see. Name them silently or out loud. Try to notice details: colors, textures, shapes.</li>
+                <li><strong>4 THINGS YOU CAN TOUCH</strong><br>Notice 4 things you can physically feel right now. The chair beneath you, your feet on the floor, the texture of your clothing, air on your skin.</li>
+                <li><strong>3 THINGS YOU CAN HEAR</strong><br>Listen carefully for 3 sounds. Background noises you might normally ignore: traffic, air conditioning, birds, voices in the distance.</li>
+                <li><strong>2 THINGS YOU CAN SMELL</strong><br>Notice 2 scents around you. If you cannot smell anything, move to a different area or recall 2 favorite smells.</li>
+                <li><strong>1 THING YOU CAN TASTE</strong><br>Notice what you can taste right now. If nothing, take a sip of water or notice the taste of your mouth.</li>
+            </ol>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Adaptation Tip</div>
+            <p>If certain senses are overwhelming or if you have difficulty with particular senses, adapt the technique. You could do 5-4-3-2-1 using only vision and touch, or focus on whatever senses work best for you.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Additional Grounding Techniques</h2>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Physical Grounding</div>
+                <ul>
+                    <li>Press your feet firmly into the ground</li>
+                    <li>Hold an ice cube or cold object</li>
+                    <li>Splash cold water on your face</li>
+                    <li>Squeeze and release your muscles</li>
+                    <li>Touch different textures around you</li>
+                    <li>Do wall push-ups or stretch</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Mental Grounding</div>
+                <ul>
+                    <li>Name items in a category (colors, animals)</li>
+                    <li>Count backwards from 100 by 7s</li>
+                    <li>Describe an everyday activity in detail</li>
+                    <li>Recite song lyrics or poetry</li>
+                    <li>Name all the countries or states you can</li>
+                    <li>Spell words backwards</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Go-To Grounding Techniques</div>
+            <p class="worksheet-instructions">After trying different techniques, record which ones work best for you:</p>
+
+            <p><strong>Technique that works best when I am slightly anxious:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Technique that works best when I am moderately anxious:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Technique that works best when I am very anxious:</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- BREATHING EXERCISES -->
+    <div class="content-page page-break">
+        <h1>Breathing Exercises for Calm</h1>
+
+        <p>Your breath is one of the most powerful tools for managing anxiety. When you are anxious, your breathing becomes shallow and rapid, which signals danger to your brain. By consciously slowing and deepening your breath, you can signal safety to your nervous system.</p>
+
+        <h2>Box Breathing (4-4-4-4)</h2>
+
+        <p>Box breathing is used by Navy SEALs and first responders to stay calm under pressure. It creates a sense of control and immediately begins to calm the nervous system.</p>
+
+        <div class="breath-visual">
+            <div class="breath-circle">4 sec</div>
+        </div>
+
+        <div class="exercise-box">
+            <div class="exercise-title">How to Practice Box Breathing</div>
+            <ol class="exercise-steps">
+                <li><strong>INHALE</strong> slowly through your nose for 4 seconds. Fill your lungs completely.</li>
+                <li><strong>HOLD</strong> your breath for 4 seconds. Stay relaxed; do not tense up.</li>
+                <li><strong>EXHALE</strong> slowly through your mouth for 4 seconds. Empty your lungs completely.</li>
+                <li><strong>HOLD</strong> with empty lungs for 4 seconds. Stay calm and relaxed.</li>
+            </ol>
+            <p style="margin-top: 15px; font-style: italic;">Repeat this cycle 4-6 times, or until you feel calmer.</p>
+        </div>
+
+        <h2>4-7-8 Breathing (The Relaxing Breath)</h2>
+
+        <p>This technique is particularly good for calming an activated nervous system. The extended exhale triggers your body's relaxation response.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">How to Practice 4-7-8 Breathing</div>
+            <ol class="exercise-steps">
+                <li><strong>INHALE</strong> quietly through your nose for 4 seconds.</li>
+                <li><strong>HOLD</strong> your breath for 7 seconds.</li>
+                <li><strong>EXHALE</strong> completely through your mouth for 8 seconds, making a gentle whooshing sound.</li>
+            </ol>
+            <p style="margin-top: 15px; font-style: italic;">Repeat this cycle 3-4 times. If the counts feel too long, you can shorten them while keeping the ratio (2-3.5-4).</p>
+        </div>
+
+        <h2>Belly Breathing (Diaphragmatic Breathing)</h2>
+
+        <p>This technique ensures you are breathing deeply into your diaphragm rather than taking shallow chest breaths.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">How to Practice Belly Breathing</div>
+            <ol class="exercise-steps">
+                <li>Place one hand on your chest and one on your belly.</li>
+                <li>Breathe in slowly through your nose. The hand on your belly should rise, while the hand on your chest stays relatively still.</li>
+                <li>Exhale slowly through your mouth. Feel your belly fall.</li>
+                <li>Continue for several minutes, focusing on the rise and fall of your belly.</li>
+            </ol>
+        </div>
+
+        <div class="calm-box">
+            <div class="calm-box-title">Breathing Practice Log</div>
+            <p>Practice these techniques when you are calm so they become automatic. Aim to practice for 5 minutes daily.</p>
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Technique Practiced</th>
+                        <th>Duration</th>
+                        <th>How I felt after</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                    <tr><td></td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BODY-BASED CALMING -->
+    <div class="content-page page-break">
+        <h1>Body-Based Calming Strategies</h1>
+
+        <p>Your body and mind are deeply connected. Physical strategies can directly affect your emotional state by influencing your nervous system. These techniques work particularly well for autistic individuals who may be more attuned to physical sensations.</p>
+
+        <h2>Progressive Muscle Relaxation</h2>
+
+        <p>This technique involves systematically tensing and relaxing muscle groups. It helps release physical tension that accumulates with anxiety and teaches you to recognize the difference between tension and relaxation.</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">Progressive Muscle Relaxation Sequence</div>
+            <p style="margin-bottom: 15px;">For each muscle group: tense for 5 seconds, then relax for 10-15 seconds. Notice the contrast.</p>
+            <ol class="exercise-steps">
+                <li><strong>Hands and forearms:</strong> Make tight fists. Then release.</li>
+                <li><strong>Upper arms:</strong> Bend elbows and tense biceps. Then release.</li>
+                <li><strong>Forehead:</strong> Raise eyebrows as high as possible. Then release.</li>
+                <li><strong>Eyes and cheeks:</strong> Squeeze eyes shut tightly. Then release.</li>
+                <li><strong>Jaw and mouth:</strong> Clench jaw and press lips together. Then release.</li>
+                <li><strong>Neck:</strong> Gently press head back or to one side. Then release.</li>
+                <li><strong>Shoulders:</strong> Raise shoulders toward ears. Then release.</li>
+                <li><strong>Chest:</strong> Take a deep breath and hold. Then exhale and release.</li>
+                <li><strong>Stomach:</strong> Tighten abdominal muscles. Then release.</li>
+                <li><strong>Legs:</strong> Extend legs and point toes. Then release.</li>
+                <li><strong>Feet:</strong> Curl toes tightly. Then release.</li>
+            </ol>
+        </div>
+
+        <h2>Quick Physical Releases</h2>
+
+        <p>When you need to release tension quickly, try these:</p>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">Shoulder Shrug</div>
+                <p>Raise shoulders to ears, hold for 5 seconds, then drop them completely. Repeat 3-5 times.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Butterfly Hug</div>
+                <p>Cross arms over chest, hands on shoulders. Alternately tap hands gently for 1-2 minutes.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Wall Push-Ups</div>
+                <p>Place hands on wall, lean in, push back out. Repeat 10 times for grounding pressure.</p>
+            </div>
+        </div>
+
+        <h2>Temperature-Based Calming</h2>
+
+        <p>Temperature changes can quickly shift your nervous system state:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Cold water on wrists or face:</strong> Activates the dive reflex, slowing heart rate</li>
+            <li><strong>Hold an ice cube:</strong> The intense sensation interrupts anxious thoughts</li>
+            <li><strong>Warm compress on neck:</strong> Relaxes tense muscles and soothes the nervous system</li>
+            <li><strong>Sip cold or warm beverage:</strong> Engages taste and temperature senses</li>
+        </ul>
+
+        <h2>Movement for Anxiety Release</h2>
+
+        <p>Movement helps discharge the physical energy of anxiety:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Walking:</strong> Even a 5-minute walk can reduce anxiety</li>
+            <li><strong>Shaking:</strong> Literally shake your hands, arms, and body like shaking off water</li>
+            <li><strong>Stretching:</strong> Gentle stretches release muscle tension</li>
+            <li><strong>Jumping:</strong> If possible, do jumping jacks or jump in place</li>
+            <li><strong>Stimming:</strong> If you have self-regulatory movements (rocking, hand-flapping), allow yourself to use them</li>
+        </ul>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Embrace Your Stims</div>
+            <p>Self-stimulatory behaviors (stimming) are natural self-regulation tools. Rather than suppressing them, find appropriate ways to use them. They are part of your natural anxiety management toolkit.</p>
+        </div>
+    </div>
+
+    <!-- IN-THE-MOMENT COPING -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART FOUR</div>
+            <h1 class="section-title">In-the-Moment Coping</h1>
+            <p class="section-subtitle">What to do when anxiety rises during social situations</p>
+        </div>
+
+        <p>Even with excellent preparation, anxiety may rise during social situations. Having strategies ready for these moments can prevent anxiety from escalating and help you stay present.</p>
+
+        <h2>Quick Strategies When Anxiety Rises</h2>
+
+        <div class="quick-ref-card">
+            <div class="quick-ref-title">The STOP Technique</div>
+            <ul class="quick-ref-list">
+                <li><span class="quick-ref-number">S</span><strong>Stop</strong> what you are doing. Pause briefly.</li>
+                <li><span class="quick-ref-number">T</span><strong>Take a breath.</strong> One slow, deep breath.</li>
+                <li><span class="quick-ref-number">O</span><strong>Observe</strong> what is happening inside you and around you. Name it without judgment.</li>
+                <li><span class="quick-ref-number">P</span><strong>Proceed</strong> with awareness. Choose your next action consciously.</li>
+            </ul>
+        </div>
+
+        <h2>Discrete Calming Techniques</h2>
+
+        <p>These techniques can be used subtly without drawing attention:</p>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Physical Techniques</div>
+                <ul>
+                    <li>Press thumb and forefinger together firmly</li>
+                    <li>Push feet into the floor</li>
+                    <li>Squeeze a small object in your pocket</li>
+                    <li>Slow your breathing without being obvious</li>
+                    <li>Tense and release your toes inside your shoes</li>
+                    <li>Place one hand over your heart</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Mental Techniques</div>
+                <ul>
+                    <li>Silently name 3 things you see</li>
+                    <li>Count backwards from 10</li>
+                    <li>Repeat a calming phrase in your mind</li>
+                    <li>Focus on one specific object</li>
+                    <li>Imagine a peaceful place</li>
+                    <li>Give yourself permission to feel anxious</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Managing Anxious Thoughts in the Moment</h2>
+
+        <p>When anxious thoughts arise, try these approaches:</p>
+
+        <div class="exercise-box">
+            <div class="exercise-title">Thought Reframing Technique</div>
+            <ol class="exercise-steps">
+                <li><strong>NOTICE</strong> the anxious thought. "I am having the thought that everyone is judging me."</li>
+                <li><strong>QUESTION</strong> it gently. "Is this definitely true? What evidence do I have?"</li>
+                <li><strong>REFRAME</strong> if possible. "Some people might be thinking about me, but most are probably focused on themselves."</li>
+                <li><strong>REDIRECT</strong> your attention. Bring focus back to the present moment or conversation.</li>
+            </ol>
+        </div>
+
+        <h2>Using Anchor Objects</h2>
+
+        <p>An anchor object is something small you carry that helps ground you. When anxiety rises, holding or touching it can bring you back to the present.</p>
+
+        <p>Good anchor objects:</p>
+        <ul class="bullet-list">
+            <li>A smooth stone or crystal</li>
+            <li>A small fidget toy</li>
+            <li>A piece of soft fabric</li>
+            <li>A meaningful piece of jewelry</li>
+            <li>A keychain with interesting texture</li>
+        </ul>
+
+        <div class="reflection-box">
+            <div class="reflection-title">My Anchor Object</div>
+            <p><strong>What object will I carry?</strong> <span class="input-line"></span></p>
+            <p><strong>What does it feel like in my hand?</strong></p>
+            <div class="input-box"></div>
+            <p><strong>What calming thought or memory will I associate with it?</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- TAKING BREAKS -->
+    <div class="content-page page-break">
+        <h1>When to Take Breaks and How</h1>
+
+        <p>Taking breaks is not a sign of failure. It is a sign of good self-awareness and self-care. Knowing when and how to take breaks is an essential skill for managing anxiety in social situations.</p>
+
+        <h2>Recognizing When You Need a Break</h2>
+
+        <p>Pay attention to these signals that indicate you might need a break:</p>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">Physical Signs</div>
+                <ul>
+                    <li>Increasing tension</li>
+                    <li>Feeling hot or sweaty</li>
+                    <li>Sensory overload</li>
+                    <li>Heart racing</li>
+                    <li>Feeling shaky</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Mental Signs</div>
+                <ul>
+                    <li>Difficulty concentrating</li>
+                    <li>Racing thoughts</li>
+                    <li>Feeling overwhelmed</li>
+                    <li>Mind going blank</li>
+                    <li>Difficulty finding words</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Emotional Signs</div>
+                <ul>
+                    <li>Rising irritation</li>
+                    <li>Feeling tearful</li>
+                    <li>Wanting to escape</li>
+                    <li>Feeling disconnected</li>
+                    <li>Increasing anxiety</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>How to Take a Break</h2>
+
+        <div class="exercise-box">
+            <div class="exercise-title">Break-Taking Protocol</div>
+            <ol class="exercise-steps">
+                <li><strong>EXCUSE YOURSELF:</strong> "I need to use the restroom" or "I am going to get some water" are simple, accepted reasons.</li>
+                <li><strong>FIND A QUIET SPACE:</strong> Bathroom, hallway, outside, car, or any less stimulating area.</li>
+                <li><strong>USE YOUR CALMING TOOLS:</strong> Do breathing exercises, grounding techniques, or use sensory tools.</li>
+                <li><strong>CHECK IN WITH YOURSELF:</strong> Rate your anxiety. Decide if you are ready to return or need more time.</li>
+                <li><strong>RETURN WHEN READY:</strong> Or, if needed, leave the event entirely. Both are valid choices.</li>
+            </ol>
+        </div>
+
+        <h2>Phrases for Stepping Away</h2>
+
+        <p>Having ready phrases makes it easier to take breaks without feeling awkward:</p>
+
+        <ul class="bullet-list">
+            <li>"I will be right back."</li>
+            <li>"I need to make a quick phone call."</li>
+            <li>"I am going to step outside for some fresh air."</li>
+            <li>"I need to check on something in my car."</li>
+            <li>"I am going to find the bathroom."</li>
+        </ul>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Permission to Leave</div>
+            <p>Remember: you always have permission to leave any situation that feels too overwhelming. Your wellbeing is more important than social expectations. Leaving early is a valid choice.</p>
+        </div>
+    </div>
+
+    <!-- COMMUNICATING NEEDS -->
+    <div class="content-page page-break">
+        <h1>Communicating Your Needs to Others</h1>
+
+        <p>Sometimes the best way to manage anxiety is to communicate your needs to others. This can feel vulnerable, but with the right people, it can lead to better support and understanding.</p>
+
+        <h2>Deciding Who to Tell</h2>
+
+        <p>Consider sharing information about your anxiety or autism with people who:</p>
+        <ul class="bullet-list">
+            <li>Are trustworthy and have shown understanding in the past</li>
+            <li>Will be at events with you regularly</li>
+            <li>Can provide practical support (like signaling when you look overwhelmed)</li>
+            <li>Need to know for safety reasons</li>
+        </ul>
+
+        <h2>What to Share</h2>
+
+        <p>You get to decide how much to share. Options range from minimal to detailed:</p>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Minimal Sharing</div>
+                <p>"Sometimes I need to take short breaks during social events."</p>
+                <p>"Large groups can be tiring for me."</p>
+                <p>"I do better with advanced notice about plans."</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">More Detailed Sharing</div>
+                <p>"I experience social anxiety, and sometimes I need to step away to calm down."</p>
+                <p>"I am autistic, and crowded, noisy places can be overwhelming for me."</p>
+                <p>"I find it helpful when people are direct and clear in communication."</p>
+            </div>
+        </div>
+
+        <h2>Scripts for Common Situations</h2>
+
+        <div class="calm-box">
+            <div class="calm-box-title">Helpful Phrases to Use</div>
+            <p><strong>Before an event:</strong></p>
+            <p style="margin-left: 20px;">"I may need to leave early. Please do not take it personally if I do."</p>
+
+            <p><strong>During an event:</strong></p>
+            <p style="margin-left: 20px;">"I need a few minutes of quiet. I will be back."</p>
+
+            <p><strong>When overwhelmed:</strong></p>
+            <p style="margin-left: 20px;">"I am feeling a bit overwhelmed. Can we step somewhere quieter?"</p>
+
+            <p><strong>If someone asks if you are okay:</strong></p>
+            <p style="margin-left: 20px;">"I just need a moment. Thank you for checking."</p>
+        </div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Communication Plan</div>
+            <p class="worksheet-instructions">Plan what you will share with trusted people:</p>
+
+            <p><strong>Person I will share with:</strong> <span class="input-line"></span></p>
+            <p><strong>What I want them to know:</strong></p>
+            <div class="input-box"></div>
+            <p><strong>What kind of support would help me:</strong></p>
+            <div class="input-box"></div>
+            <p><strong>Signal I can use if I need help:</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- RECOVERY AFTER DIFFICULT SITUATIONS -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART FIVE</div>
+            <h1 class="section-title">Recovery and Growth</h1>
+            <p class="section-subtitle">Healing after challenging experiences and building resilience</p>
+        </div>
+
+        <h2>Recovery After Difficult Social Situations</h2>
+
+        <p>After a challenging social situation, you may experience an "anxiety hangover" - lingering feelings of distress, exhaustion, or rumination. This is normal and expected. Having a recovery plan can help you bounce back more quickly.</p>
+
+        <h3>Immediate Recovery (First Few Hours)</h3>
+
+        <ul class="bullet-list">
+            <li><strong>Allow yourself to decompress:</strong> You do not need to immediately bounce back. Give yourself time in a quiet, comfortable space.</li>
+            <li><strong>Meet your basic needs:</strong> Drink water, eat something, rest if needed.</li>
+            <li><strong>Use your calming strategies:</strong> Continue with grounding, breathing, or sensory techniques.</li>
+            <li><strong>Engage in comforting activities:</strong> Special interests, familiar media, comfortable textures.</li>
+            <li><strong>Limit additional demands:</strong> If possible, clear your schedule for the rest of the day.</li>
+        </ul>
+
+        <h3>Processing the Experience</h3>
+
+        <p>After you have calmed down, it can be helpful to process what happened. But be gentle with yourself:</p>
+
+        <div class="two-column">
+            <div class="info-card" style="background: #e8f5e9;">
+                <div class="info-card-title" style="color: #2e7d32;">Helpful Processing</div>
+                <ul>
+                    <li>Acknowledging what was difficult</li>
+                    <li>Recognizing what you did well</li>
+                    <li>Identifying what you might do differently</li>
+                    <li>Noting what support you needed</li>
+                    <li>Practicing self-compassion</li>
+                </ul>
+            </div>
+            <div class="info-card" style="background: #ffebee;">
+                <div class="info-card-title" style="color: #c62828;">Unhelpful Processing</div>
+                <ul>
+                    <li>Replaying every moment repeatedly</li>
+                    <li>Catastrophizing about what others think</li>
+                    <li>Harshly criticizing yourself</li>
+                    <li>Assuming the worst interpretations</li>
+                    <li>Using it as evidence you "cannot" do social things</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">Post-Event Reflection</div>
+            <p class="worksheet-instructions">Use this worksheet after challenging social situations. Wait until you have calmed down before completing it.</p>
+
+            <p><strong>What was the situation?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What went well, even in small ways?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What was most challenging?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What coping strategies did I use? How well did they work?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What would I do differently next time?</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What would I like to say to myself with compassion?</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- SELF-COMPASSION -->
+    <div class="content-page page-break">
+        <h1>Self-Compassion Practices</h1>
+
+        <p>Self-compassion means treating yourself with the same kindness you would offer a good friend. For many autistic individuals, self-criticism is a well-worn habit, often developed after years of feeling "different" or receiving negative feedback. Learning self-compassion is a powerful antidote to anxiety.</p>
+
+        <h2>The Three Components of Self-Compassion</h2>
+
+        <div class="three-column">
+            <div class="info-card">
+                <div class="info-card-title">1. Self-Kindness</div>
+                <p>Being warm and understanding toward yourself when you suffer, fail, or feel inadequate, rather than ignoring your pain or beating yourself up with self-criticism.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">2. Common Humanity</div>
+                <p>Recognizing that suffering and imperfection are part of the shared human experience. You are not alone in your struggles.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">3. Mindfulness</div>
+                <p>Holding your painful thoughts and feelings in balanced awareness rather than over-identifying with them or suppressing them.</p>
+            </div>
+        </div>
+
+        <h2>Self-Compassion Exercises</h2>
+
+        <div class="exercise-box">
+            <div class="exercise-title">The Self-Compassion Break</div>
+            <p style="margin-bottom: 15px;">Use this when you are struggling:</p>
+            <ol class="exercise-steps">
+                <li><strong>ACKNOWLEDGE:</strong> "This is a moment of suffering" or "This is really hard right now."</li>
+                <li><strong>COMMON HUMANITY:</strong> "Suffering is part of life" or "I am not alone in feeling this way."</li>
+                <li><strong>SELF-KINDNESS:</strong> Place your hand on your heart. Say "May I be kind to myself" or "May I give myself the compassion I need."</li>
+            </ol>
+        </div>
+
+        <div class="exercise-box">
+            <div class="exercise-title">Letter to Yourself</div>
+            <p style="margin-bottom: 15px;">Write a brief letter to yourself from the perspective of a kind, understanding friend:</p>
+            <div class="input-box input-large"></div>
+        </div>
+
+        <h2>Replacing Self-Criticism with Self-Compassion</h2>
+
+        <table class="tracker-table">
+            <thead>
+                <tr>
+                    <th>Self-Critical Thought</th>
+                    <th>Self-Compassionate Response</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>"I am so awkward."</td>
+                    <td>"I am doing my best to navigate a world that was not designed for how my brain works."</td>
+                </tr>
+                <tr>
+                    <td>"I should be able to handle this."</td>
+                    <td>"This is genuinely hard for me, and that is okay. I am learning."</td>
+                </tr>
+                <tr>
+                    <td>"Everyone noticed I messed up."</td>
+                    <td>"Most people are focused on themselves. Even if they noticed, it is not as big a deal as it feels."</td>
+                </tr>
+                <tr>
+                    <td>"I will never get better at this."</td>
+                    <td>"Growth takes time. I am making progress, even when I cannot see it."</td>
+                </tr>
+                <tr>
+                    <td>"Something is wrong with me."</td>
+                    <td>"I am neurodivergent, not broken. My differences are part of who I am."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="quote-box">
+            "You yourself, as much as anybody in the entire universe, deserve your love and affection."
+            <div class="quote-attribution">- Buddha</div>
+        </div>
+    </div>
+
+    <!-- GRADUAL EXPOSURE -->
+    <div class="content-page page-break">
+        <h1>Building a Gradual Exposure Plan</h1>
+
+        <p>Gradual exposure is one of the most effective approaches for reducing anxiety over time. The idea is to face feared situations in small, manageable steps, building confidence and showing your brain that you can handle these situations.</p>
+
+        <div class="warning-box">
+            <div class="warning-box-title">Important Note</div>
+            <p>Exposure should never feel like punishment or torture. The goal is to stretch your comfort zone gently, not to force yourself into overwhelming situations. Always work at a pace that feels challenging but manageable.</p>
+        </div>
+
+        <h2>How Gradual Exposure Works</h2>
+
+        <ol>
+            <li><strong>Identify</strong> a social situation you want to become more comfortable with</li>
+            <li><strong>Break it down</strong> into smaller, less anxiety-provoking steps</li>
+            <li><strong>Start</strong> with the easiest step</li>
+            <li><strong>Practice</strong> until anxiety decreases (usually 30-50%)</li>
+            <li><strong>Move</strong> to the next step on your ladder</li>
+            <li><strong>Repeat</strong> until you reach your goal</li>
+        </ol>
+
+        <h2>Example: Fear of Making Small Talk</h2>
+
+        <table class="tracker-table">
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Activity</th>
+                    <th style="width: 100px;">Anxiety<br>(1-10)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Practice conversation starters alone at home</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Say "hello" to a neighbor or cashier</td>
+                    <td>3</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Make a brief comment to someone in a low-stakes situation</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Have a 2-minute conversation with a coworker</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Attend a small gathering and talk to one person</td>
+                    <td>6</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Initiate a conversation with someone new</td>
+                    <td>7</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Attend a social event and have multiple conversations</td>
+                    <td>8</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Exposure Ladder</div>
+            <p class="worksheet-instructions">Create your own gradual exposure ladder for a situation you want to work on:</p>
+
+            <p><strong>Goal situation:</strong> <span class="input-line"></span></p>
+
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Activity</th>
+                        <th style="width: 100px;">Expected<br>Anxiety</th>
+                        <th style="width: 100px;">Actual<br>Anxiety</th>
+                        <th style="width: 80px;">Done?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>2</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>3</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>4</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>5</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>6</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                    <tr><td>7</td><td></td><td></td><td></td><td class="checkbox-cell"><span class="checkbox"></span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Key to Success</div>
+            <p>Each step should feel challenging but doable. If a step feels too hard, add an intermediate step. There is no shame in taking smaller steps - what matters is that you keep moving forward.</p>
+        </div>
+    </div>
+
+    <!-- BUILDING SUPPORT SYSTEM -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">PART SIX</div>
+            <h1 class="section-title">Building Your Support System</h1>
+            <p class="section-subtitle">You do not have to do this alone</p>
+        </div>
+
+        <h2>Identifying Your Support Network</h2>
+
+        <p>Having supportive people in your life can make a significant difference in managing anxiety. Support can come from many sources, and not everyone needs to provide the same type of support.</p>
+
+        <h3>Types of Support</h3>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Emotional Support</div>
+                <p>People who listen without judgment, offer encouragement, and accept you as you are.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Practical Support</div>
+                <p>People who can help with logistics, accompany you to events, or provide practical assistance.</p>
+            </div>
+        </div>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Informational Support</div>
+                <p>People who can give advice, share knowledge, or help you problem-solve.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Social Support</div>
+                <p>People who can help you practice social skills or accompany you in social situations.</p>
+            </div>
+        </div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Support Network Map</div>
+            <p class="worksheet-instructions">Identify the people in your life who can provide different types of support:</p>
+
+            <p><strong>For emotional support, I can turn to:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>For practical help, I can ask:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>For advice and information, I can consult:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Professional support (therapist, coach, etc.):</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Online communities or support groups:</strong></p>
+            <div class="input-box"></div>
+        </div>
+
+        <h2>Expanding Your Support</h2>
+
+        <p>If your support network feels limited, consider:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Autism or neurodivergent support groups:</strong> Connecting with people who share similar experiences</li>
+            <li><strong>Online communities:</strong> Many autistic adults find connection in online spaces</li>
+            <li><strong>Special interest groups:</strong> Meeting people through shared interests</li>
+            <li><strong>Professional support:</strong> Therapists, counselors, or coaches who specialize in autism</li>
+            <li><strong>Social skills groups:</strong> Structured environments for practicing social interactions</li>
+        </ul>
+    </div>
+
+    <!-- HOW TO ASK FOR HELP -->
+    <div class="content-page page-break">
+        <h1>How to Ask for Help</h1>
+
+        <p>Asking for help can be challenging, but it is a valuable skill. Here are some frameworks for reaching out:</p>
+
+        <h2>The Request Framework</h2>
+
+        <div class="exercise-box">
+            <div class="exercise-title">Making a Clear Request</div>
+            <ol class="exercise-steps">
+                <li><strong>STATE</strong> what you are experiencing: "I am feeling anxious about the party on Saturday."</li>
+                <li><strong>IDENTIFY</strong> what would help: "It would help me to..."</li>
+                <li><strong>ASK</strong> directly: "Would you be willing to...?"</li>
+                <li><strong>ACCEPT</strong> their response gracefully, whether yes or no.</li>
+            </ol>
+        </div>
+
+        <h2>Example Requests</h2>
+
+        <div class="calm-box">
+            <div class="calm-box-title">Sample Scripts</div>
+
+            <p><strong>For emotional support:</strong></p>
+            <p style="margin-left: 20px;">"I am feeling really anxious today. I do not need advice, but would you be able to just listen for a few minutes?"</p>
+
+            <p><strong>For practical help:</strong></p>
+            <p style="margin-left: 20px;">"I have a work event next week that I am nervous about. Would you be willing to help me prepare what to say?"</p>
+
+            <p><strong>For accompaniment:</strong></p>
+            <p style="margin-left: 20px;">"There is a meetup I want to attend, but I am anxious about going alone. Would you come with me the first time?"</p>
+
+            <p><strong>For understanding:</strong></p>
+            <p style="margin-left: 20px;">"I want you to know that social situations are challenging for me because of my autism. It is not that I do not want to be there - I just get overwhelmed sometimes."</p>
+        </div>
+
+        <div class="tip-box">
+            <div class="tip-box-title">Remember</div>
+            <p>Asking for help is a strength, not a weakness. It shows self-awareness and a commitment to your wellbeing. The right people in your life will want to support you.</p>
+        </div>
+    </div>
+
+    <!-- TRACKING PROGRESS -->
+    <div class="content-page page-break">
+        <h1>Tracking Progress and Celebrating Wins</h1>
+
+        <p>Progress in managing anxiety is often gradual and can be hard to see day-to-day. Tracking your progress helps you recognize how far you have come and identify what is working.</p>
+
+        <h2>Weekly Anxiety and Progress Tracker</h2>
+
+        <div class="worksheet-box">
+            <div class="worksheet-title">Weekly Check-In</div>
+
+            <p><strong>Week of:</strong> <span class="input-line" style="width: 200px;"></span></p>
+
+            <table class="tracker-table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Overall Anxiety (1-10)</th>
+                        <th>Social Situations</th>
+                        <th>Strategies Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Monday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Tuesday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Wednesday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Thursday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Friday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Saturday</td><td></td><td></td><td></td></tr>
+                    <tr><td>Sunday</td><td></td><td></td><td></td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>This week's wins (no matter how small):</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Challenges I faced:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>What I learned:</strong></p>
+            <div class="input-box"></div>
+
+            <p><strong>Focus for next week:</strong></p>
+            <div class="input-box"></div>
+        </div>
+
+        <h2>Celebrating Your Wins</h2>
+
+        <p>Every step forward matters. Celebrate progress by:</p>
+
+        <ul class="bullet-list">
+            <li>Acknowledging your efforts, not just outcomes</li>
+            <li>Sharing achievements with supportive people</li>
+            <li>Rewarding yourself with something you enjoy</li>
+            <li>Recording wins in a journal or this tracker</li>
+            <li>Giving yourself genuine credit for facing difficult situations</li>
+        </ul>
+
+        <div class="reflection-box">
+            <div class="reflection-title">Progress Reflection</div>
+            <p><strong>Compared to [time period], I have improved in:</strong></p>
+            <div class="input-box"></div>
+            <p><strong>I am proud of myself for:</strong></p>
+            <div class="input-box"></div>
+            <p><strong>My anxiety is most manageable when:</strong></p>
+            <div class="input-box"></div>
+        </div>
+    </div>
+
+    <!-- EMERGENCY TOOLKIT -->
+    <div class="content-page page-break">
+        <div class="section-header">
+            <div class="section-number">QUICK REFERENCE</div>
+            <h1 class="section-title">Emergency Anxiety Toolkit</h1>
+            <p class="section-subtitle">Keep this page accessible for when you need it most</p>
+        </div>
+
+        <div class="emergency-box">
+            <div class="emergency-title">When Anxiety Strikes: Your Quick Action Plan</div>
+
+            <h3 style="color: #c2185b;">1. BREATHE</h3>
+            <p style="margin-left: 20px;">Box Breathing: Inhale 4 seconds, Hold 4 seconds, Exhale 4 seconds, Hold 4 seconds. Repeat 4 times.</p>
+
+            <h3 style="color: #c2185b;">2. GROUND</h3>
+            <p style="margin-left: 20px;">5-4-3-2-1: Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.</p>
+
+            <h3 style="color: #c2185b;">3. MOVE</h3>
+            <p style="margin-left: 20px;">Press feet into floor, squeeze and release fists, or step outside for fresh air.</p>
+
+            <h3 style="color: #c2185b;">4. REMIND</h3>
+            <p style="margin-left: 20px;">"This feeling is temporary. I have gotten through this before. I can handle this."</p>
+        </div>
+
+        <div class="quick-ref-card">
+            <div class="quick-ref-title">10 Things to Tell Yourself</div>
+            <ul class="quick-ref-list">
+                <li><span class="quick-ref-number">1</span>This feeling will pass. Anxiety always does.</li>
+                <li><span class="quick-ref-number">2</span>I am safe right now.</li>
+                <li><span class="quick-ref-number">3</span>I do not have to be perfect.</li>
+                <li><span class="quick-ref-number">4</span>It is okay to take a break.</li>
+                <li><span class="quick-ref-number">5</span>Most people are focused on themselves, not on me.</li>
+                <li><span class="quick-ref-number">6</span>I can leave if I need to.</li>
+                <li><span class="quick-ref-number">7</span>I am doing the best I can.</li>
+                <li><span class="quick-ref-number">8</span>This situation is temporary.</li>
+                <li><span class="quick-ref-number">9</span>I have handled hard things before.</li>
+                <li><span class="quick-ref-number">10</span>I deserve compassion, especially from myself.</li>
+            </ul>
+        </div>
+
+        <div class="two-column">
+            <div class="info-card">
+                <div class="info-card-title">Exit Phrases</div>
+                <ul>
+                    <li>"I need some air."</li>
+                    <li>"I will be right back."</li>
+                    <li>"I need to step out for a moment."</li>
+                    <li>"It was nice seeing you, I need to go."</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">My Emergency Contacts</div>
+                <p>Name: ___________________</p>
+                <p>Phone: ___________________</p>
+                <p>Name: ___________________</p>
+                <p>Phone: ___________________</p>
+            </div>
+        </div>
+
+        <div class="worksheet-box no-break">
+            <div class="worksheet-title">My Personal Quick Reference</div>
+            <p><strong>My go-to calming strategy:</strong></p>
+            <div class="input-box"></div>
+            <p><strong>My anchor phrase (what I tell myself):</strong></p>
+            <div class="input-box"></div>
+            <p><strong>Sensory tool I carry:</strong> <span class="input-line"></span></p>
+            <p><strong>Safe person I can contact:</strong> <span class="input-line"></span></p>
+        </div>
+    </div>
+
+    <!-- CLOSING PAGE -->
+    <div class="content-page page-break">
+        <h1 style="text-align: center; margin-top: 60px;">Moving Forward</h1>
+
+        <div class="quote-box" style="margin: 40px 0;">
+            "The goal is not to be fearless. It is to take action despite the fear, knowing you have the tools to handle whatever comes."
+        </div>
+
+        <p>You have now explored a comprehensive set of tools and strategies for managing social anxiety. Remember:</p>
+
+        <ul class="bullet-list">
+            <li><strong>Progress is not linear.</strong> Some days will be easier than others. This is normal.</li>
+            <li><strong>Small steps count.</strong> Every effort you make matters, even when it does not feel like it.</li>
+            <li><strong>Self-compassion is essential.</strong> Be as kind to yourself as you would be to a good friend.</li>
+            <li><strong>Your needs are valid.</strong> Advocating for accommodations and support is not weakness - it is wisdom.</li>
+            <li><strong>You are not alone.</strong> Many autistic individuals share these experiences and have found ways to thrive.</li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h2 style="text-align: center;">When to Seek Additional Support</h2>
+
+        <p>While this toolkit provides many strategies you can use on your own, sometimes additional support is helpful. Consider reaching out to a mental health professional if:</p>
+
+        <ul class="bullet-list">
+            <li>Anxiety is significantly interfering with your daily life</li>
+            <li>You are avoiding important activities or relationships due to anxiety</li>
+            <li>You are experiencing panic attacks</li>
+            <li>Self-help strategies are not providing enough relief</li>
+            <li>You are having thoughts of self-harm</li>
+            <li>Anxiety is affecting your physical health</li>
+        </ul>
+
+        <p>Look for therapists who specialize in working with autistic adults and who understand the unique aspects of autism-related anxiety.</p>
+
+        <div class="divider"></div>
+
+        <div class="acknowledgment">
+            <p><strong>This toolkit was created by Spectrum Connect</strong></p>
+            <p>Our mission is to support autistic individuals in developing social confidence and meaningful connections.</p>
+            <p style="margin-top: 30px;">We believe in your capacity to grow, connect, and thrive - at your own pace, in your own way.</p>
+        </div>
+    </div>
+
+    <!-- FINAL PAGE -->
+    <div class="content-page page-break" style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; text-align: center;">
+        <div class="logo-icon" style="width: 60px; height: 60px; border: 3px solid var(--primary-purple); margin-bottom: 30px;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 25px; height: 25px; background: var(--primary-purple); border-radius: 50%;"></div>
+        </div>
+
+        <h1 style="color: var(--primary-purple); font-size: 28pt; margin-bottom: 20px;">Spectrum Connect</h1>
+
+        <p style="color: var(--secondary-purple); font-size: 14pt; font-weight: 300; margin-bottom: 60px;">Anxiety Management Toolkit</p>
+
+        <p style="color: var(--text-medium); max-width: 400px; line-height: 1.8;">
+            Thank you for taking this step on your journey toward managing social anxiety.
+            We hope this toolkit serves as a helpful companion along the way.
+        </p>
+
+        <p style="color: var(--text-light); margin-top: 80px; font-size: 10pt;">
+            For more resources and support, visit Spectrum Connect
+        </p>
+    </div>
+
+</body>
+</html>

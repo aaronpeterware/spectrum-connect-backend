@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Settings | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --secondary: #FF6B9D;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: calc(100px + env(safe-area-inset-bottom));
+        }
+
+        /* Settings Page Header */
+        .settings-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 16px 20px;
+            padding-top: calc(16px + env(safe-area-inset-top));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .header-btn {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--gray-600);
+            flex-shrink: 0;
+        }
+
+        .header-btn svg {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            min-height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            margin: 16px;
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 3px solid rgba(255,255,255,0.5);
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-email {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .edit-profile-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Settings Sections */
+        .settings-container {
+            padding: 0 16px 16px;
+        }
+
+        .settings-group {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .settings-group-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 16px 8px;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid var(--gray-100);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item:active {
+            background: var(--gray-50);
+        }
+
+        .settings-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .settings-icon.purple { background: #EDE9FE; }
+        .settings-icon.blue { background: #DBEAFE; }
+        .settings-icon.green { background: #D1FAE5; }
+        .settings-icon.orange { background: #FED7AA; }
+        .settings-icon.red { background: #FEE2E2; }
+        .settings-icon.gray { background: var(--gray-100); }
+
+        .settings-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .settings-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+
+        .settings-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .settings-arrow {
+            color: var(--gray-400);
+            margin-left: 8px;
+        }
+
+        .settings-value {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-left: 8px;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-300);
+            border-radius: 28px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider::before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(22px);
+        }
+
+        /* Version Info */
+        .version-info {
+            text-align: center;
+            padding: 24px 16px;
+            color: var(--gray-400);
+            font-size: 0.8rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: white;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group input:disabled {
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.success {
+            background: #D1FAE5;
+            color: #065F46;
+            display: block;
+        }
+
+        .message.error {
+            background: #FEE2E2;
+            color: #991B1B;
+            display: block;
+        }
+
+        /* Bottom Nav - CRITICAL: Fixed at bottom with safe-area */
+        .mobile-bottom-nav {
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            height: auto !important;
+            min-height: 56px;
+            background: white !important;
+            border-top: 1px solid var(--gray-200);
+            padding: 8px 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            z-index: 9999 !important;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            /* GPU acceleration */
+            -webkit-transform: translate3d(0, 0, 0) !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray-400);
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        .nav-item span {
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        /* Photo Upload */
+        .photo-upload-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .photo-preview {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .photo-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+        }
+
+        .photo-btn.upload {
+            background: var(--primary);
+            color: white;
+        }
+
+        .photo-btn.remove {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+    </style>
+</head>
+<body data-no-mobile-header>
+    <!-- Page Header (separate from mobile.js header) -->
+    <header class="settings-header">
+        <button class="header-btn" onclick="history.back()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <h1 class="header-title">Settings</h1>
+        <div style="width: 40px;"></div>
+    </header>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+        <div class="profile-avatar" id="profile-avatar">
+            <span id="profile-initials">--</span>
+        </div>
+        <div class="profile-name" id="profile-name">Guest</div>
+        <div class="profile-email" id="profile-email">user@example.com</div>
+        <button class="edit-profile-btn" onclick="openModal('profile-modal')">Edit Profile</button>
+    </div>
+
+    <!-- Settings Sections -->
+    <div class="settings-container">
+        <!-- Account Section -->
+        <div class="settings-group">
+            <div class="settings-group-title">Account</div>
+            <div class="settings-item" onclick="openModal('profile-modal')">
+                <div class="settings-icon purple">👤</div>
+                <div class="settings-info">
+                    <div class="settings-label">Personal Information</div>
+                    <div class="settings-desc">Name, email, photo</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+            <div class="settings-item" onclick="openModal('password-modal')">
+                <div class="settings-icon blue">🔒</div>
+                <div class="settings-info">
+                    <div class="settings-label">Password & Security</div>
+                    <div class="settings-desc">Change your password</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+        </div>
+
+        <!-- Preferences Section -->
+        <div class="settings-group">
+            <div class="settings-group-title">Preferences</div>
+            <div class="settings-item" onclick="openModal('focus-modal')">
+                <div class="settings-icon green">🎯</div>
+                <div class="settings-info">
+                    <div class="settings-label">Learning Focus</div>
+                    <div class="settings-desc" id="focus-value">General Social Skills</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+            <div class="settings-item" onclick="openModal('goal-modal')">
+                <div class="settings-icon orange">⏱️</div>
+                <div class="settings-info">
+                    <div class="settings-label">Daily Goal</div>
+                    <div class="settings-desc" id="goal-value">30 minutes</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="settings-group">
+            <div class="settings-group-title">Notifications</div>
+            <div class="settings-item">
+                <div class="settings-icon purple">🔔</div>
+                <div class="settings-info">
+                    <div class="settings-label">Daily Reminders</div>
+                    <div class="settings-desc">Practice reminders</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notify-daily" checked onchange="saveNotifications()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <div class="settings-icon blue">📊</div>
+                <div class="settings-info">
+                    <div class="settings-label">Weekly Reports</div>
+                    <div class="settings-desc">Progress summaries</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notify-weekly" checked onchange="saveNotifications()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <div class="settings-icon green">💬</div>
+                <div class="settings-info">
+                    <div class="settings-label">Messages</div>
+                    <div class="settings-desc">Community messages</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="notify-messages" checked onchange="saveNotifications()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Subscription Section -->
+        <div class="settings-group">
+            <div class="settings-group-title">Subscription</div>
+            <div class="settings-item" onclick="openModal('subscription-modal')">
+                <div class="settings-icon purple">💎</div>
+                <div class="settings-info">
+                    <div class="settings-label">Current Plan</div>
+                    <div class="settings-desc" id="plan-value">Pro • Active</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+            <div class="settings-item" onclick="openModal('billing-modal')">
+                <div class="settings-icon blue">💳</div>
+                <div class="settings-info">
+                    <div class="settings-label">Payment Method</div>
+                    <div class="settings-desc">**** 4242</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+        </div>
+
+        <!-- Support Section -->
+        <div class="settings-group">
+            <div class="settings-group-title">Support</div>
+            <div class="settings-item" onclick="window.location.href='/dashboard/help.html'">
+                <div class="settings-icon gray">❓</div>
+                <div class="settings-info">
+                    <div class="settings-label">Help & Support</div>
+                    <div class="settings-desc">FAQs and contact</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+            <div class="settings-item" onclick="exportData()">
+                <div class="settings-icon gray">📥</div>
+                <div class="settings-info">
+                    <div class="settings-label">Export Data</div>
+                    <div class="settings-desc">Download your data</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-group">
+            <div class="settings-group-title">Danger Zone</div>
+            <div class="settings-item" onclick="openModal('delete-modal')">
+                <div class="settings-icon red">🗑️</div>
+                <div class="settings-info">
+                    <div class="settings-label" style="color: var(--error);">Delete Account</div>
+                    <div class="settings-desc">Permanently delete everything</div>
+                </div>
+                <div class="settings-arrow">›</div>
+            </div>
+        </div>
+
+        <div class="version-info">
+            Spectrum Connect v2.0.0<br>
+            Made with ❤️ for the autism community
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay" id="profile-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profile</h2>
+                <button class="modal-close" onclick="closeModal('profile-modal')">×</button>
+            </div>
+            <div class="message" id="profile-message"></div>
+
+            <div class="photo-upload-area">
+                <div class="photo-preview" id="modal-photo-preview">
+                    <span id="modal-photo-initials">--</span>
+                </div>
+                <div>
+                    <p style="font-weight: 500; margin-bottom: 8px;">Profile Photo</p>
+                    <div class="photo-buttons">
+                        <label for="photo-upload" class="photo-btn upload">Upload</label>
+                        <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+                        <button class="photo-btn remove" onclick="removePhoto()">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="first-name" placeholder="Enter first name">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="last-name" placeholder="Enter last name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" disabled>
+                    <p class="form-hint">Contact support to change email</p>
+                </div>
+                <div class="form-group">
+                    <label>About Me</label>
+                    <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal-overlay" id="password-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Change Password</h2>
+                <button class="modal-close" onclick="closeModal('password-modal')">×</button>
+            </div>
+            <div class="message" id="password-message"></div>
+            <form id="password-form">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm new password">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Focus Modal -->
+    <div class="modal-overlay" id="focus-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Learning Focus</h2>
+                <button class="modal-close" onclick="closeModal('focus-modal')">×</button>
+            </div>
+            <div class="form-group">
+                <select id="focus-area" onchange="saveFocus()">
+                    <option value="dating">Dating & Relationships</option>
+                    <option value="friendships">Building Friendships</option>
+                    <option value="work">Workplace Social Skills</option>
+                    <option value="general">General Social Skills</option>
+                </select>
+                <p class="form-hint">We'll prioritize content based on your focus</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goal Modal -->
+    <div class="modal-overlay" id="goal-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Daily Goal</h2>
+                <button class="modal-close" onclick="closeModal('goal-modal')">×</button>
+            </div>
+            <div class="form-group">
+                <select id="daily-goal" onchange="saveGoal()">
+                    <option value="10">10 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">1 hour</option>
+                </select>
+                <p class="form-hint">Consistent practice leads to lasting improvement</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div class="modal-overlay" id="subscription-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Your Subscription</h2>
+                <button class="modal-close" onclick="closeModal('subscription-modal')">×</button>
+            </div>
+            <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 16px; padding: 20px; color: white; margin-bottom: 20px;">
+                <div style="font-size: 0.8rem; opacity: 0.9; margin-bottom: 4px;">Current Plan</div>
+                <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 12px;">Pro Monthly</div>
+                <div style="display: flex; justify-content: space-between;">
+                    <div>
+                        <div style="font-weight: 600;">$14.99/month</div>
+                        <div style="font-size: 0.8rem; opacity: 0.9;">Renews Feb 15</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; height: fit-content;">Active</div>
+                </div>
+            </div>
+            <button class="btn btn-outline" onclick="alert('This would open upgrade options')">Change Plan</button>
+            <button class="btn btn-outline" style="margin-top: 8px; color: var(--error); border-color: var(--error);" onclick="alert('Subscription cancellation would be processed here')">Cancel Subscription</button>
+        </div>
+    </div>
+
+    <!-- Billing Modal -->
+    <div class="modal-overlay" id="billing-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Payment Method</h2>
+                <button class="modal-close" onclick="closeModal('billing-modal')">×</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--gray-50); border-radius: 12px; margin-bottom: 20px;">
+                <div style="font-size: 2rem;">💳</div>
+                <div>
+                    <div style="font-weight: 600;">**** **** **** 4242</div>
+                    <div style="font-size: 0.85rem; color: var(--gray-500);">Expires 12/25</div>
+                </div>
+            </div>
+            <button class="btn btn-outline" onclick="alert('Payment method update would open Stripe portal')">Update Payment Method</button>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal-overlay" id="delete-modal" onclick="closeModalOnOverlay(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" style="color: var(--error);">Delete Account</h2>
+                <button class="modal-close" onclick="closeModal('delete-modal')">×</button>
+            </div>
+            <p style="color: var(--gray-600); margin-bottom: 20px;">This will permanently delete your account and all your progress. This action cannot be undone.</p>
+            <div class="form-group">
+                <label>Type "DELETE" to confirm</label>
+                <input type="text" id="delete-confirm" placeholder='Type "DELETE"'>
+            </div>
+            <button class="btn btn-danger" onclick="deleteAccount()">Delete My Account</button>
+        </div>
+    </div>
+
+    <!-- Bottom navigation handled by mobile.js -->
+
+    <script>
+        // Profile helpers
+        function getUserProfile() {
+            return JSON.parse(localStorage.getItem('spectrumProfile') || localStorage.getItem('spectrum_user_profile') || '{}');
+        }
+
+        function saveUserProfile(profile) {
+            localStorage.setItem('spectrumProfile', JSON.stringify(profile));
+            localStorage.setItem('spectrum_user_profile', JSON.stringify(profile));
+        }
+
+        function getInitials(name) {
+            if (!name) return '--';
+            const parts = name.split(' ').filter(p => p);
+            if (parts.length === 0) return '--';
+            if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        }
+
+        // Modal helpers
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Initialize page
+        function initSettings() {
+            const profile = getUserProfile();
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+
+            const fullName = profile.fullName || profile.name || onboardingData.name || 'Guest';
+            const email = profile.email || onboardingData.email || 'user@example.com';
+            const photo = profile.avatar || onboardingData.photo || null;
+            const initials = getInitials(fullName);
+
+            // Update profile card
+            document.getElementById('profile-name').textContent = fullName;
+            document.getElementById('profile-email').textContent = email;
+
+            if (photo) {
+                document.getElementById('profile-avatar').innerHTML = `<img src="${photo}" alt="Profile">`;
+                document.getElementById('modal-photo-preview').innerHTML = `<img src="${photo}" alt="Profile">`;
+            } else {
+                document.getElementById('profile-initials').textContent = initials;
+                document.getElementById('modal-photo-initials').textContent = initials;
+            }
+
+            // Populate form
+            const nameParts = fullName.split(' ');
+            document.getElementById('first-name').value = nameParts[0] || '';
+            document.getElementById('last-name').value = nameParts.slice(1).join(' ') || '';
+            document.getElementById('email').value = email;
+            document.getElementById('bio').value = profile.bio || '';
+
+            // Preferences
+            const focusArea = profile.focusArea || 'general';
+            const dailyGoal = profile.dailyGoal || '30';
+            document.getElementById('focus-area').value = focusArea;
+            document.getElementById('daily-goal').value = dailyGoal;
+
+            const focusLabels = {
+                'dating': 'Dating & Relationships',
+                'friendships': 'Building Friendships',
+                'work': 'Workplace Social Skills',
+                'general': 'General Social Skills'
+            };
+            document.getElementById('focus-value').textContent = focusLabels[focusArea] || 'General Social Skills';
+            document.getElementById('goal-value').textContent = dailyGoal + ' minutes';
+
+            // Notifications
+            document.getElementById('notify-daily').checked = profile.notifyDaily !== false;
+            document.getElementById('notify-weekly').checked = profile.notifyWeekly !== false;
+            document.getElementById('notify-messages').checked = profile.notifyMessages !== false;
+        }
+
+        // Profile form
+        document.getElementById('profile-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const messageEl = document.getElementById('profile-message');
+
+            const firstName = document.getElementById('first-name').value.trim();
+            const lastName = document.getElementById('last-name').value.trim();
+            const fullName = `${firstName} ${lastName}`.trim();
+
+            const profile = getUserProfile();
+            profile.fullName = fullName;
+            profile.bio = document.getElementById('bio').value;
+            saveUserProfile(profile);
+
+            // Update displays
+            document.getElementById('profile-name').textContent = fullName;
+            const initials = getInitials(fullName);
+            if (!profile.avatar) {
+                document.getElementById('profile-initials').textContent = initials;
+                document.getElementById('modal-photo-initials').textContent = initials;
+            }
+
+            messageEl.textContent = 'Profile updated!';
+            messageEl.className = 'message success';
+            setTimeout(() => { messageEl.className = 'message'; }, 3000);
+        });
+
+        // Password form
+        document.getElementById('password-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const messageEl = document.getElementById('password-message');
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (newPassword !== confirmPassword) {
+                messageEl.textContent = 'Passwords do not match';
+                messageEl.className = 'message error';
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                messageEl.textContent = 'Password must be at least 8 characters';
+                messageEl.className = 'message error';
+                return;
+            }
+
+            messageEl.textContent = 'Password updated!';
+            messageEl.className = 'message success';
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            setTimeout(() => { messageEl.className = 'message'; closeModal('password-modal'); }, 2000);
+        });
+
+        // Photo upload
+        document.getElementById('photo-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File must be less than 2MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const base64Data = event.target.result;
+
+                document.getElementById('profile-avatar').innerHTML = `<img src="${base64Data}" alt="Profile">`;
+                document.getElementById('modal-photo-preview').innerHTML = `<img src="${base64Data}" alt="Profile">`;
+
+                const profile = getUserProfile();
+                profile.avatar = base64Data;
+                saveUserProfile(profile);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function removePhoto() {
+            const profile = getUserProfile();
+            delete profile.avatar;
+            saveUserProfile(profile);
+
+            const fullName = profile.fullName || profile.name || 'Guest';
+            const initials = getInitials(fullName);
+
+            document.getElementById('profile-avatar').innerHTML = `<span id="profile-initials">${initials}</span>`;
+            document.getElementById('modal-photo-preview').innerHTML = `<span id="modal-photo-initials">${initials}</span>`;
+        }
+
+        function saveFocus() {
+            const focus = document.getElementById('focus-area').value;
+            const profile = getUserProfile();
+            profile.focusArea = focus;
+            saveUserProfile(profile);
+
+            const focusLabels = {
+                'dating': 'Dating & Relationships',
+                'friendships': 'Building Friendships',
+                'work': 'Workplace Social Skills',
+                'general': 'General Social Skills'
+            };
+            document.getElementById('focus-value').textContent = focusLabels[focus];
+            closeModal('focus-modal');
+        }
+
+        function saveGoal() {
+            const goal = document.getElementById('daily-goal').value;
+            const profile = getUserProfile();
+            profile.dailyGoal = goal;
+            saveUserProfile(profile);
+
+            document.getElementById('goal-value').textContent = goal + ' minutes';
+            closeModal('goal-modal');
+        }
+
+        function saveNotifications() {
+            const profile = getUserProfile();
+            profile.notifyDaily = document.getElementById('notify-daily').checked;
+            profile.notifyWeekly = document.getElementById('notify-weekly').checked;
+            profile.notifyMessages = document.getElementById('notify-messages').checked;
+            saveUserProfile(profile);
+        }
+
+        function exportData() {
+            const profile = getUserProfile();
+            const data = {
+                profile: profile,
+                exported_at: new Date().toISOString()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'spectrum-connect-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function deleteAccount() {
+            const confirmText = document.getElementById('delete-confirm').value;
+            if (confirmText !== 'DELETE') {
+                alert('Please type "DELETE" to confirm');
+                return;
+            }
+            localStorage.clear();
+            window.location.href = '/index.html';
+        }
+
+        // Initialize
+        initSettings();
+    </script>
+
+    <!-- Mobile JS for consistent navigation -->
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

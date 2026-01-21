@@ -1,0 +1,73 @@
+{
+  "modelId": null,
+  "platform": "secrets.ai",
+  "canonicalUrl": null,
+  "profile": {
+    "name": "Grace",
+    "age": null,
+    "location": null,
+    "bio": null,
+    "occupation": null
+  },
+  "images": {
+    "profile": null,
+    "gallery": []
+  },
+  "personality": {
+    "traits": [],
+    "interests": []
+  },
+  "voiceSettings": null,
+  "keywords": [
+    "Grace",
+    "AI companion",
+    "AI girlfriend",
+    "chat AI",
+    "AI model",
+    "secrets.ai"
+  ],
+  "metadata": {
+    "scrapedAt": "2026-01-17",
+    "source": null,
+    "status": "NOT_FOUND",
+    "notes": "Model 'Grace' could not be found on secrets.ai. The platform uses UUID-based model identifiers (e.g., 0f9b91d2-b3a6-41b1-96ca-b3cbbef76818) rather than named URLs. Attempted paths /model/grace and /model/Grace returned 404 errors. The browse page loads model data dynamically via JavaScript, making it inaccessible without browser-based scraping. Common female names (sophia, emma, luna, aria, maya, lily, chloe, bella, ruby, ivy, rose, eva, jade, amber, scarlett, etc.) all returned 404 errors. The sitemap at secrets.ai/sitemap.xml contains no model-specific URLs.",
+    "investigationDetails": {
+      "urlsAttempted": [
+        "https://www.secrets.ai/model/grace",
+        "https://www.secrets.ai/model/Grace",
+        "https://www.secrets.ai/model/sophia",
+        "https://www.secrets.ai/model/emma",
+        "https://www.secrets.ai/model/luna",
+        "https://www.secrets.ai/model/aria",
+        "https://www.secrets.ai/model/maya",
+        "https://www.secrets.ai/model/lily",
+        "https://www.secrets.ai/model/chloe",
+        "https://www.secrets.ai/model/bella",
+        "https://www.secrets.ai/model/ruby",
+        "https://www.secrets.ai/model/ivy",
+        "https://www.secrets.ai/model/rose",
+        "https://www.secrets.ai/model/eva",
+        "https://www.secrets.ai/model/jade",
+        "https://www.secrets.ai/model/amber",
+        "https://www.secrets.ai/model/scarlett",
+        "https://www.secrets.ai/model/nova",
+        "https://www.secrets.ai/model/violet",
+        "https://www.secrets.ai/model/stella",
+        "https://www.secrets.ai/model/nadia",
+        "https://www.secrets.ai/model/aurora",
+        "https://www.secrets.ai/model/1",
+        "https://www.secrets.ai/model/2",
+        "https://www.secrets.ai/model/10",
+        "https://www.secrets.ai/model/100"
+      ],
+      "alternatePathsAttempted": [
+        "https://www.secrets.ai/profile/grace",
+        "https://www.secrets.ai/character/grace",
+        "https://www.secrets.ai/companion/grace"
+      ],
+      "browsePageResult": "Content loads dynamically via JavaScript; no model data in initial HTML",
+      "sitemapResult": "No individual model URLs listed; only category pages and blog posts",
+      "existingModelFormat": "UUID-based (e.g., 0f9b91d2-b3a6-41b1-96ca-b3cbbef76818)"
+    }
+  }
+}

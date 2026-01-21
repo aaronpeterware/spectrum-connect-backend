@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Billing & Subscriptions | Spectrum Connect Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#161618",
+                        "spectrum-purple": "#7c3aed",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-surface-dark sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">waves</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-sm font-bold tracking-tight">Spectrum Connect</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Admin Console</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/users.html">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="text-sm">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/analytics.html">
+                    <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    <span class="text-sm">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/community.html">
+                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                    <span class="text-sm">Community</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="/admin/billing.html">
+                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                    <span class="text-sm">Billing</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/settings.html">
+                    <span class="material-symbols-outlined text-[20px]">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/dashboard/">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <span class="text-sm">Back to App</span>
+                </a>
+                <div class="flex items-center gap-3 p-3 mt-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
+                    <div class="size-8 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold" id="adminAvatar">AD</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-xs font-semibold truncate" id="adminName">Admin</p>
+                        <p class="text-[10px] text-slate-500 truncate">Super Admin</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-slate-400 cursor-pointer hover:text-red-500" onclick="logout()">logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
+            <!-- TopNavBar -->
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-surface-dark/50 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative w-full max-w-md">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+                        <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-slate-500" placeholder="Search transactions..." type="text" id="searchInput" oninput="filterTransactions()"/>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative" onclick="toggleTheme()">
+                        <span class="material-symbols-outlined text-[22px]" id="themeIcon">dark_mode</span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" onclick="exportData()">
+                        <span class="material-symbols-outlined text-[22px]">download</span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" onclick="refreshData()">
+                        <span class="material-symbols-outlined text-[22px]">refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8 space-y-8">
+                <!-- Breadcrumbs & Title -->
+                <div class="flex flex-col gap-1">
+                    <nav class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        <a class="hover:text-primary" href="/admin/">Admin</a>
+                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                        <span class="text-slate-900 dark:text-slate-300">Billing</span>
+                    </nav>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold tracking-tight">Billing & Subscriptions</h2>
+                        <select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 px-4 text-sm focus:ring-2 focus:ring-primary/50" id="timeRange" onchange="updateTimeRange()">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                            <option value="365">Last year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Revenue Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">attach_money</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                +12% <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Monthly Revenue</p>
+                        <h3 class="text-2xl font-bold mt-1" id="monthlyRevenue">$0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">credit_card</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Active Subscriptions</p>
+                        <h3 class="text-2xl font-bold mt-1" id="activeSubscriptions">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">timer</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Trial Users</p>
+                        <h3 class="text-2xl font-bold mt-1" id="trialUsers">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">sync</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Conversion Rate</p>
+                        <h3 class="text-2xl font-bold mt-1" id="conversionRate">0%</h3>
+                    </div>
+                </div>
+
+                <!-- Subscription Plans -->
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold">Subscription Plans</h3>
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" onclick="showAddPlanModal()">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">add</span>
+                            Add Plan
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="plansContainer">
+                        <!-- Plans will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <h3 class="text-lg font-semibold">Recent Transactions</h3>
+                        <div class="flex items-center gap-3">
+                            <select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-1.5 px-3 text-sm focus:ring-2 focus:ring-primary/50" id="statusFilter" onchange="filterTransactions()">
+                                <option value="all">All Status</option>
+                                <option value="completed">Completed</option>
+                                <option value="pending">Pending</option>
+                                <option value="failed">Failed</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                <tr>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Transaction ID</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">User</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Plan</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Amount</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Date</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Status</th>
+                                    <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <!-- Transactions will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-6">Revenue Overview</h3>
+                    <div class="h-64 flex items-end gap-2" id="revenueChart">
+                        <!-- Chart bars will be inserted here -->
+                    </div>
+                    <div class="flex justify-between mt-4 text-xs text-slate-500" id="chartLabels">
+                        <!-- Labels will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Transaction Detail Modal -->
+    <div id="transactionModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white dark:bg-surface-dark rounded-2xl max-w-lg w-full mx-4">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-lg font-semibold">Transaction Details</h3>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6" id="modalContent">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Subscription plans
+        const plans = [
+            {
+                id: 'free',
+                name: 'Free Trial',
+                price: 0,
+                period: '7 days',
+                features: ['Access to all modules', 'Basic exercises', 'Community access'],
+                subscribers: 0,
+                color: 'slate'
+            },
+            {
+                id: 'pro_monthly',
+                name: 'Pro Monthly',
+                price: 14.99,
+                period: 'month',
+                features: ['All 6 course modules', 'Step-by-step lessons', 'Practice exercises', 'Community access', 'Progress tracking', 'Email support'],
+                subscribers: 0,
+                color: 'primary',
+                popular: true
+            },
+            {
+                id: 'pro_annual',
+                name: 'Pro Annual',
+                price: 119.88,
+                period: 'year',
+                features: ['All Pro features', '$9.99/month billed annually', 'Save 33%'],
+                subscribers: 0,
+                color: 'blue'
+            },
+            {
+                id: 'premium_monthly',
+                name: 'Premium Monthly',
+                price: 29.99,
+                period: 'month',
+                features: ['Everything in Pro', 'AI Companion', '24/7 practice conversations', 'Voice calls', 'Roleplay scenarios', '5,000 credits/month'],
+                subscribers: 0,
+                color: 'spectrum-purple'
+            },
+            {
+                id: 'premium_annual',
+                name: 'Premium Annual',
+                price: 239.88,
+                period: 'year',
+                features: ['All Premium features', '$19.99/month billed annually', 'Save 33%'],
+                subscribers: 0,
+                color: 'spectrum-purple'
+            }
+        ];
+
+        // Sample transactions
+        const transactions = [
+            { id: 'TXN-001234', user: 'Sarah M.', email: 'sarah@example.com', plan: 'Pro Monthly', amount: 14.99, date: '2024-01-15', status: 'completed' },
+            { id: 'TXN-001233', user: 'James K.', email: 'james@example.com', plan: 'Premium Annual', amount: 239.88, date: '2024-01-14', status: 'completed' },
+            { id: 'TXN-001232', user: 'Emily R.', email: 'emily@example.com', plan: 'Pro Annual', amount: 119.88, date: '2024-01-14', status: 'completed' },
+            { id: 'TXN-001231', user: 'Michael T.', email: 'michael@example.com', plan: 'Premium Monthly', amount: 29.99, date: '2024-01-13', status: 'pending' },
+            { id: 'TXN-001230', user: 'Alex P.', email: 'alex@example.com', plan: 'Pro Annual', amount: 119.88, date: '2024-01-12', status: 'completed' },
+            { id: 'TXN-001229', user: 'Jordan L.', email: 'jordan@example.com', plan: 'Pro Monthly', amount: 14.99, date: '2024-01-11', status: 'refunded' },
+            { id: 'TXN-001228', user: 'Casey W.', email: 'casey@example.com', plan: 'Premium Monthly', amount: 29.99, date: '2024-01-10', status: 'completed' }
+        ];
+
+        // Revenue data (last 12 months)
+        const revenueData = [
+            { month: 'Feb', amount: 1250 },
+            { month: 'Mar', amount: 1890 },
+            { month: 'Apr', amount: 2100 },
+            { month: 'May', amount: 2450 },
+            { month: 'Jun', amount: 2800 },
+            { month: 'Jul', amount: 3200 },
+            { month: 'Aug', amount: 3100 },
+            { month: 'Sep', amount: 3650 },
+            { month: 'Oct', amount: 4100 },
+            { month: 'Nov', amount: 4500 },
+            { month: 'Dec', amount: 4850 },
+            { month: 'Jan', amount: 5200 }
+        ];
+
+        function loadData() {
+            // Add current user to trial if they exist
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+
+            // Calculate stats
+            const trialUsers = onboardingData.name ? 1 : 0;
+            const completedTransactions = transactions.filter(t => t.status === 'completed');
+            const monthlyRevenue = completedTransactions.reduce((sum, t) => sum + t.amount, 0);
+            const activeSubscriptions = completedTransactions.length;
+
+            // Update plan subscribers
+            plans[0].subscribers = trialUsers + 3; // Free trial
+            plans[1].subscribers = transactions.filter(t => t.plan === 'Monthly' && t.status === 'completed').length;
+            plans[2].subscribers = transactions.filter(t => t.plan === 'Annual' && t.status === 'completed').length;
+
+            // Update stats
+            document.getElementById('monthlyRevenue').textContent = '$' + monthlyRevenue.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            document.getElementById('activeSubscriptions').textContent = activeSubscriptions;
+            document.getElementById('trialUsers').textContent = plans[0].subscribers;
+            document.getElementById('conversionRate').textContent = Math.round((activeSubscriptions / (activeSubscriptions + plans[0].subscribers)) * 100) + '%';
+
+            renderPlans();
+            renderTransactions();
+            renderRevenueChart();
+        }
+
+        function renderPlans() {
+            const container = document.getElementById('plansContainer');
+
+            container.innerHTML = plans.map(plan => `
+                <div class="relative p-6 rounded-xl border-2 ${plan.popular ? 'border-primary bg-primary/5' : 'border-slate-200 dark:border-slate-700'}">
+                    ${plan.popular ? `
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-white text-xs font-bold rounded-full">
+                            Most Popular
+                        </div>
+                    ` : ''}
+                    <div class="text-center mb-4">
+                        <h4 class="text-lg font-semibold">${plan.name}</h4>
+                        <div class="mt-2">
+                            <span class="text-3xl font-bold">$${plan.price}</span>
+                            <span class="text-slate-500">/${plan.period}</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 mb-6">
+                        ${plan.features.map(feature => `
+                            <li class="flex items-center gap-2 text-sm">
+                                <span class="material-symbols-outlined text-[18px] text-emerald-500">check_circle</span>
+                                ${feature}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-700 text-center">
+                        <p class="text-sm text-slate-500">
+                            <span class="font-semibold text-slate-900 dark:text-white">${plan.subscribers}</span> subscribers
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTransactions() {
+            const tbody = document.getElementById('transactionsTableBody');
+            const filter = document.getElementById('statusFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            let filteredTransactions = transactions;
+
+            if (filter !== 'all') {
+                filteredTransactions = filteredTransactions.filter(t => t.status === filter);
+            }
+
+            if (search) {
+                filteredTransactions = filteredTransactions.filter(t =>
+                    t.id.toLowerCase().includes(search) ||
+                    t.user.toLowerCase().includes(search) ||
+                    t.email.toLowerCase().includes(search)
+                );
+            }
+
+            tbody.innerHTML = filteredTransactions.map(t => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-4 px-4 font-mono text-xs">${t.id}</td>
+                    <td class="py-4 px-4">
+                        <div>
+                            <p class="font-medium">${t.user}</p>
+                            <p class="text-xs text-slate-500">${t.email}</p>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800">
+                            ${t.plan}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 font-semibold">$${t.amount.toFixed(2)}</td>
+                    <td class="py-4 px-4 text-slate-500">${t.date}</td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${getStatusClass(t.status)}">
+                            ${t.status.charAt(0).toUpperCase() + t.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-2">
+                            <button onclick="viewTransaction('${t.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-primary transition-colors" title="View">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                            </button>
+                            ${t.status === 'completed' ? `
+                                <button onclick="refundTransaction('${t.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-amber-500 transition-colors" title="Refund">
+                                    <span class="material-symbols-outlined text-[18px]">undo</span>
+                                </button>
+                            ` : ''}
+                            <button onclick="downloadInvoice('${t.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-blue-500 transition-colors" title="Download Invoice">
+                                <span class="material-symbols-outlined text-[18px]">receipt</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            if (filteredTransactions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-500">
+                            No transactions found.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderRevenueChart() {
+            const chart = document.getElementById('revenueChart');
+            const labels = document.getElementById('chartLabels');
+
+            const maxAmount = Math.max(...revenueData.map(d => d.amount));
+
+            chart.innerHTML = revenueData.map((d, index) => {
+                const height = (d.amount / maxAmount) * 100;
+                const isCurrentMonth = index === revenueData.length - 1;
+                return `
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                        <span class="text-xs font-medium ${isCurrentMonth ? 'text-primary' : 'text-slate-500'}">$${(d.amount / 1000).toFixed(1)}k</span>
+                        <div class="w-full ${isCurrentMonth ? 'bg-primary' : 'bg-slate-300 dark:bg-slate-700'} rounded-t-lg transition-all hover:opacity-80 cursor-pointer"
+                             style="height: ${height}%"
+                             title="${d.month}: $${d.amount.toLocaleString()}"></div>
+                    </div>
+                `;
+            }).join('');
+
+            labels.innerHTML = revenueData.map((d, index) => {
+                const isCurrentMonth = index === revenueData.length - 1;
+                return `<span class="${isCurrentMonth ? 'text-primary font-semibold' : ''}">${d.month}</span>`;
+            }).join('');
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'completed': return 'bg-emerald-500/10 text-emerald-500';
+                case 'pending': return 'bg-amber-500/10 text-amber-500';
+                case 'failed': return 'bg-red-500/10 text-red-500';
+                case 'refunded': return 'bg-slate-500/10 text-slate-500';
+                default: return 'bg-slate-500/10 text-slate-500';
+            }
+        }
+
+        function viewTransaction(id) {
+            const t = transactions.find(t => t.id === id);
+            if (!t) return;
+
+            const modal = document.getElementById('transactionModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                        <div>
+                            <p class="text-sm text-slate-500">Transaction ID</p>
+                            <p class="font-mono font-semibold">${t.id}</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-sm font-medium ${getStatusClass(t.status)}">
+                            ${t.status.charAt(0).toUpperCase() + t.status.slice(1)}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-slate-500">Customer</p>
+                            <p class="font-medium">${t.user}</p>
+                            <p class="text-sm text-slate-500">${t.email}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Plan</p>
+                            <p class="font-medium">${t.plan}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Amount</p>
+                            <p class="font-semibold text-lg">$${t.amount.toFixed(2)}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Date</p>
+                            <p class="font-medium">${t.date}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <button onclick="downloadInvoice('${t.id}'); closeModal();" class="flex-1 py-2 px-4 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition-colors">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">receipt</span>
+                            Download Invoice
+                        </button>
+                        ${t.status === 'completed' ? `
+                            <button onclick="refundTransaction('${t.id}'); closeModal();" class="py-2 px-4 rounded-lg bg-slate-100 dark:bg-slate-800 font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                <span class="material-symbols-outlined text-[18px] align-middle mr-1">undo</span>
+                                Refund
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('transactionModal').classList.add('hidden');
+            document.getElementById('transactionModal').classList.remove('flex');
+        }
+
+        function refundTransaction(id) {
+            if (confirm('Are you sure you want to refund this transaction?')) {
+                const t = transactions.find(t => t.id === id);
+                if (t) {
+                    t.status = 'refunded';
+                    renderTransactions();
+                    loadData();
+                    alert('Transaction refunded successfully.');
+                }
+            }
+        }
+
+        function downloadInvoice(id) {
+            alert(`Downloading invoice for ${id}...`);
+        }
+
+        function filterTransactions() {
+            renderTransactions();
+        }
+
+        function updateTimeRange() {
+            // In a real app, this would fetch data for the selected time range
+            loadData();
+        }
+
+        function exportData() {
+            const csvContent = [
+                ['Transaction ID', 'User', 'Email', 'Plan', 'Amount', 'Date', 'Status'],
+                ...transactions.map(t => [t.id, t.user, t.email, t.plan, t.amount, t.date, t.status])
+            ].map(row => row.join(',')).join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `transactions_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        function showAddPlanModal() {
+            alert('Plan management would open here. Connect to a payment processor like Stripe to manage plans.');
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.textContent = 'light_mode';
+                localStorage.setItem('adminTheme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.textContent = 'dark_mode';
+                localStorage.setItem('adminTheme', 'dark');
+            }
+        }
+
+        function refreshData() {
+            loadData();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('adminTheme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            }
+
+            // Load admin name
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            if (onboardingData.name) {
+                document.getElementById('adminName').textContent = onboardingData.name;
+                document.getElementById('adminAvatar').textContent = onboardingData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            }
+
+            loadData();
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close modal on backdrop click
+        document.getElementById('transactionModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+    </script>
+</body>
+</html>

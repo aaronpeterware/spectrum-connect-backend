@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Profile | Spectrum Connect</title>
+    <meta name="description" content="View learner profile, achievements, and progress on Spectrum Connect.">
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-50);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--gray-900);
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar-nav {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 3rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+        .profile-header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: -4rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            border: 4px solid white;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-location {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 3rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .card-header a:hover {
+            text-decoration: underline;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .badge-item {
+            text-align: center;
+        }
+
+        .badge-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-size: 2rem;
+        }
+
+        .badge-icon.earned {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+
+        .badge-icon.locked {
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        .badge-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .badge-date {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+
+        /* Achievements */
+        .achievement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .achievement-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .achievement-desc {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .achievement-date {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-100);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.listening { background: #dbeafe; }
+        .activity-icon.reading { background: #dcfce7; }
+        .activity-icon.writing { background: #fef3c7; }
+        .activity-icon.speaking { background: #f3e8ff; }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-text strong {
+            color: var(--gray-900);
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+
+        /* Score Progress */
+        .score-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .score-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .score-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-actions {
+                justify-content: center;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .badges-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/dashboard/" class="logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/dashboard/">Dashboard</a></li>
+                <li><a href="/dashboard/profile.html" class="active">Profile</a></li>
+                <li><a href="/dashboard/settings.html">Settings</a></li>
+            </ul>
+            <div class="user-menu">
+                <div class="user-avatar-nav" id="user-avatar-nav">--</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <header class="profile-header">
+        <div class="container">
+            <!-- Spacer for card overlap -->
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="profile-container">
+        <!-- Profile Card -->
+        <div class="profile-card" id="profile-card">
+            <div class="profile-avatar" id="profile-avatar">
+                <span id="profile-initials">--</span>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="profile-name">Loading...</h1>
+                <p class="profile-location" id="profile-location">
+                    <span>&#127758;</span>
+                    <span id="location-text">--</span>
+                </p>
+                <div class="profile-level" id="profile-level">
+                    <span>&#11088;</span>
+                    Level 1 - Beginner
+                </div>
+            </div>
+            <div class="profile-actions" id="profile-actions">
+                <a href="/dashboard/settings.html" class="btn btn-outline">Edit Profile</a>
+                <button class="btn btn-primary" id="add-friend-btn" style="display: none;">
+                    <span>+</span> Add Friend
+                </button>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Main Content -->
+            <div class="profile-main">
+                <!-- Stats -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Statistics</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">&#128218;</div>
+                            <div class="stat-value" id="stat-lessons">0</div>
+                            <div class="stat-label">Lessons Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">&#9989;</div>
+                            <div class="stat-value" id="stat-tests">0</div>
+                            <div class="stat-label">Practice Tests</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">&#128293;</div>
+                            <div class="stat-value" id="stat-streak">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">&#9200;</div>
+                            <div class="stat-value" id="stat-hours">0</div>
+                            <div class="stat-label">Study Hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Predicted Band Scores</h3>
+                        <span style="font-size: 0.85rem; color: var(--gray-500);">Target: <strong id="target-score">7.0</strong></span>
+                    </div>
+
+                    <div class="score-section">
+                        <div class="score-header">
+                            <span class="score-label">Listening</span>
+                            <span class="score-value" id="score-listening">6.5</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-listening" style="width: 72%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-section">
+                        <div class="score-header">
+                            <span class="score-label">Reading</span>
+                            <span class="score-value" id="score-reading">6.0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-reading" style="width: 67%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-section">
+                        <div class="score-header">
+                            <span class="score-label">Writing</span>
+                            <span class="score-value" id="score-writing">6.0</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-writing" style="width: 67%"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-section" style="margin-bottom: 0;">
+                        <div class="score-header">
+                            <span class="score-label">Speaking</span>
+                            <span class="score-value" id="score-speaking">6.5</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" id="bar-speaking" style="width: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <a href="progress.html">View All</a>
+                    </div>
+                    <div class="activity-feed" id="activity-feed">
+                        <div class="empty-activity" style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">&#128640;</div>
+                            <p style="margin: 0;">Start learning to see your activity here!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <!-- Badges -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Badges</h3>
+                        <a href="achievements.html">View All</a>
+                    </div>
+                    <div class="badges-grid" id="badges-grid">
+                        <div class="badge-item">
+                            <div class="badge-icon locked">&#127942;</div>
+                            <div class="badge-name">First Steps</div>
+                            <div class="badge-date">Locked</div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon locked">&#128293;</div>
+                            <div class="badge-name">7-Day Streak</div>
+                            <div class="badge-date">Locked</div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon locked">&#127908;</div>
+                            <div class="badge-name">Voice Master</div>
+                            <div class="badge-date">Locked</div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon locked">&#127775;</div>
+                            <div class="badge-name">Band 7+</div>
+                            <div class="badge-date">Locked</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Achievements</h3>
+                    </div>
+                    <div class="achievement-list" id="achievement-list">
+                        <div class="empty-achievements" style="text-align: center; padding: 1.5rem; color: var(--gray-500);">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#127942;</div>
+                            <p style="margin: 0; font-size: 0.9rem;">Complete activities to earn achievements!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Info -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Study Info</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500); font-size: 0.9rem;">Member Since</span>
+                            <span style="font-weight: 600; font-size: 0.9rem;" id="member-since">Jan 2025</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500); font-size: 0.9rem;">Target Test Date</span>
+                            <span style="font-weight: 600; font-size: 0.9rem;" id="target-date">Not set</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500); font-size: 0.9rem;">Daily Goal</span>
+                            <span style="font-weight: 600; font-size: 0.9rem;" id="daily-goal">30 min</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--gray-500); font-size: 0.9rem;">Current Plan</span>
+                            <span style="font-weight: 600; font-size: 0.9rem; color: var(--primary);" id="current-plan">3-Month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="levels.js"></script>
+    <script>
+        // Initialize auth
+        const auth = new IELTSAuth();
+
+        // Demo user data for fallback
+        function getDemoUser() {
+            // Initialize demo data if needed
+            if (typeof IELTSLevels !== 'undefined' && !localStorage.getItem('ielts_user_progress')) {
+                IELTSLevels.initDemoData();
+            }
+            const progress = typeof IELTSLevels !== 'undefined' ? IELTSLevels.getProgress() : {
+                stats: { lessonsCompleted: 12, testsCompleted: 5 },
+                streak: 7,
+                totalTimeMinutes: 480,
+                skillScores: { listening: 72, reading: 68, writing: 65, speaking: 70 }
+            };
+            return {
+                email: 'demo@ielts-nurse.com',
+                user_metadata: {
+                    full_name: localStorage.getItem('ielts_user_name') || 'Demo User',
+                    country: localStorage.getItem('ielts_user_country') || 'philippines',
+                    lessons_completed: progress.stats.lessonsCompleted,
+                    tests_completed: progress.stats.testsCompleted,
+                    streak_days: progress.streak,
+                    study_hours: Math.round(progress.totalTimeMinutes / 60),
+                    target_score: 7.0,
+                    daily_goal: 30,
+                    predicted_scores: {
+                        listening: (progress.skillScores.listening / 100) * 9,
+                        reading: (progress.skillScores.reading / 100) * 9,
+                        writing: (progress.skillScores.writing / 100) * 9,
+                        speaking: (progress.skillScores.speaking / 100) * 9
+                    }
+                },
+                created_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days ago
+            };
+        }
+
+        // Check for profile ID in URL (for viewing other profiles)
+        const urlParams = new URLSearchParams(window.location.search);
+        const profileId = urlParams.get('id');
+        const isOwnProfile = !profileId;
+
+        // Initialize profile
+        async function initProfile() {
+            try {
+                let userData;
+
+                if (isOwnProfile) {
+                    // Show own profile - try to get real user, fallback to demo
+                    try {
+                        userData = await auth.getCurrentUser();
+                    } catch (e) {
+                        console.log('Auth not available, using demo mode');
+                    }
+
+                    // Fallback to demo user if no auth
+                    if (!userData) {
+                        userData = getDemoUser();
+                    }
+
+                    // Hide add friend button, show edit profile
+                    document.getElementById('add-friend-btn').style.display = 'none';
+                } else {
+                    // Viewing another user's profile
+                    userData = await auth.getPublicProfile(profileId);
+
+                    if (!userData) {
+                        alert('Profile not found');
+                        window.location.href = '/dashboard/';
+                        return;
+                    }
+
+                    // Show add friend button, hide edit profile
+                    document.getElementById('add-friend-btn').style.display = 'inline-flex';
+                    document.querySelector('.profile-actions .btn-outline').style.display = 'none';
+                }
+
+                // Populate profile
+                const name = userData.user_metadata?.full_name || userData.email?.split('@')[0] || 'User';
+                const initials = getInitials(name);
+
+                document.getElementById('profile-name').textContent = name;
+                document.getElementById('profile-initials').textContent = initials;
+                document.getElementById('user-avatar-nav').textContent = initials;
+
+                // Location
+                const countryMap = {
+                    'philippines': 'Philippines',
+                    'india': 'India',
+                    'nepal': 'Nepal',
+                    'kenya': 'Kenya',
+                    'nigeria': 'Nigeria',
+                    'uk': 'United Kingdom',
+                    'australia': 'Australia'
+                };
+                const country = userData.user_metadata?.country;
+                document.getElementById('location-text').textContent = countryMap[country] || 'Earth';
+
+                // Level (based on stats)
+                const level = calculateLevel(userData.user_metadata);
+                document.getElementById('profile-level').innerHTML = `<span>&#11088;</span> Level ${level.level} - ${level.title}`;
+
+                // Stats
+                document.getElementById('stat-lessons').textContent = userData.user_metadata?.lessons_completed || 0;
+                document.getElementById('stat-tests').textContent = userData.user_metadata?.tests_completed || 0;
+                document.getElementById('stat-streak').textContent = userData.user_metadata?.streak_days || 0;
+                document.getElementById('stat-hours').textContent = userData.user_metadata?.study_hours || 0;
+
+                // Target score
+                document.getElementById('target-score').textContent = userData.user_metadata?.target_score || '7.0';
+
+                // Predicted scores
+                const scores = userData.user_metadata?.predicted_scores || {
+                    listening: 6.5,
+                    reading: 6.0,
+                    writing: 6.0,
+                    speaking: 6.5
+                };
+
+                updateScoreDisplay('listening', scores.listening);
+                updateScoreDisplay('reading', scores.reading);
+                updateScoreDisplay('writing', scores.writing);
+                updateScoreDisplay('speaking', scores.speaking);
+
+                // Study info
+                const memberSince = userData.created_at ? new Date(userData.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'N/A';
+                document.getElementById('member-since').textContent = memberSince;
+
+                const targetDate = userData.user_metadata?.target_date;
+                document.getElementById('target-date').textContent = targetDate ? new Date(targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Not set';
+
+                document.getElementById('daily-goal').textContent = (userData.user_metadata?.daily_goal || 30) + ' min';
+
+            } catch (err) {
+                console.error('Error loading profile:', err);
+            }
+        }
+
+        function getInitials(name) {
+            if (!name) return '--';
+            const parts = name.split(' ').filter(p => p);
+            if (parts.length === 0) return '--';
+            if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        }
+
+        function calculateLevel(metadata) {
+            const lessons = metadata?.lessons_completed || 0;
+            const tests = metadata?.tests_completed || 0;
+            const streak = metadata?.streak_days || 0;
+
+            const points = lessons * 10 + tests * 25 + streak * 5;
+
+            if (points >= 1000) return { level: 5, title: 'Expert' };
+            if (points >= 500) return { level: 4, title: 'Advanced' };
+            if (points >= 200) return { level: 3, title: 'Intermediate' };
+            if (points >= 50) return { level: 2, title: 'Developing' };
+            return { level: 1, title: 'Beginner' };
+        }
+
+        function updateScoreDisplay(skill, score) {
+            document.getElementById(`score-${skill}`).textContent = score.toFixed(1);
+
+            // Calculate percentage (Band 9 = 100%)
+            const percentage = (score / 9) * 100;
+            document.getElementById(`bar-${skill}`).style.width = `${percentage}%`;
+        }
+
+        // Add friend functionality
+        document.getElementById('add-friend-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('add-friend-btn');
+
+            // Check if logged in
+            const currentUser = await auth.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = '/dashboard/login.html';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>&#10003;</span> Request Sent';
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-outline');
+
+            // In real implementation, send friend request via API
+            alert('Friend request sent!');
+        });
+
+        // Initialize on load
+        initProfile();
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "modelId": "462eb513-4883-4bfd-96ef-f62910078d07",
+  "name": "Skye",
+  "platform": "secrets.ai",
+  "sourceUrl": "https://www.secrets.ai/model/462eb513-4883-4bfd-96ef-f62910078d07",
+  "scrapedAt": "2026-01-17",
+  "basicInfo": {
+    "age": 26,
+    "location": "Austin, USA"
+  },
+  "bio": {
+    "description": "I mix drinks, push buttons, and keep things interesting. I'm looking for someone who can match my energy and isn't afraid to put me in my place."
+  },
+  "galleryImages": [],
+  "personalityTraits": [],
+  "tags": [],
+  "voiceSettings": null,
+  "notes": {
+    "dataLimitations": "This page uses client-side rendering (Next.js/React). The full profile data including gallery images, detailed personality traits, and voice settings load dynamically via JavaScript and authenticated API calls. The API endpoints (api/model/{id}) return 401 Unauthorized for unauthenticated requests.",
+    "inferredTraits": [
+      "bartender/DJ (from 'mix drinks, push buttons')",
+      "energetic personality",
+      "playful/teasing demeanor",
+      "looking for assertive partner"
+    ]
+  }
+}

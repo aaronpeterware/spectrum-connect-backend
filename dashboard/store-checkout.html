@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
+    <title>Checkout | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --secondary: #3B9B90;
+            --accent: #00D4AA;
+            --pink: #FF6B9D;
+            --success: #10b981;
+            --error: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .checkout-page {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1rem;
+            padding-top: 80px;
+            padding-bottom: 2rem;
+        }
+
+        /* Header */
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            color: var(--gray-700);
+        }
+
+        .checkout-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .order-item-detail {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gray-900);
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .order-total-label {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .order-total-price {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gray-900);
+        }
+
+        /* Stripe Elements */
+        .card-element {
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: var(--gray-50);
+            margin-bottom: 1rem;
+        }
+
+        .card-element.focused {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .card-errors {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            min-height: 20px;
+        }
+
+        /* Pay Button */
+        .pay-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .pay-btn:active {
+            transform: scale(0.98);
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .pay-btn .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Apple/Google Pay */
+        .wallet-buttons {
+            margin-bottom: 1rem;
+        }
+
+        .wallet-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+
+        .wallet-divider::before,
+        .wallet-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        /* Security Note */
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            color: var(--gray-500);
+            font-size: 0.8rem;
+        }
+
+        .security-note svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--gray-900);
+        }
+
+        .success-message {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+
+        .success-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Test Mode Banner */
+        .test-banner {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .test-banner + .checkout-page {
+            padding-top: 120px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Mode Banner -->
+    <div class="test-banner">
+        Test Mode - Use card 4242 4242 4242 4242
+    </div>
+
+    <div class="checkout-page">
+        <div class="checkout-header">
+            <button class="back-btn" onclick="history.back()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <h1 class="checkout-title">Checkout</h1>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <div class="order-item">
+                <div>
+                    <div class="order-item-name" id="orderName">Loading...</div>
+                    <div class="order-item-detail" id="orderDetail"></div>
+                </div>
+                <div class="order-item-price" id="orderPrice">$0.00</div>
+            </div>
+            <div class="order-total">
+                <div class="order-total-label">Total</div>
+                <div class="order-total-price" id="orderTotal">$0.00</div>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+            <h2 class="section-title">Payment Method</h2>
+
+            <!-- Apple/Google Pay -->
+            <div class="wallet-buttons" id="walletButtons"></div>
+
+            <div class="wallet-divider" id="walletDivider" style="display: none;">or pay with card</div>
+
+            <!-- Card Input -->
+            <div class="card-element" id="cardElement"></div>
+            <div class="card-errors" id="cardErrors"></div>
+
+            <button class="pay-btn" id="payBtn" onclick="processPayment()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                <span id="payBtnText">Pay $0.00</span>
+            </button>
+        </div>
+
+        <div class="security-note">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+            </svg>
+            <span>Secured by Stripe. Your payment info is encrypted.</span>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h2 class="success-title">Payment Successful!</h2>
+            <p class="success-message" id="successMessage">Your moments have been added to your account.</p>
+            <button class="success-btn" onclick="goToCompanion()">Start Chatting</button>
+        </div>
+    </div>
+
+    <script src="/dashboard/js/mobile.js"></script>
+    <script>
+        // Stripe config - Replace with your publishable key
+        const STRIPE_PUBLISHABLE_KEY = 'pk_test_51SqstlRZGd3SDyjpXBDdJd2xMiGbHrSJHhjyLpCCbG8xK0DWWYgjVOAbK3xEXjLnBgEFb5FYxGCbdPBCDx8ZBdAR00gVxgLiEZ';
+
+        // Price IDs for Stripe
+        const STRIPE_PRICES = {
+            // Moment bundles
+            moments_1800: 'price_moments_1800',
+            moments_4000: 'price_moments_4000',
+            moments_10000: 'price_moments_10000',
+            moments_22000: 'price_moments_22000',
+            moments_45000: 'price_moments_45000',
+            moments_200000: 'price_moments_200000',
+            // Subscriptions
+            pro_monthly: 'price_pro_monthly',
+            premium_monthly: 'price_premium_monthly'
+        };
+
+        let stripe, cardElement, paymentRequest;
+        let orderData = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            parseOrderFromURL();
+            initStripe();
+        });
+
+        function parseOrderFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const type = params.get('type');
+
+            if (type === 'bundle') {
+                const moments = parseInt(params.get('moments') || '0');
+                const price = parseFloat(params.get('price') || '0');
+                const name = params.get('name') || 'Moment Pack';
+
+                orderData = {
+                    type: 'bundle',
+                    name: name,
+                    moments: moments,
+                    price: price,
+                    detail: `${moments.toLocaleString()} moments`
+                };
+            } else if (type === 'subscription') {
+                const plan = params.get('plan') || 'premium';
+                const price = parseFloat(params.get('price') || '29.99');
+
+                orderData = {
+                    type: 'subscription',
+                    name: plan === 'premium' ? 'Premium Plan' : 'Pro Plan',
+                    plan: plan,
+                    price: price,
+                    detail: 'Monthly subscription'
+                };
+            }
+
+            // Also check localStorage for order data
+            if (!orderData) {
+                const storedBundle = localStorage.getItem('spectrum_selected_bundle');
+                const storedPlan = localStorage.getItem('spectrum_selected_plan');
+
+                if (storedBundle) {
+                    const bundle = JSON.parse(storedBundle);
+                    orderData = {
+                        type: 'bundle',
+                        name: bundle.name,
+                        moments: bundle.moments,
+                        price: bundle.price,
+                        detail: `${bundle.moments.toLocaleString()} moments`
+                    };
+                } else if (storedPlan) {
+                    const plan = JSON.parse(storedPlan);
+                    orderData = {
+                        type: 'subscription',
+                        name: plan.plan === 'premium' ? 'Premium Plan' : 'Pro Plan',
+                        plan: plan.plan,
+                        price: plan.price,
+                        detail: 'Monthly subscription'
+                    };
+                }
+            }
+
+            // Update UI
+            if (orderData) {
+                document.getElementById('orderName').textContent = orderData.name;
+                document.getElementById('orderDetail').textContent = orderData.detail;
+                document.getElementById('orderPrice').textContent = '$' + orderData.price.toFixed(2);
+                document.getElementById('orderTotal').textContent = '$' + orderData.price.toFixed(2);
+                document.getElementById('payBtnText').textContent = 'Pay $' + orderData.price.toFixed(2);
+            } else {
+                // No order data - redirect back to store
+                window.location.href = '/dashboard/store.html';
+            }
+        }
+
+        function initStripe() {
+            stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+            const elements = stripe.elements();
+
+            // Card element
+            cardElement = elements.create('card', {
+                style: {
+                    base: {
+                        fontSize: '16px',
+                        color: '#1e293b',
+                        fontFamily: 'Inter, -apple-system, sans-serif',
+                        '::placeholder': { color: '#94a3b8' }
+                    },
+                    invalid: { color: '#ef4444' }
+                }
+            });
+            cardElement.mount('#cardElement');
+
+            cardElement.on('focus', () => {
+                document.getElementById('cardElement').classList.add('focused');
+            });
+            cardElement.on('blur', () => {
+                document.getElementById('cardElement').classList.remove('focused');
+            });
+            cardElement.on('change', (event) => {
+                const errorsEl = document.getElementById('cardErrors');
+                errorsEl.textContent = event.error ? event.error.message : '';
+            });
+
+            // Apple Pay / Google Pay
+            initWalletPayment();
+        }
+
+        async function initWalletPayment() {
+            if (!orderData) return;
+
+            paymentRequest = stripe.paymentRequest({
+                country: 'US',
+                currency: 'usd',
+                total: {
+                    label: orderData.name,
+                    amount: Math.round(orderData.price * 100)
+                },
+                requestPayerName: true,
+                requestPayerEmail: true
+            });
+
+            const prButton = stripe.elements().create('paymentRequestButton', {
+                paymentRequest: paymentRequest
+            });
+
+            const result = await paymentRequest.canMakePayment();
+            if (result) {
+                prButton.mount('#walletButtons');
+                document.getElementById('walletDivider').style.display = 'flex';
+            }
+
+            paymentRequest.on('paymentmethod', async (ev) => {
+                await handlePayment(ev.paymentMethod.id);
+                ev.complete('success');
+            });
+        }
+
+        async function processPayment() {
+            const btn = document.getElementById('payBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div> Processing...';
+
+            try {
+                const { paymentMethod, error } = await stripe.createPaymentMethod({
+                    type: 'card',
+                    card: cardElement
+                });
+
+                if (error) {
+                    throw new Error(error.message);
+                }
+
+                await handlePayment(paymentMethod.id);
+            } catch (error) {
+                document.getElementById('cardErrors').textContent = error.message;
+                btn.disabled = false;
+                btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>Pay $${orderData.price.toFixed(2)}</span>`;
+            }
+        }
+
+        async function handlePayment(paymentMethodId) {
+            // In production, send to your server to create payment intent
+            // For demo, we'll simulate success
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // For production, replace with actual API call:
+                /*
+                const response = await fetch('/api/create-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        paymentMethodId,
+                        amount: Math.round(orderData.price * 100),
+                        type: orderData.type,
+                        moments: orderData.moments,
+                        plan: orderData.plan
+                    })
+                });
+
+                const result = await response.json();
+                if (!result.success) throw new Error(result.error);
+                */
+
+                // Update local storage with purchase
+                if (orderData.type === 'bundle') {
+                    const currentMoments = parseInt(localStorage.getItem('spectrum_moments') || '0');
+                    const newMoments = currentMoments + orderData.moments;
+                    localStorage.setItem('spectrum_moments', newMoments.toString());
+
+                    document.getElementById('successMessage').textContent =
+                        `${orderData.moments.toLocaleString()} moments have been added to your account!`;
+                } else if (orderData.type === 'subscription') {
+                    localStorage.setItem('spectrum_subscription', orderData.plan);
+                    localStorage.setItem('spectrum_subscription_date', new Date().toISOString());
+
+                    if (orderData.plan === 'premium') {
+                        // Add monthly moments for premium
+                        const currentMoments = parseInt(localStorage.getItem('spectrum_moments') || '0');
+                        localStorage.setItem('spectrum_moments', (currentMoments + 8000).toString());
+                    }
+
+                    document.getElementById('successMessage').textContent =
+                        `You're now on the ${orderData.name}! Enjoy unlimited messaging and ${orderData.plan === 'premium' ? '8,000' : '1,000'} moments/month.`;
+                }
+
+                // Record purchase
+                const purchases = JSON.parse(localStorage.getItem('spectrum_purchases') || '[]');
+                purchases.push({
+                    type: orderData.type,
+                    name: orderData.name,
+                    price: orderData.price,
+                    moments: orderData.moments,
+                    plan: orderData.plan,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('spectrum_purchases', JSON.stringify(purchases));
+
+                // Clear selected items
+                localStorage.removeItem('spectrum_selected_bundle');
+                localStorage.removeItem('spectrum_selected_plan');
+
+                // Show success
+                document.getElementById('successModal').classList.add('active');
+
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        function goToCompanion() {
+            window.location.href = '/dashboard/companion.html';
+        }
+    </script>
+</body>
+</html>

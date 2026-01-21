@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Listening Test - Spectrum Connect Practice</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .test-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .test-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover { color: var(--primary); }
+
+        .test-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .test-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .test-name { font-weight: 700; color: var(--gray-900); }
+        .test-section { font-size: 0.85rem; color: var(--gray-500); }
+
+        .test-header-center {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .timer.warning { background: #fef3c7; color: var(--warning); }
+        .timer.danger { background: #fee2e2; color: var(--danger); animation: pulse 1s infinite; }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .progress-bar-mini {
+            width: 100px;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-mini-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .test-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .test-container {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .questions-panel {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* Enhanced Audio Player */
+        .audio-player {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(30, 27, 75, 0.3);
+            color: white;
+        }
+
+        .audio-player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .audio-player-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .audio-player-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+
+        .audio-player-status.playing { background: rgba(16, 185, 129, 0.3); }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-dot.playing {
+            background: #10b981;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .play-btn {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .audio-progress-container { flex: 1; }
+
+        .audio-progress {
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+            border-radius: 4px;
+            position: relative;
+            transition: width 0.1s linear;
+        }
+
+        .audio-progress-handle {
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 0.75rem;
+            font-family: 'SF Mono', 'Consolas', monospace;
+        }
+
+        .audio-controls-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .audio-btn-group { display: flex; gap: 0.5rem; }
+
+        .audio-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .audio-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 4px;
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .section-nav-audio {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .section-audio-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .section-audio-btn:hover { background: rgba(255,255,255,0.2); }
+        .section-audio-btn.active { background: rgba(16, 185, 129, 0.3); border-color: #10b981; }
+        .section-audio-btn.completed { background: rgba(16, 185, 129, 0.2); }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .section-card.hidden { display: none; }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .section-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); }
+        .section-meta { font-size: 0.85rem; color: var(--gray-500); }
+
+        .section-instructions {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+
+        .question-group { margin-bottom: 2rem; }
+        .question-group-title { font-weight: 600; color: var(--gray-700); margin-bottom: 1rem; font-size: 0.9rem; }
+
+        .question {
+            margin-bottom: 1.5rem;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .question:hover { border-color: var(--gray-200); }
+        .question.answered { border-color: var(--success); background: #f0fdf4; }
+        .question.flagged { border-color: var(--warning); background: #fffbeb; }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        .question-text { font-weight: 500; color: var(--gray-900); line-height: 1.5; }
+
+        .flag-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            opacity: 0.4;
+            transition: all 0.2s;
+        }
+
+        .flag-btn:hover { opacity: 1; }
+        .flag-btn.flagged { opacity: 1; color: var(--warning); }
+
+        .answer-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .answer-input:focus { outline: none; border-color: var(--primary); }
+        .answer-input.filled { border-color: var(--success); background: #f0fdf4; }
+
+        .multiple-choice { display: flex; flex-direction: column; gap: 0.75rem; }
+
+        .choice-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .choice-option:hover { border-color: var(--primary-light); background: var(--gray-50); }
+        .choice-option.selected { border-color: var(--primary); background: #f5f3ff; }
+        .choice-option input { display: none; }
+
+        .choice-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .choice-option.selected .choice-radio { border-color: var(--primary); }
+
+        .choice-option.selected .choice-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .choice-label { font-size: 0.95rem; color: var(--gray-700); }
+
+        .choice-letter {
+            width: 24px;
+            height: 24px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            flex-shrink: 0;
+        }
+
+        .choice-option.selected .choice-letter { background: var(--primary); color: white; }
+
+        .answer-sheet {
+            background: white;
+            border-left: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            overflow-y: auto;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+        }
+
+        .answer-sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-sheet-title { font-weight: 700; color: var(--gray-900); }
+        .answers-summary { font-size: 0.85rem; color: var(--gray-500); }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-nav-btn {
+            aspect-ratio: 1;
+            border: 2px solid var(--gray-200);
+            background: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .question-nav-btn:hover { border-color: var(--primary); }
+        .question-nav-btn.answered { background: var(--success); border-color: var(--success); color: white; }
+        .question-nav-btn.flagged { background: var(--warning); border-color: var(--warning); color: white; }
+        .question-nav-btn.current { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2); }
+
+        .section-divider {
+            grid-column: 1 / -1;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-align: center;
+            padding: 0.5rem 0;
+            background: var(--gray-50);
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+
+        .answer-legend { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--gray-600); }
+        .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+        .legend-dot.answered { background: var(--success); }
+        .legend-dot.flagged { background: var(--warning); }
+        .legend-dot.unanswered { background: var(--gray-200); }
+
+        .section-nav { margin-bottom: 1.5rem; }
+        .section-nav-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-500); margin-bottom: 0.75rem; }
+        .section-tabs { display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .section-tab {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .section-tab:hover { background: var(--gray-100); }
+        .section-tab.active { border-color: var(--primary); background: #f5f3ff; }
+        .section-tab-name { font-weight: 600; font-size: 0.9rem; color: var(--gray-700); }
+        .section-tab-progress { font-size: 0.8rem; color: var(--gray-500); }
+
+        .submit-actions { padding-top: 1.5rem; border-top: 1px solid var(--gray-200); }
+
+        .submit-warning {
+            background: #fef3c7;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn { width: 100%; padding: 1rem; font-size: 1rem; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .results-header { text-align: center; margin-bottom: 2rem; }
+
+        .results-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+
+        .results-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .results-subtitle { color: var(--gray-500); }
+
+        .score-display {
+            background: linear-gradient(135deg, #f5f3ff 0%, #f3e8ff 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-label { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 0.5rem; }
+        .score-value { font-size: 4rem; font-weight: 900; color: var(--primary); line-height: 1; }
+        .score-desc { font-size: 0.9rem; color: var(--gray-500); margin-top: 0.5rem; }
+
+        .xp-earned {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #92400e;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-breakdown { margin-bottom: 2rem; }
+        .breakdown-title { font-weight: 700; margin-bottom: 1rem; }
+        .breakdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+        .breakdown-item {
+            background: var(--gray-50);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .breakdown-section { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 0.25rem; }
+        .breakdown-score { font-size: 1.5rem; font-weight: 800; color: var(--gray-900); }
+        .breakdown-correct { font-size: 0.8rem; color: var(--gray-500); }
+
+        .band-explanation {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .band-explanation-title { font-weight: 700; margin-bottom: 0.75rem; }
+        .band-explanation-text { font-size: 0.9rem; color: var(--gray-600); line-height: 1.7; }
+
+        .results-actions { display: flex; gap: 1rem; }
+        .results-actions .btn { flex: 1; }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 2000;
+            color: white;
+        }
+
+        .loading-overlay.active { display: flex; }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 1024px) {
+            .test-container { grid-template-columns: 1fr; }
+            .answer-sheet {
+                position: fixed;
+                right: -350px;
+                top: 80px;
+                height: calc(100vh - 80px);
+                transition: right 0.3s;
+                z-index: 50;
+            }
+            .answer-sheet.open { right: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .test-header { padding: 1rem; flex-wrap: wrap; gap: 1rem; }
+            .test-header-center { order: 3; width: 100%; justify-content: center; }
+            .questions-panel { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Loading audio...</p>
+    </div>
+
+    <header class="test-header">
+        <div class="test-header-left">
+            <a href="tests.html" class="back-btn"><span>&#8592;</span> Exit Test</a>
+            <div class="test-info">
+                <div class="test-icon">&#127911;</div>
+                <div>
+                    <div class="test-name">IELTS Listening Practice Test</div>
+                    <div class="test-section" id="current-section-label">Section 1 of 4</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-header-center">
+            <div class="timer" id="timer">
+                <span>&#9202;</span>
+                <span id="timer-display">30:00</span>
+            </div>
+            <div class="progress-indicator">
+                <span id="answered-count">0</span>/40 answered
+                <div class="progress-bar-mini">
+                    <div class="progress-bar-mini-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-header-right">
+            <button class="btn btn-outline" onclick="toggleAnswerSheet()"><span>&#128203;</span> Answer Sheet</button>
+            <button class="btn btn-primary" onclick="submitTest()">Submit Test</button>
+        </div>
+    </header>
+
+    <div class="test-container">
+        <div class="questions-panel">
+            <!-- Audio Player -->
+            <div class="audio-player">
+                <div class="audio-player-header">
+                    <div class="audio-player-title">
+                        <span>&#127911;</span>
+                        <span id="audio-section-title">Section 1: Medical Appointment</span>
+                        <span class="section-badge" id="audio-type-badge">Conversation</span>
+                    </div>
+                    <div class="audio-player-status" id="audio-status">
+                        <span class="status-dot" id="status-dot"></span>
+                        <span id="status-text">Ready to play</span>
+                    </div>
+                </div>
+                <div class="audio-controls">
+                    <button class="play-btn" id="play-btn" onclick="togglePlay()">
+                        <span id="play-icon">&#9658;</span>
+                    </button>
+                    <div class="audio-progress-container">
+                        <div class="audio-progress" id="audio-progress" onclick="seekAudio(event)">
+                            <div class="audio-progress-fill" id="audio-fill" style="width: 0%">
+                                <div class="audio-progress-handle"></div>
+                            </div>
+                        </div>
+                        <div class="audio-time">
+                            <span id="current-time">0:00</span>
+                            <span id="total-time">0:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="audio-controls-secondary">
+                    <div class="audio-btn-group">
+                        <button class="audio-btn" onclick="rewind()"><span>&#9194;</span> -10s</button>
+                        <button class="audio-btn" onclick="forward()">+10s <span>&#9193;</span></button>
+                        <button class="audio-btn" onclick="changeSpeed()"><span id="speed-display">1x</span></button>
+                    </div>
+                    <div class="volume-control">
+                        <span>&#128266;</span>
+                        <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80" onchange="setVolume(this.value)">
+                    </div>
+                </div>
+                <div class="section-nav-audio">
+                    <button class="section-audio-btn active" id="section-btn-1" onclick="loadSection(1)">Section 1</button>
+                    <button class="section-audio-btn" id="section-btn-2" onclick="loadSection(2)">Section 2</button>
+                    <button class="section-audio-btn" id="section-btn-3" onclick="loadSection(3)">Section 3</button>
+                    <button class="section-audio-btn" id="section-btn-4" onclick="loadSection(4)">Section 4</button>
+                </div>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="section-card" id="section-1">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Section 1: Conversation</div>
+                        <div class="section-meta">Questions 1-10 | Medical Appointment Booking</div>
+                    </div>
+                </div>
+                <div class="section-instructions">
+                    <strong>Instructions:</strong> Listen to a conversation between a patient and a medical receptionist. Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Patient Registration Form</div>
+
+                    <div class="question" data-question="1">
+                        <div class="question-header">
+                            <div><span class="question-number">1</span><span class="question-text">Patient's surname:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(1)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="1" placeholder="Type your answer..." oninput="updateAnswer(1, this.value)">
+                    </div>
+
+                    <div class="question" data-question="2">
+                        <div class="question-header">
+                            <div><span class="question-number">2</span><span class="question-text">Date of birth:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(2)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="2" placeholder="Type your answer..." oninput="updateAnswer(2, this.value)">
+                    </div>
+
+                    <div class="question" data-question="3">
+                        <div class="question-header">
+                            <div><span class="question-number">3</span><span class="question-text">Medicare card number:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(3)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="3" placeholder="Type your answer..." oninput="updateAnswer(3, this.value)">
+                    </div>
+
+                    <div class="question" data-question="4">
+                        <div class="question-header">
+                            <div><span class="question-number">4</span><span class="question-text">Reason for appointment (main symptom):</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(4)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="4" placeholder="Type your answer..." oninput="updateAnswer(4, this.value)">
+                    </div>
+
+                    <div class="question" data-question="5">
+                        <div class="question-header">
+                            <div><span class="question-number">5</span><span class="question-text">Preferred appointment time:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(5)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="5" placeholder="Type your answer..." oninput="updateAnswer(5, this.value)">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Multiple Choice (Questions 6-10)</div>
+
+                    <div class="question" data-question="6">
+                        <div class="question-header">
+                            <div><span class="question-number">6</span><span class="question-text">The patient needs to bring:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(6)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(6, 'A')"><input type="radio" name="q6" value="A"><span class="choice-letter">A</span><span class="choice-label">Previous test results</span></label>
+                            <label class="choice-option" onclick="selectChoice(6, 'B')"><input type="radio" name="q6" value="B"><span class="choice-letter">B</span><span class="choice-label">List of current medications</span></label>
+                            <label class="choice-option" onclick="selectChoice(6, 'C')"><input type="radio" name="q6" value="C"><span class="choice-letter">C</span><span class="choice-label">Referral letter</span></label>
+                            <label class="choice-option" onclick="selectChoice(6, 'D')"><input type="radio" name="q6" value="D"><span class="choice-letter">D</span><span class="choice-label">Photo identification</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="7">
+                        <div class="question-header">
+                            <div><span class="question-number">7</span><span class="question-text">The consultation fee is (in dollars):</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(7)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="7" placeholder="Type your answer..." oninput="updateAnswer(7, this.value)">
+                    </div>
+
+                    <div class="question" data-question="8">
+                        <div class="question-header">
+                            <div><span class="question-number">8</span><span class="question-text">The Medicare rebate is approximately (in dollars):</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(8)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="8" placeholder="Type your answer..." oninput="updateAnswer(8, this.value)">
+                    </div>
+
+                    <div class="question" data-question="9">
+                        <div class="question-header">
+                            <div><span class="question-number">9</span><span class="question-text">The clinic is located on which floor?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(9)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="9" placeholder="Type your answer..." oninput="updateAnswer(9, this.value)">
+                    </div>
+
+                    <div class="question" data-question="10">
+                        <div class="question-header">
+                            <div><span class="question-number">10</span><span class="question-text">The patient should arrive how many minutes early?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(10)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="10" placeholder="Type your answer..." oninput="updateAnswer(10, this.value)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="section-card hidden" id="section-2">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Section 2: Monologue</div>
+                        <div class="section-meta">Questions 11-20 | Hospital Orientation for New Staff</div>
+                    </div>
+                </div>
+                <div class="section-instructions">
+                    <strong>Instructions:</strong> Listen to an orientation talk for new nursing staff at St. Mary's Hospital. Answer questions 11-20.
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Form Completion (Questions 11-15)</div>
+
+                    <div class="question" data-question="11">
+                        <div class="question-header">
+                            <div><span class="question-number">11</span><span class="question-text">Training sessions are held in the:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(11)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="11" placeholder="Type your answer..." oninput="updateAnswer(11, this.value)">
+                    </div>
+
+                    <div class="question" data-question="12">
+                        <div class="question-header">
+                            <div><span class="question-number">12</span><span class="question-text">Staff ID cards are collected from:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(12)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="12" placeholder="Type your answer..." oninput="updateAnswer(12, this.value)">
+                    </div>
+
+                    <div class="question" data-question="13">
+                        <div class="question-header">
+                            <div><span class="question-number">13</span><span class="question-text">Emergency code for cardiac arrest:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(13)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="13" placeholder="Type your answer..." oninput="updateAnswer(13, this.value)">
+                    </div>
+
+                    <div class="question" data-question="14">
+                        <div class="question-header">
+                            <div><span class="question-number">14</span><span class="question-text">Uniform policy requires staff to wear:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(14)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="14" placeholder="Type your answer..." oninput="updateAnswer(14, this.value)">
+                    </div>
+
+                    <div class="question" data-question="15">
+                        <div class="question-header">
+                            <div><span class="question-number">15</span><span class="question-text">Morning shift handover meetings begin at:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(15)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="15" placeholder="Type your answer..." oninput="updateAnswer(15, this.value)">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Multiple Choice (Questions 16-20)</div>
+
+                    <div class="question" data-question="16">
+                        <div class="question-header">
+                            <div><span class="question-number">16</span><span class="question-text">New staff must complete online training within:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(16)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(16, 'A')"><input type="radio" name="q16" value="A"><span class="choice-letter">A</span><span class="choice-label">One week</span></label>
+                            <label class="choice-option" onclick="selectChoice(16, 'B')"><input type="radio" name="q16" value="B"><span class="choice-letter">B</span><span class="choice-label">Two weeks</span></label>
+                            <label class="choice-option" onclick="selectChoice(16, 'C')"><input type="radio" name="q16" value="C"><span class="choice-letter">C</span><span class="choice-label">One month</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="17">
+                        <div class="question-header">
+                            <div><span class="question-number">17</span><span class="question-text">The staff cafeteria is open:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(17)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(17, 'A')"><input type="radio" name="q17" value="A"><span class="choice-letter">A</span><span class="choice-label">24 hours</span></label>
+                            <label class="choice-option" onclick="selectChoice(17, 'B')"><input type="radio" name="q17" value="B"><span class="choice-letter">B</span><span class="choice-label">6am to 10pm</span></label>
+                            <label class="choice-option" onclick="selectChoice(17, 'C')"><input type="radio" name="q17" value="C"><span class="choice-letter">C</span><span class="choice-label">7am to 8pm</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="18">
+                        <div class="question-header">
+                            <div><span class="question-number">18</span><span class="question-text">Parking permits can be obtained from:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(18)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="18" placeholder="Type your answer..." oninput="updateAnswer(18, this.value)">
+                    </div>
+
+                    <div class="question" data-question="19">
+                        <div class="question-header">
+                            <div><span class="question-number">19</span><span class="question-text">The mentor program lasts for:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(19)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="19" placeholder="Type your answer..." oninput="updateAnswer(19, this.value)">
+                    </div>
+
+                    <div class="question" data-question="20">
+                        <div class="question-header">
+                            <div><span class="question-number">20</span><span class="question-text">The HR extension number is:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(20)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="20" placeholder="Type your answer..." oninput="updateAnswer(20, this.value)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="section-card hidden" id="section-3">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Section 3: Discussion</div>
+                        <div class="section-meta">Questions 21-30 | Patient Communication Strategies</div>
+                    </div>
+                </div>
+                <div class="section-instructions">
+                    <strong>Instructions:</strong> Listen to an academic discussion between a tutor and two nursing students about patient communication strategies.
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Multiple Choice (Questions 21-25)</div>
+
+                    <div class="question" data-question="21">
+                        <div class="question-header">
+                            <div><span class="question-number">21</span><span class="question-text">According to Michael, active listening includes:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(21)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(21, 'A')"><input type="radio" name="q21" value="A"><span class="choice-letter">A</span><span class="choice-label">Taking notes during the conversation</span></label>
+                            <label class="choice-option" onclick="selectChoice(21, 'B')"><input type="radio" name="q21" value="B"><span class="choice-letter">B</span><span class="choice-label">Maintaining eye contact and nodding</span></label>
+                            <label class="choice-option" onclick="selectChoice(21, 'C')"><input type="radio" name="q21" value="C"><span class="choice-letter">C</span><span class="choice-label">Asking the patient to speak slowly</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="22">
+                        <div class="question-header">
+                            <div><span class="question-number">22</span><span class="question-text">Emma suggests that open-ended questions:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(22)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(22, 'A')"><input type="radio" name="q22" value="A"><span class="choice-letter">A</span><span class="choice-label">Are faster than closed questions</span></label>
+                            <label class="choice-option" onclick="selectChoice(22, 'B')"><input type="radio" name="q22" value="B"><span class="choice-letter">B</span><span class="choice-label">Encourage patients to share more information</span></label>
+                            <label class="choice-option" onclick="selectChoice(22, 'C')"><input type="radio" name="q22" value="C"><span class="choice-letter">C</span><span class="choice-label">Should only be used with elderly patients</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="23">
+                        <div class="question-header">
+                            <div><span class="question-number">23</span><span class="question-text">In some Asian cultures, prolonged eye contact may be seen as:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(23)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="23" placeholder="Type your answer..." oninput="updateAnswer(23, this.value)">
+                    </div>
+
+                    <div class="question" data-question="24">
+                        <div class="question-header">
+                            <div><span class="question-number">24</span><span class="question-text">Some cultures emphasize collective decision-making rather than:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(24)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="24" placeholder="Type your answer..." oninput="updateAnswer(24, this.value)">
+                    </div>
+
+                    <div class="question" data-question="25">
+                        <div class="question-header">
+                            <div><span class="question-number">25</span><span class="question-text">When using an interpreter, the nurse should speak to:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(25)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(25, 'A')"><input type="radio" name="q25" value="A"><span class="choice-letter">A</span><span class="choice-label">The interpreter</span></label>
+                            <label class="choice-option" onclick="selectChoice(25, 'B')"><input type="radio" name="q25" value="B"><span class="choice-letter">B</span><span class="choice-label">The patient directly</span></label>
+                            <label class="choice-option" onclick="selectChoice(25, 'C')"><input type="radio" name="q25" value="C"><span class="choice-letter">C</span><span class="choice-label">The patient's family member</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Short Answer (Questions 26-30)</div>
+
+                    <div class="question" data-question="26">
+                        <div class="question-header">
+                            <div><span class="question-number">26</span><span class="question-text">What type of language should nurses avoid?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(26)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="26" placeholder="Type your answer..." oninput="updateAnswer(26, this.value)">
+                    </div>
+
+                    <div class="question" data-question="27">
+                        <div class="question-header">
+                            <div><span class="question-number">27</span><span class="question-text">How can nurses verify patient understanding?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(27)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="27" placeholder="Type your answer..." oninput="updateAnswer(27, this.value)">
+                    </div>
+
+                    <div class="question" data-question="28">
+                        <div class="question-header">
+                            <div><span class="question-number">28</span><span class="question-text">What should be documented for future reference?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(28)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="28" placeholder="Type your answer..." oninput="updateAnswer(28, this.value)">
+                    </div>
+
+                    <div class="question" data-question="29">
+                        <div class="question-header">
+                            <div><span class="question-number">29</span><span class="question-text">Clear documentation ensures continuity of:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(29)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="29" placeholder="Type your answer..." oninput="updateAnswer(29, this.value)">
+                    </div>
+
+                    <div class="question" data-question="30">
+                        <div class="question-header">
+                            <div><span class="question-number">30</span><span class="question-text">What type of language should be used with patients?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(30)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="30" placeholder="Type your answer..." oninput="updateAnswer(30, this.value)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="section-card hidden" id="section-4">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Section 4: Lecture</div>
+                        <div class="section-meta">Questions 31-40 | Australian Healthcare Systems</div>
+                    </div>
+                </div>
+                <div class="section-instructions">
+                    <strong>Instructions:</strong> Listen to an academic lecture on the evolution of healthcare systems in Australia.
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Form Completion (Questions 31-35)</div>
+
+                    <div class="question" data-question="31">
+                        <div class="question-header">
+                            <div><span class="question-number">31</span><span class="question-text">The Medicare system was introduced in:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(31)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="31" placeholder="Type your answer..." oninput="updateAnswer(31, this.value)">
+                    </div>
+
+                    <div class="question" data-question="32">
+                        <div class="question-header">
+                            <div><span class="question-number">32</span><span class="question-text">The Medicare levy is what percentage of taxable income?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(32)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="32" placeholder="Type your answer..." oninput="updateAnswer(32, this.value)">
+                    </div>
+
+                    <div class="question" data-question="33">
+                        <div class="question-header">
+                            <div><span class="question-number">33</span><span class="question-text">The Commonwealth Government provides approximately what percentage of total health funding?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(33)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="33" placeholder="Type your answer..." oninput="updateAnswer(33, this.value)">
+                    </div>
+
+                    <div class="question" data-question="34">
+                        <div class="question-header">
+                            <div><span class="question-number">34</span><span class="question-text">What percentage of Australians hold private health insurance?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(34)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="34" placeholder="Type your answer..." oninput="updateAnswer(34, this.value)">
+                    </div>
+
+                    <div class="question" data-question="35">
+                        <div class="question-header">
+                            <div><span class="question-number">35</span><span class="question-text">By 2050, what percentage of Australians will be aged 65 or older?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(35)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="35" placeholder="Type your answer..." oninput="updateAnswer(35, this.value)">
+                    </div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question-group-title">Multiple Choice (Questions 36-40)</div>
+
+                    <div class="question" data-question="36">
+                        <div class="question-header">
+                            <div><span class="question-number">36</span><span class="question-text">Doctors per 100,000 people in major cities:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(36)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(36, 'A')"><input type="radio" name="q36" value="A"><span class="choice-letter">A</span><span class="choice-label">176</span></label>
+                            <label class="choice-option" onclick="selectChoice(36, 'B')"><input type="radio" name="q36" value="B"><span class="choice-letter">B</span><span class="choice-label">350</span></label>
+                            <label class="choice-option" onclick="selectChoice(36, 'C')"><input type="radio" name="q36" value="C"><span class="choice-letter">C</span><span class="choice-label">435</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="37">
+                        <div class="question-header">
+                            <div><span class="question-number">37</span><span class="question-text">Australia's healthcare ranking by Commonwealth Fund:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(37)">&#128681;</button>
+                        </div>
+                        <div class="multiple-choice">
+                            <label class="choice-option" onclick="selectChoice(37, 'A')"><input type="radio" name="q37" value="A"><span class="choice-letter">A</span><span class="choice-label">First out of eleven nations</span></label>
+                            <label class="choice-option" onclick="selectChoice(37, 'B')"><input type="radio" name="q37" value="B"><span class="choice-letter">B</span><span class="choice-label">Fourth out of eleven nations</span></label>
+                            <label class="choice-option" onclick="selectChoice(37, 'C')"><input type="radio" name="q37" value="C"><span class="choice-letter">C</span><span class="choice-label">Seventh out of eleven nations</span></label>
+                        </div>
+                    </div>
+
+                    <div class="question" data-question="38">
+                        <div class="question-header">
+                            <div><span class="question-number">38</span><span class="question-text">The original Medibank program was introduced in:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(38)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="38" placeholder="Type your answer..." oninput="updateAnswer(38, this.value)">
+                    </div>
+
+                    <div class="question" data-question="39">
+                        <div class="question-header">
+                            <div><span class="question-number">39</span><span class="question-text">State and territory governments contribute what percentage?</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(39)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="39" placeholder="Type your answer..." oninput="updateAnswer(39, this.value)">
+                    </div>
+
+                    <div class="question" data-question="40">
+                        <div class="question-header">
+                            <div><span class="question-number">40</span><span class="question-text">Initiative providing visiting specialist services to underserved areas:</span></div>
+                            <button class="flag-btn" onclick="toggleFlag(40)">&#128681;</button>
+                        </div>
+                        <input type="text" class="answer-input" data-q="40" placeholder="Type your answer..." oninput="updateAnswer(40, this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answer Sheet -->
+        <aside class="answer-sheet" id="answer-sheet">
+            <div class="answer-sheet-header">
+                <div class="answer-sheet-title">Answer Sheet</div>
+                <div class="answers-summary"><span id="answered-summary">0</span>/40</div>
+            </div>
+
+            <div class="answer-legend">
+                <div class="legend-item"><div class="legend-dot answered"></div><span>Answered</span></div>
+                <div class="legend-item"><div class="legend-dot flagged"></div><span>Flagged</span></div>
+                <div class="legend-item"><div class="legend-dot unanswered"></div><span>Unanswered</span></div>
+            </div>
+
+            <div class="section-nav">
+                <div class="section-nav-title">Sections</div>
+                <div class="section-tabs">
+                    <div class="section-tab active" onclick="goToSection(1)"><span class="section-tab-name">Section 1</span><span class="section-tab-progress" id="section-1-progress">0/10</span></div>
+                    <div class="section-tab" onclick="goToSection(2)"><span class="section-tab-name">Section 2</span><span class="section-tab-progress" id="section-2-progress">0/10</span></div>
+                    <div class="section-tab" onclick="goToSection(3)"><span class="section-tab-name">Section 3</span><span class="section-tab-progress" id="section-3-progress">0/10</span></div>
+                    <div class="section-tab" onclick="goToSection(4)"><span class="section-tab-name">Section 4</span><span class="section-tab-progress" id="section-4-progress">0/10</span></div>
+                </div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+
+            <div class="submit-actions">
+                <div class="submit-warning" id="submit-warning" style="display: none;"><span>&#9888;</span><span id="warning-text">You have unanswered questions</span></div>
+                <button class="btn btn-success submit-btn" onclick="submitTest()">Submit Test</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal" id="results-modal">
+        <div class="modal-content">
+            <div class="results-header">
+                <div class="results-icon">&#127942;</div>
+                <h2 class="results-title">Test Complete!</h2>
+                <p class="results-subtitle">Here's how you performed</p>
+            </div>
+
+            <div class="score-display">
+                <div class="score-label">Your Band Score</div>
+                <div class="score-value" id="final-band">7.0</div>
+                <div class="score-desc" id="band-description">Good User</div>
+            </div>
+
+            <div class="xp-earned"><span>&#11088;</span><span id="xp-display">+220 XP Earned!</span></div>
+
+            <div class="score-breakdown">
+                <div class="breakdown-title">Score Breakdown</div>
+                <div class="breakdown-grid">
+                    <div class="breakdown-item"><div class="breakdown-section">Section 1</div><div class="breakdown-score" id="section-1-score">0/10</div><div class="breakdown-correct" id="section-1-percent">0%</div></div>
+                    <div class="breakdown-item"><div class="breakdown-section">Section 2</div><div class="breakdown-score" id="section-2-score">0/10</div><div class="breakdown-correct" id="section-2-percent">0%</div></div>
+                    <div class="breakdown-item"><div class="breakdown-section">Section 3</div><div class="breakdown-score" id="section-3-score">0/10</div><div class="breakdown-correct" id="section-3-percent">0%</div></div>
+                    <div class="breakdown-item"><div class="breakdown-section">Section 4</div><div class="breakdown-score" id="section-4-score">0/10</div><div class="breakdown-correct" id="section-4-percent">0%</div></div>
+                </div>
+            </div>
+
+            <div class="band-explanation">
+                <div class="band-explanation-title">Understanding Your Score</div>
+                <p class="band-explanation-text" id="band-explanation-text"></p>
+            </div>
+
+            <div class="results-actions">
+                <a href="tests.html" class="btn btn-outline">Back to Tests</a>
+                <button class="btn btn-primary" onclick="reviewAnswers()">Review Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AUDIO_BASE_PATH = 'audio/';
+
+        const sectionAudioFiles = {
+            1: ['section1_01.mp3','section1_02.mp3','section1_03.mp3','section1_04.mp3','section1_05.mp3','section1_06.mp3','section1_07.mp3','section1_08.mp3','section1_09.mp3','section1_10.mp3','section1_11.mp3','section1_12.mp3','section1_13.mp3','section1_14.mp3','section1_15.mp3','section1_16.mp3','section1_17.mp3','section1_18.mp3','section1_19.mp3','section1_20.mp3','section1_21.mp3','section1_22.mp3','section1_23.mp3'],
+            2: ['section2_full.mp3'],
+            3: ['section3_01.mp3','section3_02.mp3','section3_03.mp3','section3_04.mp3','section3_05.mp3','section3_06.mp3','section3_07.mp3','section3_08.mp3','section3_09.mp3','section3_10.mp3','section3_11.mp3','section3_12.mp3'],
+            4: ['section4_full.mp3']
+        };
+
+        const sectionInfo = {
+            1: { title: 'Section 1: Medical Appointment', type: 'Conversation' },
+            2: { title: 'Section 2: Hospital Orientation', type: 'Monologue' },
+            3: { title: 'Section 3: Patient Communication', type: 'Discussion' },
+            4: { title: 'Section 4: Healthcare Systems', type: 'Lecture' }
+        };
+
+        const correctAnswers = {
+            1: 'mitchell', 2: '15 march 1985', 3: '2498576321', 4: 'persistent headaches', 5: '9:30',
+            6: 'B', 7: '85', 8: '38', 9: 'third', 10: '15',
+            11: 'education centre', 12: 'human resources', 13: 'code blue', 14: 'closed-toe shoes', 15: '7 am',
+            16: 'B', 17: 'B', 18: 'security services', 19: 'three months', 20: '4256',
+            21: 'B', 22: 'B', 23: 'disrespectful', 24: 'individual autonomy', 25: 'B',
+            26: 'medical jargon', 27: 'ask them to repeat', 28: 'strategies that worked', 29: 'care', 30: 'simple language',
+            31: '1984', 32: '2', 33: '45', 34: '44', 35: '25',
+            36: 'C', 37: 'B', 38: '1975', 39: '27', 40: 'rural health outreach fund'
+        };
+
+        let answers = {};
+        let flagged = new Set();
+        let timeRemaining = 30 * 60;
+        let timerInterval;
+        let currentSection = 1;
+        let playbackSpeed = 1;
+        let audioElements = [];
+        let currentAudioIndex = 0;
+        let isPlaying = false;
+        let totalDuration = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQuestionNav();
+            startTimer();
+            updateProgress();
+            loadSectionAudio(1);
+        });
+
+        function loadSectionAudio(sectionNum) {
+            currentSection = sectionNum;
+            currentAudioIndex = 0;
+            isPlaying = false;
+
+            document.getElementById('audio-section-title').textContent = sectionInfo[sectionNum].title;
+            document.getElementById('audio-type-badge').textContent = sectionInfo[sectionNum].type;
+            document.getElementById('play-icon').innerHTML = '&#9658;';
+            document.getElementById('status-text').textContent = 'Loading...';
+            document.getElementById('status-dot').classList.remove('playing');
+            document.getElementById('audio-fill').style.width = '0%';
+            document.getElementById('current-time').textContent = '0:00';
+
+            document.querySelectorAll('.section-audio-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx + 1 === sectionNum);
+            });
+
+            document.getElementById('loading-overlay').classList.add('active');
+
+            audioElements.forEach(audio => { audio.pause(); audio.src = ''; });
+            audioElements = [];
+            totalDuration = 0;
+
+            const files = sectionAudioFiles[sectionNum];
+            let loadedCount = 0;
+
+            files.forEach((file) => {
+                const audio = new Audio(AUDIO_BASE_PATH + file);
+                audio.preload = 'metadata';
+
+                audio.addEventListener('loadedmetadata', () => {
+                    totalDuration += audio.duration;
+                    loadedCount++;
+                    if (loadedCount === files.length) {
+                        document.getElementById('loading-overlay').classList.remove('active');
+                        document.getElementById('status-text').textContent = 'Ready to play';
+                        document.getElementById('total-time').textContent = formatTime(totalDuration);
+                    }
+                });
+
+                audio.addEventListener('ended', () => { playNextAudioSegment(); });
+                audio.addEventListener('timeupdate', () => { updateAudioProgress(); });
+                audio.addEventListener('error', () => {
+                    loadedCount++;
+                    if (loadedCount === files.length) {
+                        document.getElementById('loading-overlay').classList.remove('active');
+                        document.getElementById('status-text').textContent = 'Audio ready';
+                    }
+                });
+
+                audioElements.push(audio);
+            });
+
+            showSectionQuestions(sectionNum);
+        }
+
+        function loadSection(sectionNum) {
+            if (isPlaying) pauseAudio();
+            loadSectionAudio(sectionNum);
+        }
+
+        function showSectionQuestions(sectionNum) {
+            for (let i = 1; i <= 4; i++) {
+                const section = document.getElementById(`section-${i}`);
+                if (section) section.classList.toggle('hidden', i !== sectionNum);
+            }
+            document.querySelectorAll('.section-tab').forEach((tab, idx) => {
+                tab.classList.toggle('active', idx + 1 === sectionNum);
+            });
+            document.getElementById('current-section-label').textContent = `Section ${sectionNum} of 4`;
+        }
+
+        function togglePlay() {
+            if (isPlaying) pauseAudio(); else playAudio();
+        }
+
+        function playAudio() {
+            if (audioElements.length === 0) return;
+            isPlaying = true;
+            document.getElementById('play-icon').innerHTML = '&#10074;&#10074;';
+            document.getElementById('status-text').textContent = 'Playing...';
+            document.getElementById('status-dot').classList.add('playing');
+            document.getElementById('audio-status').classList.add('playing');
+            audioElements[currentAudioIndex].playbackRate = playbackSpeed;
+            audioElements[currentAudioIndex].play();
+        }
+
+        function pauseAudio() {
+            isPlaying = false;
+            document.getElementById('play-icon').innerHTML = '&#9658;';
+            document.getElementById('status-text').textContent = 'Paused';
+            document.getElementById('status-dot').classList.remove('playing');
+            document.getElementById('audio-status').classList.remove('playing');
+            if (audioElements[currentAudioIndex]) audioElements[currentAudioIndex].pause();
+        }
+
+        function playNextAudioSegment() {
+            if (currentAudioIndex < audioElements.length - 1) {
+                currentAudioIndex++;
+                if (isPlaying) {
+                    audioElements[currentAudioIndex].playbackRate = playbackSpeed;
+                    audioElements[currentAudioIndex].play();
+                }
+            } else {
+                isPlaying = false;
+                document.getElementById('play-icon').innerHTML = '&#9658;';
+                document.getElementById('status-text').textContent = 'Completed';
+                document.getElementById('status-dot').classList.remove('playing');
+                document.getElementById('audio-status').classList.remove('playing');
+                document.getElementById(`section-btn-${currentSection}`).classList.add('completed');
+            }
+        }
+
+        function updateAudioProgress() {
+            if (!audioElements.length) return;
+            let elapsed = 0;
+            for (let i = 0; i < currentAudioIndex; i++) elapsed += audioElements[i].duration || 0;
+            elapsed += audioElements[currentAudioIndex].currentTime || 0;
+            const percent = (elapsed / totalDuration) * 100;
+            document.getElementById('audio-fill').style.width = percent + '%';
+            document.getElementById('current-time').textContent = formatTime(elapsed);
+        }
+
+        function seekAudio(event) {
+            if (!totalDuration) return;
+            const rect = document.getElementById('audio-progress').getBoundingClientRect();
+            const percent = (event.clientX - rect.left) / rect.width;
+            const targetTime = percent * totalDuration;
+            let accumulatedTime = 0;
+            for (let i = 0; i < audioElements.length; i++) {
+                const duration = audioElements[i].duration || 0;
+                if (accumulatedTime + duration >= targetTime) {
+                    if (i !== currentAudioIndex) {
+                        audioElements[currentAudioIndex].pause();
+                        audioElements[currentAudioIndex].currentTime = 0;
+                        currentAudioIndex = i;
+                    }
+                    audioElements[i].currentTime = targetTime - accumulatedTime;
+                    if (isPlaying) { audioElements[i].playbackRate = playbackSpeed; audioElements[i].play(); }
+                    break;
+                }
+                accumulatedTime += duration;
+            }
+        }
+
+        function rewind() {
+            if (!audioElements[currentAudioIndex]) return;
+            const current = audioElements[currentAudioIndex];
+            if (current.currentTime > 10) current.currentTime -= 10;
+            else if (currentAudioIndex > 0) {
+                current.pause(); current.currentTime = 0; currentAudioIndex--;
+                const prev = audioElements[currentAudioIndex];
+                prev.currentTime = Math.max(0, prev.duration - 10);
+                if (isPlaying) { prev.playbackRate = playbackSpeed; prev.play(); }
+            } else current.currentTime = 0;
+        }
+
+        function forward() {
+            if (!audioElements[currentAudioIndex]) return;
+            const current = audioElements[currentAudioIndex];
+            const remaining = current.duration - current.currentTime;
+            if (remaining > 10) current.currentTime += 10;
+            else if (currentAudioIndex < audioElements.length - 1) {
+                current.pause(); current.currentTime = 0; currentAudioIndex++;
+                audioElements[currentAudioIndex].currentTime = 10 - remaining;
+                if (isPlaying) { audioElements[currentAudioIndex].playbackRate = playbackSpeed; audioElements[currentAudioIndex].play(); }
+            } else current.currentTime = current.duration;
+        }
+
+        function changeSpeed() {
+            const speeds = [1, 1.25, 1.5, 0.75];
+            playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+            document.getElementById('speed-display').textContent = playbackSpeed + 'x';
+            if (audioElements[currentAudioIndex]) audioElements[currentAudioIndex].playbackRate = playbackSpeed;
+        }
+
+        function setVolume(value) {
+            const volume = value / 100;
+            audioElements.forEach(audio => { audio.volume = volume; });
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) { clearInterval(timerInterval); submitTest(); }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer-display').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            const timer = document.getElementById('timer');
+            if (timeRemaining <= 300) { timer.classList.add('danger'); timer.classList.remove('warning'); }
+            else if (timeRemaining <= 600) timer.classList.add('warning');
+        }
+
+        function updateAnswer(questionNum, value) {
+            if (value.trim()) answers[questionNum] = value.trim().toLowerCase();
+            else delete answers[questionNum];
+            updateQuestionStatus(questionNum);
+            updateProgress();
+        }
+
+        function selectChoice(questionNum, choice) {
+            answers[questionNum] = choice;
+            const question = document.querySelector(`[data-question="${questionNum}"]`);
+            question.querySelectorAll('.choice-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+            updateQuestionStatus(questionNum);
+            updateProgress();
+        }
+
+        function toggleFlag(questionNum) {
+            const btn = event.currentTarget;
+            if (flagged.has(questionNum)) { flagged.delete(questionNum); btn.classList.remove('flagged'); }
+            else { flagged.add(questionNum); btn.classList.add('flagged'); }
+            updateQuestionStatus(questionNum);
+        }
+
+        function updateQuestionStatus(questionNum) {
+            const navBtn = document.querySelector(`.question-nav-btn[data-q="${questionNum}"]`);
+            if (navBtn) {
+                navBtn.classList.remove('answered', 'flagged');
+                if (answers[questionNum]) navBtn.classList.add('answered');
+                if (flagged.has(questionNum)) navBtn.classList.add('flagged');
+            }
+            const question = document.querySelector(`[data-question="${questionNum}"]`);
+            if (question) {
+                question.classList.remove('answered', 'flagged');
+                if (answers[questionNum]) question.classList.add('answered');
+                if (flagged.has(questionNum)) question.classList.add('flagged');
+            }
+            const input = document.querySelector(`[data-q="${questionNum}"]`);
+            if (input && input.classList.contains('answer-input')) input.classList.toggle('filled', !!answers[questionNum]);
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(answers).length;
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('answered-summary').textContent = answeredCount;
+            document.getElementById('progress-fill').style.width = (answeredCount / 40 * 100) + '%';
+            for (let s = 1; s <= 4; s++) {
+                let count = 0;
+                for (let i = (s-1)*10+1; i <= s*10; i++) if (answers[i]) count++;
+                document.getElementById(`section-${s}-progress`).textContent = `${count}/10`;
+            }
+            const unanswered = 40 - answeredCount;
+            const warning = document.getElementById('submit-warning');
+            if (unanswered > 0) {
+                warning.style.display = 'flex';
+                document.getElementById('warning-text').textContent = `${unanswered} unanswered question${unanswered > 1 ? 's' : ''}`;
+            } else warning.style.display = 'none';
+        }
+
+        function generateQuestionNav() {
+            const nav = document.getElementById('question-nav');
+            nav.innerHTML = '';
+            for (let s = 1; s <= 4; s++) {
+                const divider = document.createElement('div');
+                divider.className = 'section-divider';
+                divider.textContent = `Section ${s}`;
+                nav.appendChild(divider);
+                for (let i = (s-1)*10+1; i <= s*10; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'question-nav-btn';
+                    btn.dataset.q = i;
+                    btn.textContent = i;
+                    btn.onclick = () => goToQuestion(i);
+                    nav.appendChild(btn);
+                }
+            }
+        }
+
+        function goToQuestion(num) {
+            const sectionNum = Math.ceil(num / 10);
+            showSectionQuestions(sectionNum);
+            if (sectionNum !== currentSection) loadSectionAudio(sectionNum);
+            setTimeout(() => {
+                const question = document.querySelector(`[data-question="${num}"]`);
+                if (question) question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+            document.querySelectorAll('.question-nav-btn').forEach(btn => btn.classList.remove('current'));
+            document.querySelector(`.question-nav-btn[data-q="${num}"]`)?.classList.add('current');
+        }
+
+        function goToSection(sectionNum) {
+            showSectionQuestions(sectionNum);
+            loadSectionAudio(sectionNum);
+        }
+
+        function toggleAnswerSheet() {
+            document.getElementById('answer-sheet').classList.toggle('open');
+        }
+
+        function calculateScore() {
+            let correct = 0;
+            let sectionScores = [0, 0, 0, 0];
+            for (let q = 1; q <= 40; q++) {
+                const userAnswer = (answers[q] || '').toLowerCase().trim();
+                const correctAnswer = (correctAnswers[q] || '').toString().toLowerCase().trim();
+                let isCorrect = userAnswer === correctAnswer || userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer);
+                if (!isNaN(correctAnswer) && !isNaN(userAnswer)) isCorrect = parseFloat(userAnswer) === parseFloat(correctAnswer);
+                if (isCorrect) { correct++; sectionScores[Math.floor((q - 1) / 10)]++; }
+            }
+            return { correct, sectionScores };
+        }
+
+        function calculateBandScore(correct) {
+            if (correct >= 39) return 9.0;
+            if (correct >= 37) return 8.5;
+            if (correct >= 35) return 8.0;
+            if (correct >= 32) return 7.5;
+            if (correct >= 30) return 7.0;
+            if (correct >= 26) return 6.5;
+            if (correct >= 23) return 6.0;
+            if (correct >= 18) return 5.5;
+            if (correct >= 16) return 5.0;
+            if (correct >= 13) return 4.5;
+            return 4.0;
+        }
+
+        function getBandDescription(band) {
+            const descriptions = { 9.0: 'Expert User', 8.5: 'Very Good User', 8.0: 'Very Good User', 7.5: 'Good User', 7.0: 'Good User', 6.5: 'Competent User', 6.0: 'Competent User', 5.5: 'Modest User', 5.0: 'Modest User', 4.5: 'Limited User', 4.0: 'Limited User' };
+            return descriptions[band] || 'User';
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            pauseAudio();
+            const { correct, sectionScores } = calculateScore();
+            const bandScore = calculateBandScore(correct);
+            const xpEarned = correct * 10 + Math.floor(bandScore) * 20;
+
+            document.getElementById('final-band').textContent = bandScore.toFixed(1);
+            document.getElementById('band-description').textContent = getBandDescription(bandScore);
+            document.getElementById('xp-display').textContent = `+${xpEarned} XP Earned!`;
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`section-${i + 1}-score`).textContent = `${sectionScores[i]}/10`;
+                document.getElementById(`section-${i + 1}-percent`).textContent = `${sectionScores[i] * 10}%`;
+            }
+
+            document.getElementById('band-explanation-text').innerHTML = `<strong>Band ${bandScore.toFixed(1)}:</strong> ${getBandDescription(bandScore)}<br><br>You answered ${correct} out of 40 questions correctly (${Math.round(correct/40*100)}%).<br><br><strong>For nursing registration:</strong> Most Australian nursing boards require Band 7.0. ${bandScore >= 7.0 ? 'Your score meets this requirement!' : 'Keep practicing to reach this goal.'}`;
+            document.getElementById('results-modal').classList.add('active');
+        }
+
+        function reviewAnswers() {
+            document.getElementById('results-modal').classList.remove('active');
+            for (let q = 1; q <= 40; q++) {
+                const question = document.querySelector(`[data-question="${q}"]`);
+                if (!question) continue;
+                const userAnswer = (answers[q] || '').toLowerCase().trim();
+                const correctAnswer = (correctAnswers[q] || '').toString().toLowerCase().trim();
+                const isCorrect = userAnswer === correctAnswer || userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer);
+                question.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+                if (!question.querySelector('.review-answer')) {
+                    const review = document.createElement('div');
+                    review.className = 'review-answer';
+                    review.style.cssText = 'margin-top: 1rem; padding: 0.75rem; background: white; border-radius: 6px; font-size: 0.9rem;';
+                    review.innerHTML = `<strong>Correct Answer:</strong> ${correctAnswers[q]}${userAnswer ? `<br><strong>Your Answer:</strong> ${answers[q]}` : '<br><em>No answer</em>'}`;
+                    question.appendChild(review);
+                }
+            }
+            for (let i = 1; i <= 4; i++) document.getElementById(`section-${i}`).classList.remove('hidden');
+        }
+
+        document.getElementById('results-modal').addEventListener('click', function(e) { if (e.target === this) this.classList.remove('active'); });
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

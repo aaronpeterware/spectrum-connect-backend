@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Downloads & Guides | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --secondary: #3B9B90;
+            --secondary-light: #5BBBB0;
+            --accent: #00D4AA;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #9B7BB8; font-weight: 800; font-size: 1rem; }
+        .logo-connect { color: #5BBBB0; font-weight: 800; font-size: 1rem; }
+
+        .nav-section { margin-bottom: 1.5rem; }
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item:hover { background: var(--gray-800); color: white; }
+        .nav-item.active { background: var(--primary); color: white; }
+        .nav-item-icon { width: 20px; text-align: center; }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-800);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            overflow: hidden;
+        }
+
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-info { flex: 1; }
+        .user-name { font-size: 0.85rem; font-weight: 600; }
+        .user-level { font-size: 0.7rem; color: var(--secondary-light); }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title { font-size: 1.75rem; font-weight: 800; color: var(--gray-900); }
+        .page-subtitle { color: var(--gray-500); margin-top: 0.25rem; }
+
+        /* Download Categories */
+        .download-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon { font-size: 1.5rem; }
+        .section-title { font-size: 1.25rem; font-weight: 700; }
+
+        /* Download Grid */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            transition: all 0.2s;
+        }
+
+        .download-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .download-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .download-icon.pdf { background: #fee2e2; }
+        .download-icon.worksheet { background: #dbeafe; }
+        .download-icon.guide { background: #d1fae5; }
+        .download-icon.template { background: #fef3c7; }
+        .download-icon.audio { background: #fce7f3; }
+        .download-icon.video { background: #e0e7ff; }
+
+        .download-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .download-description {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .download-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .download-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(123, 91, 152, 0.3);
+        }
+
+        .download-btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .download-btn-secondary:hover {
+            background: var(--gray-200);
+            box-shadow: none;
+        }
+
+        /* Quick Access Section */
+        .quick-access {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .quick-access h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-access p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .quick-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .quick-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Offline Notice */
+        .offline-notice {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .offline-notice-icon {
+            font-size: 1.5rem;
+        }
+
+        .offline-notice-text {
+            flex: 1;
+        }
+
+        .offline-notice-text strong {
+            display: block;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .offline-notice-text span {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        /* Mobile Bottom Navigation - CRITICAL: Fixed at bottom */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            height: auto !important;
+            min-height: 56px;
+            background: white !important;
+            border-top: 1px solid var(--gray-200);
+            padding: 0.5rem 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            z-index: 9999 !important;
+            /* GPU acceleration */
+            -webkit-transform: translate3d(0, 0, 0) !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray-500);
+            padding: 0.5rem 0.75rem;
+            border-radius: 12px;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+
+        .mobile-nav-item.active { color: var(--primary); }
+        .mobile-nav-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .mobile-nav-label { font-size: 0.65rem; font-weight: 600; }
+
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .mobile-bottom-nav { display: block; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { padding: 1rem; padding-bottom: 100px; }
+            .download-grid { grid-template-columns: 1fr; }
+            .quick-links { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="sidebar-logo">
+                <div class="logo-text">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Learn</div>
+                <a href="index.html" class="nav-item"><span class="nav-item-icon">&#128202;</span> Dashboard</a>
+                <a href="learning.html" class="nav-item"><span class="nav-item-icon">&#128218;</span> Modules</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Community</div>
+                <a href="community.html" class="nav-item"><span class="nav-item-icon">&#128172;</span> Discussions</a>
+                <a href="messages.html" class="nav-item"><span class="nav-item-icon">&#9993;&#65039;</span> Messages</a>
+                <a href="companion.html" class="nav-item"><span class="nav-item-icon">&#128149;</span> Companion</a>
+                <a href="matches.html" class="nav-item"><span class="nav-item-icon">&#128152;</span> Matches</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Progress</div>
+                <a href="progress.html" class="nav-item"><span class="nav-item-icon">&#128200;</span> My Progress</a>
+                <a href="achievements.html" class="nav-item"><span class="nav-item-icon">&#127942;</span> Achievements</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Resources</div>
+                <a href="downloads.html" class="nav-item active"><span class="nav-item-icon">&#128229;</span> Downloads</a>
+                <a href="resources.html" class="nav-item"><span class="nav-item-icon">&#128196;</span> Guides</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="settings.html" class="nav-item"><span class="nav-item-icon">&#9881;&#65039;</span> Settings</a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="sidebar-avatar">--</div>
+                    <div class="user-info">
+                        <div class="user-name" id="sidebar-name">User</div>
+                        <div class="user-level">Member</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Downloads & Guides</h1>
+                <p class="page-subtitle">Downloadable resources, worksheets, and guides to support your learning journey.</p>
+            </div>
+
+            <!-- Offline Notice -->
+            <div class="offline-notice">
+                <div class="offline-notice-icon">&#128268;</div>
+                <div class="offline-notice-text">
+                    <strong>Offline Access Available</strong>
+                    <span>Downloaded resources can be accessed without an internet connection.</span>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="quick-access">
+                <h2>Quick Access</h2>
+                <p>Jump to your most-used resources</p>
+                <div class="quick-links">
+                    <a href="../resources/social-skills-guide.html" class="quick-link" target="_blank">
+                        &#128218; Social Skills Guide
+                    </a>
+                    <a href="../resources/conversation-starters.html" class="quick-link" target="_blank">
+                        &#128172; Conversation Starters
+                    </a>
+                    <a href="../resources/body-language-guide.html" class="quick-link" target="_blank">
+                        &#128100; Body Language Guide
+                    </a>
+                </div>
+            </div>
+
+            <!-- PDF Guides -->
+            <div class="download-section">
+                <div class="section-header">
+                    <span class="section-icon">&#128213;</span>
+                    <h2 class="section-title">PDF Guides</h2>
+                </div>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-icon pdf">&#128213;</div>
+                        <div class="download-title">Complete Social Skills Guide</div>
+                        <div class="download-description">Comprehensive guide covering all aspects of social interaction, from basics to advanced techniques.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 4.2 MB</span>
+                            <span>&#128214; 85 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('social-skills-guide')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon guide">&#128154;</div>
+                        <div class="download-title">Dating & Relationships Guide</div>
+                        <div class="download-description">Navigate dating with confidence - from first conversations to building meaningful relationships.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 3.8 MB</span>
+                            <span>&#128214; 60 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('dating-guide')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon pdf">&#129504;</div>
+                        <div class="download-title">Anxiety Management Toolkit</div>
+                        <div class="download-description">Practical techniques for managing social anxiety including breathing exercises and cognitive strategies.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 2.4 MB</span>
+                            <span>&#128214; 35 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('anxiety-toolkit')">
+                            &#128229; Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worksheets -->
+            <div class="download-section">
+                <div class="section-header">
+                    <span class="section-icon">&#128221;</span>
+                    <h2 class="section-title">Worksheets & Templates</h2>
+                </div>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-icon worksheet">&#128221;</div>
+                        <div class="download-title">Conversation Starters Pack</div>
+                        <div class="download-description">150+ conversation starters for various situations - work, social events, dating, and more.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 1.5 MB</span>
+                            <span>&#128214; 25 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('conversation-starters')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon template">&#128203;</div>
+                        <div class="download-title">Social Situation Tracker</div>
+                        <div class="download-description">Track your social interactions, practice sessions, and progress over time with this printable worksheet.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 800 KB</span>
+                            <span>&#128214; 10 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('situation-tracker')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon worksheet">&#127919;</div>
+                        <div class="download-title">Goal Setting Worksheet</div>
+                        <div class="download-description">Set and track your social skills goals with this structured worksheet and action planner.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 600 KB</span>
+                            <span>&#128214; 8 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('goal-worksheet')">
+                            &#128229; Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference Cards -->
+            <div class="download-section">
+                <div class="section-header">
+                    <span class="section-icon">&#127183;</span>
+                    <h2 class="section-title">Quick Reference Cards</h2>
+                </div>
+                <div class="download-grid">
+                    <div class="download-card">
+                        <div class="download-icon guide">&#128100;</div>
+                        <div class="download-title">Body Language Cheat Sheet</div>
+                        <div class="download-description">Quick reference guide for reading and using body language effectively in social situations.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 1.2 MB</span>
+                            <span>&#128214; 4 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('body-language')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon template">&#128172;</div>
+                        <div class="download-title">Active Listening Prompts</div>
+                        <div class="download-description">Pocket-sized cards with active listening techniques and follow-up question prompts.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 500 KB</span>
+                            <span>&#128214; 2 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('listening-prompts')">
+                            &#128229; Download
+                        </button>
+                    </div>
+
+                    <div class="download-card">
+                        <div class="download-icon audio">&#128150;</div>
+                        <div class="download-title">Emotion Recognition Guide</div>
+                        <div class="download-description">Visual guide to recognizing emotions through facial expressions and tone of voice.</div>
+                        <div class="download-meta">
+                            <span>&#128196; PDF</span>
+                            <span>&#128190; 2.1 MB</span>
+                            <span>&#128214; 6 pages</span>
+                        </div>
+                        <button class="download-btn" onclick="downloadResource('emotion-guide')">
+                            &#128229; Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom navigation handled by mobile.js -->
+
+    <script>
+        // Load user profile
+        function getUserProfile() {
+            return JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('ielts_user_profile') || '{}');
+        }
+
+        function getInitials(name) {
+            if (!name) return '--';
+            const parts = name.split(' ').filter(p => p);
+            if (parts.length === 0) return '--';
+            if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        }
+
+        function initPage() {
+            const profile = getUserProfile();
+            const fullName = profile.fullName || localStorage.getItem('spectrum_user_name') || 'User';
+            const initials = getInitials(fullName);
+
+            document.getElementById('sidebar-name').textContent = fullName.split(' ')[0];
+
+            if (profile.avatar) {
+                document.getElementById('sidebar-avatar').innerHTML = `<img src="${profile.avatar}" alt="Profile">`;
+            } else {
+                document.getElementById('sidebar-avatar').textContent = initials;
+            }
+        }
+
+        function downloadResource(resourceId) {
+            // Map resource IDs to actual file paths
+            const resources = {
+                'social-skills-guide': '../resources/social-skills-guide.html',
+                'dating-guide': '../resources/dating-guide.html',
+                'conversation-starters': '../resources/conversation-starters.html',
+                'body-language': '../resources/body-language-guide.html',
+                'anxiety-toolkit': '../resources/anxiety-toolkit.html',
+                'situation-tracker': '../resources/social-skills-guide.html',
+                'goal-worksheet': '../resources/social-skills-guide.html',
+                'listening-prompts': '../resources/conversation-starters.html',
+                'emotion-guide': '../resources/body-language-guide.html'
+            };
+
+            const filePath = resources[resourceId];
+            if (filePath) {
+                // Open the HTML file in a new tab
+                // Users can use browser print (Ctrl+P / Cmd+P) to save as PDF
+                window.open(filePath, '_blank');
+            } else {
+                alert('Resource not found. Please try again later.');
+            }
+        }
+
+        initPage();
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

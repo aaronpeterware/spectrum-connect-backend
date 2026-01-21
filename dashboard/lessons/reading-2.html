@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Reading Lesson 2 - Skimming & Scanning | CareForce IELTS</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1195924096051102');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --primary-bg: #f5f3ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+        .lesson-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+        }
+        .lesson-header .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .back-link:hover { color: white; }
+        .lesson-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .lesson-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+        .lesson-content {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .content-card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .content-card h3 {
+            color: var(--gray-800);
+            margin: 1.5rem 0 0.75rem;
+            font-size: 1.1rem;
+        }
+        .content-card p {
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+        .content-card ul, .content-card ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gray-600);
+        }
+        .content-card li {
+            margin-bottom: 0.5rem;
+        }
+        .tip-box {
+            background: var(--primary-bg);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+        .tip-box strong {
+            color: var(--primary);
+        }
+        .example-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .practice-section {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        .practice-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .xp-badge {
+            background: var(--warning);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        @media (max-width: 600px) {
+            .lesson-header { padding: 1.5rem 1rem; }
+            .content-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../learning.html" class="back-link">← Back to Learning</a>
+            <h1>Lesson 2: Skimming & Scanning Techniques</h1>
+            <p>Master the two essential reading techniques for IELTS success</p>
+            <div class="lesson-meta">
+                <span class="lesson-badge">📚 Reading</span>
+                <span class="lesson-badge">⏱️ 20 mins</span>
+                <span class="lesson-badge">⭐ Beginner</span>
+                <span class="lesson-badge">🎯 +50 XP</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="lesson-content">
+        <div class="content-card">
+            <h2>Why Skimming & Scanning Matter</h2>
+            <p>In the IELTS Reading test, you have <strong>60 minutes to answer 40 questions</strong> across 3 passages. That's only 1.5 minutes per question! You simply don't have time to read every word carefully.</p>
+            <p>Skimming and scanning are the two techniques that will help you find answers quickly while still understanding the text.</p>
+        </div>
+
+        <div class="content-card">
+            <h2>Technique 1: Skimming</h2>
+            <p><strong>What is it?</strong> Reading quickly to get the main idea and overall structure of a passage.</p>
+
+            <h3>When to Use Skimming:</h3>
+            <ul>
+                <li>At the start of each passage (spend 2-3 minutes)</li>
+                <li>To understand what each paragraph is about</li>
+                <li>For "matching headings" questions</li>
+            </ul>
+
+            <h3>How to Skim Effectively:</h3>
+            <ol>
+                <li>Read the title and any subheadings</li>
+                <li>Read the first sentence of each paragraph (topic sentence)</li>
+                <li>Glance at the last sentence of each paragraph</li>
+                <li>Notice any bold, italicized, or capitalized words</li>
+                <li>Look at any diagrams, charts, or images</li>
+            </ol>
+
+            <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> Don't try to understand everything. You're just getting a "map" of the passage so you know where to look later.
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2>Technique 2: Scanning</h2>
+            <p><strong>What is it?</strong> Searching quickly for specific information like names, dates, numbers, or keywords.</p>
+
+            <h3>When to Use Scanning:</h3>
+            <ul>
+                <li>To find specific facts or details</li>
+                <li>For fill-in-the-blank questions</li>
+                <li>For True/False/Not Given questions</li>
+                <li>When you know what you're looking for</li>
+            </ul>
+
+            <h3>How to Scan Effectively:</h3>
+            <ol>
+                <li>Identify keywords in the question</li>
+                <li>Think of synonyms (the text may use different words)</li>
+                <li>Move your eyes quickly down the page</li>
+                <li>Look for capital letters, numbers, or distinctive words</li>
+                <li>When you find the area, slow down and read carefully</li>
+            </ol>
+
+            <div class="example-box">
+                <strong>Example:</strong> If the question asks "When was the hospital founded?", scan for numbers (years like 1985, 2001) or words like "established", "founded", "opened", "began".
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h2>Skimming vs Scanning: Quick Comparison</h2>
+            <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
+                <tr style="background: var(--primary-bg);">
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid var(--gray-200);">Skimming</th>
+                    <th style="padding: 0.75rem; text-align: left; border: 1px solid var(--gray-200);">Scanning</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Get the main idea</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Find specific information</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Read first/last sentences</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Search for keywords</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Use at the start</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">Use to answer questions</td>
+                </tr>
+                <tr>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">2-3 mins per passage</td>
+                    <td style="padding: 0.75rem; border: 1px solid var(--gray-200);">30 secs - 1 min per question</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="content-card">
+            <h2>Healthcare Reading: Practice Words</h2>
+            <p>As a nurse, you'll encounter these words frequently. Practice scanning for them:</p>
+            <ul>
+                <li><strong>Patient care:</strong> treatment, diagnosis, symptoms, medication, dosage</li>
+                <li><strong>Procedures:</strong> surgery, examination, assessment, monitoring</li>
+                <li><strong>People:</strong> patient, nurse, doctor, specialist, consultant</li>
+                <li><strong>Places:</strong> ward, clinic, emergency, outpatient, ICU</li>
+                <li><strong>Numbers:</strong> percentages, dates, measurements, statistics</li>
+            </ul>
+
+            <div class="practice-section">
+                <h3>🎯 Ready to Practice?</h3>
+                <p>Test your skimming and scanning skills with a timed reading exercise.</p>
+                <a href="../test-reading.html" class="btn btn-white" style="margin-top: 1rem;">Start Reading Practice →</a>
+            </div>
+        </div>
+
+        <div class="content-card" style="text-align: center;">
+            <span class="xp-badge">🎯 +50 XP for completing this lesson</span>
+            <div class="nav-buttons">
+                <a href="reading-1.html" class="btn btn-primary">← Previous: Reading Basics</a>
+                <a href="../learning.html" class="btn btn-primary">Back to All Lessons</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mark lesson complete and award XP
+        document.addEventListener('DOMContentLoaded', function() {
+            const completed = localStorage.getItem('lesson_reading_2_complete');
+            if (!completed) {
+                localStorage.setItem('lesson_reading_2_complete', 'true');
+                let xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                xp += 50;
+                localStorage.setItem('ielts_user_xp', xp.toString());
+            }
+        });
+    </script>
+</body>
+</html>

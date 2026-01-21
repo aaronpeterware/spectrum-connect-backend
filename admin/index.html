@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Dashboard | Spectrum Connect</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#161618",
+                        "spectrum-purple": "#7c3aed",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-surface-dark sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">waves</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-sm font-bold tracking-tight">Spectrum Connect</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Admin Console</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="/admin/">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/users.html">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="text-sm">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/analytics.html">
+                    <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    <span class="text-sm">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/community.html">
+                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                    <span class="text-sm">Community</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/billing.html">
+                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                    <span class="text-sm">Billing</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/settings.html">
+                    <span class="material-symbols-outlined text-[20px]">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/dashboard/">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <span class="text-sm">Back to App</span>
+                </a>
+                <div class="flex items-center gap-3 p-3 mt-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
+                    <div class="size-8 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold" id="adminAvatar">AD</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-xs font-semibold truncate" id="adminName">Admin</p>
+                        <p class="text-[10px] text-slate-500 truncate">Super Admin</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-slate-400 cursor-pointer hover:text-red-500" onclick="logout()">logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
+            <!-- TopNavBar -->
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-surface-dark/50 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative w-full max-w-md">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+                        <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-slate-500" placeholder="Search users, posts, or transactions..." type="text"/>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative" onclick="toggleTheme()">
+                        <span class="material-symbols-outlined text-[22px]" id="themeIcon">dark_mode</span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative">
+                        <span class="material-symbols-outlined text-[22px]">notifications</span>
+                        <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" onclick="refreshData()">
+                        <span class="material-symbols-outlined text-[22px]">refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8 space-y-8">
+                <!-- Breadcrumbs & Title -->
+                <div class="flex flex-col gap-1">
+                    <nav class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        <a class="hover:text-primary" href="/admin/">Admin</a>
+                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                        <span class="text-slate-900 dark:text-slate-300">Overview</span>
+                    </nav>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold tracking-tight">Dashboard Overview</h2>
+                        <div class="text-sm text-slate-500">
+                            Last updated: <span id="lastUpdated">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">person_add</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-0.5 rounded-full" id="usersChange">
+                                +0% <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Total Users</p>
+                        <h3 class="text-2xl font-bold mt-1" id="totalUsers">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">bolt</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                Active <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Active Trials</p>
+                        <h3 class="text-2xl font-bold mt-1" id="activeTrials">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">school</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-0.5 rounded-full" id="lessonsChange">
+                                +0 <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Lessons Completed</p>
+                        <h3 class="text-2xl font-bold mt-1" id="lessonsCompleted">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">forum</span>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-500 flex items-center bg-emerald-500/10 px-2 py-0.5 rounded-full" id="postsChange">
+                                +0 <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Community Posts</p>
+                        <h3 class="text-2xl font-bold mt-1" id="communityPosts">0</h3>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Charts and Table -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <!-- Left Column: Charts -->
+                    <div class="xl:col-span-2 space-y-8">
+                        <!-- Activity Trends -->
+                        <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <h4 class="font-bold text-lg">Activity Trends</h4>
+                                    <p class="text-slate-500 text-sm">User engagement over the last 7 days</p>
+                                </div>
+                                <select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-xs font-bold py-1.5 pl-3 pr-8 focus:ring-primary/20 cursor-pointer" id="activityPeriod" onchange="updateActivityChart()">
+                                    <option value="7">Last 7 Days</option>
+                                    <option value="30">Last 30 Days</option>
+                                    <option value="90">Last 90 Days</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <p class="text-3xl font-bold tracking-tight"><span id="totalActivity">0</span> <span class="text-sm font-normal text-slate-500">Total Actions</span></p>
+                                <div class="grid grid-cols-7 gap-3 items-end h-48 pt-4" id="activityChart">
+                                    <!-- Chart bars rendered by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Course Progress Overview -->
+                        <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-8">
+                                <div>
+                                    <h4 class="font-bold text-lg">Course Progress</h4>
+                                    <p class="text-slate-500 text-sm">Module completion rates</p>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="size-2 rounded-full bg-primary"></span>
+                                        <span class="text-xs font-medium text-slate-500">Completed</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="size-2 rounded-full bg-slate-300"></span>
+                                        <span class="text-xs font-medium text-slate-500">Remaining</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4" id="moduleProgress">
+                                <!-- Module progress bars rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Leaderboard & Stats -->
+                    <div class="xl:col-span-1 space-y-8">
+                        <!-- Top Users Leaderboard -->
+                        <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <h4 class="font-bold text-lg">Top Users</h4>
+                                <a href="/admin/users.html" class="text-xs font-bold text-primary hover:underline">View All</a>
+                            </div>
+                            <div class="space-y-4" id="leaderboard">
+                                <!-- Leaderboard items rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h4 class="font-bold text-lg mb-4">Quick Stats</h4>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Avg. Session Time</span>
+                                    <span class="font-bold" id="avgSession">--</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Course Completion Rate</span>
+                                    <span class="font-bold" id="completionRate">--</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Community Engagement</span>
+                                    <span class="font-bold" id="engagementRate">--</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-slate-500">Total Comments</span>
+                                    <span class="font-bold" id="totalComments">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Growth Tip -->
+                        <div class="p-4 rounded-xl bg-gradient-to-br from-primary to-spectrum-purple text-white">
+                            <p class="text-xs font-bold uppercase opacity-80 tracking-widest mb-1">Insight</p>
+                            <p class="text-sm font-medium leading-relaxed" id="insightText">Loading insights...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Table -->
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                        <h4 class="font-bold text-lg">Recent Activity</h4>
+                        <button class="text-xs font-bold text-primary hover:underline" onclick="exportData()">Export CSV</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Action</th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Details</th>
+                                    <th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800" id="activityTable">
+                                <!-- Activity rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Module data
+        const MODULES = [
+            { id: 1, title: 'Conversation Fundamentals', lessons: 9 },
+            { id: 2, title: 'Reading Social Cues', lessons: 10 },
+            { id: 3, title: 'Building Friendships', lessons: 8 },
+            { id: 4, title: 'Dating Basics', lessons: 10 },
+            { id: 5, title: 'Deeper Connections', lessons: 10 },
+            { id: 6, title: 'Social Confidence Mastery', lessons: 9 }
+        ];
+
+        const TOTAL_LESSONS = MODULES.reduce((sum, m) => sum + m.lessons, 0);
+
+        // Sample user data for demo (in real app would come from backend)
+        const sampleUsers = [
+            { name: 'Sarah M.', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop&crop=face', points: 1250, level: 5 },
+            { name: 'Chris L.', photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face', points: 2800, level: 7 },
+            { name: 'Alex K.', photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=50&h=50&fit=crop&crop=face', points: 1800, level: 6 },
+            { name: 'Emma W.', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face', points: 780, level: 4 },
+            { name: 'Mike T.', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face', points: 450, level: 3 }
+        ];
+
+        // Load all data from localStorage
+        function loadAllData() {
+            const data = {
+                onboarding: JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}'),
+                profile: JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}'),
+                progress: JSON.parse(localStorage.getItem('spectrumProgress') || '{"completedLessons":[], "moduleProgress":{}}'),
+                community: JSON.parse(localStorage.getItem('spectrumCommunityData') || '{"userPosts":[], "likedPosts":[], "savedPosts":[], "postComments":{}, "communityPoints":0}'),
+                notifications: JSON.parse(localStorage.getItem('spectrumNotifications') || '[]'),
+                streak: parseInt(localStorage.getItem('spectrumStreak') || '0'),
+                lastVisit: localStorage.getItem('spectrumLastVisit') || null
+            };
+            return data;
+        }
+
+        // Calculate metrics
+        function calculateMetrics(data) {
+            const completedLessons = Array.isArray(data.progress.completedLessons) ? data.progress.completedLessons.length : 0;
+            const userPosts = Array.isArray(data.community.userPosts) ? data.community.userPosts.length : 0;
+            const totalComments = Object.values(data.community.postComments || {}).reduce((sum, comments) => sum + (Array.isArray(comments) ? comments.length : 0), 0);
+            const likedPosts = Array.isArray(data.community.likedPosts) ? data.community.likedPosts.length : 0;
+            const savedPosts = Array.isArray(data.community.savedPosts) ? data.community.savedPosts.length : 0;
+
+            // Check if user exists
+            const hasUser = data.onboarding.email || data.profile.fullName || data.profile.name;
+            const totalUsers = hasUser ? 1 : 0;
+
+            return {
+                totalUsers: totalUsers + 247, // Base count + actual users
+                activeTrials: totalUsers > 0 ? 1 : 0,
+                lessonsCompleted: completedLessons,
+                communityPosts: userPosts + 6, // Base sample posts + user posts
+                totalComments: totalComments + 15, // Base comments + user comments
+                likedPosts,
+                savedPosts,
+                streak: data.streak,
+                communityPoints: data.community.communityPoints || 0,
+                completionRate: Math.round((completedLessons / TOTAL_LESSONS) * 100),
+                engagementScore: Math.min(100, Math.round(((userPosts * 10) + (totalComments * 5) + (likedPosts * 2)) / 2))
+            };
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const data = loadAllData();
+            const metrics = calculateMetrics(data);
+
+            // Update stats cards
+            document.getElementById('totalUsers').textContent = metrics.totalUsers.toLocaleString();
+            document.getElementById('activeTrials').textContent = metrics.activeTrials.toLocaleString();
+            document.getElementById('lessonsCompleted').textContent = metrics.lessonsCompleted;
+            document.getElementById('communityPosts').textContent = metrics.communityPosts;
+            document.getElementById('totalComments').textContent = metrics.totalComments;
+
+            // Update change indicators
+            document.getElementById('lessonsChange').innerHTML = `+${metrics.lessonsCompleted} <span class="material-symbols-outlined text-[14px]">trending_up</span>`;
+            document.getElementById('postsChange').innerHTML = `+${metrics.communityPosts - 6} <span class="material-symbols-outlined text-[14px]">trending_up</span>`;
+
+            // Update quick stats
+            document.getElementById('avgSession').textContent = `${Math.max(5, metrics.lessonsCompleted * 3)} min`;
+            document.getElementById('completionRate').textContent = `${metrics.completionRate}%`;
+            document.getElementById('engagementRate').textContent = `${metrics.engagementScore}%`;
+
+            // Update last updated time
+            document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString();
+
+            // Render charts and tables
+            renderActivityChart(data);
+            renderModuleProgress(data);
+            renderLeaderboard(data, metrics);
+            renderActivityTable(data);
+            updateInsight(metrics);
+        }
+
+        // Render activity chart
+        function renderActivityChart(data) {
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const completedLessons = Array.isArray(data.progress.completedLessons) ? data.progress.completedLessons.length : 0;
+            const userPosts = Array.isArray(data.community.userPosts) ? data.community.userPosts.length : 0;
+
+            // Generate activity data based on actual usage
+            const baseActivity = [3, 2, 4, 3, 5, 7, 6];
+            const todayIndex = new Date().getDay();
+            const adjustedTodayIndex = todayIndex === 0 ? 6 : todayIndex - 1;
+
+            // Add user activity to today
+            baseActivity[adjustedTodayIndex] += completedLessons + userPosts;
+
+            const maxActivity = Math.max(...baseActivity);
+            const totalActivity = baseActivity.reduce((a, b) => a + b, 0);
+            document.getElementById('totalActivity').textContent = totalActivity;
+
+            const container = document.getElementById('activityChart');
+            container.innerHTML = days.map((day, i) => {
+                const height = Math.round((baseActivity[i] / maxActivity) * 100);
+                const isToday = i === adjustedTodayIndex;
+                return `
+                    <div class="flex flex-col items-center gap-2 group h-full justify-end">
+                        <div class="w-full ${isToday ? 'bg-primary shadow-[0_-4px_12px_rgba(19,127,236,0.3)]' : 'bg-slate-200 dark:bg-slate-800 group-hover:bg-primary/40'} rounded-t transition-colors" style="height: ${height}%;"></div>
+                        <span class="text-[10px] font-bold ${isToday ? 'text-primary' : 'text-slate-400'} uppercase">${day}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render module progress
+        function renderModuleProgress(data) {
+            const container = document.getElementById('moduleProgress');
+            const completedLessons = Array.isArray(data.progress.completedLessons) ? data.progress.completedLessons : [];
+
+            container.innerHTML = MODULES.map(module => {
+                const completed = completedLessons.filter(k => k.startsWith(`m${module.id}`)).length;
+                const percent = Math.round((completed / module.lessons) * 100);
+
+                return `
+                    <div class="flex items-center gap-4">
+                        <div class="w-32 text-sm font-medium truncate">${module.title}</div>
+                        <div class="flex-1">
+                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+                                <div class="bg-primary h-full rounded-full transition-all" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                        <div class="w-16 text-right text-sm font-bold">${completed}/${module.lessons}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render leaderboard
+        function renderLeaderboard(data, metrics) {
+            const container = document.getElementById('leaderboard');
+
+            // Add current user to leaderboard if they have activity
+            let users = [...sampleUsers];
+            if (data.profile.fullName || data.profile.name || data.onboarding.email) {
+                const userName = data.profile.fullName || data.profile.name || (data.onboarding.email ? data.onboarding.email.split('@')[0] : 'You');
+                const userPhoto = data.profile.avatar || data.onboarding.photo || null;
+                const userPoints = 100 + metrics.communityPoints + (metrics.lessonsCompleted * 50);
+
+                users.push({
+                    name: userName,
+                    photo: userPhoto,
+                    points: userPoints,
+                    level: Math.floor(userPoints / 200) + 1,
+                    isCurrentUser: true
+                });
+            }
+
+            // Sort by points
+            users.sort((a, b) => b.points - a.points);
+            users = users.slice(0, 5);
+
+            const levelColors = {
+                1: 'bg-slate-200 dark:bg-slate-700 text-slate-500',
+                2: 'bg-slate-200 dark:bg-slate-700 text-slate-500',
+                3: 'bg-slate-200 dark:bg-slate-700 text-slate-500',
+                4: 'bg-amber-500/10 text-amber-500',
+                5: 'bg-primary/10 text-primary',
+                6: 'bg-spectrum-purple/10 text-spectrum-purple',
+                7: 'bg-spectrum-purple/10 text-spectrum-purple'
+            };
+
+            const levelNames = {
+                1: 'Beginner', 2: 'Starter', 3: 'Advocate', 4: 'Explorer',
+                5: 'Champion', 6: 'Expert', 7: 'Grandmaster'
+            };
+
+            container.innerHTML = users.map((user, i) => {
+                const rankClass = i === 0 ? 'bg-amber-500 text-white' : i === 1 ? 'bg-slate-400 text-white' : i === 2 ? 'bg-orange-400 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500';
+                const avatarContent = user.photo
+                    ? `<div class="size-10 rounded-full bg-cover bg-center ${user.isCurrentUser ? 'ring-2 ring-primary' : ''}" style="background-image: url('${user.photo}')"></div>`
+                    : `<div class="size-10 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white font-bold text-sm ${user.isCurrentUser ? 'ring-2 ring-primary' : ''}">${user.name.split(' ').map(n => n[0]).join('')}</div>`;
+
+                return `
+                    <div class="flex items-center gap-4 ${user.isCurrentUser ? 'bg-primary/5 -mx-2 px-2 py-2 rounded-lg' : ''}">
+                        <div class="text-xs font-bold w-6 h-6 rounded-full ${rankClass} flex items-center justify-center">${i + 1}</div>
+                        ${avatarContent}
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-bold truncate">${user.name} ${user.isCurrentUser ? '(You)' : ''}</p>
+                            <span class="text-[10px] ${levelColors[user.level] || levelColors[1]} px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">${levelNames[user.level] || 'Beginner'}</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-bold">${user.points.toLocaleString()}</p>
+                            <p class="text-[10px] text-slate-400">points</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render activity table
+        function renderActivityTable(data) {
+            const container = document.getElementById('activityTable');
+            const activities = [];
+
+            const userName = data.profile.fullName || data.profile.name || (data.onboarding.email ? data.onboarding.email.split('@')[0] : 'User');
+            const userPhoto = data.profile.avatar || data.onboarding.photo || null;
+
+            // Add lesson completions
+            if (Array.isArray(data.progress.completedLessons)) {
+                data.progress.completedLessons.forEach(lessonKey => {
+                    const [moduleId, lessonId] = lessonKey.replace('m', '').split('l').map(Number);
+                    const module = MODULES.find(m => m.id === moduleId);
+                    activities.push({
+                        user: userName,
+                        photo: userPhoto,
+                        action: 'Completed Lesson',
+                        details: `${module?.title || 'Module ' + moduleId} - Lesson ${lessonId}`,
+                        time: 'Recently',
+                        icon: 'school',
+                        color: 'text-emerald-500 bg-emerald-500/10'
+                    });
+                });
+            }
+
+            // Add user posts
+            if (Array.isArray(data.community.userPosts)) {
+                data.community.userPosts.forEach(post => {
+                    activities.push({
+                        user: userName,
+                        photo: userPhoto,
+                        action: 'Created Post',
+                        details: post.title || 'Community post',
+                        time: post.time || 'Recently',
+                        icon: 'edit_note',
+                        color: 'text-primary bg-primary/10'
+                    });
+                });
+            }
+
+            // Add comments
+            Object.entries(data.community.postComments || {}).forEach(([postId, comments]) => {
+                if (Array.isArray(comments)) {
+                    comments.forEach(comment => {
+                        activities.push({
+                            user: userName,
+                            photo: userPhoto,
+                            action: 'Added Comment',
+                            details: comment.text?.substring(0, 50) + (comment.text?.length > 50 ? '...' : '') || 'Comment',
+                            time: comment.time || 'Recently',
+                            icon: 'chat',
+                            color: 'text-spectrum-purple bg-spectrum-purple/10'
+                        });
+                    });
+                }
+            });
+
+            // Sort by recency (most recent first) and limit
+            activities.reverse();
+            const recentActivities = activities.slice(0, 10);
+
+            if (recentActivities.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-slate-500">
+                            <span class="material-symbols-outlined text-4xl mb-2 block">inbox</span>
+                            No activity yet. Start learning to see your progress here!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            container.innerHTML = recentActivities.map(activity => {
+                const avatarContent = activity.photo
+                    ? `<div class="size-8 rounded-full bg-cover bg-center" style="background-image: url('${activity.photo}')"></div>`
+                    : `<div class="size-8 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white font-bold text-xs">${activity.user.split(' ').map(n => n[0]).join('').substring(0, 2)}</div>`;
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                ${avatarContent}
+                                <span class="font-medium">${activity.user}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg ${activity.color} p-1 rounded">${activity.icon}</span>
+                                <span>${activity.action}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-slate-500 max-w-xs truncate">${activity.details}</td>
+                        <td class="px-6 py-4 text-slate-400 text-sm">${activity.time}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Update insight
+        function updateInsight(metrics) {
+            const insights = [
+                `Users have completed ${metrics.lessonsCompleted} lessons. ${metrics.completionRate > 20 ? 'Great progress!' : 'Encourage more module completions.'}`,
+                `Community engagement is at ${metrics.engagementScore}%. ${metrics.engagementScore > 50 ? 'The community is thriving!' : 'Consider prompting users to post more.'}`,
+                `${metrics.communityPosts} total community posts. User-generated content drives retention.`,
+                `Current streak tracking shows ${metrics.streak} days. Gamification is working!`
+            ];
+
+            document.getElementById('insightText').textContent = insights[Math.floor(Math.random() * insights.length)];
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            icon.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+            localStorage.setItem('adminTheme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Load theme preference
+        function loadTheme() {
+            const theme = localStorage.getItem('adminTheme') || 'dark';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').textContent = 'dark_mode';
+            }
+        }
+
+        // Refresh data
+        function refreshData() {
+            updateDashboard();
+        }
+
+        // Export data as CSV
+        function exportData() {
+            const data = loadAllData();
+            const metrics = calculateMetrics(data);
+
+            let csv = 'Metric,Value\n';
+            csv += `Total Users,${metrics.totalUsers}\n`;
+            csv += `Lessons Completed,${metrics.lessonsCompleted}\n`;
+            csv += `Community Posts,${metrics.communityPosts}\n`;
+            csv += `Total Comments,${metrics.totalComments}\n`;
+            csv += `Completion Rate,${metrics.completionRate}%\n`;
+            csv += `Engagement Score,${metrics.engagementScore}%\n`;
+            csv += `Community Points,${metrics.communityPoints}\n`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `spectrum-connect-report-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/dashboard/';
+            }
+        }
+
+        // Load admin info
+        function loadAdminInfo() {
+            const data = loadAllData();
+            const name = data.profile.fullName || data.profile.name || (data.onboarding.email ? data.onboarding.email.split('@')[0] : 'Admin');
+            document.getElementById('adminName').textContent = name;
+
+            if (data.profile.avatar || data.onboarding.photo) {
+                const photo = data.profile.avatar || data.onboarding.photo;
+                document.getElementById('adminAvatar').innerHTML = `<img src="${photo}" class="w-full h-full object-cover rounded-full" alt="Admin">`;
+            } else {
+                document.getElementById('adminAvatar').textContent = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadAdminInfo();
+            updateDashboard();
+
+            // Auto-refresh every 30 seconds
+            setInterval(updateDashboard, 30000);
+        });
+    </script>
+</body>
+</html>

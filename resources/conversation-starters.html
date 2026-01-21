@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversation Starters Pack - Spectrum Connect</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #667eea;
+            --secondary-purple: #764ba2;
+            --dark-purple: #4a3f6b;
+            --light-purple: #e8e4f3;
+            --text-dark: #2d2d2d;
+            --text-medium: #555555;
+            --text-light: #777777;
+            --white: #ffffff;
+            --cream: #fafafa;
+            --success-green: #4caf50;
+            --warning-orange: #ff9800;
+            --danger-red: #f44336;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm 15mm 25mm 15mm;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                font-size: 10pt;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            .no-break {
+                page-break-inside: avoid;
+            }
+
+            .cover-page {
+                page-break-after: always;
+            }
+
+            header, footer {
+                position: fixed;
+            }
+
+            footer {
+                bottom: 0;
+            }
+
+            .quick-reference-card {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Cover Page */
+        .cover-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 40px;
+        }
+
+        .cover-logo {
+            font-size: 28pt;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .cover-tagline {
+            font-size: 12pt;
+            opacity: 0.9;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .cover-title {
+            font-size: 36pt;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cover-subtitle {
+            font-size: 16pt;
+            font-weight: 300;
+            margin-bottom: 80px;
+            max-width: 500px;
+        }
+
+        .cover-edition {
+            font-size: 11pt;
+            opacity: 0.8;
+            margin-top: auto;
+        }
+
+        .cover-decorative {
+            width: 100px;
+            height: 3px;
+            background: rgba(255,255,255,0.5);
+            margin: 30px 0;
+        }
+
+        /* Table of Contents */
+        .toc {
+            padding: 40px;
+        }
+
+        .toc h2 {
+            font-size: 24pt;
+            color: var(--primary-purple);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .toc-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px dotted var(--light-purple);
+        }
+
+        .toc-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 12pt;
+        }
+
+        .toc-item a:hover {
+            color: var(--primary-purple);
+        }
+
+        .toc-page {
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        .toc-section {
+            font-weight: 700;
+            color: var(--primary-purple);
+            font-size: 13pt;
+            margin-top: 15px;
+        }
+
+        /* Content Pages */
+        .content-page {
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            padding: 25px 30px;
+            margin: -30px -40px 30px -40px;
+        }
+
+        .section-header h2 {
+            font-size: 22pt;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            font-size: 11pt;
+            opacity: 0.9;
+        }
+
+        h3 {
+            font-size: 14pt;
+            color: var(--primary-purple);
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-purple);
+        }
+
+        h4 {
+            font-size: 12pt;
+            color: var(--dark-purple);
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* Conversation Starter Cards */
+        .starter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .starter-card {
+            background: var(--cream);
+            border-left: 4px solid var(--primary-purple);
+            padding: 15px 18px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .starter-card.dating {
+            border-left-color: #e91e63;
+            background: #fff5f7;
+        }
+
+        .starter-card.professional {
+            border-left-color: #2196f3;
+            background: #f5f9ff;
+        }
+
+        .starter-text {
+            font-size: 12pt;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .starter-context {
+            font-size: 10pt;
+            color: var(--text-medium);
+            font-style: italic;
+        }
+
+        .starter-followup {
+            font-size: 10pt;
+            color: var(--primary-purple);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--light-purple);
+        }
+
+        .starter-followup strong {
+            color: var(--dark-purple);
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media print {
+            .two-column {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Tip Boxes */
+        .tip-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+
+        .tip-box.warning {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        }
+
+        .tip-box.important {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+
+        .tip-box h4 {
+            color: var(--success-green);
+            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tip-box.warning h4 {
+            color: var(--warning-orange);
+        }
+
+        .tip-box.important h4 {
+            color: #1976d2;
+        }
+
+        .tip-box p, .tip-box ul {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .tip-box ul {
+            margin-left: 20px;
+        }
+
+        .tip-box li {
+            margin-bottom: 5px;
+        }
+
+        /* Avoid Topics Section */
+        .avoid-card {
+            background: #ffebee;
+            border-left: 4px solid var(--danger-red);
+            padding: 15px 18px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .avoid-card h4 {
+            color: var(--danger-red);
+            margin: 0 0 8px 0;
+            font-size: 11pt;
+        }
+
+        .avoid-card p {
+            font-size: 10pt;
+            margin: 0;
+            color: var(--text-medium);
+        }
+
+        /* Quick Reference Cards */
+        .quick-reference-section {
+            background: var(--cream);
+            padding: 30px;
+            margin: 30px -40px;
+        }
+
+        .quick-reference-section h3 {
+            text-align: center;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .quick-reference-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quick-reference-card {
+            background: var(--white);
+            border: 2px solid var(--primary-purple);
+            border-radius: 12px;
+            padding: 18px;
+            page-break-inside: avoid;
+        }
+
+        .quick-reference-card h4 {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            margin: -18px -18px 15px -18px;
+            padding: 12px 18px;
+            border-radius: 10px 10px 0 0;
+            font-size: 11pt;
+        }
+
+        .quick-reference-card ul {
+            list-style: none;
+            font-size: 9pt;
+        }
+
+        .quick-reference-card li {
+            padding: 6px 0;
+            border-bottom: 1px dotted var(--light-purple);
+        }
+
+        .quick-reference-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Transition Guide */
+        .transition-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 15px;
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 11pt;
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 10pt;
+            color: var(--text-medium);
+        }
+
+        /* Ending Conversations Section */
+        .ending-phrase {
+            background: var(--white);
+            border: 1px solid var(--light-purple);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 8px 0;
+        }
+
+        .ending-phrase .phrase {
+            font-weight: 600;
+            color: var(--primary-purple);
+            font-size: 11pt;
+        }
+
+        .ending-phrase .context {
+            font-size: 9pt;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 2px solid var(--light-purple);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9pt;
+            color: var(--text-light);
+        }
+
+        .page-footer .brand {
+            font-weight: 600;
+            color: var(--primary-purple);
+        }
+
+        /* Category Tags */
+        .category-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .category-tag.casual {
+            background: var(--light-purple);
+            color: var(--primary-purple);
+        }
+
+        .category-tag.dating {
+            background: #fce4ec;
+            color: #e91e63;
+        }
+
+        .category-tag.professional {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        /* Checklist Styles */
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+            border-bottom: 1px dotted var(--light-purple);
+        }
+
+        .checklist li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--primary-purple);
+            border-radius: 4px;
+        }
+
+        /* Body Language Guide */
+        .body-language-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+
+        .body-language-table th {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .body-language-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-purple);
+        }
+
+        .body-language-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: linear-gradient(135deg, var(--light-purple) 0%, #f5f0ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .intro-section h3 {
+            border: none;
+            margin-top: 0;
+        }
+
+        /* Signal indicators */
+        .signal-positive {
+            color: var(--success-green);
+        }
+
+        .signal-negative {
+            color: var(--danger-red);
+        }
+
+        /* Print-friendly pocket cards */
+        .pocket-cards-intro {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .pocket-cards-intro h3 {
+            color: var(--white);
+            border: none;
+            margin: 0 0 10px 0;
+        }
+
+        .pocket-cards-intro p {
+            margin: 0;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        .cut-line {
+            border: 2px dashed var(--primary-purple);
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .cut-line::before {
+            content: "Cut here";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            padding: 0 10px;
+            font-size: 8pt;
+            color: var(--primary-purple);
+        }
+
+        /* Numbered list styling */
+        ol.styled-list {
+            counter-reset: item;
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        ol.styled-list li {
+            counter-increment: item;
+            padding: 10px 0 10px 45px;
+            position: relative;
+            border-bottom: 1px dotted var(--light-purple);
+        }
+
+        ol.styled-list li::before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 8px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            color: var(--white);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 10pt;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+        <div class="cover-logo">SPECTRUM CONNECT</div>
+        <div class="cover-tagline">Building Confidence in Every Conversation</div>
+
+        <div class="cover-decorative"></div>
+
+        <h1 class="cover-title">Conversation<br>Starters Pack</h1>
+        <p class="cover-subtitle">Your practical pocket guide to starting, maintaining, and ending conversations with confidence</p>
+
+        <div class="cover-decorative"></div>
+
+        <p class="cover-edition">Comprehensive Edition | 100+ Conversation Starters</p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="content-page page-break">
+        <h2 style="font-size: 24pt; color: var(--primary-purple); text-align: center; margin-bottom: 30px;">Table of Contents</h2>
+
+        <ul class="toc-list">
+            <li class="toc-item toc-section">Getting Started</li>
+            <li class="toc-item"><a href="#introduction">How to Use This Guide</a> <span class="toc-page">3</span></li>
+            <li class="toc-item"><a href="#understanding">Understanding Conversations</a> <span class="toc-page">4</span></li>
+
+            <li class="toc-item toc-section">Casual Conversations</li>
+            <li class="toc-item"><a href="#casual-general">General Conversation Starters (20+)</a> <span class="toc-page">5</span></li>
+            <li class="toc-item"><a href="#casual-situations">Situation-Specific Starters (15+)</a> <span class="toc-page">7</span></li>
+            <li class="toc-item"><a href="#casual-interests">Interest-Based Starters (15+)</a> <span class="toc-page">9</span></li>
+            <li class="toc-item"><a href="#casual-followups">Follow-Up Questions for Casual Chats</a> <span class="toc-page">11</span></li>
+
+            <li class="toc-item toc-section">Dating Conversations</li>
+            <li class="toc-item"><a href="#dating-first">First Meeting Starters (15+)</a> <span class="toc-page">12</span></li>
+            <li class="toc-item"><a href="#dating-deeper">Getting to Know Them Better (15+)</a> <span class="toc-page">14</span></li>
+            <li class="toc-item"><a href="#dating-flirting">Showing Interest Clearly</a> <span class="toc-page">16</span></li>
+            <li class="toc-item"><a href="#dating-followups">Follow-Up Questions for Dating</a> <span class="toc-page">17</span></li>
+
+            <li class="toc-item toc-section">Professional Conversations</li>
+            <li class="toc-item"><a href="#professional-networking">Networking Events (10+)</a> <span class="toc-page">18</span></li>
+            <li class="toc-item"><a href="#professional-workplace">Workplace Small Talk (10+)</a> <span class="toc-page">19</span></li>
+            <li class="toc-item"><a href="#professional-followups">Follow-Up Questions at Work</a> <span class="toc-page">20</span></li>
+
+            <li class="toc-item toc-section">Essential Skills</li>
+            <li class="toc-item"><a href="#avoid">Topics to Avoid and Why</a> <span class="toc-page">21</span></li>
+            <li class="toc-item"><a href="#transitions">Transitioning Between Topics</a> <span class="toc-page">22</span></li>
+            <li class="toc-item"><a href="#ending">Ending Conversations Gracefully</a> <span class="toc-page">23</span></li>
+            <li class="toc-item"><a href="#signals">Reading Interest Signals</a> <span class="toc-page">24</span></li>
+
+            <li class="toc-item toc-section">Quick Reference</li>
+            <li class="toc-item"><a href="#pocket-cards">Pocket Cards to Print and Carry</a> <span class="toc-page">25</span></li>
+        </ul>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 2</span>
+        </div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="content-page page-break" id="introduction">
+        <div class="section-header">
+            <h2>How to Use This Guide</h2>
+            <p>Everything you need to know before you begin</p>
+        </div>
+
+        <div class="intro-section">
+            <h3>Welcome to Your Conversation Toolkit</h3>
+            <p>This guide is designed specifically for autistic adults who want practical, clear, and direct strategies for starting and maintaining conversations. Every suggestion in this guide uses explicit language because we believe clarity is kindness.</p>
+        </div>
+
+        <h3>What Makes This Guide Different</h3>
+        <p>Most conversation guides rely on vague advice like "just be yourself" or "read the room." This guide gives you concrete, word-for-word phrases you can use, along with clear explanations of when and why to use them.</p>
+
+        <div class="tip-box important">
+            <h4>Key Principles</h4>
+            <ul>
+                <li><strong>Direct communication is a strength.</strong> Many people appreciate honesty and clarity.</li>
+                <li><strong>Preparation reduces anxiety.</strong> Having phrases ready means less stress in the moment.</li>
+                <li><strong>Practice builds confidence.</strong> The more you use these starters, the more natural they become.</li>
+                <li><strong>You can adapt these phrases.</strong> Modify them to match your personality and speaking style.</li>
+            </ul>
+        </div>
+
+        <h3>How to Practice</h3>
+        <ol class="styled-list">
+            <li><strong>Read through the sections</strong> relevant to your current needs (casual, dating, or professional).</li>
+            <li><strong>Choose 3-5 starters</strong> that feel comfortable to you and memorize them.</li>
+            <li><strong>Practice saying them out loud</strong> at home, alone or with someone you trust.</li>
+            <li><strong>Try one starter</strong> in a low-pressure situation first.</li>
+            <li><strong>Reflect afterward</strong> on what worked and what you might adjust.</li>
+        </ol>
+
+        <div class="tip-box">
+            <h4>Remember</h4>
+            <p>Conversations are skills, and skills improve with practice. Every conversation is an opportunity to learn, even ones that feel awkward. Be patient with yourself.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 3</span>
+        </div>
+    </div>
+
+    <!-- UNDERSTANDING CONVERSATIONS -->
+    <div class="content-page page-break" id="understanding">
+        <div class="section-header">
+            <h2>Understanding Conversations</h2>
+            <p>The basic structure every conversation follows</p>
+        </div>
+
+        <h3>The Four Parts of a Conversation</h3>
+        <p>Every conversation has a predictable structure. Understanding this structure helps you know what to expect and what comes next.</p>
+
+        <div class="transition-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Opening (Starting the Conversation)</h4>
+                <p>This is where you use a conversation starter. It can be a greeting, a question, or a comment about something you both can observe.</p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Exchange (The Back-and-Forth)</h4>
+                <p>Both people take turns talking and listening. You ask questions, they answer. They share, you respond. This is the main part of the conversation.</p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Transition (Changing Topics)</h4>
+                <p>When one topic runs out of things to say, you smoothly move to a new topic. This keeps the conversation going.</p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h4>Closing (Ending the Conversation)</h4>
+                <p>When it's time to end, you signal this clearly and politely. Good closings leave both people feeling positive.</p>
+            </div>
+        </div>
+
+        <h3>The Balance Rule</h3>
+        <p>Good conversations have a balance between talking and listening. A helpful guideline is the <strong>50/50 rule</strong>: aim to speak about 50% of the time and listen about 50% of the time.</p>
+
+        <div class="tip-box warning">
+            <h4>Watch Out For</h4>
+            <ul>
+                <li><strong>One-sided conversations:</strong> If you notice you've been talking for a long time without the other person speaking, pause and ask them a question.</li>
+                <li><strong>Topic hijacking:</strong> Avoid immediately changing the subject to your interests. Acknowledge what they said first.</li>
+                <li><strong>Interrogation mode:</strong> Don't ask too many questions in a row without sharing something about yourself.</li>
+            </ul>
+        </div>
+
+        <h3>Active Listening Signals</h3>
+        <p>When someone is talking to you, show you are listening by:</p>
+        <ul class="checklist">
+            <li>Nodding occasionally (not constantly)</li>
+            <li>Making brief verbal acknowledgments like "I see," "That's interesting," or "Mm-hmm"</li>
+            <li>Making comfortable eye contact (you can look at their forehead or nose if direct eye contact is difficult)</li>
+            <li>Asking follow-up questions about what they just said</li>
+        </ul>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 4</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - GENERAL -->
+    <div class="content-page page-break" id="casual-general">
+        <div class="section-header">
+            <h2>Casual Conversation Starters</h2>
+            <p>General starters for everyday situations</p>
+        </div>
+
+        <div class="intro-section">
+            <h3>When to Use These</h3>
+            <p>These starters work in everyday situations: waiting in line, at a coffee shop, in a class, at a meetup group, or anywhere you encounter people casually. They are low-stakes ways to start talking to someone new.</p>
+        </div>
+
+        <h3>Universal Starters (Work Almost Anywhere)</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Hi! Have you been here before?"</div>
+            <div class="starter-context">Works at: Events, meetups, classes, restaurants, gyms</div>
+            <div class="starter-followup"><strong>If they say yes:</strong> "What do you think of it?" <strong>If they say no:</strong> "Me neither! What brought you here today?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"What brings you here today?"</div>
+            <div class="starter-context">Works at: Events, classes, waiting rooms, community gatherings</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That sounds interesting. How did you get into that?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I like your [specific item]. Where did you get it?"</div>
+            <div class="starter-context">Works when: You genuinely notice something they're wearing or carrying</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "I've been looking for something like that. Do you recommend the store/brand?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you tried the [food/drink] here? I'm trying to decide what to get."</div>
+            <div class="starter-context">Works at: Cafes, restaurants, food events, office break rooms</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Thanks for the recommendation! Do you come here often?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"This weather has been [describe weather], hasn't it?"</div>
+            <div class="starter-context">Works: Almost anywhere, especially with people you see regularly</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Any plans that depend on the weather this weekend?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Is this seat taken?" (then) "I'm [your name], by the way."</div>
+            <div class="starter-context">Works at: Events, classes, cafes, anywhere with shared seating</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Nice to meet you. What brings you here?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm new here. Do you have any tips for someone just starting out?"</div>
+            <div class="starter-context">Works at: New jobs, gyms, clubs, classes, neighborhoods</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's really helpful, thank you! How long have you been coming here?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 5</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - GENERAL CONTINUED -->
+    <div class="content-page page-break">
+        <h3>More Universal Starters</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"I noticed you're reading [book title]. How are you finding it?"</div>
+            <div class="starter-context">Works when: Someone is reading in public (coffee shop, transit, waiting room)</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "I've been looking for something new to read. Would you recommend it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Do you know if this line/event/class is usually this busy?"</div>
+            <div class="starter-context">Works at: Any place with a wait or crowd</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Good to know. Have you been here before?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Excuse me, do you happen to know what time this starts/ends?"</div>
+            <div class="starter-context">Works at: Events, movies, classes, performances</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Thanks! Are you looking forward to it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm looking for recommendations for [restaurants/things to do/places to visit] around here. Do you have any favorites?"</div>
+            <div class="starter-context">Works: When meeting someone local to an area you're visiting or new to</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That sounds great! What do you like about it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you seen any good movies/shows lately?"</div>
+            <div class="starter-context">Works: Almost anywhere as a general conversation opener</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's it about?" or "I'll have to check that out!"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I've been trying to find something new to watch/read/listen to. Any recommendations?"</div>
+            <div class="starter-context">Works: Great for getting to know someone's interests</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What do you like about it? I'm always looking for new things to try."</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"What do you do for fun outside of [this context]?"</div>
+            <div class="starter-context">Works: After initial pleasantries when you want to learn more</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's cool! How did you get into that?"</div>
+        </div>
+
+        <div class="tip-box">
+            <h4>Starter Success Tip</h4>
+            <p>The best conversation starters are ones that invite the other person to share something about themselves. Questions that start with "What," "How," or "Tell me about" typically get better responses than yes/no questions.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 6</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - SITUATION-SPECIFIC -->
+    <div class="content-page page-break" id="casual-situations">
+        <div class="section-header">
+            <h2>Situation-Specific Starters</h2>
+            <p>Starters designed for specific environments</p>
+        </div>
+
+        <h3>At a Party or Social Gathering</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"How do you know [host's name]?"</div>
+            <div class="starter-context">The classic party starter - gives you immediate common ground</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Oh nice! How long have you known each other?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you tried any of the food? I'm trying to decide where to start."</div>
+            <div class="starter-context">Non-threatening way to start chatting near the food table</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Thanks for the tip! Are you friends with [host] or...?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm [your name]. I don't think we've met before."</div>
+            <div class="starter-context">Direct and clear - works when joining a group or approaching someone alone</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Nice to meet you! What brings you to this party?"</div>
+        </div>
+
+        <h3>At a Class or Workshop</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"What made you decide to take this class?"</div>
+            <div class="starter-context">Shows genuine interest and gives insight into their motivations</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's a great reason. Have you taken similar classes before?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Is this your first time taking a class like this?"</div>
+            <div class="starter-context">Creates opportunity to share experiences and tips</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How are you finding it so far?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Did you find that exercise/lesson as challenging as I did?"</div>
+            <div class="starter-context">Creates camaraderie through shared experience</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Any tips for making it easier?"</div>
+        </div>
+
+        <h3>At a Gym or Sports Activity</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"How long have you been coming here?"</div>
+            <div class="starter-context">Simple, non-intrusive way to start chatting</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Any advice for someone who's still learning their way around?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Excuse me, do you mind if I work in between your sets?"</div>
+            <div class="starter-context">Practical opener that can lead to conversation</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Thanks! Working on anything specific today?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 7</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - SITUATION-SPECIFIC CONTINUED -->
+    <div class="content-page page-break">
+        <h3>On Public Transportation</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Excuse me, do you know if this [bus/train] goes to [destination]?"</div>
+            <div class="starter-context">Practical question that can lead to brief conversation</div>
+            <div class="starter-followup"><strong>If conversation continues:</strong> "Do you take this route often?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"That's a great book/podcast. I've been meaning to check it out."</div>
+            <div class="starter-context">Only use if you can see what they're reading/listening to and genuinely recognize it</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Would you recommend it?"</div>
+        </div>
+
+        <h3>At a Coffee Shop or Cafe</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Do you come here often? I'm trying to find my go-to coffee spot."</div>
+            <div class="starter-context">Works when seated near someone or in line</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's your usual order?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Is the Wi-Fi here pretty reliable? I'm looking for a good place to work."</div>
+            <div class="starter-context">Practical question that shows you might be there a while</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Good to know. What are you working on, if you don't mind me asking?"</div>
+        </div>
+
+        <h3>At Hobby Groups or Meetups</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"What got you interested in [hobby/activity]?"</div>
+            <div class="starter-context">Shows genuine interest in their passion</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How long have you been doing it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"Is this your first time at this group? I'm new too."</div>
+            <div class="starter-context">Creates instant connection through shared experience</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What are you hoping to get out of it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I saw on the meetup page that you've been coming for a while. Any tips for newcomers?"</div>
+            <div class="starter-context">Shows you did your research and value their experience</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's really helpful. Is there anyone in particular I should meet?"</div>
+        </div>
+
+        <div class="tip-box warning">
+            <h4>Timing Matters</h4>
+            <p>Before starting a conversation, notice if the person seems open to talking. Signs they may want to be left alone include: wearing headphones, reading intently, working on a laptop with focused expression, or avoiding eye contact. If someone seems busy, it's usually better to wait or not interrupt.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 8</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - INTEREST-BASED -->
+    <div class="content-page page-break" id="casual-interests">
+        <div class="section-header">
+            <h2>Interest-Based Starters</h2>
+            <p>Connecting through shared interests and hobbies</p>
+        </div>
+
+        <div class="intro-section">
+            <h3>Why Interest-Based Starters Work Well</h3>
+            <p>Talking about shared interests is often easier than general small talk. When you're discussing something you both care about, conversation flows more naturally, and you're more likely to find genuine connection.</p>
+        </div>
+
+        <h3>For Entertainment Topics</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"I just finished [movie/show]. Have you seen it? What did you think?"</div>
+            <div class="starter-context">Works when you know they might share your interests</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What other shows like that would you recommend?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm looking for a new podcast to listen to during my commute. Any recommendations?"</div>
+            <div class="starter-context">Open-ended invitation to share their favorites</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What is it about? How did you discover it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I noticed you're wearing a [band/show/game] shirt. Are you a fan?"</div>
+            <div class="starter-context">Shows you noticed something specific about them</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's your favorite [album/season/game in series]?"</div>
+        </div>
+
+        <h3>For Gaming and Technology</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you played any good games recently?"</div>
+            <div class="starter-context">Works at gaming events, conventions, or with people you know are into gaming</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What platform do you usually play on? What drew you to that game?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"What do you think of [new tech product/game release]?"</div>
+            <div class="starter-context">Shows you're up-to-date and invites their opinion</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Have you tried it yet? Are you planning to?"</div>
+        </div>
+
+        <h3>For Books and Learning</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm looking for a new book to read. What's the best thing you've read recently?"</div>
+            <div class="starter-context">Works at bookstores, libraries, book clubs, or with book lovers</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What did you like most about it?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I've been wanting to learn more about [topic]. Do you know any good resources?"</div>
+            <div class="starter-context">Shows intellectual curiosity and values their knowledge</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How did you become interested in this topic?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 9</span>
+        </div>
+    </div>
+
+    <!-- CASUAL CONVERSATIONS - INTEREST-BASED CONTINUED -->
+    <div class="content-page page-break">
+        <h3>For Sports and Fitness</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Did you catch the [team] game last night?"</div>
+            <div class="starter-context">Works when you know they follow sports (team shirt, context, etc.)</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How long have you been a fan? What got you into them?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I've been thinking about trying [activity/sport]. Have you ever done it?"</div>
+            <div class="starter-context">Shows openness to trying new things and values their input</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Any tips for someone just starting out?"</div>
+        </div>
+
+        <h3>For Food and Cooking</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you tried any good restaurants lately?"</div>
+            <div class="starter-context">Universal topic that most people can engage with</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What kind of food do you usually go for?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I've been trying to cook more at home. Do you have any favorite recipes?"</div>
+            <div class="starter-context">Practical and relatable for many people</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's the easiest meal you make that still tastes great?"</div>
+        </div>
+
+        <h3>For Travel and Adventure</h3>
+
+        <div class="starter-card">
+            <div class="starter-text">"Have you traveled anywhere interesting recently, or have any trips planned?"</div>
+            <div class="starter-context">Invites them to share experiences or dreams</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What was the highlight of that trip?" or "What are you most looking forward to?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"If you could visit anywhere in the world, where would you go?"</div>
+            <div class="starter-context">Fun hypothetical that reveals their interests</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What draws you to that place?"</div>
+        </div>
+
+        <div class="starter-card">
+            <div class="starter-text">"I'm trying to plan a weekend trip. Any suggestions for somewhere within a few hours?"</div>
+            <div class="starter-context">Practical question that taps into local knowledge</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What makes that place special?"</div>
+        </div>
+
+        <div class="tip-box">
+            <h4>Sharing Your Interests</h4>
+            <p>When someone asks about your interests, share genuinely but be mindful of balance. A good approach: give a brief answer, then ask them a related question. For example: "I really enjoy astronomy. I love learning about distant galaxies. Are you into space stuff, or is there something else you're passionate about?"</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 10</span>
+        </div>
+    </div>
+
+    <!-- CASUAL FOLLOW-UPS -->
+    <div class="content-page page-break" id="casual-followups">
+        <div class="section-header">
+            <h2>Follow-Up Questions for Casual Chats</h2>
+            <p>Keep the conversation flowing naturally</p>
+        </div>
+
+        <p>After your conversation starter gets a response, you'll need follow-up questions to keep things going. Here are versatile questions that work in many situations.</p>
+
+        <h3>General Follow-Up Questions</h3>
+
+        <div class="two-column">
+            <div>
+                <h4>To Learn More About Them</h4>
+                <ul class="checklist">
+                    <li>"What do you enjoy most about that?"</li>
+                    <li>"How did you first get into that?"</li>
+                    <li>"What's the best part about it?"</li>
+                    <li>"How long have you been doing that?"</li>
+                    <li>"What got you interested in that?"</li>
+                    <li>"Would you recommend it to others?"</li>
+                </ul>
+            </div>
+            <div>
+                <h4>To Show You're Listening</h4>
+                <ul class="checklist">
+                    <li>"That sounds really interesting. Can you tell me more?"</li>
+                    <li>"I hadn't thought of it that way. What made you see it like that?"</li>
+                    <li>"Wow, that's impressive. Was it hard to learn?"</li>
+                    <li>"I can relate to that. For me, it was [brief personal connection]."</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>When They Mention Work</h3>
+        <ul class="checklist">
+            <li>"What does a typical day look like for you?"</li>
+            <li>"What do you like most about your job?"</li>
+            <li>"How did you get into that field?"</li>
+            <li>"What's the most interesting project you've worked on?"</li>
+        </ul>
+
+        <h3>When They Mention a Hobby</h3>
+        <ul class="checklist">
+            <li>"How often do you get to do that?"</li>
+            <li>"Do you do that solo or with others?"</li>
+            <li>"What's your favorite thing about it?"</li>
+            <li>"Have you gotten anyone else into it?"</li>
+        </ul>
+
+        <h3>When They Mention Weekend Plans or Travel</h3>
+        <ul class="checklist">
+            <li>"That sounds fun! What are you looking forward to most?"</li>
+            <li>"Have you been there before?"</li>
+            <li>"How did you decide on that?"</li>
+            <li>"What do you usually like to do when you're there?"</li>
+        </ul>
+
+        <div class="tip-box important">
+            <h4>The Comment-Question Formula</h4>
+            <p>A useful pattern is: <strong>Acknowledge what they said + Ask a follow-up question.</strong><br>
+            Example: "Oh, you play tennis? That's cool! (acknowledgment) How long have you been playing? (question)"<br>
+            This shows you listened and keeps the conversation moving.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 11</span>
+        </div>
+    </div>
+
+    <!-- DATING - FIRST MEETING -->
+    <div class="content-page page-break" id="dating-first">
+        <div class="section-header" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+            <h2>Dating: First Meeting Starters</h2>
+            <p>Breaking the ice when you're interested in someone</p>
+        </div>
+
+        <div class="intro-section" style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);">
+            <h3>Dating Communication Tips</h3>
+            <p>Many autistic people prefer direct communication, which can actually be a strength in dating. Being clear about your intentions helps avoid misunderstandings. Remember: confidence comes from being authentic, not from acting like someone you're not.</p>
+        </div>
+
+        <h3>At Dating Apps (First Messages)</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Hi [Name]! I noticed you mentioned [specific thing from their profile] - that's really interesting. What got you into that?"</div>
+            <div class="starter-context">Shows you read their profile carefully and are genuinely interested</div>
+            <div class="starter-followup"><strong>Key:</strong> Reference something specific, not generic like "nice photos."</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I see you're into [interest from profile] - me too! What's your favorite [related thing]?"</div>
+            <div class="starter-context">Establishes common ground immediately</div>
+            <div class="starter-followup"><strong>Key:</strong> Ask an easy-to-answer question to make responding simple.</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Your answer to [specific profile prompt] made me laugh/think. I had to message you. What's the story behind that?"</div>
+            <div class="starter-context">Specific and personal - stands out from generic messages</div>
+            <div class="starter-followup"><strong>Key:</strong> Be genuine - only say this if it's true.</div>
+        </div>
+
+        <h3>On a First Date (In Person)</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"It's really nice to finally meet you in person. How was your day getting here?"</div>
+            <div class="starter-context">Warm opener that eases into conversation</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "So, tell me more about yourself beyond your profile!"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I've been looking forward to this. Have you been to this place before?"</div>
+            <div class="starter-context">Shows enthusiasm and gives them an easy topic</div>
+            <div class="starter-followup"><strong>Follow up:</strong> If yes: "What do you recommend?" If no: "Want to explore the menu together?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I'm a little nervous, but in a good way. First dates are always a bit nerve-wracking, right?"</div>
+            <div class="starter-context">Honest and disarming - often makes both people relax</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "So, what's the most interesting thing that happened to you this week?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 12</span>
+        </div>
+    </div>
+
+    <!-- DATING - FIRST MEETING CONTINUED -->
+    <div class="content-page page-break">
+        <h3>At Social Events (Meeting Someone New)</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Hi, I'm [Name]. I noticed you from across the room and wanted to introduce myself."</div>
+            <div class="starter-context">Direct and clear about your interest without being overwhelming</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How do you know [host/organizer]?" or "What brought you here tonight?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I don't think we've met. I'm [Name]. What brings you to this event?"</div>
+            <div class="starter-context">Polite, interested, and gives them an easy question to answer</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's interesting! Tell me more about that."</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"You seem like someone interesting to talk to. I'm [Name]. What are you passionate about?"</div>
+            <div class="starter-context">Shows genuine interest in who they are as a person</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's fascinating! How did you get into that?"</div>
+        </div>
+
+        <h3>Through Shared Activities</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I've seen you at [class/group] a few times. I wanted to introduce myself - I'm [Name]."</div>
+            <div class="starter-context">Shows you've noticed them without being creepy - gives context</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How long have you been coming here? What do you like most about it?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"You're really good at [activity]. Have you been doing this long?"</div>
+            <div class="starter-context">Genuine compliment on their skills, not their appearance</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Any tips for someone who wants to improve?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Would you like to grab a coffee after [activity] sometime? I'd love to hear more about [topic they mentioned]."</div>
+            <div class="starter-context">Clear expression of interest with a specific, low-pressure suggestion</div>
+            <div class="starter-followup"><strong>Key:</strong> If they say no, respond graciously: "No worries! It was nice chatting with you."</div>
+        </div>
+
+        <div class="tip-box warning">
+            <h4>Important: Consent and Clarity</h4>
+            <p>In dating, clear communication about interest and consent is essential. If someone says no or seems uncomfortable, respect that immediately. Saying "No worries, thanks for letting me know" is always a graceful response to rejection. Rejection is not personal failure - it simply means you weren't the right match for that person.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 13</span>
+        </div>
+    </div>
+
+    <!-- DATING - GETTING DEEPER -->
+    <div class="content-page page-break" id="dating-deeper">
+        <div class="section-header" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+            <h2>Getting to Know Them Better</h2>
+            <p>Questions that create meaningful connection</p>
+        </div>
+
+        <p>Once initial introductions are done, these questions help you understand someone on a deeper level. They reveal values, dreams, and personality.</p>
+
+        <h3>About Their Life and Values</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's something you're really proud of accomplishing?"</div>
+            <div class="starter-context">Reveals what they value and what matters to them</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What made that achievement special to you?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"If you could change one thing about the world, what would it be?"</div>
+            <div class="starter-context">Shows their values and concerns about bigger issues</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Have you done anything toward that? Would you want to?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What does a perfect weekend look like for you?"</div>
+            <div class="starter-context">Practical insight into their lifestyle and preferences</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That sounds great. How often do you get to do that?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's something you're looking forward to in the next year?"</div>
+            <div class="starter-context">Forward-looking question that reveals goals and aspirations</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What steps are you taking to make that happen?"</div>
+        </div>
+
+        <h3>About Their Personality</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Are you more of an introvert or extrovert? How does that show up for you?"</div>
+            <div class="starter-context">Helps you understand their social needs and energy</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How do you like to recharge?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's something people are often surprised to learn about you?"</div>
+            <div class="starter-context">Fun question that often reveals interesting hidden depths</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Why do you think that surprises people?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"How do you like to spend your alone time?"</div>
+            <div class="starter-context">Shows respect for their independence and personal needs</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Is that time important to you?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 14</span>
+        </div>
+    </div>
+
+    <!-- DATING - GETTING DEEPER CONTINUED -->
+    <div class="content-page page-break">
+        <h3>About Relationships and Compatibility</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What do you value most in a relationship?"</div>
+            <div class="starter-context">Direct question about their relationship priorities</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What does [their answer] look like to you in practice?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's your communication style like? Are you more direct or do you prefer to hint at things?"</div>
+            <div class="starter-context">Practical and relevant - helps you understand how to communicate with them</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "I tend to be pretty direct myself - does that work for you?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What are your deal-breakers in a relationship?"</div>
+            <div class="starter-context">Gets to important compatibility factors quickly</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Those make sense. For me, it's [share your own]."</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"How do you prefer to handle disagreements or conflicts?"</div>
+            <div class="starter-context">Practical question about relationship dynamics</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "I usually [your approach] - how does that sound to you?"</div>
+        </div>
+
+        <h3>Fun and Lighthearted Questions</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"If you won the lottery tomorrow, what's the first thing you'd do?"</div>
+            <div class="starter-context">Fun hypothetical that reveals priorities and dreams</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Would you keep working? What would you do with your time?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's on your bucket list?"</div>
+            <div class="starter-context">Reveals dreams and sense of adventure</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's stopping you from doing [one of them] soon?"</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"What's the most spontaneous thing you've ever done?"</div>
+            <div class="starter-context">Shows their adventurous side (or reveals they prefer planning)</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Was it worth it? Would you do it again?"</div>
+        </div>
+
+        <div class="tip-box">
+            <h4>Sharing About Yourself</h4>
+            <p>Good conversations are balanced. When they answer a question, consider sharing your own perspective too. For example: "What about you?" is a simple way for them to turn questions back to you. When sharing about yourself, be genuine. If you're autistic and comfortable disclosing, you might say: "I'm autistic, so I tend to be pretty direct. I hope that's okay with you."</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 15</span>
+        </div>
+    </div>
+
+    <!-- DATING - FLIRTING -->
+    <div class="content-page page-break" id="dating-flirting">
+        <div class="section-header" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+            <h2>Showing Interest Clearly</h2>
+            <p>Expressing romantic interest in direct, respectful ways</p>
+        </div>
+
+        <div class="intro-section" style="background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);">
+            <h3>About Flirting</h3>
+            <p>Traditional flirting often relies on subtle, ambiguous signals that can be confusing for autistic people to both send and receive. The good news: being direct about your interest is often more effective and appreciated. Clarity is kindness.</p>
+        </div>
+
+        <h3>Direct Ways to Show Interest</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I'm really enjoying talking to you. Would you like to do this again sometime?"</div>
+            <div class="starter-context">Clear statement of interest with a concrete next step</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I like you. I'd like to get to know you better. Would you be interested in going on a proper date?"</div>
+            <div class="starter-context">Very direct - no ambiguity about your intentions</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I've been having a great time with you. I'd love to see you again. What do you think?"</div>
+            <div class="starter-context">Expresses feeling while inviting their input</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I find myself thinking about you. I want to be honest about that. How do you feel about me?"</div>
+            <div class="starter-context">Vulnerable and direct - appropriate when you know each other a bit</div>
+        </div>
+
+        <h3>Compliments That Show Interest</h3>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I really admire [specific quality like 'your curiosity' or 'your kindness']. It's one of my favorite things about you."</div>
+            <div class="starter-context">Compliments personality/character rather than just appearance</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"Talking to you is the highlight of my day. You always make me think in new ways."</div>
+            <div class="starter-context">Shows they have a positive impact on you</div>
+        </div>
+
+        <div class="starter-card dating">
+            <div class="starter-text">"I feel really comfortable around you, which is rare for me. I wanted you to know that."</div>
+            <div class="starter-context">Authentic and meaningful - shows vulnerability</div>
+        </div>
+
+        <div class="tip-box important">
+            <h4>Reading Their Response</h4>
+            <ul>
+                <li><strong>Positive signs:</strong> They smile, maintain conversation, ask questions back, suggest future plans, lean toward you, say "yes" to seeing you again</li>
+                <li><strong>Neutral signs:</strong> Polite but brief responses, no questions back, talking about being busy (may need more time or may not be interested)</li>
+                <li><strong>Signs they're not interested:</strong> Short answers, looking away often, mentioning other romantic interests, declining invitations, saying "I'm not looking for a relationship"</li>
+            </ul>
+            <p><strong>When in doubt, ask directly:</strong> "I'm not sure if I'm reading this right. Are you interested in going out with me, or would you prefer to stay friends?"</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 16</span>
+        </div>
+    </div>
+
+    <!-- DATING - FOLLOW-UPS -->
+    <div class="content-page page-break" id="dating-followups">
+        <div class="section-header" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+            <h2>Follow-Up Questions for Dating</h2>
+            <p>Keeping romantic conversations flowing</p>
+        </div>
+
+        <h3>After They Share Something Personal</h3>
+
+        <div class="two-column">
+            <div>
+                <ul class="checklist">
+                    <li>"Thank you for sharing that with me. What was that experience like for you?"</li>
+                    <li>"That sounds meaningful. How did it shape who you are today?"</li>
+                    <li>"I appreciate you being open with me. Is there anything else you'd like me to know?"</li>
+                    <li>"How do you feel about that now?"</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="checklist">
+                    <li>"That must have been [hard/exciting/interesting]. What did you learn from it?"</li>
+                    <li>"I can relate to that. For me, [brief personal share]. How does that compare to your experience?"</li>
+                    <li>"What support did you have during that time?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>To Deepen Emotional Connection</h3>
+
+        <ul class="checklist">
+            <li>"What makes you feel most loved or appreciated?"</li>
+            <li>"When you're going through a hard time, what helps you most?"</li>
+            <li>"What are you most grateful for in your life right now?"</li>
+            <li>"Who has had the biggest impact on who you are today?"</li>
+            <li>"What's something you wish more people understood about you?"</li>
+        </ul>
+
+        <h3>To Plan Future Time Together</h3>
+
+        <ul class="checklist">
+            <li>"What kind of activities do you most enjoy on dates?"</li>
+            <li>"Is there something you've always wanted to try but haven't yet?"</li>
+            <li>"Do you prefer planned dates or more spontaneous hangouts?"</li>
+            <li>"What's your ideal way to spend time with someone you're dating?"</li>
+            <li>"Are there places you've always wanted to visit together?"</li>
+        </ul>
+
+        <h3>To Understand Compatibility</h3>
+
+        <ul class="checklist">
+            <li>"What does your ideal future look like?"</li>
+            <li>"How important is [family/career/travel/etc.] to you?"</li>
+            <li>"What are your thoughts on [relevant topic]?"</li>
+            <li>"How do you like to balance time together vs. time apart?"</li>
+            <li>"What's most important to you in a partner?"</li>
+        </ul>
+
+        <div class="tip-box">
+            <h4>Reciprocity Reminder</h4>
+            <p>Remember to share your own answers too! Good conversations aren't interviews. After asking something meaningful, be prepared to share your own perspective: "What about you?" or "For me, it's..."</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 17</span>
+        </div>
+    </div>
+
+    <!-- PROFESSIONAL - NETWORKING -->
+    <div class="content-page page-break" id="professional-networking">
+        <div class="section-header" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);">
+            <h2>Professional: Networking Events</h2>
+            <p>Making connections in career contexts</p>
+        </div>
+
+        <div class="intro-section" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);">
+            <h3>Networking Basics</h3>
+            <p>Professional networking is about building mutually beneficial relationships. The goal isn't to immediately ask for favors - it's to genuinely connect with people who work in areas that interest you. Focus on learning from others and offering value where you can.</p>
+        </div>
+
+        <h3>Opening Lines at Networking Events</h3>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"Hi, I'm [Name]. I work in [field/company]. What brings you to this event?"</div>
+            <div class="starter-context">Classic professional opener - brief and invites them to share</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's interesting. What do you find most exciting about your work?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"I don't think we've met. I'm [Name]. What do you do?"</div>
+            <div class="starter-context">Simple and direct - gets straight to professional context</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How did you get into that field?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"I'm new to this industry/group. I'm [Name]. Any advice for someone just starting out?"</div>
+            <div class="starter-context">Shows humility and willingness to learn</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's really helpful. What do you wish you'd known when you started?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"What did you think of [speaker/session] earlier?"</div>
+            <div class="starter-context">Creates shared context from the event</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's one thing you're taking away from today?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"I noticed your name tag says [company]. I've been curious about what it's like to work there."</div>
+            <div class="starter-context">Shows you've done your homework and are interested</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's the culture like? What do you enjoy most?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"I'm trying to learn more about [specific topic]. Do you have any experience with that?"</div>
+            <div class="starter-context">Shows intellectual curiosity and gives them a chance to share expertise</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's really helpful. Are there any resources you'd recommend?"</div>
+        </div>
+
+        <div class="tip-box">
+            <h4>Networking Follow-Up</h4>
+            <p>After good conversations, ask: "Would you be open to connecting on LinkedIn?" or "Could I send you an email to continue this conversation?" Then actually follow up within 24-48 hours with a brief message referencing your conversation.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 18</span>
+        </div>
+    </div>
+
+    <!-- PROFESSIONAL - WORKPLACE -->
+    <div class="content-page page-break" id="professional-workplace">
+        <div class="section-header" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);">
+            <h2>Workplace Small Talk</h2>
+            <p>Building rapport with colleagues</p>
+        </div>
+
+        <h3>Starting the Work Day</h3>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"Good morning! How was your evening/weekend?"</div>
+            <div class="starter-context">Standard friendly opener - keep your answer brief too</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Anything exciting coming up for you this week?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"Did you see the news about [relevant industry topic]? I'm curious what you think."</div>
+            <div class="starter-context">Shows you're engaged with the field and value their opinion</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "How do you think it will affect our work?"</div>
+        </div>
+
+        <h3>In the Break Room or Kitchen</h3>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"That looks good. What are you having?"</div>
+            <div class="starter-context">Low-stakes opener about food</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Did you make it yourself?" or "Where did you get it?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"How's your day going so far?"</div>
+            <div class="starter-context">Simple and opens the door for them to share</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Anything I can help with?" or "I hope it gets better!"</div>
+        </div>
+
+        <h3>With New Colleagues</h3>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"Hi, I'm [Name] from [department]. I don't think we've formally met."</div>
+            <div class="starter-context">Clear introduction that establishes context</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What team are you on? What do you work on?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"How are you settling in? Is there anything I can help you with as you get oriented?"</div>
+            <div class="starter-context">Welcoming and helpful - great for building goodwill</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "Feel free to reach out if you have questions. It can be overwhelming at first."</div>
+        </div>
+
+        <h3>About Work Projects</h3>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"How's [project] going? I heard it's been [challenging/exciting/busy]."</div>
+            <div class="starter-context">Shows awareness of their work</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "What's been the biggest challenge/win so far?"</div>
+        </div>
+
+        <div class="starter-card professional">
+            <div class="starter-text">"I'm working on [project]. Have you dealt with anything similar? I'd love your perspective."</div>
+            <div class="starter-context">Shows respect for their experience</div>
+            <div class="starter-followup"><strong>Follow up:</strong> "That's helpful, thank you. Would you have time to talk more about it sometime?"</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 19</span>
+        </div>
+    </div>
+
+    <!-- PROFESSIONAL - FOLLOW-UPS -->
+    <div class="content-page page-break" id="professional-followups">
+        <div class="section-header" style="background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);">
+            <h2>Follow-Up Questions at Work</h2>
+            <p>Maintaining professional relationships</p>
+        </div>
+
+        <h3>About Their Work</h3>
+
+        <div class="two-column">
+            <div>
+                <h4>To Learn About Their Role</h4>
+                <ul class="checklist">
+                    <li>"What's a typical day like for you?"</li>
+                    <li>"What do you enjoy most about your work?"</li>
+                    <li>"What's the most interesting project you've worked on?"</li>
+                    <li>"How did you get into this field?"</li>
+                    <li>"What skills are most valuable in your role?"</li>
+                </ul>
+            </div>
+            <div>
+                <h4>To Show Interest and Support</h4>
+                <ul class="checklist">
+                    <li>"How can I help with that?"</li>
+                    <li>"That sounds challenging. What approach are you taking?"</li>
+                    <li>"Is there anything you need from our team?"</li>
+                    <li>"What's the best way for me to support your work?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>About Career Development</h3>
+
+        <ul class="checklist">
+            <li>"What advice would you give someone interested in your career path?"</li>
+            <li>"What resources have helped you develop professionally?"</li>
+            <li>"Who has been most influential in your career?"</li>
+            <li>"What do you see as the future of our industry?"</li>
+            <li>"Are there skills you're currently working on developing?"</li>
+        </ul>
+
+        <h3>Safe Topics for Workplace Small Talk</h3>
+
+        <table class="body-language-table">
+            <tr>
+                <th>Safe Topics</th>
+                <th>Example Questions</th>
+            </tr>
+            <tr>
+                <td>Weekend plans</td>
+                <td>"Any plans for the weekend?" / "Do anything fun this weekend?"</td>
+            </tr>
+            <tr>
+                <td>Hobbies and interests</td>
+                <td>"What do you like to do outside of work?"</td>
+            </tr>
+            <tr>
+                <td>Local events/restaurants</td>
+                <td>"Have you tried that new place downtown?"</td>
+            </tr>
+            <tr>
+                <td>Travel</td>
+                <td>"Been anywhere interesting lately?"</td>
+            </tr>
+            <tr>
+                <td>Industry news</td>
+                <td>"Did you see the news about [relevant topic]?"</td>
+            </tr>
+            <tr>
+                <td>Professional development</td>
+                <td>"Taking any interesting courses or reading anything good?"</td>
+            </tr>
+        </table>
+
+        <div class="tip-box important">
+            <h4>Keep It Brief in Work Contexts</h4>
+            <p>Workplace small talk typically should be shorter than social conversations. A few minutes of friendly chat is usually appropriate. Watch for signs your colleague needs to get back to work: glancing at their screen, short responses, or saying things like "Well, I should get back to it."</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 20</span>
+        </div>
+    </div>
+
+    <!-- TOPICS TO AVOID -->
+    <div class="content-page page-break" id="avoid">
+        <div class="section-header">
+            <h2>Topics to Avoid and Why</h2>
+            <p>Understanding social boundaries in conversation</p>
+        </div>
+
+        <p>Some topics are generally considered inappropriate for casual or early conversations. Understanding why helps you navigate social situations more smoothly.</p>
+
+        <h3>Topics to Avoid with People You Just Met</h3>
+
+        <div class="avoid-card">
+            <h4>Personal Finances</h4>
+            <p><strong>Avoid asking:</strong> "How much money do you make?" "How much did that cost?" "Can you afford that?"<br>
+            <strong>Why:</strong> Money is considered very private. It can make people feel judged or uncomfortable.</p>
+        </div>
+
+        <div class="avoid-card">
+            <h4>Age and Weight</h4>
+            <p><strong>Avoid asking:</strong> "How old are you?" "Have you gained/lost weight?"<br>
+            <strong>Why:</strong> Many people are sensitive about these topics. It can feel like judgment.</p>
+        </div>
+
+        <div class="avoid-card">
+            <h4>Religion and Politics</h4>
+            <p><strong>Avoid:</strong> Strong opinions on religion or political parties in initial conversations.<br>
+            <strong>Why:</strong> These topics often lead to heated disagreements. Save them for closer relationships where you can have nuanced discussions.</p>
+        </div>
+
+        <div class="avoid-card">
+            <h4>Relationship Status and Family Plans</h4>
+            <p><strong>Avoid asking:</strong> "Why are you single?" "When are you having kids?" "Why don't you have children?"<br>
+            <strong>Why:</strong> These can touch on painful personal situations (infertility, divorce, personal choice). Let people share if they want to.</p>
+        </div>
+
+        <div class="avoid-card">
+            <h4>Health and Medical Issues</h4>
+            <p><strong>Avoid asking:</strong> "What's wrong with you?" "Why do you look tired?" "Are you sick?"<br>
+            <strong>Why:</strong> Health is private. Comments about appearance can be hurtful.</p>
+        </div>
+
+        <div class="avoid-card">
+            <h4>Past Relationships</h4>
+            <p><strong>Avoid asking (especially early in dating):</strong> "Why did your last relationship end?" "How many people have you dated?"<br>
+            <strong>Why:</strong> Too personal too soon. Let this information emerge naturally over time.</p>
+        </div>
+
+        <h3>When Topics Are Okay</h3>
+        <div class="tip-box">
+            <h4>Context Matters</h4>
+            <p>These "avoid" topics can become appropriate when:<br>
+            - The other person brings them up first<br>
+            - You're in a close relationship and have built trust<br>
+            - You're in a context where the topic is relevant (e.g., politics at a political event)<br>
+            - The other person explicitly invites the discussion</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 21</span>
+        </div>
+    </div>
+
+    <!-- TRANSITIONING BETWEEN TOPICS -->
+    <div class="content-page page-break" id="transitions">
+        <div class="section-header">
+            <h2>Transitioning Between Topics</h2>
+            <p>Smoothly moving from one subject to another</p>
+        </div>
+
+        <p>Knowing how to change topics gracefully keeps conversations flowing naturally. Here are specific phrases and techniques you can use.</p>
+
+        <h3>Transition Phrases</h3>
+
+        <div class="transition-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>The Bridge Transition</h4>
+                <p>Connect the new topic to something they just said.<br>
+                <em>"Speaking of [something they mentioned], that reminds me..." </em><br>
+                <em>"That makes me think of... have you ever...?"</em></p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>The Curiosity Transition</h4>
+                <p>Express interest in learning something new about them.<br>
+                <em>"I've been meaning to ask you - what do you think about...?"</em><br>
+                <em>"I'm curious - have you ever...?"</em></p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>The Environment Transition</h4>
+                <p>Comment on something happening around you.<br>
+                <em>"Oh, did you notice [something in the environment]?"</em><br>
+                <em>"By the way, what do you think of this place?"</em></p>
+            </div>
+        </div>
+
+        <div class="transition-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h4>The Direct Transition</h4>
+                <p>Sometimes being direct is perfectly fine.<br>
+                <em>"Can I ask you something completely different?"</em><br>
+                <em>"Switching gears - I wanted to ask you about..."</em><br>
+                <em>"On a different note..."</em></p>
+            </div>
+        </div>
+
+        <h3>When to Transition</h3>
+
+        <p>Look for these signs that a topic has run its course:</p>
+        <ul class="checklist">
+            <li>Responses are getting shorter</li>
+            <li>There are longer pauses</li>
+            <li>Someone says "Yeah..." or "Anyway..." without adding more</li>
+            <li>The conversation feels like it's repeating</li>
+            <li>Both people seem to be searching for something to say</li>
+        </ul>
+
+        <div class="tip-box">
+            <h4>It's Okay to Be Direct</h4>
+            <p>If you're not sure how to transition, being direct is always acceptable: "I'm not sure what to say next, but I'm enjoying talking with you. What else would you like to talk about?"</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 22</span>
+        </div>
+    </div>
+
+    <!-- ENDING CONVERSATIONS -->
+    <div class="content-page page-break" id="ending">
+        <div class="section-header">
+            <h2>Ending Conversations Gracefully</h2>
+            <p>How to close a conversation on a positive note</p>
+        </div>
+
+        <p>Knowing how to end a conversation is just as important as starting one. A good ending leaves both people feeling positive about the interaction.</p>
+
+        <h3>When to End a Conversation</h3>
+
+        <ul class="checklist">
+            <li>You've been talking for a while and natural pauses are increasing</li>
+            <li>You need to be somewhere else</li>
+            <li>You're feeling tired or overwhelmed</li>
+            <li>The other person seems like they need to leave</li>
+            <li>The conversation has reached a natural conclusion</li>
+        </ul>
+
+        <h3>Phrases for Ending Casual Conversations</h3>
+
+        <div class="ending-phrase">
+            <div class="phrase">"It was really nice talking to you. I should get going, but hopefully we'll chat again soon!"</div>
+            <div class="context">General-purpose friendly ending</div>
+        </div>
+
+        <div class="ending-phrase">
+            <div class="phrase">"I've really enjoyed this conversation. I need to head out, but let's do this again sometime."</div>
+            <div class="context">Shows you valued the interaction and want to continue the connection</div>
+        </div>
+
+        <div class="ending-phrase">
+            <div class="phrase">"I have to run, but it was great meeting you. Take care!"</div>
+            <div class="context">Brief and warm for shorter interactions</div>
+        </div>
+
+        <h3>Phrases for Ending Professional Conversations</h3>
+
+        <div class="ending-phrase">
+            <div class="phrase">"This has been a great conversation. Would you like to exchange contact information to stay in touch?"</div>
+            <div class="context">Professional ending that suggests future connection</div>
+        </div>
+
+        <div class="ending-phrase">
+            <div class="phrase">"I should let you mingle with other people, but I really appreciated your insights. Nice meeting you."</div>
+            <div class="context">Gracious at networking events</div>
+        </div>
+
+        <h3>Phrases for Ending Dates</h3>
+
+        <div class="ending-phrase">
+            <div class="phrase">"I've had a really good time tonight. I'd love to do this again. Can I call/text you?"</div>
+            <div class="context">Clear interest with explicit next step</div>
+        </div>
+
+        <div class="ending-phrase">
+            <div class="phrase">"Thank you for tonight. I had fun getting to know you. Let's definitely stay in touch."</div>
+            <div class="context">Positive without over-committing if you're unsure</div>
+        </div>
+
+        <div class="ending-phrase">
+            <div class="phrase">"I appreciate you meeting up with me. I don't think we're a romantic match, but I wish you well."</div>
+            <div class="context">Honest and kind if you're not interested in another date</div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 23</span>
+        </div>
+    </div>
+
+    <!-- READING SIGNALS -->
+    <div class="content-page page-break" id="signals">
+        <div class="section-header">
+            <h2>Reading Interest Signals</h2>
+            <p>Understanding when someone wants to keep talking</p>
+        </div>
+
+        <p>Reading body language and social cues can be challenging. This guide provides concrete signals to watch for.</p>
+
+        <h3>Signs Someone Wants to Continue Talking</h3>
+
+        <table class="body-language-table">
+            <tr>
+                <th>Signal</th>
+                <th>What It Looks Like</th>
+            </tr>
+            <tr>
+                <td class="signal-positive">Eye contact</td>
+                <td>They look at you frequently while talking and listening (not staring, but regular glances)</td>
+            </tr>
+            <tr>
+                <td class="signal-positive">Body orientation</td>
+                <td>Their body and feet are facing toward you, not toward the exit</td>
+            </tr>
+            <tr>
+                <td class="signal-positive">Leaning in</td>
+                <td>They lean slightly toward you during conversation</td>
+            </tr>
+            <tr>
+                <td class="signal-positive">Active responses</td>
+                <td>They give detailed answers and ask questions back</td>
+            </tr>
+            <tr>
+                <td class="signal-positive">Smiling/nodding</td>
+                <td>Genuine smiles, nodding, verbal acknowledgments like "mm-hmm"</td>
+            </tr>
+            <tr>
+                <td class="signal-positive">Following up</td>
+                <td>They remember details you shared and reference them later</td>
+            </tr>
+        </table>
+
+        <h3>Signs Someone Wants to End the Conversation</h3>
+
+        <table class="body-language-table">
+            <tr>
+                <th>Signal</th>
+                <th>What It Looks Like</th>
+            </tr>
+            <tr>
+                <td class="signal-negative">Avoiding eye contact</td>
+                <td>They look away frequently, check their phone, or scan the room</td>
+            </tr>
+            <tr>
+                <td class="signal-negative">Body turning away</td>
+                <td>Their body or feet are angled toward the exit or away from you</td>
+            </tr>
+            <tr>
+                <td class="signal-negative">Short responses</td>
+                <td>One-word answers, "yeah," "uh-huh," without elaboration</td>
+            </tr>
+            <tr>
+                <td class="signal-negative">Mentioning time</td>
+                <td>"I should get going," "Look at the time," checking their watch</td>
+            </tr>
+            <tr>
+                <td class="signal-negative">Closing posture</td>
+                <td>Arms crossed, leaning back, creating distance</td>
+            </tr>
+            <tr>
+                <td class="signal-negative">Flat tone</td>
+                <td>Responses lack enthusiasm or energy</td>
+            </tr>
+        </table>
+
+        <div class="tip-box important">
+            <h4>When You're Unsure</h4>
+            <p>If you can't read the signals clearly, it's okay to ask directly:<br>
+            <em>"I'm enjoying talking with you, but I want to make sure I'm not keeping you. Do you need to go?"</em><br>
+            <em>"Am I talking too much? Feel free to let me know if you need to leave."</em><br>
+            This is direct and gives them an easy way to exit if they need to.</p>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 24</span>
+        </div>
+    </div>
+
+    <!-- QUICK REFERENCE CARDS -->
+    <div class="content-page page-break" id="pocket-cards">
+        <div class="section-header">
+            <h2>Quick Reference Pocket Cards</h2>
+            <p>Print, cut, and carry for easy reference</p>
+        </div>
+
+        <div class="pocket-cards-intro">
+            <h3>Your Portable Conversation Toolkit</h3>
+            <p>Cut along the dotted lines. Fold and carry in your wallet or pocket. Review before social situations.</p>
+        </div>
+
+        <div class="cut-line"></div>
+
+        <div class="quick-reference-grid">
+            <div class="quick-reference-card">
+                <h4>5 Universal Starters</h4>
+                <ul>
+                    <li>"Hi! Have you been here before?"</li>
+                    <li>"What brings you here today?"</li>
+                    <li>"Have you tried the [food/drink]?"</li>
+                    <li>"I like your [item]. Where did you get it?"</li>
+                    <li>"What do you do for fun?"</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>5 Follow-Up Questions</h4>
+                <ul>
+                    <li>"How did you get into that?"</li>
+                    <li>"What do you enjoy most about it?"</li>
+                    <li>"Tell me more about that."</li>
+                    <li>"Would you recommend it?"</li>
+                    <li>"What's the best part?"</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>5 Dating Starters</h4>
+                <ul>
+                    <li>"I've been looking forward to meeting you."</li>
+                    <li>"What's something you're passionate about?"</li>
+                    <li>"What does a perfect weekend look like for you?"</li>
+                    <li>"What made you decide to [app/event]?"</li>
+                    <li>"I'm really enjoying talking with you."</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>5 Professional Starters</h4>
+                <ul>
+                    <li>"Hi, I'm [Name]. What do you do?"</li>
+                    <li>"What did you think of the speaker?"</li>
+                    <li>"How did you get into your field?"</li>
+                    <li>"Any advice for someone new here?"</li>
+                    <li>"What's exciting in your work lately?"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cut-line"></div>
+
+        <div class="quick-reference-grid">
+            <div class="quick-reference-card">
+                <h4>Topic Transitions</h4>
+                <ul>
+                    <li>"Speaking of that, have you ever...?"</li>
+                    <li>"That reminds me..."</li>
+                    <li>"On a different note..."</li>
+                    <li>"I'm curious about something..."</li>
+                    <li>"Can I ask you something else?"</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>Ending Conversations</h4>
+                <ul>
+                    <li>"It was nice talking with you!"</li>
+                    <li>"I should get going. Take care!"</li>
+                    <li>"Let's do this again sometime."</li>
+                    <li>"I'll let you get back to it."</li>
+                    <li>"Great meeting you. Stay in touch!"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 25</span>
+        </div>
+    </div>
+
+    <!-- ADDITIONAL POCKET CARDS -->
+    <div class="content-page page-break">
+        <div class="cut-line"></div>
+
+        <div class="quick-reference-grid">
+            <div class="quick-reference-card">
+                <h4>Signs They're Interested</h4>
+                <ul>
+                    <li>Eye contact while talking</li>
+                    <li>Body facing toward you</li>
+                    <li>Asking questions back</li>
+                    <li>Smiling and nodding</li>
+                    <li>Leaning in slightly</li>
+                    <li>Detailed, enthusiastic responses</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>Signs They Want to Leave</h4>
+                <ul>
+                    <li>Looking at phone/watch/door</li>
+                    <li>Body turning away</li>
+                    <li>Short, one-word answers</li>
+                    <li>Mentioning they need to go</li>
+                    <li>Arms crossed, leaning back</li>
+                    <li>Flat tone, no enthusiasm</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>Topics to Avoid (Early On)</h4>
+                <ul>
+                    <li>Money and salary</li>
+                    <li>Age and weight</li>
+                    <li>Strong political opinions</li>
+                    <li>"Why are you single?"</li>
+                    <li>Health problems</li>
+                    <li>Past relationship details</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>Safe Topics for Anyone</h4>
+                <ul>
+                    <li>Weekend plans / activities</li>
+                    <li>Movies, TV, books, podcasts</li>
+                    <li>Food and restaurants</li>
+                    <li>Travel and places</li>
+                    <li>Hobbies and interests</li>
+                    <li>Current events (non-political)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cut-line"></div>
+
+        <div class="quick-reference-grid">
+            <div class="quick-reference-card">
+                <h4>The Conversation Formula</h4>
+                <ul>
+                    <li><strong>1. Open:</strong> Use a starter question</li>
+                    <li><strong>2. Listen:</strong> Pay attention to their answer</li>
+                    <li><strong>3. Acknowledge:</strong> "That's interesting!"</li>
+                    <li><strong>4. Follow up:</strong> Ask a related question</li>
+                    <li><strong>5. Share:</strong> Add something about yourself</li>
+                    <li><strong>6. Repeat:</strong> Keep the back-and-forth going</li>
+                </ul>
+            </div>
+
+            <div class="quick-reference-card">
+                <h4>If You Feel Stuck</h4>
+                <ul>
+                    <li>"I'm enjoying this. What should we talk about next?"</li>
+                    <li>"Tell me more about yourself."</li>
+                    <li>Comment on something around you</li>
+                    <li>Ask about their plans</li>
+                    <li>Share something about yourself</li>
+                    <li>It's okay to say "I'm not sure what to say next!"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tip-box" style="margin-top: 30px;">
+            <h4>Remember</h4>
+            <ul>
+                <li>Conversations are skills that improve with practice</li>
+                <li>It's okay to feel nervous - most people do</li>
+                <li>Being direct and honest is a strength</li>
+                <li>Not every conversation will go perfectly, and that's normal</li>
+                <li>You deserve connections that feel comfortable and authentic</li>
+            </ul>
+        </div>
+
+        <div class="page-footer">
+            <span class="brand">Spectrum Connect</span>
+            <span>Page 26</span>
+        </div>
+    </div>
+
+    <!-- FINAL PAGE -->
+    <div class="content-page page-break" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh;">
+        <div style="max-width: 500px;">
+            <h2 style="font-size: 28pt; color: var(--primary-purple); margin-bottom: 20px;">You've Got This</h2>
+
+            <p style="font-size: 14pt; color: var(--text-medium); margin-bottom: 30px;">
+                Every conversation is an opportunity to practice and grow. Be patient with yourself, celebrate small wins, and remember that authentic connection starts with being yourself.
+            </p>
+
+            <div style="width: 100px; height: 3px; background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%); margin: 30px auto;"></div>
+
+            <p style="font-size: 12pt; color: var(--text-light); margin-bottom: 40px;">
+                "The best conversations happen when both people feel safe to be themselves."
+            </p>
+
+            <div style="background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%); color: var(--white); padding: 30px; border-radius: 15px;">
+                <h3 style="color: var(--white); border: none; margin: 0 0 15px 0; font-size: 18pt;">Spectrum Connect</h3>
+                <p style="margin: 0; opacity: 0.9; text-align: center;">
+                    Building Confidence in Every Conversation<br>
+                    <small>www.spectrumconnect.com</small>
+                </p>
+            </div>
+        </div>
+
+        <div class="page-footer" style="position: absolute; bottom: 30px; left: 40px; right: 40px;">
+            <span class="brand">Spectrum Connect</span>
+            <span>Conversation Starters Pack | Comprehensive Edition</span>
+        </div>
+    </div>
+
+</body>
+</html>

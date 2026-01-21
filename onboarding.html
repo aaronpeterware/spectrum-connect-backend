@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Set Up Your Profile | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    fbq('track', 'StartTrial', {
+        content_name: 'Spectrum Connect Pro',
+        value: 49.00,
+        currency: 'AUD'
+    });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5B54E8;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 0;
+        }
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        .logo-spectrum { color: #7B5B98; }
+        .logo-connect { color: #3B9B90; }
+        .progress-bar {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .progress-step {
+            width: 40px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .progress-step.active {
+            background: var(--accent);
+        }
+        .progress-step.completed {
+            background: var(--primary);
+        }
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .container { max-width: 500px; width: 100%; }
+        .step-container {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .step-container.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .step-number {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .step-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .step-header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+        .photo-upload {
+            text-align: center;
+        }
+        .photo-preview {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 3px dashed rgba(255,255,255,0.3);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .photo-preview:hover {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-preview .placeholder {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+        .photo-preview .placeholder svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+        .photo-preview .placeholder p {
+            font-size: 0.85rem;
+        }
+        .photo-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .photo-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .photo-btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--primary);
+        }
+        .photo-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        #file-input, #camera-input {
+            display: none;
+        }
+        .camera-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 1rem;
+        }
+        .camera-modal.active {
+            display: flex;
+        }
+        .camera-modal video {
+            max-width: 100%;
+            max-height: 60vh;
+            border-radius: 12px;
+        }
+        .camera-modal canvas {
+            display: none;
+        }
+        .camera-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .camera-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .camera-btn.capture {
+            background: var(--accent);
+            color: white;
+        }
+        .camera-btn.cancel {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        .form-group select option {
+            background: var(--dark);
+            color: white;
+        }
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        .option-card {
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .option-card:hover {
+            border-color: rgba(255,255,255,0.3);
+        }
+        .option-card.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.15);
+        }
+        .option-card .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .option-card .label {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(108, 99, 255, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 2px 8px rgba(108, 99, 255, 0.3);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 0.75rem;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .btn-secondary:active {
+            transform: scale(0.98);
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .nav-buttons .btn {
+            flex: 1;
+        }
+        .nav-buttons .btn-back {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            flex: 0 0 auto;
+            width: auto;
+            padding: 1rem 1.5rem;
+        }
+        .skip-link {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .skip-link a {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .skip-link a:hover {
+            color: rgba(255,255,255,0.8);
+        }
+        .welcome-complete {
+            text-align: center;
+        }
+        .welcome-complete .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .welcome-complete h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-complete p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+        }
+        .checklist {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        .checklist-item .check {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .checklist-item .check svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+        }
+        @media (max-width: 480px) {
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+            .photo-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#9B7BB8"/>
+                            <stop offset="100%" style="stop-color:#7B5B98"/>
+                        </linearGradient>
+                        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5BBBB0"/>
+                            <stop offset="100%" style="stop-color:#3B9B90"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:1.1;">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+            <div class="progress-bar">
+                <div class="progress-step active" id="prog-1"></div>
+                <div class="progress-step" id="prog-2"></div>
+                <div class="progress-step" id="prog-3"></div>
+                <div class="progress-step" id="prog-4"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Step 1: Profile Photo -->
+            <div class="step-container active" id="step-1">
+                <div class="step-header">
+                    <div class="step-number">Step 1 of 4</div>
+                    <h1>Add your profile photo</h1>
+                    <p>Help others recognise you in the community</p>
+                </div>
+
+                <div class="photo-upload">
+                    <div class="photo-preview" id="photo-preview" onclick="document.getElementById('file-input').click()">
+                        <div class="placeholder" id="photo-placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <p>Click to upload</p>
+                        </div>
+                        <img id="preview-img" style="display: none;" alt="Profile preview">
+                    </div>
+
+                    <div class="photo-buttons">
+                        <button class="photo-btn" onclick="document.getElementById('file-input').click()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Upload Photo
+                        </button>
+                        <button class="photo-btn" onclick="openCamera()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                            Take Photo
+                        </button>
+                    </div>
+
+                    <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                    <input type="file" id="camera-input" accept="image/*" capture="user" onchange="handleFileSelect(event)">
+                </div>
+
+                <button class="btn btn-primary" onclick="nextStep()" id="btn-step-1">Continue</button>
+                <div class="skip-link"><a href="#" onclick="nextStep(); return false;">Skip for now</a></div>
+            </div>
+
+            <!-- Step 2: About You -->
+            <div class="step-container" id="step-2">
+                <div class="step-header">
+                    <div class="step-number">Step 2 of 4</div>
+                    <h1>Tell us about yourself</h1>
+                    <p>This helps us personalise your experience</p>
+                </div>
+
+                <div class="form-group">
+                    <label>What's your age?</label>
+                    <select id="age-range">
+                        <option value="">Select your age range</option>
+                        <option value="18-24">18-24</option>
+                        <option value="25-34">25-34</option>
+                        <option value="35-44">35-44</option>
+                        <option value="45-54">45-54</option>
+                        <option value="55+">55+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Where are you located?</label>
+                    <select id="location">
+                        <option value="">Select your state</option>
+                        <option value="NSW">New South Wales</option>
+                        <option value="VIC">Victoria</option>
+                        <option value="QLD">Queensland</option>
+                        <option value="WA">Western Australia</option>
+                        <option value="SA">South Australia</option>
+                        <option value="TAS">Tasmania</option>
+                        <option value="ACT">Australian Capital Territory</option>
+                        <option value="NT">Northern Territory</option>
+                        <option value="Other">Other / Outside Australia</option>
+                    </select>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-back" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Goals -->
+            <div class="step-container" id="step-3">
+                <div class="step-header">
+                    <div class="step-number">Step 3 of 4</div>
+                    <h1>What's your main goal?</h1>
+                    <p>Select what you'd like to focus on first</p>
+                </div>
+
+                <div class="option-grid" id="goals-grid">
+                    <div class="option-card" data-value="dating" onclick="selectGoal(this)">
+                        <div class="icon">💕</div>
+                        <div class="label">Start dating</div>
+                    </div>
+                    <div class="option-card" data-value="confidence" onclick="selectGoal(this)">
+                        <div class="icon">💪</div>
+                        <div class="label">Build confidence</div>
+                    </div>
+                    <div class="option-card" data-value="friends" onclick="selectGoal(this)">
+                        <div class="icon">👥</div>
+                        <div class="label">Make friends</div>
+                    </div>
+                    <div class="option-card" data-value="social" onclick="selectGoal(this)">
+                        <div class="icon">💬</div>
+                        <div class="label">Social skills</div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-back" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep()" id="btn-step-3" disabled>Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Experience Level -->
+            <div class="step-container" id="step-4">
+                <div class="step-header">
+                    <div class="step-number">Step 4 of 4</div>
+                    <h1>What's your experience level?</h1>
+                    <p>We'll tailor the content to where you're at</p>
+                </div>
+
+                <div class="option-grid" id="experience-grid" style="grid-template-columns: 1fr;">
+                    <div class="option-card" data-value="beginner" onclick="selectExperience(this)">
+                        <div class="icon">🌱</div>
+                        <div class="label">Just starting out - I'm new to dating/socialising</div>
+                    </div>
+                    <div class="option-card" data-value="some" onclick="selectExperience(this)">
+                        <div class="icon">🌿</div>
+                        <div class="label">Some experience - I've tried but want to improve</div>
+                    </div>
+                    <div class="option-card" data-value="experienced" onclick="selectExperience(this)">
+                        <div class="icon">🌳</div>
+                        <div class="label">More experienced - Looking to refine my skills</div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-back" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary" onclick="completeOnboarding()" id="btn-step-4" disabled>Complete Setup</button>
+                </div>
+            </div>
+
+            <!-- Complete -->
+            <div class="step-container" id="step-complete">
+                <div class="welcome-complete">
+                    <div class="icon">🎉</div>
+                    <h1>You're all set!</h1>
+                    <p>Your 7-day free trial has started. Here's what's waiting for you:</p>
+
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <div class="check">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span>Access to all 12 course modules</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span>Unlimited AI practice conversations</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span>Community access on Skool</span>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="check">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="3">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span>Weekly live group calls</span>
+                        </div>
+                    </div>
+
+                    <a href="dashboard/index.html" class="btn btn-primary" style="display: block; text-decoration: none;">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Camera Modal -->
+    <div class="camera-modal" id="camera-modal">
+        <video id="camera-video" autoplay playsinline></video>
+        <canvas id="camera-canvas"></canvas>
+        <div class="camera-controls">
+            <button class="camera-btn cancel" onclick="closeCamera()">Cancel</button>
+            <button class="camera-btn capture" onclick="capturePhoto()">Take Photo</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        let stream = null;
+        let selectedGoal = null;
+        let selectedExperience = null;
+        let profilePhoto = null;
+
+        // Get email from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const userEmail = urlParams.get('email');
+
+        function updateProgress() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const prog = document.getElementById(`prog-${i}`);
+                prog.classList.remove('active', 'completed');
+                if (i < currentStep) {
+                    prog.classList.add('completed');
+                } else if (i === currentStep) {
+                    prog.classList.add('active');
+                }
+            }
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step-container').forEach(el => {
+                el.classList.remove('active');
+            });
+            const stepEl = document.getElementById(`step-${step}`);
+            if (stepEl) {
+                stepEl.classList.add('active');
+            }
+            updateProgress();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    setProfilePhoto(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function setProfilePhoto(dataUrl) {
+            profilePhoto = dataUrl;
+            const img = document.getElementById('preview-img');
+            const placeholder = document.getElementById('photo-placeholder');
+            img.src = dataUrl;
+            img.style.display = 'block';
+            placeholder.style.display = 'none';
+        }
+
+        function openCamera() {
+            const modal = document.getElementById('camera-modal');
+            const video = document.getElementById('camera-video');
+
+            navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user' },
+                audio: false
+            })
+            .then(function(mediaStream) {
+                stream = mediaStream;
+                video.srcObject = mediaStream;
+                modal.classList.add('active');
+            })
+            .catch(function(err) {
+                // Fall back to file input with camera capture
+                document.getElementById('camera-input').click();
+            });
+        }
+
+        function closeCamera() {
+            const modal = document.getElementById('camera-modal');
+            const video = document.getElementById('camera-video');
+
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            video.srcObject = null;
+            modal.classList.remove('active');
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('camera-video');
+            const canvas = document.getElementById('camera-canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            setProfilePhoto(dataUrl);
+            closeCamera();
+        }
+
+        function selectGoal(el) {
+            document.querySelectorAll('#goals-grid .option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            el.classList.add('selected');
+            selectedGoal = el.dataset.value;
+            document.getElementById('btn-step-3').disabled = false;
+        }
+
+        function selectExperience(el) {
+            document.querySelectorAll('#experience-grid .option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            el.classList.add('selected');
+            selectedExperience = el.dataset.value;
+            document.getElementById('btn-step-4').disabled = false;
+        }
+
+        function completeOnboarding() {
+            // Save onboarding data
+            const onboardingData = {
+                email: userEmail,
+                photo: profilePhoto,
+                age: document.getElementById('age-range').value,
+                location: document.getElementById('location').value,
+                goal: selectedGoal,
+                experience: selectedExperience
+            };
+
+            // Store in localStorage for now
+            localStorage.setItem('spectrumOnboarding', JSON.stringify(onboardingData));
+
+            // Show completion screen
+            document.querySelectorAll('.step-container').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('step-complete').classList.add('active');
+
+            // Update progress to all complete
+            document.querySelectorAll('.progress-step').forEach(prog => {
+                prog.classList.remove('active');
+                prog.classList.add('completed');
+            });
+
+            // Track completion
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'CompleteRegistration', {
+                    content_name: 'Spectrum Connect Onboarding',
+                    value: 49.00,
+                    currency: 'AUD'
+                });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Social Skills Guide | Spectrum Connect</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.75in;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            font-size: 11pt;
+        }
+
+        .cover-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            page-break-after: always;
+        }
+
+        .cover-page h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cover-page .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cover-page .tagline {
+            font-size: 1.1rem;
+            max-width: 600px;
+            opacity: 0.85;
+            margin-bottom: 3rem;
+        }
+
+        .cover-page .logo {
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        .toc {
+            padding: 2rem;
+            page-break-after: always;
+        }
+
+        .toc h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .toc-item span:first-child {
+            font-weight: 500;
+        }
+
+        .section {
+            padding: 2rem;
+            page-break-after: always;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem 0;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+        }
+
+        h4 {
+            color: #764ba2;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.8rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%);
+            border-left: 4px solid #667eea;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        ul, ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card {
+            background: #f8f9ff;
+            border: 1px solid #e0e4f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .skill-card h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+        }
+
+        .script-box .label {
+            font-family: 'Segoe UI', sans-serif;
+            font-style: normal;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .worksheet {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .worksheet h4 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #667eea;
+        }
+
+        .fill-line {
+            border-bottom: 1px solid #ccc;
+            min-height: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 0.5rem 0;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #667eea;
+            border-radius: 3px;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 2rem;
+        }
+
+        @media print {
+            .section {
+                page-break-after: always;
+            }
+            .no-break {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover-page">
+        <h1>Complete Social Skills Guide</h1>
+        <p class="subtitle">Building Connections with Confidence</p>
+        <p class="tagline">A comprehensive, research-based guide to understanding and mastering social interactions. Designed with clear, explicit instructions for autistic adults.</p>
+        <div class="logo">SPECTRUM CONNECT</div>
+        <p style="margin-top: 3rem; opacity: 0.7;">Based on the PEERS method from UCLA and evidence-based research</p>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <div class="toc-item"><span>Chapter 1: Understanding Social Interactions</span><span>3</span></div>
+        <div class="toc-item"><span>Chapter 2: Starting Conversations</span><span>8</span></div>
+        <div class="toc-item"><span>Chapter 3: Maintaining Conversations</span><span>14</span></div>
+        <div class="toc-item"><span>Chapter 4: Ending Conversations Gracefully</span><span>20</span></div>
+        <div class="toc-item"><span>Chapter 5: Making Friends</span><span>25</span></div>
+        <div class="toc-item"><span>Chapter 6: Handling Social Challenges</span><span>32</span></div>
+        <div class="toc-item"><span>Chapter 7: Group Dynamics</span><span>38</span></div>
+        <div class="toc-item"><span>Chapter 8: Digital Communication</span><span>44</span></div>
+        <div class="toc-item"><span>Appendix: Quick Reference Cards</span><span>50</span></div>
+    </div>
+
+    <!-- Chapter 1 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 1: Understanding Social Interactions</h2>
+            <p>The foundation for successful social connections</p>
+        </div>
+
+        <h3>Why Social Skills Matter</h3>
+        <p>Human beings are social animals. Even if you're introverted or prefer solitude, meaningful connections with others contribute to physical and mental health. Social skills aren't about changing who you are - they're tools that help you express yourself and connect with others in ways that feel authentic.</p>
+
+        <div class="tip-box">
+            <h4>Key Insight</h4>
+            <p>Social skills can be learned just like any other skill. They're not something you're born with or without - they're patterns of behavior that can be studied, practiced, and mastered.</p>
+        </div>
+
+        <h3>The Building Blocks of Social Interaction</h3>
+
+        <h4>1. Verbal Communication</h4>
+        <p>What you say with words. This includes:</p>
+        <ul>
+            <li>The content of your message (facts, opinions, questions)</li>
+            <li>Your tone of voice (friendly, serious, enthusiastic)</li>
+            <li>Your speaking pace (not too fast, not too slow)</li>
+            <li>Volume (loud enough to be heard, not so loud it's uncomfortable)</li>
+        </ul>
+
+        <h4>2. Non-Verbal Communication</h4>
+        <p>What you communicate without words:</p>
+        <ul>
+            <li>Facial expressions (smiling, showing interest)</li>
+            <li>Body language (open posture, facing the person)</li>
+            <li>Eye contact (looking toward the person's face periodically)</li>
+            <li>Physical distance (typically 2-4 feet for casual conversation)</li>
+            <li>Gestures (nodding, hand movements)</li>
+        </ul>
+
+        <h4>3. Social Timing</h4>
+        <p>Knowing when to speak and when to listen:</p>
+        <ul>
+            <li>Taking turns in conversation</li>
+            <li>Pausing to let others respond</li>
+            <li>Recognizing when someone wants to speak</li>
+            <li>Knowing when a conversation is winding down</li>
+        </ul>
+
+        <h3>Understanding the "Unwritten Rules"</h3>
+        <p>Many social interactions follow patterns that neurotypical people learn intuitively. For autistic individuals, making these rules explicit can be helpful.</p>
+
+        <div class="skill-card">
+            <h4>The Conversation Balance Rule</h4>
+            <p>Good conversations are like tennis - the ball goes back and forth. After you share something, invite the other person to share. After they share, acknowledge what they said before adding your thoughts.</p>
+            <p><strong>The 50/50 Guideline:</strong> In a two-person conversation, aim for each person to talk about half the time. If you notice you've been talking for a long time, pause and ask a question.</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>The Common Ground Rule</h4>
+            <p>Successful conversations often focus on topics both people can contribute to. When meeting someone new, look for shared interests, experiences, or opinions.</p>
+            <p><strong>Why it works:</strong> When both people can contribute equally, neither feels left out or bored.</p>
+        </div>
+
+        <h3>Your Social Strengths</h3>
+        <p>Autistic individuals often bring unique strengths to social interactions:</p>
+
+        <div class="success-box">
+            <ul>
+                <li><strong>Honesty and directness:</strong> People know where they stand with you</li>
+                <li><strong>Loyalty:</strong> When you commit to a friendship, you're genuinely committed</li>
+                <li><strong>Deep interests:</strong> You can share fascinating knowledge on topics you're passionate about</li>
+                <li><strong>Attention to detail:</strong> You notice things others miss</li>
+                <li><strong>Authenticity:</strong> You don't play social games or pretend to be someone you're not</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 2: Starting Conversations</h2>
+            <p>Breaking the ice with confidence</p>
+        </div>
+
+        <h3>The PEERS Method for Starting Conversations</h3>
+        <p>Based on the research-validated PEERS program from UCLA, here's a step-by-step approach:</p>
+
+        <div class="skill-card">
+            <h4>Step 1: Observe Before Approaching</h4>
+            <ul>
+                <li>Watch for a moment to understand the context</li>
+                <li>Look for signs the person is open to conversation (not rushed, not deeply focused on something)</li>
+                <li>Notice something you might have in common</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Step 2: Choose Your Opening</h4>
+            <p>Pick from these three types of conversation starters:</p>
+            <ol>
+                <li><strong>Situational comments:</strong> About where you are or what's happening</li>
+                <li><strong>Simple questions:</strong> Asking for information or opinions</li>
+                <li><strong>Compliments:</strong> Genuine, specific observations</li>
+            </ol>
+        </div>
+
+        <div class="skill-card">
+            <h4>Step 3: Deliver with Confidence</h4>
+            <ul>
+                <li>Face the person and make brief eye contact</li>
+                <li>Smile slightly</li>
+                <li>Speak clearly at a comfortable volume</li>
+                <li>Keep your body language open (arms uncrossed)</li>
+            </ul>
+        </div>
+
+        <h3>Conversation Starter Scripts</h3>
+
+        <div class="script-box">
+            <div class="label">At a Coffee Shop:</div>
+            "That drink looks interesting - what did you order?" or "This place has great coffee. Have you been here before?"
+        </div>
+
+        <div class="script-box">
+            <div class="label">At a Social Event:</div>
+            "Hi, I'm [name]. How do you know the host?" or "What brings you to this event?"
+        </div>
+
+        <div class="script-box">
+            <div class="label">In a Class or Meeting:</div>
+            "What did you think of [topic discussed]?" or "Have you taken other classes like this?"
+        </div>
+
+        <div class="script-box">
+            <div class="label">At Work:</div>
+            "I don't think we've met - I'm [name] from [department]. What do you work on?"
+        </div>
+
+        <div class="script-box">
+            <div class="label">Based on a Shared Interest:</div>
+            "I noticed your [book/shirt/item]. Are you into [topic]? I am too!"
+        </div>
+
+        <h3>What NOT to Do When Starting Conversations</h3>
+
+        <div class="warning-box">
+            <h4>Avoid These Common Mistakes:</h4>
+            <ul>
+                <li>Starting with deep personal questions ("What's your relationship status?")</li>
+                <li>Interrupting someone who's clearly busy</li>
+                <li>Standing too close before you've established rapport</li>
+                <li>Launching immediately into your special interest without gauging their interest</li>
+                <li>Commenting on someone's appearance in a personal way</li>
+            </ul>
+        </div>
+
+        <h3>Handling the Response</h3>
+        <p>After your opener, one of three things will happen:</p>
+
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>They Engage Positively</h4>
+                <p>They answer and perhaps ask you something back. Great! Continue to Chapter 3 for maintaining the conversation.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Short Response</h4>
+                <p>They give a brief answer but don't elaborate. Try one follow-up question. If still short, they may not be available to chat.</p>
+            </div>
+        </div>
+        <div class="skill-card">
+            <h4>No Interest</h4>
+            <p>They turn away or give minimal acknowledgment. That's okay - not everyone wants to chat at every moment. It's not personal. Simply say "Nice meeting you" and move on.</p>
+        </div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 3: Maintaining Conversations</h2>
+            <p>Keeping the dialogue flowing naturally</p>
+        </div>
+
+        <h3>The Art of Active Listening</h3>
+        <p>Good conversations aren't just about what you say - they're about how well you listen.</p>
+
+        <div class="skill-card">
+            <h4>Active Listening Checklist</h4>
+            <div class="checklist-item"><div class="checkbox"></div><span>Face the speaker and maintain relaxed eye contact</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Nod occasionally to show you're following</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Make brief verbal acknowledgments ("mm-hmm," "I see," "interesting")</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Avoid interrupting - wait for natural pauses</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Mentally note key points to reference later</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Ask follow-up questions about what they said</span></div>
+        </div>
+
+        <h3>The Trading Information Technique</h3>
+        <p>Think of conversation as trading information, like exchanging cards. When someone shares something, you can:</p>
+        <ol>
+            <li>Ask a follow-up question about what they shared</li>
+            <li>Share something related from your own experience</li>
+            <li>Make a comment that shows you understood and are interested</li>
+        </ol>
+
+        <div class="script-box">
+            <div class="label">Example Exchange:</div>
+            <strong>Them:</strong> "I just got back from a trip to Japan."<br>
+            <strong>You:</strong> "That sounds amazing! What was your favorite part?" (follow-up question)<br>
+            <strong>Them:</strong> "The food was incredible. I loved trying authentic ramen."<br>
+            <strong>You:</strong> "I've always wanted to try real Japanese ramen. Did you have a favorite restaurant?" (another follow-up)<br>
+            <strong>Them:</strong> "There was this tiny place in Tokyo..."<br>
+            <strong>You:</strong> "I'm a big food enthusiast too. I've been exploring local restaurants here." (sharing related experience)
+        </div>
+
+        <h3>Finding Common Ground</h3>
+        <p>Look for topics where you both can contribute:</p>
+        <ul>
+            <li>Shared experiences (events, places, situations)</li>
+            <li>Similar interests or hobbies</li>
+            <li>Mutual acquaintances</li>
+            <li>Current events (but avoid controversial topics with new acquaintances)</li>
+            <li>The current environment or situation</li>
+        </ul>
+
+        <h3>Talking About Your Interests</h3>
+        <p>Special interests are wonderful and sharing them can create connection - with some guidelines:</p>
+
+        <div class="tip-box">
+            <h4>The 3-Statement Rule</h4>
+            <p>Share up to 3 statements about your interest, then check their engagement. Look for:</p>
+            <ul>
+                <li>Are they asking questions? (They're interested!)</li>
+                <li>Are they nodding and engaged? (Continue, but keep checking)</li>
+                <li>Are they looking away or giving short responses? (Time to change topics)</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>Connecting Through Interests</h4>
+            <p>Instead of just sharing facts, try connecting your interest to them:</p>
+            <ul>
+                <li>"Have you ever tried/seen/heard of [topic]?"</li>
+                <li>"What's something you're really passionate about?"</li>
+                <li>"This reminds me of... have you experienced anything similar?"</li>
+            </ul>
+        </div>
+
+        <h3>When Conversation Stalls</h3>
+        <p>If there's an awkward silence, try these strategies:</p>
+        <ul>
+            <li>Return to something they mentioned earlier: "You mentioned [topic] - tell me more about that"</li>
+            <li>Comment on the environment: "This is a nice venue, isn't it?"</li>
+            <li>Ask an open-ended question: "What are you working on these days?"</li>
+            <li>It's okay if there's a pause - brief silences are normal and can feel comfortable</li>
+        </ul>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 4: Ending Conversations Gracefully</h2>
+            <p>Leaving a positive lasting impression</p>
+        </div>
+
+        <h3>Why Endings Matter</h3>
+        <p>How you end a conversation affects whether the person wants to talk to you again. A good ending leaves both people feeling positive about the interaction.</p>
+
+        <h3>Signs It's Time to End</h3>
+        <div class="skill-card">
+            <h4>Watch for These Signals:</h4>
+            <ul>
+                <li>The conversation has natural lulls and neither person is adding new topics</li>
+                <li>One person starts giving shorter responses</li>
+                <li>Either of you has somewhere to be</li>
+                <li>You've been chatting for a while (15-30 minutes at a social event is often enough)</li>
+                <li>The other person starts looking around or checking their phone</li>
+                <li>They mention needing to do something ("I should probably...")</li>
+            </ul>
+        </div>
+
+        <h3>The Exit Strategy</h3>
+
+        <div class="skill-card">
+            <h4>Step 1: Signal the End</h4>
+            <p>Use a transitional phrase:</p>
+            <ul>
+                <li>"Well, it's been great talking with you..."</li>
+                <li>"I should let you go..."</li>
+                <li>"I need to grab some food/find my friend/head out..."</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Step 2: Reference Something Positive</h4>
+            <p>Acknowledge something from the conversation:</p>
+            <ul>
+                <li>"I really enjoyed hearing about [topic]"</li>
+                <li>"That's a great recommendation - I'll check it out"</li>
+                <li>"It was nice to meet someone else who's into [shared interest]"</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Step 3: Future Bridge (Optional but Powerful)</h4>
+            <p>If you want to see them again:</p>
+            <ul>
+                <li>"We should continue this conversation sometime"</li>
+                <li>"Would you want to grab coffee and chat more about this?"</li>
+                <li>"Can I get your number/contact info?"</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h4>Step 4: The Closing</h4>
+            <p>End warmly:</p>
+            <ul>
+                <li>"It was really nice meeting you!"</li>
+                <li>"Great talking with you - take care!"</li>
+                <li>"Enjoy the rest of the event!"</li>
+            </ul>
+        </div>
+
+        <h3>Sample Exit Scripts</h3>
+
+        <div class="script-box">
+            <div class="label">Standard Exit:</div>
+            "Well, it's been really nice chatting with you. I'm going to go mingle a bit more, but I hope we can talk again sometime. Take care!"
+        </div>
+
+        <div class="script-box">
+            <div class="label">Exchanging Contact Info:</div>
+            "I've really enjoyed this conversation. Would you want to exchange numbers? I'd love to continue talking about [topic] sometime."
+        </div>
+
+        <div class="script-box">
+            <div class="label">When You Need to Leave:</div>
+            "I hate to cut this short, but I need to head out. This was really fun though - maybe I'll see you at the next event?"
+        </div>
+
+        <div class="warning-box">
+            <h4>Avoid These Exit Mistakes:</h4>
+            <ul>
+                <li>Disappearing without saying anything (Irish goodbye)</li>
+                <li>Saying "I have to go to the bathroom" and then not returning</li>
+                <li>Making up elaborate excuses</li>
+                <li>Looking uncomfortable or trapped</li>
+                <li>Ending too abruptly without any transition</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 5: Making Friends</h2>
+            <p>Building meaningful connections over time</p>
+        </div>
+
+        <h3>The Friendship Formula</h3>
+        <p>Research shows friendships develop through a combination of:</p>
+        <ul>
+            <li><strong>Proximity:</strong> Being in the same place regularly</li>
+            <li><strong>Frequency:</strong> Repeated positive interactions</li>
+            <li><strong>Duration:</strong> Spending time together</li>
+            <li><strong>Intensity:</strong> The depth of your conversations and activities</li>
+        </ul>
+
+        <div class="tip-box">
+            <h4>The PEERS Friendship Principle</h4>
+            <p>Move friendships forward gradually. Start with casual activities (coffee, a shared class), then progress to more personal activities (dinner, mutual hobby) as trust builds.</p>
+        </div>
+
+        <h3>Where to Meet Potential Friends</h3>
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Based on Interests</h4>
+                <ul>
+                    <li>Hobby groups and clubs</li>
+                    <li>Classes (art, cooking, fitness)</li>
+                    <li>Gaming communities</li>
+                    <li>Volunteer organizations</li>
+                    <li>Special interest meetups</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>Daily Life</h4>
+                <ul>
+                    <li>Work or school</li>
+                    <li>Neighborhoods</li>
+                    <li>Regular hangouts (gym, coffee shop)</li>
+                    <li>Through existing friends</li>
+                    <li>Online communities</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Moving from Acquaintance to Friend</h3>
+
+        <div class="skill-card">
+            <h4>Level 1: Acquaintance</h4>
+            <p>Someone you recognize and can have brief, friendly exchanges with.</p>
+            <p><strong>To move to Level 2:</strong> Find common ground and have slightly longer conversations. Learn their name and something about them.</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Level 2: Casual Friend</h4>
+            <p>Someone you enjoy talking to and might do activities with in group settings.</p>
+            <p><strong>To move to Level 3:</strong> Suggest one-on-one activities. Share a bit more about yourself. Be reliable and follow through on plans.</p>
+        </div>
+
+        <div class="skill-card">
+            <h4>Level 3: Close Friend</h4>
+            <p>Someone you trust, confide in, and make time for regularly.</p>
+            <p><strong>Maintaining:</strong> Regular contact, being there during difficult times, reciprocal sharing and support.</p>
+        </div>
+
+        <h3>Inviting Someone to Hang Out</h3>
+        <p>This can feel vulnerable, but it's essential for building friendships.</p>
+
+        <div class="script-box">
+            <div class="label">Low-Pressure Invitations:</div>
+            "I'm going to check out that new coffee shop on Saturday - want to come?"<br><br>
+            "There's a [event] happening this weekend. I thought of you since you mentioned liking [related topic]. Any interest in going?"<br><br>
+            "A few of us are [activity]. You're welcome to join if you're free."
+        </div>
+
+        <div class="tip-box">
+            <h4>If They Say No</h4>
+            <p>Don't take it personally. People are busy and have various commitments. A "no" to one invitation doesn't mean they don't like you. Try again another time, or suggest they let you know when they're free.</p>
+        </div>
+
+        <h3>Being a Good Friend</h3>
+        <div class="checklist-item"><div class="checkbox"></div><span>Keep in touch regularly (text, call, meet up)</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Remember important things they share with you</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Show interest in their life and feelings</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Be reliable - follow through on commitments</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Offer help when they need it</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Accept them as they are</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Respect their boundaries</span></div>
+        <div class="checklist-item"><div class="checkbox"></div><span>Be honest but kind</span></div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 6: Handling Social Challenges</h2>
+            <p>Navigating difficult situations with grace</p>
+        </div>
+
+        <h3>Dealing with Misunderstandings</h3>
+        <p>Misunderstandings happen in all relationships. What matters is how you handle them.</p>
+
+        <div class="skill-card">
+            <h4>When You've Misunderstood Someone</h4>
+            <ol>
+                <li>Acknowledge it: "I think I may have misunderstood you"</li>
+                <li>Ask for clarification: "Could you help me understand what you meant?"</li>
+                <li>Apologize if needed: "I'm sorry if I got that wrong"</li>
+                <li>Move forward positively</li>
+            </ol>
+        </div>
+
+        <div class="skill-card">
+            <h4>When Someone Misunderstands You</h4>
+            <ol>
+                <li>Stay calm - don't get defensive</li>
+                <li>Clarify: "That's not quite what I meant. Let me try again..."</li>
+                <li>Acknowledge their perspective: "I can see how it might have come across that way"</li>
+                <li>Rephrase your message</li>
+            </ol>
+        </div>
+
+        <h3>Handling Rejection</h3>
+        <p>Rejection is a normal part of social life. Even the most socially skilled people experience it.</p>
+
+        <div class="tip-box">
+            <h4>Healthy Perspective on Rejection</h4>
+            <ul>
+                <li>It's usually not about you personally</li>
+                <li>People have their own lives, moods, and situations</li>
+                <li>One rejection doesn't mean future rejections</li>
+                <li>It takes many tries to make good connections</li>
+            </ul>
+        </div>
+
+        <div class="success-box">
+            <h4>Responding to Rejection Gracefully</h4>
+            <ul>
+                <li>Keep your composure outwardly</li>
+                <li>Say something neutral: "No problem" or "Maybe another time"</li>
+                <li>Don't ask for explanations or try to change their mind</li>
+                <li>Process your feelings later in private</li>
+                <li>Talk to supportive friends or a therapist if needed</li>
+            </ul>
+        </div>
+
+        <h3>Conflict Resolution</h3>
+        <p>Disagreements are normal in relationships. Handle them constructively:</p>
+
+        <div class="skill-card">
+            <h4>The CALM Approach</h4>
+            <p><strong>C</strong>ool down before responding - take a breath or a break if needed</p>
+            <p><strong>A</strong>cknowledge their perspective - show you hear them</p>
+            <p><strong>L</strong>isten fully before responding - don't interrupt</p>
+            <p><strong>M</strong>ake "I" statements - "I felt..." rather than "You always..."</p>
+        </div>
+
+        <h3>Managing Social Anxiety</h3>
+        <p>Many autistic individuals experience social anxiety. Some strategies:</p>
+        <ul>
+            <li><strong>Prepare:</strong> Practice what you'll say, know the environment</li>
+            <li><strong>Arrive early:</strong> Get comfortable before it's crowded</li>
+            <li><strong>Have an exit plan:</strong> Know you can leave if needed</li>
+            <li><strong>Use grounding techniques:</strong> Focus on physical sensations if overwhelmed</li>
+            <li><strong>Set realistic goals:</strong> "I'll talk to two people" not "I'll be the life of the party"</li>
+            <li><strong>Reward yourself:</strong> Acknowledge your efforts</li>
+        </ul>
+
+        <h3>Recovery After Difficult Social Situations</h3>
+        <div class="worksheet">
+            <h4>Post-Social Self-Care</h4>
+            <p>After a challenging social situation:</p>
+            <div class="checklist-item"><div class="checkbox"></div><span>Take time to decompress in a quiet space</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Engage in a soothing activity (special interest, music, etc.)</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Avoid ruminating - redirect repetitive thoughts</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Identify one thing that went well</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Consider one thing to try differently next time</span></div>
+            <div class="checklist-item"><div class="checkbox"></div><span>Be kind to yourself - social skills take practice</span></div>
+        </div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 7: Group Dynamics</h2>
+            <p>Navigating social situations with multiple people</p>
+        </div>
+
+        <h3>Joining a Group Conversation</h3>
+        <p>Entering an existing conversation can feel intimidating. Here's how to do it smoothly:</p>
+
+        <div class="skill-card">
+            <h4>The PEERS Method for Joining Groups</h4>
+            <ol>
+                <li><strong>Observe:</strong> Watch the group for a moment to understand what they're discussing</li>
+                <li><strong>Position:</strong> Move to the edge of the group, showing you want to join</li>
+                <li><strong>Wait:</strong> Look for a natural pause or for someone to acknowledge you</li>
+                <li><strong>Listen:</strong> Pay attention to the topic before contributing</li>
+                <li><strong>Contribute:</strong> Add something relevant to what's being discussed</li>
+            </ol>
+        </div>
+
+        <div class="warning-box">
+            <h4>What NOT to Do</h4>
+            <ul>
+                <li>Interrupting to change the topic to something you want to discuss</li>
+                <li>Standing silently on the edge without engaging</li>
+                <li>Pushing into the center of the group physically</li>
+                <li>Dominating the conversation once you've joined</li>
+            </ul>
+        </div>
+
+        <h3>Participating in Group Discussions</h3>
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Do:</h4>
+                <ul>
+                    <li>Take turns speaking</li>
+                    <li>Build on what others say</li>
+                    <li>Address the group, not just one person</li>
+                    <li>Make room for quieter members</li>
+                    <li>Stay on topic</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>Don't:</h4>
+                <ul>
+                    <li>Monologue or lecture</li>
+                    <li>Correct others publicly</li>
+                    <li>Have side conversations</li>
+                    <li>Check your phone constantly</li>
+                    <li>Dismiss others' opinions</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Networking Events and Parties</h3>
+        <div class="skill-card">
+            <h4>Survival Strategy</h4>
+            <ol>
+                <li><strong>Arrive with a plan:</strong> Know your goals (meet 3 people, stay 1 hour, etc.)</li>
+                <li><strong>Find the easy spots:</strong> Near the food, drinks, or activities</li>
+                <li><strong>Look for other solo people:</strong> They're often happy to chat</li>
+                <li><strong>Use the environment:</strong> Comment on the venue, event, food</li>
+                <li><strong>Bring a friend:</strong> If possible, having a wingperson helps</li>
+                <li><strong>Take breaks:</strong> Step outside or find a quiet corner when needed</li>
+                <li><strong>Leave when you've had enough:</strong> It's okay to leave early</li>
+            </ol>
+        </div>
+
+        <h3>Exiting a Group Gracefully</h3>
+        <p>When you need to leave:</p>
+        <div class="script-box">
+            <div class="label">Group Exit Scripts:</div>
+            "I'm going to get a refill/some food - great talking with you all!"<br><br>
+            "I see someone I need to catch up with - nice meeting everyone!"<br><br>
+            "I need to circulate a bit, but this was a great conversation!"
+        </div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Chapter 8: Digital Communication</h2>
+            <p>Navigating texts, social media, and online interactions</p>
+        </div>
+
+        <h3>Texting and Messaging</h3>
+        <div class="skill-card">
+            <h4>Texting Guidelines</h4>
+            <ul>
+                <li><strong>Response time:</strong> Reply within a reasonable time (usually within a few hours to a day for casual messages)</li>
+                <li><strong>Match their energy:</strong> If they send short texts, don't send paragraphs</li>
+                <li><strong>Use emojis sparingly:</strong> They can add tone but don't overdo it</li>
+                <li><strong>Read before sending:</strong> Check that your message is clear</li>
+                <li><strong>Don't double-text excessively:</strong> If they don't respond, wait before sending more</li>
+            </ul>
+        </div>
+
+        <h3>Social Media Etiquette</h3>
+        <div class="two-column">
+            <div class="skill-card">
+                <h4>Good Practices</h4>
+                <ul>
+                    <li>Comment positively on friends' posts</li>
+                    <li>Share interesting content</li>
+                    <li>Respond to comments on your posts</li>
+                    <li>Keep private matters private</li>
+                </ul>
+            </div>
+            <div class="skill-card">
+                <h4>Avoid</h4>
+                <ul>
+                    <li>Excessive posting</li>
+                    <li>Arguing in comments</li>
+                    <li>Sharing others' info without permission</li>
+                    <li>Venting when emotional</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>Online Dating Communication</h3>
+        <div class="tip-box">
+            <h4>First Message Tips</h4>
+            <ul>
+                <li>Reference something specific from their profile</li>
+                <li>Ask an open-ended question</li>
+                <li>Be genuine, not generic</li>
+                <li>Keep it brief (3-5 sentences)</li>
+            </ul>
+        </div>
+
+        <h3>Video Calls</h3>
+        <div class="skill-card">
+            <h4>Video Call Best Practices</h4>
+            <ul>
+                <li><strong>Environment:</strong> Good lighting, neutral background, minimize distractions</li>
+                <li><strong>Camera angle:</strong> At eye level, showing your face clearly</li>
+                <li><strong>Eye contact:</strong> Look at the camera when speaking, not the screen</li>
+                <li><strong>Audio:</strong> Mute when not speaking in groups</li>
+                <li><strong>Participation:</strong> Nod and react visibly since in-person cues are harder to see</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Quick Reference Cards</h2>
+            <p>Cut out and keep these handy reminders</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Conversation Starter Card</h4>
+            <p><strong>Situational:</strong> Comment on where you are</p>
+            <p><strong>Question:</strong> Ask their opinion or for info</p>
+            <p><strong>Compliment:</strong> Genuine observation</p>
+            <p><strong>Remember:</strong> Smile, open posture, face them</p>
+        </div>
+
+        <div class="worksheet">
+            <h4>Active Listening Card</h4>
+            <ol>
+                <li>Face the speaker</li>
+                <li>Make brief eye contact</li>
+                <li>Nod and give verbal cues</li>
+                <li>Don't interrupt</li>
+                <li>Ask follow-up questions</li>
+            </ol>
+        </div>
+
+        <div class="worksheet">
+            <h4>Exit Strategy Card</h4>
+            <ol>
+                <li>Signal: "Well, it's been great talking..."</li>
+                <li>Positive: Reference something from the chat</li>
+                <li>Future: Optional - suggest meeting again</li>
+                <li>Close: "Nice meeting you, take care!"</li>
+            </ol>
+        </div>
+
+        <div class="worksheet">
+            <h4>Managing Anxiety Card</h4>
+            <ul>
+                <li>Breathe slowly (4 counts in, 4 out)</li>
+                <li>Ground yourself (notice 5 things you can see)</li>
+                <li>Remember: It's okay to take breaks</li>
+                <li>Set small, achievable goals</li>
+                <li>You can leave when you need to</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Final Page -->
+    <div class="section" style="text-align: center; padding-top: 3rem;">
+        <h2 style="color: #667eea; font-size: 2rem; margin-bottom: 1rem;">You've Got This!</h2>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto;">Social skills are just that - skills. They can be learned, practiced, and improved. Be patient with yourself, celebrate small wins, and remember that every interaction is an opportunity to grow.</p>
+
+        <div class="tip-box" style="text-align: left; max-width: 500px; margin: 2rem auto;">
+            <h4>Final Reminders</h4>
+            <ul>
+                <li>Progress, not perfection</li>
+                <li>Your authentic self is valuable</li>
+                <li>Quality connections matter more than quantity</li>
+                <li>It's okay to rest and recharge</li>
+                <li>Seek support when you need it</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Spectrum Connect</strong></p>
+            <p>Building Connections, One Skill at a Time</p>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Based on research from UCLA PEERS Program, Organization for Autism Research, and other evidence-based sources.</p>
+        </div>
+    </div>
+</body>
+</html>

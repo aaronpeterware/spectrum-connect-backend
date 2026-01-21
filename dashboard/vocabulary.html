@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Vocabulary Builder | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-bg: #f5f3ff;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            text-decoration: none;
+            color: var(--gray-600);
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        .user-level {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        /* Stats Bar */
+        .vocab-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon.words { background: #dbeafe; }
+        .stat-icon.mastered { background: #d1fae5; }
+        .stat-icon.streak { background: #fef3c7; }
+        .stat-icon.today { background: #ede9fe; }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .mode-tab {
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--gray-600);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-tab:hover {
+            background: var(--gray-100);
+        }
+
+        .mode-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 50px;
+            border: 2px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .category-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Vocabulary Grid - Browse Mode */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .vocab-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
+        }
+
+        .vocab-card.mastered {
+            border-color: var(--success);
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+
+        .vocab-word {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .vocab-phonetic {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .vocab-pos {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .vocab-definition {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .vocab-example {
+            font-style: italic;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary-light);
+        }
+
+        .vocab-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .vocab-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .vocab-btn.audio {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .vocab-btn.audio:hover {
+            background: var(--gray-200);
+        }
+
+        .vocab-btn.learn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .vocab-btn.learn:hover {
+            background: var(--primary-dark);
+        }
+
+        .vocab-btn.mastered-btn {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Flashcard Mode */
+        .flashcard-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flashcard {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .flashcard:hover {
+            box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15);
+        }
+
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+        }
+
+        .flashcard.flipped .flashcard-front {
+            display: none;
+        }
+
+        .flashcard.flipped .flashcard-back {
+            display: block;
+        }
+
+        .flashcard-back {
+            display: none;
+        }
+
+        .flashcard-word {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .flashcard-hint {
+            font-size: 1rem;
+            color: var(--gray-400);
+        }
+
+        .flashcard-definition {
+            font-size: 1.5rem;
+            color: var(--gray-700);
+            margin-bottom: 1.5rem;
+        }
+
+        .flashcard-example {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gray-500);
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .flashcard-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .flashcard-nav-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .flashcard-nav-btn.prev {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .flashcard-nav-btn.prev:hover {
+            background: var(--gray-200);
+        }
+
+        .flashcard-nav-btn.next {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .flashcard-nav-btn.next:hover {
+            transform: scale(1.05);
+        }
+
+        .flashcard-nav-btn.know {
+            background: var(--success);
+            color: white;
+        }
+
+        .flashcard-nav-btn.dont-know {
+            background: var(--error);
+            color: white;
+        }
+
+        .flashcard-progress {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Mode */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            margin-right: 1rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .quiz-score {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .quiz-question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question-number {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-context {
+            font-size: 1rem;
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.25rem 1.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--error);
+            background: var(--error-light);
+        }
+
+        .quiz-option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--gray-600);
+        }
+
+        .quiz-option.selected .quiz-option-letter {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-option.correct .quiz-option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .quiz-option.incorrect .quiz-option-letter {
+            background: var(--error);
+            color: white;
+        }
+
+        .quiz-option-text {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .quiz-submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .quiz-submit-btn:disabled {
+            background: var(--gray-300);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Word Lists Section */
+        .word-lists-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .word-list-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .word-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .word-list-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .word-list-count {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .word-list-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .word-tag {
+            padding: 0.375rem 0.875rem;
+            background: var(--gray-100);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .word-tag:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        /* Collocation Section */
+        .collocation-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1rem;
+        }
+
+        .collocation-word {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .collocation-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .collocation-item {
+            padding: 0.5rem 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .vocab-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .vocab-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .word-lists-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+            .vocab-stats {
+                grid-template-columns: 1fr;
+            }
+            .mode-tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+
+                        <ul class="sidebar-nav">
+                <li><a href="index.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+            </ul>
+
+            <div class="sidebar-section">Learn</div>
+            <ul class="sidebar-nav">
+                <li><a href="learning.html"><span class="nav-icon">📚</span> Modules</a></li>
+                
+            </ul>
+
+            <div class="sidebar-section">Community</div>
+            <ul class="sidebar-nav">
+                <li><a href="community.html"><span class="nav-icon">👥</span> Community</a></li>
+            </ul>
+
+            <div class="sidebar-section">Progress</div>
+            <ul class="sidebar-nav">
+                <li><a href="progress.html"><span class="nav-icon">📈</span> My Progress</a></li>
+                <li><a href="achievements.html"><span class="nav-icon">🏆</span> Achievements</a></li>
+            </ul>
+
+            <div class="sidebar-section">Account</div>
+            <ul class="sidebar-nav">
+                <li><a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a></li>
+                <li><a href="billing.html"><span class="nav-icon">💳</span> Billing</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Vocabulary Builder</h1>
+                <p class="page-subtitle">Master 500+ medical, nursing, and academic vocabulary words essential for IELTS success. Vocabulary accounts for 25% of your Speaking and Writing scores.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="vocab-stats">
+                <div class="stat-card">
+                    <div class="stat-icon words">&#128218;</div>
+                    <div class="stat-value">547</div>
+                    <div class="stat-label">Total Words</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon mastered">&#10003;</div>
+                    <div class="stat-value">128</div>
+                    <div class="stat-label">Mastered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon streak">&#128293;</div>
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon today">&#127919;</div>
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Learned Today</div>
+                </div>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="mode-tabs">
+                <button class="mode-tab active" onclick="switchMode('browse')">&#128218; Browse</button>
+                <button class="mode-tab" onclick="switchMode('flashcards')">&#127183; Flashcards</button>
+                <button class="mode-tab" onclick="switchMode('quiz')">&#129504; Quiz Mode</button>
+                <button class="mode-tab" onclick="switchMode('lists')">&#128203; Word Lists</button>
+                <button class="mode-tab" onclick="switchMode('collocations')">&#128279; Collocations</button>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters">
+                <button class="category-btn active" onclick="filterCategory('all')">All Words</button>
+                <button class="category-btn" onclick="filterCategory('medical')">Medical/Nursing</button>
+                <button class="category-btn" onclick="filterCategory('academic')">Academic Word List</button>
+                <button class="category-btn" onclick="filterCategory('healthcare')">Healthcare Systems</button>
+                <button class="category-btn" onclick="filterCategory('anatomy')">Anatomy & Body</button>
+                <button class="category-btn" onclick="filterCategory('conditions')">Conditions & Diseases</button>
+                <button class="category-btn" onclick="filterCategory('procedures')">Procedures & Treatments</button>
+                <button class="category-btn" onclick="filterCategory('writing')">Writing Task Vocab</button>
+                <button class="category-btn" onclick="filterCategory('speaking')">Speaking Topics</button>
+            </div>
+
+            <!-- Browse Mode -->
+            <div id="browse-section" class="content-section active">
+                <div class="vocab-grid">
+                    <!-- Medical/Nursing Vocabulary -->
+                    <div class="vocab-card" data-category="medical anatomy">
+                        <div class="vocab-word">Cardiovascular</div>
+                        <div class="vocab-phonetic">/kar-dee-oh-VAS-kyoo-lar/</div>
+                        <span class="vocab-pos">adjective</span>
+                        <div class="vocab-definition">Relating to the heart and blood vessels; the system responsible for circulating blood throughout the body.</div>
+                        <div class="vocab-example">"The patient was admitted with cardiovascular complications following the surgery."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('cardiovascular')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical procedures">
+                        <div class="vocab-word">Triage</div>
+                        <div class="vocab-phonetic">/tree-AHZH/</div>
+                        <span class="vocab-pos">noun / verb</span>
+                        <div class="vocab-definition">The process of determining the priority of patients' treatments based on the severity of their condition.</div>
+                        <div class="vocab-example">"Emergency nurses must perform triage quickly and accurately to ensure the most critical patients receive immediate care."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('triage')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical conditions">
+                        <div class="vocab-word">Chronic</div>
+                        <div class="vocab-phonetic">/KRON-ik/</div>
+                        <span class="vocab-pos">adjective</span>
+                        <div class="vocab-definition">Persisting for a long time or constantly recurring; used to describe ongoing medical conditions.</div>
+                        <div class="vocab-example">"Managing chronic conditions requires long-term care plans and regular patient follow-ups."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('chronic')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical procedures">
+                        <div class="vocab-word">Administer</div>
+                        <div class="vocab-phonetic">/ad-MIN-ih-ster/</div>
+                        <span class="vocab-pos">verb</span>
+                        <div class="vocab-definition">To give or apply (a medication, treatment, or test) to a patient.</div>
+                        <div class="vocab-example">"Nurses must administer medications according to the prescribed dosage and schedule."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('administer')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical healthcare">
+                        <div class="vocab-word">Prognosis</div>
+                        <div class="vocab-phonetic">/prog-NOH-sis/</div>
+                        <span class="vocab-pos">noun</span>
+                        <div class="vocab-definition">A forecast of the likely course or outcome of a disease or ailment.</div>
+                        <div class="vocab-example">"The doctor discussed the patient's prognosis with the family, explaining the expected recovery timeline."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('prognosis')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card mastered" data-category="academic writing">
+                        <div class="vocab-word">Significantly</div>
+                        <div class="vocab-phonetic">/sig-NIF-ih-kant-lee/</div>
+                        <span class="vocab-pos">adverb</span>
+                        <div class="vocab-definition">In a sufficiently great or important way as to be worthy of attention; to a notable degree.</div>
+                        <div class="vocab-example">"The number of patients with respiratory conditions has increased significantly over the past decade."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('significantly')">&#128266; Listen</button>
+                            <button class="vocab-btn mastered-btn">&#10003; Mastered</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical anatomy">
+                        <div class="vocab-word">Respiratory</div>
+                        <div class="vocab-phonetic">/RES-pir-uh-tor-ee/</div>
+                        <span class="vocab-pos">adjective</span>
+                        <div class="vocab-definition">Relating to or affecting breathing and the organs involved in breathing (lungs, airways).</div>
+                        <div class="vocab-example">"The patient was placed on a respiratory support machine to assist with breathing."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('respiratory')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical conditions">
+                        <div class="vocab-word">Acute</div>
+                        <div class="vocab-phonetic">/uh-KYOOT/</div>
+                        <span class="vocab-pos">adjective</span>
+                        <div class="vocab-definition">Of a disease or symptoms: severe and sudden in onset, typically of short duration.</div>
+                        <div class="vocab-example">"The patient presented with acute abdominal pain that required immediate investigation."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('acute')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="academic writing">
+                        <div class="vocab-word">Furthermore</div>
+                        <div class="vocab-phonetic">/fer-ther-MOR/</div>
+                        <span class="vocab-pos">adverb</span>
+                        <div class="vocab-definition">In addition; besides; used to introduce a new point in an argument.</div>
+                        <div class="vocab-example">"The study found positive results. Furthermore, the side effects were minimal compared to traditional treatments."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('furthermore')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical procedures">
+                        <div class="vocab-word">Diagnosis</div>
+                        <div class="vocab-phonetic">/dy-ag-NOH-sis/</div>
+                        <span class="vocab-pos">noun</span>
+                        <div class="vocab-definition">The identification of the nature of an illness or other problem by examination of the symptoms.</div>
+                        <div class="vocab-example">"Early diagnosis of the condition significantly improves patient outcomes."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('diagnosis')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="medical healthcare">
+                        <div class="vocab-word">Palliative</div>
+                        <div class="vocab-phonetic">/PAL-ee-uh-tiv/</div>
+                        <span class="vocab-pos">adjective</span>
+                        <div class="vocab-definition">Relieving pain or alleviating a problem without dealing with the underlying cause; comfort care.</div>
+                        <div class="vocab-example">"Palliative care focuses on improving quality of life for patients with serious illnesses."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('palliative')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+
+                    <div class="vocab-card" data-category="academic writing">
+                        <div class="vocab-word">Nevertheless</div>
+                        <div class="vocab-phonetic">/nev-er-the-LES/</div>
+                        <span class="vocab-pos">adverb</span>
+                        <div class="vocab-definition">In spite of that; notwithstanding; all the same; used to introduce a contrasting point.</div>
+                        <div class="vocab-example">"The treatment showed some side effects. Nevertheless, the overall benefits outweigh the risks."</div>
+                        <div class="vocab-actions">
+                            <button class="vocab-btn audio" onclick="playAudio('nevertheless')">&#128266; Listen</button>
+                            <button class="vocab-btn learn">&#10003; Mark Learned</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; padding: 2rem;">
+                    <button class="quiz-submit-btn" style="max-width: 300px;" onclick="loadMoreWords()">Load More Words</button>
+                </div>
+            </div>
+
+            <!-- Flashcard Mode -->
+            <div id="flashcards-section" class="content-section">
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-front">
+                            <div class="flashcard-word" id="fc-word">Cardiovascular</div>
+                            <div class="flashcard-hint">Click to reveal definition</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-definition" id="fc-definition">Relating to the heart and blood vessels; the system responsible for circulating blood throughout the body.</div>
+                            <div class="flashcard-example" id="fc-example">"The patient was admitted with cardiovascular complications following the surgery."</div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-nav">
+                        <button class="flashcard-nav-btn dont-know" onclick="markWord('dont-know')" title="I don't know this">&#10060;</button>
+                        <button class="flashcard-nav-btn prev" onclick="prevCard()" title="Previous">&#8592;</button>
+                        <button class="flashcard-nav-btn next" onclick="nextCard()" title="Next">&#8594;</button>
+                        <button class="flashcard-nav-btn know" onclick="markWord('know')" title="I know this">&#10003;</button>
+                    </div>
+
+                    <div class="flashcard-progress">
+                        Card <span id="current-card">1</span> of <span id="total-cards">50</span> |
+                        <span style="color: var(--success);">&#10003; Known: <span id="known-count">0</span></span> |
+                        <span style="color: var(--error);">&#10060; Review: <span id="review-count">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Mode -->
+            <div id="quiz-section" class="content-section">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 20%"></div>
+                        </div>
+                        <div class="quiz-score">Score: 80/100</div>
+                    </div>
+
+                    <div class="quiz-question-card">
+                        <div class="quiz-question-number">Question 2 of 10</div>
+                        <div class="quiz-question">What does "triage" mean in a medical context?</div>
+                        <div class="quiz-context">Select the best answer from the options below.</div>
+
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectOption(this)">
+                                <div class="quiz-option-letter">A</div>
+                                <div class="quiz-option-text">A type of medication used for pain relief</div>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(this)">
+                                <div class="quiz-option-letter">B</div>
+                                <div class="quiz-option-text">The process of sorting patients by the urgency of their need for care</div>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(this)">
+                                <div class="quiz-option-letter">C</div>
+                                <div class="quiz-option-text">A surgical procedure for heart conditions</div>
+                            </div>
+                            <div class="quiz-option" onclick="selectOption(this)">
+                                <div class="quiz-option-letter">D</div>
+                                <div class="quiz-option-text">A medical device used for monitoring vital signs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="quiz-submit-btn" onclick="submitAnswer()">Submit Answer</button>
+                </div>
+            </div>
+
+            <!-- Word Lists Section -->
+            <div id="lists-section" class="content-section">
+                <div class="word-lists-grid">
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Medical Terminology - Body Systems</div>
+                            <div class="word-list-count">75 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">cardiovascular</span>
+                            <span class="word-tag">respiratory</span>
+                            <span class="word-tag">gastrointestinal</span>
+                            <span class="word-tag">neurological</span>
+                            <span class="word-tag">musculoskeletal</span>
+                            <span class="word-tag">endocrine</span>
+                            <span class="word-tag">renal</span>
+                            <span class="word-tag">hepatic</span>
+                            <span class="word-tag">pulmonary</span>
+                            <span class="word-tag">dermatological</span>
+                            <span class="word-tag">immune</span>
+                            <span class="word-tag">lymphatic</span>
+                            <span class="word-tag">+63 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Common Conditions & Diseases</div>
+                            <div class="word-list-count">85 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">hypertension</span>
+                            <span class="word-tag">diabetes</span>
+                            <span class="word-tag">pneumonia</span>
+                            <span class="word-tag">arthritis</span>
+                            <span class="word-tag">dementia</span>
+                            <span class="word-tag">stroke</span>
+                            <span class="word-tag">infection</span>
+                            <span class="word-tag">inflammation</span>
+                            <span class="word-tag">fracture</span>
+                            <span class="word-tag">anemia</span>
+                            <span class="word-tag">asthma</span>
+                            <span class="word-tag">+74 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Nursing Procedures & Actions</div>
+                            <div class="word-list-count">60 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">administer</span>
+                            <span class="word-tag">assess</span>
+                            <span class="word-tag">monitor</span>
+                            <span class="word-tag">document</span>
+                            <span class="word-tag">triage</span>
+                            <span class="word-tag">catheterize</span>
+                            <span class="word-tag">intubate</span>
+                            <span class="word-tag">resuscitate</span>
+                            <span class="word-tag">irrigate</span>
+                            <span class="word-tag">suture</span>
+                            <span class="word-tag">+50 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Academic Word List (AWL) - Sublist 1</div>
+                            <div class="word-list-count">60 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">analysis</span>
+                            <span class="word-tag">approach</span>
+                            <span class="word-tag">area</span>
+                            <span class="word-tag">assessment</span>
+                            <span class="word-tag">assume</span>
+                            <span class="word-tag">authority</span>
+                            <span class="word-tag">available</span>
+                            <span class="word-tag">benefit</span>
+                            <span class="word-tag">concept</span>
+                            <span class="word-tag">consistent</span>
+                            <span class="word-tag">constitutional</span>
+                            <span class="word-tag">+49 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Writing Task 1 - Trend Vocabulary</div>
+                            <div class="word-list-count">45 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">increase</span>
+                            <span class="word-tag">decrease</span>
+                            <span class="word-tag">fluctuate</span>
+                            <span class="word-tag">peak</span>
+                            <span class="word-tag">plateau</span>
+                            <span class="word-tag">surge</span>
+                            <span class="word-tag">plummet</span>
+                            <span class="word-tag">stabilize</span>
+                            <span class="word-tag">gradually</span>
+                            <span class="word-tag">dramatically</span>
+                            <span class="word-tag">+35 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Writing Task 2 - Linking Words</div>
+                            <div class="word-list-count">50 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">furthermore</span>
+                            <span class="word-tag">moreover</span>
+                            <span class="word-tag">nevertheless</span>
+                            <span class="word-tag">however</span>
+                            <span class="word-tag">consequently</span>
+                            <span class="word-tag">therefore</span>
+                            <span class="word-tag">in addition</span>
+                            <span class="word-tag">on the other hand</span>
+                            <span class="word-tag">as a result</span>
+                            <span class="word-tag">+41 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Speaking Part 1 - Common Topics</div>
+                            <div class="word-list-count">80 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">hometown</span>
+                            <span class="word-tag">accommodation</span>
+                            <span class="word-tag">occupation</span>
+                            <span class="word-tag">leisure</span>
+                            <span class="word-tag">routine</span>
+                            <span class="word-tag">preferences</span>
+                            <span class="word-tag">hobbies</span>
+                            <span class="word-tag">cuisine</span>
+                            <span class="word-tag">transport</span>
+                            <span class="word-tag">technology</span>
+                            <span class="word-tag">+70 more</span>
+                        </div>
+                    </div>
+
+                    <div class="word-list-card">
+                        <div class="word-list-header">
+                            <div class="word-list-title">Healthcare Systems & Policy</div>
+                            <div class="word-list-count">55 words</div>
+                        </div>
+                        <div class="word-list-items">
+                            <span class="word-tag">Medicare</span>
+                            <span class="word-tag">insurance</span>
+                            <span class="word-tag">policy</span>
+                            <span class="word-tag">regulation</span>
+                            <span class="word-tag">accreditation</span>
+                            <span class="word-tag">compliance</span>
+                            <span class="word-tag">protocol</span>
+                            <span class="word-tag">guidelines</span>
+                            <span class="word-tag">legislation</span>
+                            <span class="word-tag">+46 more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collocations Section -->
+            <div id="collocations-section" class="content-section">
+                <p style="margin-bottom: 1.5rem; color: var(--gray-600);">
+                    <strong>What are collocations?</strong> A collocation is a group of words that frequently appear together. Using collocations makes your English sound more natural and fluent, which directly impacts your Speaking and Writing band scores.
+                </p>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">TREATMENT</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">receive treatment</span>
+                        <span class="collocation-item">undergo treatment</span>
+                        <span class="collocation-item">administer treatment</span>
+                        <span class="collocation-item">effective treatment</span>
+                        <span class="collocation-item">alternative treatment</span>
+                        <span class="collocation-item">treatment plan</span>
+                        <span class="collocation-item">course of treatment</span>
+                        <span class="collocation-item">respond to treatment</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">PATIENT</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">patient care</span>
+                        <span class="collocation-item">patient safety</span>
+                        <span class="collocation-item">patient outcome</span>
+                        <span class="collocation-item">critically ill patient</span>
+                        <span class="collocation-item">elderly patient</span>
+                        <span class="collocation-item">patient recovery</span>
+                        <span class="collocation-item">patient assessment</span>
+                        <span class="collocation-item">patient confidentiality</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">RISK</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">pose a risk</span>
+                        <span class="collocation-item">assess the risk</span>
+                        <span class="collocation-item">minimize risk</span>
+                        <span class="collocation-item">high risk</span>
+                        <span class="collocation-item">risk factor</span>
+                        <span class="collocation-item">at risk</span>
+                        <span class="collocation-item">health risk</span>
+                        <span class="collocation-item">reduce the risk</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">HEALTH</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">public health</span>
+                        <span class="collocation-item">mental health</span>
+                        <span class="collocation-item">health care</span>
+                        <span class="collocation-item">health benefits</span>
+                        <span class="collocation-item">health outcomes</span>
+                        <span class="collocation-item">health policy</span>
+                        <span class="collocation-item">health promotion</span>
+                        <span class="collocation-item">deteriorating health</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">ENVIRONMENT (IELTS Topics)</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">carbon emissions</span>
+                        <span class="collocation-item">carbon footprint</span>
+                        <span class="collocation-item">climate change</span>
+                        <span class="collocation-item">renewable energy</span>
+                        <span class="collocation-item">environmental impact</span>
+                        <span class="collocation-item">sustainable development</span>
+                        <span class="collocation-item">global warming</span>
+                        <span class="collocation-item">air pollution</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">TECHNOLOGY (IELTS Topics)</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">state-of-the-art</span>
+                        <span class="collocation-item">computer literate</span>
+                        <span class="collocation-item">artificial intelligence</span>
+                        <span class="collocation-item">digital divide</span>
+                        <span class="collocation-item">technological advancement</span>
+                        <span class="collocation-item">cutting-edge technology</span>
+                        <span class="collocation-item">social media</span>
+                        <span class="collocation-item">online platform</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">EDUCATION (IELTS Topics)</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">acquire knowledge</span>
+                        <span class="collocation-item">higher education</span>
+                        <span class="collocation-item">academic achievement</span>
+                        <span class="collocation-item">educational institution</span>
+                        <span class="collocation-item">learning outcomes</span>
+                        <span class="collocation-item">vocational training</span>
+                        <span class="collocation-item">lifelong learning</span>
+                        <span class="collocation-item">distance learning</span>
+                    </div>
+                </div>
+
+                <div class="collocation-card">
+                    <div class="collocation-word">WRITING TASK 1 - Describing Trends</div>
+                    <div class="collocation-list">
+                        <span class="collocation-item">rose sharply</span>
+                        <span class="collocation-item">increased dramatically</span>
+                        <span class="collocation-item">declined steadily</span>
+                        <span class="collocation-item">remained stable</span>
+                        <span class="collocation-item">reached a peak</span>
+                        <span class="collocation-item">hit a low</span>
+                        <span class="collocation-item">fluctuated considerably</span>
+                        <span class="collocation-item">leveled off</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Flashcard data
+        const flashcards = [
+            { word: 'Cardiovascular', definition: 'Relating to the heart and blood vessels; the system responsible for circulating blood throughout the body.', example: '"The patient was admitted with cardiovascular complications following the surgery."' },
+            { word: 'Triage', definition: 'The process of determining the priority of patients\' treatments based on the severity of their condition.', example: '"Emergency nurses must perform triage quickly and accurately."' },
+            { word: 'Chronic', definition: 'Persisting for a long time or constantly recurring; used to describe ongoing medical conditions.', example: '"Managing chronic conditions requires long-term care plans."' },
+            { word: 'Acute', definition: 'Of a disease or symptoms: severe and sudden in onset, typically of short duration.', example: '"The patient presented with acute abdominal pain."' },
+            { word: 'Prognosis', definition: 'A forecast of the likely course or outcome of a disease or ailment.', example: '"The doctor discussed the patient\'s prognosis with the family."' },
+            { word: 'Administer', definition: 'To give or apply (a medication, treatment, or test) to a patient.', example: '"Nurses must administer medications according to the prescribed dosage."' },
+            { word: 'Palliative', definition: 'Relieving pain or alleviating a problem without dealing with the underlying cause.', example: '"Palliative care focuses on improving quality of life."' },
+            { word: 'Diagnosis', definition: 'The identification of the nature of an illness by examination of symptoms.', example: '"Early diagnosis significantly improves patient outcomes."' },
+            { word: 'Significantly', definition: 'In a sufficiently great or important way as to be worthy of attention.', example: '"Cases have increased significantly over the past decade."' },
+            { word: 'Furthermore', definition: 'In addition; besides; used to introduce a new point in an argument.', example: '"The treatment was effective. Furthermore, side effects were minimal."' },
+        ];
+
+        let currentCardIndex = 0;
+        let knownCount = 0;
+        let reviewCount = 0;
+
+        function switchMode(mode) {
+            // Update tabs
+            document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(mode + '-section').classList.add('active');
+        }
+
+        function filterCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards (simplified - in real app would filter based on data-category)
+            const cards = document.querySelectorAll('.vocab-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const categories = card.getAttribute('data-category') || '';
+                    card.style.display = categories.includes(category) ? 'block' : 'none';
+                }
+            });
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function updateFlashcard() {
+            const card = flashcards[currentCardIndex];
+            document.getElementById('fc-word').textContent = card.word;
+            document.getElementById('fc-definition').textContent = card.definition;
+            document.getElementById('fc-example').textContent = card.example;
+            document.getElementById('current-card').textContent = currentCardIndex + 1;
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function nextCard() {
+            if (currentCardIndex < flashcards.length - 1) {
+                currentCardIndex++;
+                updateFlashcard();
+            }
+        }
+
+        function prevCard() {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateFlashcard();
+            }
+        }
+
+        function markWord(status) {
+            if (status === 'know') {
+                knownCount++;
+                document.getElementById('known-count').textContent = knownCount;
+            } else {
+                reviewCount++;
+                document.getElementById('review-count').textContent = reviewCount;
+            }
+            nextCard();
+        }
+
+        function selectOption(element) {
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function submitAnswer() {
+            const selected = document.querySelector('.quiz-option.selected');
+            if (selected) {
+                // Check if correct (B is correct for the triage question)
+                const isCorrect = selected.querySelector('.quiz-option-letter').textContent === 'B';
+                selected.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                // Show correct answer if wrong
+                if (!isCorrect) {
+                    document.querySelectorAll('.quiz-option').forEach(opt => {
+                        if (opt.querySelector('.quiz-option-letter').textContent === 'B') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+            }
+        }
+
+        function playAudio(word) {
+            // Use Web Speech API for pronunciation
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-AU'; // Australian English
+            utterance.rate = 0.8;
+            speechSynthesis.speak(utterance);
+        }
+
+        function loadMoreWords() {
+            alert('More vocabulary words would be loaded here. In the full version, this loads additional words from the database.');
+        }
+
+        // Initialize
+        document.getElementById('total-cards').textContent = flashcards.length;
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - Pro Member`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

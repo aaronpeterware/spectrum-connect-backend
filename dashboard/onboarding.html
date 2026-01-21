@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Welcome to Spectrum Connect | Get Started</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="auth.js"></script>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-bg: #f5f3ff;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-area-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #ede9fe 50%, #ddd6fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .bg-shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: var(--success);
+            top: 50%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(5deg); }
+            50% { transform: translate(-10px, 20px) rotate(-5deg); }
+            75% { transform: translate(-20px, -10px) rotate(3deg); }
+        }
+
+        /* Main Container */
+        .onboarding-container {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gray-200);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .progress-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--gray-400);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2);
+        }
+
+        .progress-step.completed {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-label {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            text-align: center;
+            width: 80px;
+            transition: color 0.3s;
+        }
+
+        .progress-label.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Card */
+        .onboarding-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Step Content */
+        .step {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .step-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .step-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+
+        /* Avatar Upload */
+        .avatar-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--gray-100) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray-400);
+            border: 4px solid white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .avatar-preview:hover,
+        .avatar-preview:active {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .avatar-preview:hover .avatar-overlay,
+        .avatar-preview:active .avatar-overlay {
+            opacity: 1;
+        }
+
+        /* Show overlay on mobile always for better UX */
+        @media (hover: none) and (pointer: coarse) {
+            .avatar-overlay {
+                opacity: 0.7;
+                background: rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .avatar-input {
+            display: none;
+        }
+
+        .avatar-hint {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .avatar-upload-btn {
+            margin-top: 0.75rem;
+            padding: 0.625rem 1.25rem;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .avatar-upload-btn:active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Toggle Group (Yes/No) */
+        .toggle-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .toggle-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        /* Skill Rating */
+        .skill-section {
+            margin-bottom: 2rem;
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .skill-icon.listening { background: #dbeafe; }
+        .skill-icon.reading { background: #dcfce7; }
+        .skill-icon.writing { background: #fef3c7; }
+        .skill-icon.speaking { background: #f3e8ff; }
+
+        .skill-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .skill-rating {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .rating-option {
+            flex: 1;
+            padding: 0.75rem 0.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .rating-option:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .rating-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+        }
+
+        .rating-option.selected .rating-emoji {
+            animation: pop 0.3s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .rating-emoji {
+            font-size: 1.75rem;
+            display: block;
+            line-height: 1;
+        }
+
+        .rating-number {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            display: block;
+            margin-top: 0.35rem;
+        }
+
+        .rating-option.selected .rating-number {
+            color: var(--primary);
+        }
+
+        /* Summary Card */
+        .summary-section {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, white 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .summary-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.25rem;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        /* Study Plan */
+        .study-plan {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--primary-bg);
+        }
+
+        .plan-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .plan-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .plan-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .plan-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .plan-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .plan-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 10px;
+        }
+
+        .plan-item-icon {
+            font-size: 1.25rem;
+        }
+
+        .plan-item-text {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .plan-item-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            min-height: 48px; /* Touch-friendly minimum */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Payment Step Styles */
+        .trial-info-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, var(--success-light) 0%, #ecfdf5 100%);
+            border: 2px solid var(--success);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trial-icon {
+            font-size: 2.5rem;
+        }
+
+        .trial-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .trial-date {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .trial-date span {
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .price-summary {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .price-crossed {
+            text-decoration: line-through;
+            color: var(--gray-400);
+        }
+
+        .price-final {
+            border-top: 2px solid var(--gray-200);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .price-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gray-900);
+        }
+
+        .price-period {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .price-savings {
+            text-align: center;
+            background: #dcfce7;
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .included-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .included-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-700);
+            margin-bottom: 0.75rem;
+        }
+
+        .included-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .included-list li {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .included-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--success);
+            border-radius: 50%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
+            background-size: 12px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .payment-guarantee {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .guarantee-icon {
+            color: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .included-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 100px; /* Space for fixed button */
+            }
+
+            .onboarding-container {
+                padding: 0.75rem;
+                padding-bottom: 140px; /* More space for fixed buttons */
+            }
+
+            .logo {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+
+            .onboarding-card {
+                padding: 0;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            .step {
+                padding: 1.25rem;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            }
+
+            .step-header {
+                text-align: center;
+            }
+
+            .step-emoji {
+                font-size: 2.5rem;
+            }
+
+            .step-title {
+                font-size: 1.35rem;
+                line-height: 1.3;
+            }
+
+            .step-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-label {
+                font-size: 0.9rem;
+            }
+
+            .form-input, .form-select, .form-textarea {
+                padding: 0.875rem 1rem;
+                font-size: 16px !important; /* Prevents iOS zoom */
+                min-height: 48px; /* Touch-friendly */
+            }
+
+            /* Progress indicator - mobile optimized */
+            .progress-container {
+                margin-bottom: 1.25rem;
+                padding: 0 0.5rem;
+                position: sticky;
+                top: 0;
+                background: linear-gradient(135deg, var(--primary-bg) 0%, #ede9fe 50%, #ddd6fe 100%);
+                padding-top: 0.5rem;
+                padding-bottom: 0.75rem;
+                z-index: 50;
+            }
+
+            .progress-steps {
+                gap: 0;
+            }
+
+            .progress-step {
+                width: 36px;
+                height: 36px;
+                font-size: 0.85rem;
+                font-weight: 700;
+            }
+
+            .progress-step.active {
+                transform: scale(1.15);
+                box-shadow: 0 0 0 4px rgba(123, 91, 152, 0.25);
+            }
+
+            .progress-labels {
+                display: flex; /* Show labels on mobile */
+                margin-top: 0.5rem;
+            }
+
+            .progress-label {
+                font-size: 0.65rem;
+                width: 60px;
+            }
+
+            .skill-section {
+                margin-bottom: 1.25rem;
+            }
+
+            .skill-header {
+                margin-bottom: 0.75rem;
+            }
+
+            .skill-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .skill-name {
+                font-size: 1rem;
+            }
+
+            .skill-rating {
+                flex-wrap: nowrap;
+                gap: 0.375rem;
+            }
+
+            .rating-option {
+                flex: 1;
+                padding: 0.75rem 0.25rem;
+                border-radius: 10px;
+                min-width: 0;
+                min-height: 70px; /* Touch-friendly */
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .rating-emoji {
+                font-size: 1.5rem;
+            }
+
+            .rating-number {
+                font-size: 0.75rem;
+                margin-top: 0.25rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.75rem;
+            }
+
+            .summary-item {
+                padding: 0.875rem;
+            }
+
+            .summary-label {
+                font-size: 0.7rem;
+            }
+
+            .summary-value {
+                font-size: 0.95rem;
+            }
+
+            .study-plan {
+                padding: 1rem;
+            }
+
+            .plan-header {
+                margin-bottom: 0.75rem;
+            }
+
+            .plan-icon {
+                font-size: 1.5rem;
+            }
+
+            .plan-title {
+                font-size: 1rem;
+            }
+
+            .plan-item {
+                padding: 0.75rem;
+                min-height: 48px;
+            }
+
+            /* Fixed bottom buttons - mobile optimized */
+            .btn-group {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                flex-direction: row;
+                gap: 0.75rem;
+                padding: 1rem;
+                padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+                background: white;
+                box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+                z-index: 100;
+                border-radius: 20px 20px 0 0;
+            }
+
+            .btn-group .btn {
+                flex: 1;
+                padding: 1rem;
+                min-height: 52px; /* Extra touch-friendly */
+                font-size: 1rem;
+            }
+
+            .btn-group .btn-secondary {
+                flex: 0 0 auto;
+                padding: 1rem 1.25rem;
+                min-height: 52px;
+            }
+
+            .btn-group .btn-primary,
+            .btn-group .btn-success {
+                font-weight: 700;
+                font-size: 1rem;
+            }
+
+            .avatar-upload {
+                margin-bottom: 1.5rem;
+            }
+
+            .avatar-preview {
+                width: 100px;
+                height: 100px;
+                min-width: 100px; /* Touch target */
+            }
+
+            .avatar-hint {
+                font-size: 0.9rem;
+                color: var(--gray-600);
+            }
+
+            .toggle-group {
+                gap: 0.75rem;
+            }
+
+            .toggle-btn {
+                padding: 1rem 1.25rem;
+                font-size: 1rem;
+                min-height: 52px; /* Touch-friendly */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rating-option {
+                flex: 1;
+                padding: 0.6rem 0.2rem;
+                min-height: 65px;
+            }
+
+            .rating-emoji {
+                font-size: 1.3rem;
+            }
+
+            .rating-number {
+                font-size: 0.7rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-title {
+                font-size: 1.2rem;
+            }
+
+            .progress-label {
+                font-size: 0.6rem;
+                width: 50px;
+            }
+
+            .progress-step {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .rating-option {
+                padding: 0.5rem 0.15rem;
+                min-height: 60px;
+            }
+
+            .rating-emoji {
+                font-size: 1.2rem;
+            }
+
+            .rating-number {
+                font-size: 0.65rem;
+                margin-top: 0.2rem;
+            }
+
+            .progress-labels {
+                display: none; /* Hide on very small screens */
+            }
+
+            .btn-group .btn {
+                padding: 0.875rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Keyboard handling - prevent inputs from being covered */
+        @supports (-webkit-touch-callout: none) {
+            /* iOS specific */
+            .step {
+                padding-bottom: 2rem;
+            }
+
+            .form-input:focus,
+            .form-select:focus,
+            .form-textarea:focus {
+                scroll-margin-bottom: 150px;
+            }
+        }
+    </style>
+</head>
+<body data-no-mobile-nav data-no-mobile-header>
+    <!-- Background Shapes -->
+    <div class="bg-shapes">
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+        <div class="bg-shape"></div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti" id="confetti"></div>
+
+    <div class="onboarding-container">
+        <!-- Logo -->
+        <a href="/dashboard/" class="logo">
+            <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+            <span class="logo-tagline">Social Skills</span>
+        </a>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="progress-line">
+                    <div class="progress-line-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-step active" data-step="1">1</div>
+                <div class="progress-step" data-step="2">2</div>
+                <div class="progress-step" data-step="3">3</div>
+                <div class="progress-step" data-step="4">4</div>
+            </div>
+            <div class="progress-labels">
+                <span class="progress-label active">Profile</span>
+                <span class="progress-label">Goals</span>
+                <span class="progress-label">Skills</span>
+                <span class="progress-label">Start!</span>
+            </div>
+        </div>
+
+        <!-- Onboarding Card -->
+        <div class="onboarding-card">
+            <!-- Step 1: Welcome & Profile -->
+            <div class="step active" data-step="1">
+                <div class="step-header">
+                    <div class="step-emoji">&#128075;</div>
+                    <h2 class="step-title">Welcome to Spectrum Connect!</h2>
+                    <p class="step-subtitle">Let's set up your profile so we can personalize your learning journey</p>
+                </div>
+
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatar-preview" onclick="document.getElementById('avatar-input').click()" role="button" aria-label="Upload profile photo" tabindex="0">
+                        <span id="avatar-placeholder">&#128100;</span>
+                        <img id="avatar-image" style="display: none;" alt="Profile picture">
+                        <div class="avatar-overlay">&#128247;</div>
+                    </div>
+                    <input type="file" class="avatar-input" id="avatar-input" accept="image/*" capture="user" onchange="previewAvatar(this)">
+                    <button type="button" class="avatar-upload-btn" onclick="document.getElementById('avatar-input').click()">
+                        Add Photo
+                    </button>
+                    <p class="avatar-hint">Tap to add a photo (optional)</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Age Range</label>
+                        <select class="form-select" id="ageRange">
+                            <option value="">Select your age</option>
+                            <option value="18-25">18-25 years</option>
+                            <option value="26-35">26-35 years</option>
+                            <option value="36-45">36-45 years</option>
+                            <option value="46-55">46-55 years</option>
+                            <option value="55+">55+ years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" id="gender">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Country *</label>
+                    <select class="form-select" id="country" required>
+                        <option value="">Select your country</option>
+                        <option value="philippines">Philippines</option>
+                        <option value="india">India</option>
+                        <option value="nepal">Nepal</option>
+                        <option value="kenya">Kenya</option>
+                        <option value="nigeria">Nigeria</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="ireland">Ireland</option>
+                        <option value="pakistan">Pakistan</option>
+                        <option value="bangladesh">Bangladesh</option>
+                        <option value="sri-lanka">Sri Lanka</option>
+                        <option value="zimbabwe">Zimbabwe</option>
+                        <option value="south-africa">South Africa</option>
+                        <option value="ghana">Ghana</option>
+                        <option value="malaysia">Malaysia</option>
+                        <option value="singapore">Singapore</option>
+                        <option value="usa">United States</option>
+                        <option value="canada">Canada</option>
+                        <option value="australia">Australia</option>
+                        <option value="new-zealand">New Zealand</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Continue <span>&#8594;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Your Goals -->
+            <div class="step" data-step="2">
+                <div class="step-header">
+                    <div class="step-emoji">&#127919;</div>
+                    <h2 class="step-title">What Are Your Goals?</h2>
+                    <p class="step-subtitle">Tell us about your nursing career dreams in Australia</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">What's your dream nursing job in Australia? *</label>
+                    <textarea class="form-textarea" id="dreamJob" placeholder="e.g., I want to work as a registered nurse in a major hospital in Sydney, specializing in emergency care..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Target IELTS Score *</label>
+                        <select class="form-select" id="targetScore" required>
+                            <option value="">Select target score</option>
+                            <option value="6.0">Band 6.0</option>
+                            <option value="6.5">Band 6.5</option>
+                            <option value="7.0">Band 7.0 (Most common for nursing)</option>
+                            <option value="7.5">Band 7.5</option>
+                            <option value="8.0">Band 8.0+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">When do you need to pass?</label>
+                        <select class="form-select" id="timeline">
+                            <option value="">Select timeline</option>
+                            <option value="1-month">Within 1 month</option>
+                            <option value="3-months">Within 3 months</option>
+                            <option value="6-months">Within 6 months</option>
+                            <option value="not-sure">Not sure yet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Have you taken IELTS before?</label>
+                    <div class="toggle-group">
+                        <button type="button" class="toggle-btn" data-value="yes" onclick="toggleIeltsTaken(this)">
+                            <span>&#9989;</span> Yes
+                        </button>
+                        <button type="button" class="toggle-btn" data-value="no" onclick="toggleIeltsTaken(this)">
+                            <span>&#10060;</span> No
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group" id="previousScoreGroup" style="display: none;">
+                    <label class="form-label">What was your previous overall score?</label>
+                    <select class="form-select" id="previousScore">
+                        <option value="">Select your score</option>
+                        <option value="below-5">Below 5.0</option>
+                        <option value="5.0">5.0</option>
+                        <option value="5.5">5.5</option>
+                        <option value="6.0">6.0</option>
+                        <option value="6.5">6.5</option>
+                        <option value="7.0">7.0</option>
+                        <option value="7.5+">7.5 or above</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <span>&#8592;</span> Back
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Continue <span>&#8594;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Rate Your Skills -->
+            <div class="step" data-step="3">
+                <div class="step-header">
+                    <div class="step-emoji">&#127775;</div>
+                    <h2 class="step-title">Rate Your Skills</h2>
+                    <p class="step-subtitle">1 = Need help, 5 = Very good</p>
+                </div>
+
+                <!-- Listening -->
+                <div class="skill-section">
+                    <div class="skill-header">
+                        <div class="skill-icon listening">&#127911;</div>
+                        <span class="skill-name">Listening</span>
+                    </div>
+                    <div class="skill-rating" data-skill="listening">
+                        <div class="rating-option" data-level="1" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128547;</span>
+                            <span class="rating-number">1</span>
+                        </div>
+                        <div class="rating-option" data-level="2" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128533;</span>
+                            <span class="rating-number">2</span>
+                        </div>
+                        <div class="rating-option" data-level="3" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128528;</span>
+                            <span class="rating-number">3</span>
+                        </div>
+                        <div class="rating-option" data-level="4" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128578;</span>
+                            <span class="rating-number">4</span>
+                        </div>
+                        <div class="rating-option" data-level="5" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128513;</span>
+                            <span class="rating-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reading -->
+                <div class="skill-section">
+                    <div class="skill-header">
+                        <div class="skill-icon reading">&#128214;</div>
+                        <span class="skill-name">Reading</span>
+                    </div>
+                    <div class="skill-rating" data-skill="reading">
+                        <div class="rating-option" data-level="1" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128547;</span>
+                            <span class="rating-number">1</span>
+                        </div>
+                        <div class="rating-option" data-level="2" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128533;</span>
+                            <span class="rating-number">2</span>
+                        </div>
+                        <div class="rating-option" data-level="3" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128528;</span>
+                            <span class="rating-number">3</span>
+                        </div>
+                        <div class="rating-option" data-level="4" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128578;</span>
+                            <span class="rating-number">4</span>
+                        </div>
+                        <div class="rating-option" data-level="5" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128513;</span>
+                            <span class="rating-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Writing -->
+                <div class="skill-section">
+                    <div class="skill-header">
+                        <div class="skill-icon writing">&#9997;&#65039;</div>
+                        <span class="skill-name">Writing</span>
+                    </div>
+                    <div class="skill-rating" data-skill="writing">
+                        <div class="rating-option" data-level="1" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128547;</span>
+                            <span class="rating-number">1</span>
+                        </div>
+                        <div class="rating-option" data-level="2" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128533;</span>
+                            <span class="rating-number">2</span>
+                        </div>
+                        <div class="rating-option" data-level="3" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128528;</span>
+                            <span class="rating-number">3</span>
+                        </div>
+                        <div class="rating-option" data-level="4" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128578;</span>
+                            <span class="rating-number">4</span>
+                        </div>
+                        <div class="rating-option" data-level="5" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128513;</span>
+                            <span class="rating-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaking -->
+                <div class="skill-section">
+                    <div class="skill-header">
+                        <div class="skill-icon speaking">&#127908;</div>
+                        <span class="skill-name">Speaking</span>
+                    </div>
+                    <div class="skill-rating" data-skill="speaking">
+                        <div class="rating-option" data-level="1" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128547;</span>
+                            <span class="rating-number">1</span>
+                        </div>
+                        <div class="rating-option" data-level="2" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128533;</span>
+                            <span class="rating-number">2</span>
+                        </div>
+                        <div class="rating-option" data-level="3" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128528;</span>
+                            <span class="rating-number">3</span>
+                        </div>
+                        <div class="rating-option" data-level="4" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128578;</span>
+                            <span class="rating-number">4</span>
+                        </div>
+                        <div class="rating-option" data-level="5" onclick="selectRating(this)">
+                            <span class="rating-emoji">&#128513;</span>
+                            <span class="rating-number">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <span>&#8592;</span> Back
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Continue <span>&#8594;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Ready to Start -->
+            <div class="step" data-step="4">
+                <div class="step-header">
+                    <div class="step-emoji">&#127881;</div>
+                    <h2 class="step-title">You're All Set!</h2>
+                    <p class="step-subtitle">Here's your personalized study plan based on your goals</p>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-section">
+                    <h3 class="summary-title">&#128203; Your Profile Summary</h3>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="summary-label">Name</div>
+                            <div class="summary-value" id="summary-name">-</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Country</div>
+                            <div class="summary-value" id="summary-country">-</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Target Score</div>
+                            <div class="summary-value" id="summary-target">-</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Timeline</div>
+                            <div class="summary-value" id="summary-timeline">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Plan -->
+                <div class="study-plan">
+                    <div class="plan-header">
+                        <div class="plan-icon">&#128218;</div>
+                        <div>
+                            <div class="plan-title" id="plan-title">Your Personalized Study Plan</div>
+                            <div class="plan-subtitle" id="plan-subtitle">Based on your skill levels</div>
+                        </div>
+                    </div>
+                    <div class="plan-items" id="plan-items">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <span>&#8592;</span> Back
+                    </button>
+                    <button class="btn btn-success" onclick="completeOnboarding()">
+                        <span>&#128274;</span> Start Free Trial
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentStep = 1;
+        const totalSteps = 4;
+        let ieltsTaken = null;
+
+        // User profile data
+        const userProfile = {
+            avatar: null,
+            fullName: '',
+            ageRange: '',
+            gender: '',
+            country: '',
+            dreamJob: '',
+            targetScore: '',
+            timeline: '',
+            ieltsTaken: false,
+            previousScore: '',
+            skills: {
+                listening: 0,
+                reading: 0,
+                writing: 0,
+                speaking: 0
+            }
+        };
+
+        // Country display names
+        const countryNames = {
+            'philippines': 'Philippines',
+            'india': 'India',
+            'nepal': 'Nepal',
+            'kenya': 'Kenya',
+            'nigeria': 'Nigeria',
+            'uk': 'United Kingdom',
+            'ireland': 'Ireland',
+            'pakistan': 'Pakistan',
+            'bangladesh': 'Bangladesh',
+            'sri-lanka': 'Sri Lanka',
+            'zimbabwe': 'Zimbabwe',
+            'south-africa': 'South Africa',
+            'ghana': 'Ghana',
+            'malaysia': 'Malaysia',
+            'singapore': 'Singapore',
+            'usa': 'United States',
+            'canada': 'Canada',
+            'other': 'Other'
+        };
+
+        // Timeline display names
+        const timelineNames = {
+            '1-month': '1 Month',
+            '3-months': '3 Months',
+            '6-months': '6 Months',
+            'not-sure': 'Flexible'
+        };
+
+        // Avatar preview
+        function previewAvatar(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('avatar-image');
+                    const placeholder = document.getElementById('avatar-placeholder');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    userProfile.avatar = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Toggle IELTS taken
+        function toggleIeltsTaken(btn) {
+            const toggleBtns = btn.parentElement.querySelectorAll('.toggle-btn');
+            toggleBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            ieltsTaken = btn.dataset.value === 'yes';
+            userProfile.ieltsTaken = ieltsTaken;
+
+            const previousScoreGroup = document.getElementById('previousScoreGroup');
+            if (ieltsTaken) {
+                previousScoreGroup.style.display = 'block';
+                previousScoreGroup.style.animation = 'fadeIn 0.3s ease';
+            } else {
+                previousScoreGroup.style.display = 'none';
+            }
+        }
+
+        // Select skill rating
+        function selectRating(option) {
+            const skillRating = option.parentElement;
+            const skill = skillRating.dataset.skill;
+            const level = parseInt(option.dataset.level);
+
+            // Remove selected from siblings
+            skillRating.querySelectorAll('.rating-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selected to clicked option
+            option.classList.add('selected');
+
+            // Update user profile
+            userProfile.skills[skill] = level;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progressFill = document.getElementById('progress-fill');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const progressLabels = document.querySelectorAll('.progress-label');
+
+            // Update fill width
+            const fillPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progressFill.style.width = `${fillPercent}%`;
+
+            // Update step indicators
+            progressSteps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    step.classList.add('completed');
+                    step.innerHTML = '&#10003;';
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                    step.textContent = index + 1;
+                } else {
+                    step.textContent = index + 1;
+                }
+            });
+
+            // Update labels
+            progressLabels.forEach((label, index) => {
+                label.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    label.classList.add('active');
+                }
+            });
+        }
+
+        // Validate current step
+        function validateStep() {
+            if (currentStep === 1) {
+                const fullName = document.getElementById('fullName').value.trim();
+                const country = document.getElementById('country').value;
+
+                if (!fullName) {
+                    shake(document.getElementById('fullName'));
+                    return false;
+                }
+                if (!country) {
+                    shake(document.getElementById('country'));
+                    return false;
+                }
+
+                userProfile.fullName = fullName;
+                userProfile.ageRange = document.getElementById('ageRange').value;
+                userProfile.gender = document.getElementById('gender').value;
+                userProfile.country = country;
+            }
+
+            if (currentStep === 2) {
+                const dreamJob = document.getElementById('dreamJob').value.trim();
+                const targetScore = document.getElementById('targetScore').value;
+
+                if (!dreamJob) {
+                    shake(document.getElementById('dreamJob'));
+                    return false;
+                }
+                if (!targetScore) {
+                    shake(document.getElementById('targetScore'));
+                    return false;
+                }
+
+                userProfile.dreamJob = dreamJob;
+                userProfile.targetScore = targetScore;
+                userProfile.timeline = document.getElementById('timeline').value;
+                userProfile.previousScore = document.getElementById('previousScore').value;
+            }
+
+            if (currentStep === 3) {
+                // Check if all skills are rated
+                const skills = ['listening', 'reading', 'writing', 'speaking'];
+                for (const skill of skills) {
+                    if (userProfile.skills[skill] === 0) {
+                        const skillSection = document.querySelector(`[data-skill="${skill}"]`);
+                        shake(skillSection);
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        // Shake animation for validation
+        function shake(element) {
+            element.style.animation = 'none';
+            element.offsetHeight; // Trigger reflow
+            element.style.animation = 'shake 0.5s ease';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 500);
+        }
+
+        // Add shake keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Navigate to next step
+        function nextStep() {
+            if (!validateStep()) return;
+
+            if (currentStep < totalSteps) {
+                // Hide current step
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+
+                currentStep++;
+
+                // Show next step
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+
+                updateProgress();
+
+                // If moving to step 4 (summary), generate summary
+                if (currentStep === 4) {
+                    generateSummary();
+                }
+            }
+        }
+
+        // Update trial end date display
+        function updateTrialEndDate() {
+            const trialEndDate = new Date();
+            trialEndDate.setDate(trialEndDate.getDate() + 7);
+            const options = { month: 'long', day: 'numeric', year: 'numeric' };
+            const formattedDate = trialEndDate.toLocaleDateString('en-US', options);
+            const dateElement = document.getElementById('trial-end-date');
+            if (dateElement) {
+                dateElement.textContent = formattedDate;
+            }
+        }
+
+        // Go to checkout page
+        function startCheckout() {
+            // Save profile data before going to checkout
+            const profileData = {
+                ...userProfile,
+                completedAt: new Date().toISOString(),
+                onboardingComplete: false,
+                paymentPending: true
+            };
+            // Save to both keys for consistency
+            localStorage.setItem('spectrumProfile', JSON.stringify(profileData));
+            localStorage.setItem('spectrum_user_profile', JSON.stringify(profileData));
+
+            // Go to custom checkout page
+            window.location.href = '/dashboard/checkout.html';
+        }
+
+        // Navigate to previous step
+        function prevStep() {
+            if (currentStep > 1) {
+                // Hide current step
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+
+                currentStep--;
+
+                // Show previous step
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+
+                updateProgress();
+            }
+        }
+
+        // Generate summary for step 4
+        function generateSummary() {
+            // Update summary
+            document.getElementById('summary-name').textContent = userProfile.fullName;
+            document.getElementById('summary-country').textContent = countryNames[userProfile.country] || userProfile.country;
+            document.getElementById('summary-target').textContent = `Band ${userProfile.targetScore}`;
+            document.getElementById('summary-timeline').textContent = timelineNames[userProfile.timeline] || 'Not set';
+
+            // Generate study plan based on skills
+            const planItems = document.getElementById('plan-items');
+            planItems.innerHTML = '';
+
+            const skillData = {
+                listening: { icon: '&#127911;', name: 'Listening' },
+                reading: { icon: '&#128214;', name: 'Reading' },
+                writing: { icon: '&#9997;&#65039;', name: 'Writing' },
+                speaking: { icon: '&#127908;', name: 'Speaking' }
+            };
+
+            const priorities = {
+                1: { label: 'Focus Area', class: 'focus' },
+                2: { label: 'Improve', class: 'improve' },
+                3: { label: 'Practice', class: 'practice' },
+                4: { label: 'Maintain', class: 'maintain' },
+                5: { label: 'Strong!', class: 'strong' }
+            };
+
+            // Sort skills by level (lowest first for priority)
+            const sortedSkills = Object.entries(userProfile.skills)
+                .filter(([skill, level]) => level > 0)
+                .sort((a, b) => a[1] - b[1]);
+
+            sortedSkills.forEach(([skill, level]) => {
+                const data = skillData[skill];
+                const priority = priorities[level];
+
+                const item = document.createElement('div');
+                item.className = 'plan-item';
+                item.innerHTML = `
+                    <span class="plan-item-icon">${data.icon}</span>
+                    <span class="plan-item-text">${data.name} Practice</span>
+                    <span class="plan-item-badge" style="${level <= 2 ? 'background: #fee2e2; color: #ef4444;' : level >= 4 ? 'background: #d1fae5; color: #10b981;' : 'background: #fef3c7; color: #d97706;'}">${priority.label}</span>
+                `;
+                planItems.appendChild(item);
+            });
+
+            // Add general recommendations
+            const generalItems = [
+                { icon: '&#128218;', text: 'Daily vocabulary building', badge: 'Daily' },
+                { icon: '&#127919;', text: 'Weekly mock tests', badge: 'Weekly' }
+            ];
+
+            generalItems.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'plan-item';
+                el.innerHTML = `
+                    <span class="plan-item-icon">${item.icon}</span>
+                    <span class="plan-item-text">${item.text}</span>
+                    <span class="plan-item-badge">${item.badge}</span>
+                `;
+                planItems.appendChild(el);
+            });
+
+            // Update plan title based on timeline
+            const planTitle = document.getElementById('plan-title');
+            if (userProfile.timeline === '1-month') {
+                planTitle.textContent = 'Intensive 1-Month Plan';
+            } else if (userProfile.timeline === '3-months') {
+                planTitle.textContent = 'Comprehensive 3-Month Plan';
+            } else if (userProfile.timeline === '6-months') {
+                planTitle.textContent = 'Thorough 6-Month Plan';
+            } else {
+                planTitle.textContent = 'Flexible Study Plan';
+            }
+        }
+
+        // Complete onboarding - go to checkout
+        async function completeOnboarding() {
+            // Save profile to localStorage (not complete until payment)
+            const profileData = {
+                ...userProfile,
+                completedAt: new Date().toISOString(),
+                onboardingComplete: false,
+                paymentPending: true
+            };
+
+            // Save to spectrumProfile (primary)
+            localStorage.setItem('spectrumProfile', JSON.stringify(profileData));
+            localStorage.setItem('spectrum_user_profile', JSON.stringify(profileData));
+
+            // Initialize progress data
+            if (!localStorage.getItem('spectrumProgress')) {
+                localStorage.setItem('spectrumProgress', JSON.stringify({
+                    completedLessons: [],
+                    moduleProgress: {},
+                    unlockedModules: [1]
+                }));
+            }
+
+            // Set trial start date (7-day free trial begins now)
+            if (!localStorage.getItem('spectrumTrialStart')) {
+                localStorage.setItem('spectrumTrialStart', new Date().toISOString());
+            }
+
+            // Save user to database
+            try {
+                await fetch('/api/save-user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: userProfile.email,
+                        full_name: userProfile.fullName,
+                        country: userProfile.country,
+                        target_score: userProfile.targetScore,
+                        current_level: userProfile.currentLevel,
+                        study_hours_per_week: userProfile.studyHours,
+                        status: 'registered'
+                    })
+                });
+
+                // Update admin with complete profile info
+                await fetch('/api/send-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'notify_admin',
+                        email: userProfile.email,
+                        name: userProfile.fullName,
+                        country: userProfile.country,
+                        targetScore: userProfile.targetScore
+                    })
+                });
+            } catch (e) {
+                console.log('Failed to save user to database:', e);
+            }
+
+            // Fire Meta Lead event - user completed sign up
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'Spectrum Connect Onboarding Complete',
+                    content_category: 'Sign Up'
+                });
+            }
+
+            // Go directly to checkout
+            window.location.href = '/dashboard/checkout.html';
+        }
+
+        // Confetti effect
+        function triggerConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            const colors = ['#7c3aed', '#a78bfa', '#f59e0b', '#10b981', '#ef4444', '#3b82f6'];
+
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-piece';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                confetti.style.width = (5 + Math.random() * 10) + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confettiContainer.appendChild(confetti);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // =============================================
+            // AUTHENTICATION CHECK - Must be logged in first
+            // =============================================
+            let auth = null;
+            let currentUser = null;
+
+            try {
+                auth = new IELTSAuth();
+                currentUser = await auth.getCurrentUser();
+            } catch (e) {
+                console.log('Auth initialization failed:', e);
+            }
+
+            // Check if user just signed up (has localStorage data)
+            const signupEmail = localStorage.getItem('ielts_user_email');
+            const signupName = localStorage.getItem('ielts_user_name');
+
+            // If not authenticated AND no signup data, redirect to login page
+            if (!currentUser && !signupEmail) {
+                sessionStorage.setItem('redirectAfterLogin', '/dashboard/onboarding.html');
+                window.location.href = '/dashboard/login.html';
+                return;
+            }
+
+            // Pre-fill email from authenticated user or localStorage
+            userProfile.email = currentUser?.email || signupEmail;
+
+            // Pre-fill name if available
+            if (currentUser?.user_metadata?.full_name) {
+                document.getElementById('fullName').value = currentUser.user_metadata.full_name;
+                userProfile.fullName = currentUser.user_metadata.full_name;
+            } else if (currentUser?.user_metadata?.name) {
+                document.getElementById('fullName').value = currentUser.user_metadata.name;
+                userProfile.fullName = currentUser.user_metadata.name;
+            } else if (signupName) {
+                document.getElementById('fullName').value = signupName;
+                userProfile.fullName = signupName;
+            }
+
+            updateProgress();
+
+            // Pre-fill form with existing data from signup
+            const existingProfile = localStorage.getItem('ielts_user_profile');
+            if (existingProfile) {
+                try {
+                    const profile = JSON.parse(existingProfile);
+
+                    // If already fully completed, redirect to dashboard
+                    if (profile.onboardingComplete && !profile.paymentPending) {
+                        window.location.href = '/dashboard/';
+                        return;
+                    }
+
+                    // Pre-fill form with signup data
+                    if (profile.fullName) {
+                        document.getElementById('fullName').value = profile.fullName;
+                        userProfile.fullName = profile.fullName;
+                    }
+                    if (profile.email) userProfile.email = profile.email;
+                    if (profile.ageRange) document.getElementById('ageRange').value = profile.ageRange;
+                    if (profile.gender) document.getElementById('gender').value = profile.gender;
+                    if (profile.country) {
+                        document.getElementById('country').value = profile.country;
+                        userProfile.country = profile.country;
+                    }
+                    if (profile.dreamJob) document.getElementById('dreamJob').value = profile.dreamJob;
+                    if (profile.targetScore) document.getElementById('targetScore').value = profile.targetScore;
+                    if (profile.timeline) document.getElementById('timeline').value = profile.timeline;
+                    if (profile.previousScore) document.getElementById('previousScore').value = profile.previousScore;
+
+                    // Restore avatar
+                    if (profile.avatar) {
+                        const img = document.getElementById('avatar-image');
+                        const placeholder = document.getElementById('avatar-placeholder');
+                        img.src = profile.avatar;
+                        img.style.display = 'block';
+                        placeholder.style.display = 'none';
+                        userProfile.avatar = profile.avatar;
+                    }
+                } catch (e) {
+                    console.log('No existing profile found');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

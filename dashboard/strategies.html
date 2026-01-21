@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Test-Taking Strategies | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-bg: #f5f3ff;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --info: #3b82f6;
+            --info-light: #dbeafe;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            text-decoration: none;
+            color: var(--gray-600);
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        .user-level {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        /* Section Tabs */
+        .section-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            flex-wrap: wrap;
+        }
+
+        .section-tab {
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--gray-600);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-tab:hover {
+            background: var(--gray-100);
+        }
+
+        .section-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .section-tab.listening { border-left: 3px solid #3b82f6; }
+        .section-tab.reading { border-left: 3px solid #10b981; }
+        .section-tab.writing { border-left: 3px solid #f59e0b; }
+        .section-tab.speaking { border-left: 3px solid #ec4899; }
+
+        .section-tab.active.listening { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); border-left: none; }
+        .section-tab.active.reading { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-left: none; }
+        .section-tab.active.writing { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-left: none; }
+        .section-tab.active.speaking { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); border-left: none; }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Strategy Cards */
+        .strategy-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .strategy-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .strategy-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .strategy-number.listening { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .strategy-number.reading { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .strategy-number.writing { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .strategy-number.speaking { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+
+        .strategy-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .strategy-content {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .strategy-content ul {
+            margin-top: 0.75rem;
+            padding-left: 1.25rem;
+        }
+
+        .strategy-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: var(--primary-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .tip-box.warning {
+            background: var(--warning-light);
+            border-left-color: var(--warning);
+        }
+
+        .tip-box.success {
+            background: var(--success-light);
+            border-left-color: var(--success);
+        }
+
+        .tip-box.info {
+            background: var(--info-light);
+            border-left-color: var(--info);
+        }
+
+        .tip-box-title {
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-box-content {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* Template Box */
+        .template-box {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 2px dashed var(--gray-300);
+        }
+
+        .template-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .template-content {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .template-content .placeholder {
+            color: var(--primary);
+            font-style: italic;
+            background: var(--primary-bg);
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        /* Phrase List */
+        .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .phrase-card {
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .phrase-category {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .phrase-list {
+            list-style: none;
+        }
+
+        .phrase-list li {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            padding: 0.25rem 0;
+        }
+
+        /* Full Width Card */
+        .full-width-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .phrase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+
+                        <ul class="sidebar-nav">
+                <li><a href="index.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+            </ul>
+
+            <div class="sidebar-section">Learn</div>
+            <ul class="sidebar-nav">
+                <li><a href="learning.html"><span class="nav-icon">📚</span> Modules</a></li>
+                
+            </ul>
+
+            <div class="sidebar-section">Community</div>
+            <ul class="sidebar-nav">
+                <li><a href="community.html"><span class="nav-icon">👥</span> Community</a></li>
+            </ul>
+
+            <div class="sidebar-section">Progress</div>
+            <ul class="sidebar-nav">
+                <li><a href="progress.html"><span class="nav-icon">📈</span> My Progress</a></li>
+                <li><a href="achievements.html"><span class="nav-icon">🏆</span> Achievements</a></li>
+            </ul>
+
+            <div class="sidebar-section">Account</div>
+            <ul class="sidebar-nav">
+                <li><a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a></li>
+                <li><a href="billing.html"><span class="nav-icon">💳</span> Billing</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Test-Taking Strategies</h1>
+                <p class="page-subtitle">Master proven strategies for each IELTS module based on official test format and examiner expectations. These techniques are sourced from real IELTS preparation materials and expert guidance.</p>
+            </div>
+
+            <!-- Section Tabs -->
+            <div class="section-tabs">
+                <button class="section-tab listening active" onclick="showSection('listening')">&#128266; Listening</button>
+                <button class="section-tab reading" onclick="showSection('reading')">&#128214; Reading</button>
+                <button class="section-tab writing" onclick="showSection('writing')">&#9997;&#65039; Writing</button>
+                <button class="section-tab speaking" onclick="showSection('speaking')">&#127908; Speaking</button>
+            </div>
+
+            <!-- Listening Strategies -->
+            <div id="listening-section" class="content-section active">
+                <div class="full-width-card">
+                    <div class="card-title">&#128266; IELTS Listening Overview</div>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">The IELTS Listening test takes approximately 30 minutes and consists of 4 sections with 40 questions. Each question is worth 1 mark. You hear each recording ONLY ONCE.</p>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                        <div style="background: var(--info-light); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Section 1</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Everyday conversation (2 speakers)</div>
+                        </div>
+                        <div style="background: var(--info-light); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Section 2</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Monologue on social topic</div>
+                        </div>
+                        <div style="background: var(--info-light); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Section 3</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Academic discussion (2-4 speakers)</div>
+                        </div>
+                        <div style="background: var(--info-light); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Section 4</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Academic lecture (1 speaker)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strategy-section">
+                    <h2 class="section-title">Key Strategies</h2>
+                    <div class="strategy-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">1</div>
+                                <div class="strategy-title">Read Ahead & Predict</div>
+                            </div>
+                            <div class="strategy-content">
+                                Use the time given before each section to read the questions carefully and predict possible answers.
+                                <ul>
+                                    <li>Identify keywords in questions (names, dates, places)</li>
+                                    <li>Predict the type of answer needed (number, name, noun, adjective)</li>
+                                    <li>Underline key words to listen for</li>
+                                    <li>Note word limits for each answer</li>
+                                </ul>
+                                <div class="tip-box info">
+                                    <div class="tip-box-title">&#128161; Pro Tip</div>
+                                    <div class="tip-box-content">If a question asks for "no more than 2 words," writing 3 words will be marked wrong even if correct!</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">2</div>
+                                <div class="strategy-title">Listen for Signpost Words</div>
+                            </div>
+                            <div class="strategy-content">
+                                Speakers often use signpost words to indicate important information or changes in topic.
+                                <ul>
+                                    <li><strong>Introducing:</strong> "First of all," "To begin with"</li>
+                                    <li><strong>Adding:</strong> "Furthermore," "In addition"</li>
+                                    <li><strong>Contrasting:</strong> "However," "On the other hand"</li>
+                                    <li><strong>Concluding:</strong> "Finally," "In conclusion"</li>
+                                    <li><strong>Changing mind:</strong> "Actually," "No, wait" (watch for corrections!)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">3</div>
+                                <div class="strategy-title">Note-Taking Technique</div>
+                            </div>
+                            <div class="strategy-content">
+                                Develop an effective note-taking system for capturing key information.
+                                <ul>
+                                    <li>Use abbreviations (info, govt, approx)</li>
+                                    <li>Write numbers as digits (15 not fifteen)</li>
+                                    <li>Use symbols (+ = and, -> = leads to)</li>
+                                    <li>Focus on content words, skip grammar words</li>
+                                    <li>Write in the margin if unsure - check later</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">4</div>
+                                <div class="strategy-title">Handle Distractors</div>
+                            </div>
+                            <div class="strategy-content">
+                                Be aware that speakers often change their minds or provide misleading information before the correct answer.
+                                <ul>
+                                    <li>Wait for confirmation before writing final answer</li>
+                                    <li>Listen for phrases like "No, actually..." or "I mean..."</li>
+                                    <li>The first answer you hear may not be correct</li>
+                                    <li>Pay attention to context and speaker's tone</li>
+                                </ul>
+                                <div class="tip-box warning">
+                                    <div class="tip-box-title">&#9888;&#65039; Watch Out</div>
+                                    <div class="tip-box-content">Distractors are designed to catch you! Always listen to the complete sentence before committing to an answer.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">5</div>
+                                <div class="strategy-title">Spelling & Grammar</div>
+                            </div>
+                            <div class="strategy-content">
+                                Your answers must be spelled correctly and grammatically appropriate.
+                                <ul>
+                                    <li>Check singular/plural forms match the question</li>
+                                    <li>Spell names and places carefully</li>
+                                    <li>Use the 10 minutes at the end to check and transfer answers</li>
+                                    <li>Write clearly on the answer sheet</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number listening">6</div>
+                                <div class="strategy-title">Never Leave Blanks</div>
+                            </div>
+                            <div class="strategy-content">
+                                There is no penalty for wrong answers, so always write something.
+                                <ul>
+                                    <li>If you miss an answer, make an educated guess</li>
+                                    <li>Don't spend too long on one question</li>
+                                    <li>Move on and come back if time permits</li>
+                                    <li>Keep pace with the recording - don't fall behind</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Strategies -->
+            <div id="reading-section" class="content-section">
+                <div class="full-width-card">
+                    <div class="card-title">&#128214; IELTS Reading Overview</div>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">The IELTS Academic Reading test takes 60 minutes with 3 passages and 40 questions. Passages increase in difficulty. There are approximately 14 different question types.</p>
+                    <div class="tip-box success">
+                        <div class="tip-box-title">&#127919; Key Insight from IELTS Experts</div>
+                        <div class="tip-box-content">"Your task is to locate answers only. Most questions test your ability to locate specific information and comprehend the sentences containing that information. You do NOT need to understand every word!"</div>
+                    </div>
+                </div>
+
+                <div class="strategy-section">
+                    <h2 class="section-title">Key Strategies</h2>
+                    <div class="strategy-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">1</div>
+                                <div class="strategy-title">Skimming (2-3 minutes per passage)</div>
+                            </div>
+                            <div class="strategy-content">
+                                Quickly read to understand the general topic and structure - not for full comprehension.
+                                <ul>
+                                    <li>Read the title and any subheadings</li>
+                                    <li>Read the first sentence of each paragraph</li>
+                                    <li>Notice any names, dates, or numbers</li>
+                                    <li>Identify the main topic of each paragraph</li>
+                                    <li>Don't try to understand everything - get the overview</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">2</div>
+                                <div class="strategy-title">Scanning for Specific Information</div>
+                            </div>
+                            <div class="strategy-content">
+                                Quickly search for specific words or information without reading everything.
+                                <ul>
+                                    <li>Identify keywords in the question</li>
+                                    <li>Look for synonyms and paraphrases in the text</li>
+                                    <li>Names and numbers are easy to spot</li>
+                                    <li>Once found, read that sentence and surrounding context carefully</li>
+                                </ul>
+                                <div class="tip-box info">
+                                    <div class="tip-box-title">&#128161; Paraphrasing is Key</div>
+                                    <div class="tip-box-content">IELTS loves to paraphrase! "Children" might become "young people" or "minors" in the text. Build vocabulary with common paraphrases.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">3</div>
+                                <div class="strategy-title">Time Management</div>
+                            </div>
+                            <div class="strategy-content">
+                                You have 60 minutes for 3 passages - manage your time wisely.
+                                <ul>
+                                    <li>Passage 1: ~15 minutes (easier)</li>
+                                    <li>Passage 2: ~20 minutes (medium)</li>
+                                    <li>Passage 3: ~20 minutes (hardest)</li>
+                                    <li>Save 5 minutes to review and transfer answers</li>
+                                    <li>Don't spend too long on difficult questions</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">4</div>
+                                <div class="strategy-title">True/False/Not Given Strategy</div>
+                            </div>
+                            <div class="strategy-content">
+                                One of the most challenging question types - here's how to approach it:
+                                <ul>
+                                    <li><strong>TRUE:</strong> The statement matches the passage exactly</li>
+                                    <li><strong>FALSE:</strong> The statement contradicts the passage</li>
+                                    <li><strong>NOT GIVEN:</strong> The information is not in the passage at all</li>
+                                </ul>
+                                <div class="tip-box warning">
+                                    <div class="tip-box-title">&#9888;&#65039; Common Mistake</div>
+                                    <div class="tip-box-content">Don't use your own knowledge! If information isn't explicitly stated in the passage, it's NOT GIVEN - even if you know it's true in real life.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">5</div>
+                                <div class="strategy-title">Matching Headings</div>
+                            </div>
+                            <div class="strategy-content">
+                                This question type DOES require understanding the main idea of each paragraph.
+                                <ul>
+                                    <li>Read all headings first</li>
+                                    <li>Identify obvious matches first</li>
+                                    <li>Look for topic sentences (usually first or last sentence)</li>
+                                    <li>Cross out headings as you use them</li>
+                                    <li>Be careful of headings that are too specific or too general</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number reading">6</div>
+                                <div class="strategy-title">Answer in Order</div>
+                            </div>
+                            <div class="strategy-content">
+                                For most question types, answers appear in the same order as in the passage.
+                                <ul>
+                                    <li>Use this to locate information more efficiently</li>
+                                    <li>If Q3 answer is in paragraph 2, Q4 is likely in paragraph 2 or later</li>
+                                    <li>Exception: Matching questions may not follow order</li>
+                                    <li>Track where you found each answer</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Strategies -->
+            <div id="writing-section" class="content-section">
+                <div class="full-width-card">
+                    <div class="card-title">&#9997;&#65039; IELTS Writing Overview</div>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">The IELTS Academic Writing test takes 60 minutes with 2 tasks. Task 2 is worth TWICE as much as Task 1, so manage your time accordingly.</p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div style="background: var(--warning-light); padding: 1rem; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Task 1: 20 minutes, 150+ words</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Describe a graph, chart, diagram, map, or process</div>
+                        </div>
+                        <div style="background: var(--warning-light); padding: 1rem; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Task 2: 40 minutes, 250+ words</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Write an essay (opinion, discussion, problem-solution)</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--gray-600); font-size: 0.9rem;"><strong>Marking Criteria (25% each):</strong> Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy</p>
+                </div>
+
+                <div class="strategy-section">
+                    <h2 class="section-title">Task 1 Strategies & Templates</h2>
+                    <div class="strategy-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">1</div>
+                                <div class="strategy-title">Task 1 Structure</div>
+                            </div>
+                            <div class="strategy-content">
+                                Follow this 4-paragraph structure for describing data:
+                                <ul>
+                                    <li><strong>Introduction:</strong> Paraphrase the question (1-2 sentences)</li>
+                                    <li><strong>Overview:</strong> Main trends/features (2-3 sentences)</li>
+                                    <li><strong>Body 1:</strong> Detailed description of first group/trend</li>
+                                    <li><strong>Body 2:</strong> Detailed description of second group/trend</li>
+                                </ul>
+                                <div class="tip-box success">
+                                    <div class="tip-box-title">&#10003; Critical: Include an Overview!</div>
+                                    <div class="tip-box-content">Without an overview of main trends, you cannot score above Band 5 for Task Achievement.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">2</div>
+                                <div class="strategy-title">Trend Vocabulary</div>
+                            </div>
+                            <div class="strategy-content">
+                                <div class="phrase-grid">
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Increase</div>
+                                        <ul class="phrase-list">
+                                            <li>rose / increased / grew</li>
+                                            <li>climbed / surged / soared</li>
+                                            <li>an increase / a rise / growth</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Decrease</div>
+                                        <ul class="phrase-list">
+                                            <li>fell / dropped / declined</li>
+                                            <li>decreased / plummeted</li>
+                                            <li>a fall / a drop / a decline</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Degree Adverbs</div>
+                                        <ul class="phrase-list">
+                                            <li>dramatically / sharply / significantly</li>
+                                            <li>steadily / gradually / moderately</li>
+                                            <li>slightly / marginally</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Stability</div>
+                                        <ul class="phrase-list">
+                                            <li>remained stable / constant</li>
+                                            <li>leveled off / plateaued</li>
+                                            <li>fluctuated / varied</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strategy-section">
+                    <h2 class="section-title">Task 2 Essay Templates</h2>
+                    <div class="strategy-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">3</div>
+                                <div class="strategy-title">Opinion Essay Template</div>
+                            </div>
+                            <div class="strategy-content">
+                                For "To what extent do you agree or disagree?" questions:
+                                <div class="template-box">
+                                    <div class="template-title">Introduction</div>
+                                    <div class="template-content">
+<span class="placeholder">[Paraphrase the topic]</span>. While some people believe <span class="placeholder">[opposing view]</span>, I strongly agree/disagree that <span class="placeholder">[your position]</span> for several reasons.
+                                    </div>
+                                </div>
+                                <div class="template-box">
+                                    <div class="template-title">Body Paragraphs</div>
+                                    <div class="template-content">
+Firstly, <span class="placeholder">[main point 1]</span>. This is because <span class="placeholder">[explanation]</span>. For example, <span class="placeholder">[specific example]</span>.
+
+Furthermore, <span class="placeholder">[main point 2]</span>. <span class="placeholder">[Explanation and example]</span>.
+                                    </div>
+                                </div>
+                                <div class="template-box">
+                                    <div class="template-title">Conclusion</div>
+                                    <div class="template-content">
+In conclusion, I firmly believe that <span class="placeholder">[restate position]</span> because <span class="placeholder">[summarize main points]</span>.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">4</div>
+                                <div class="strategy-title">Discussion Essay Template</div>
+                            </div>
+                            <div class="strategy-content">
+                                For "Discuss both views and give your opinion" questions:
+                                <div class="template-box">
+                                    <div class="template-title">Structure</div>
+                                    <div class="template-content">
+<strong>Introduction:</strong> Introduce topic + state you will discuss both views + your opinion
+
+<strong>Body 1:</strong> First view + reasons/examples
+"On the one hand, some people argue that..."
+
+<strong>Body 2:</strong> Second view + reasons/examples
+"On the other hand, others believe that..."
+
+<strong>Body 3 (optional):</strong> Your opinion with reasons
+
+<strong>Conclusion:</strong> Summarize + restate your opinion
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">5</div>
+                                <div class="strategy-title">Problem-Solution Template</div>
+                            </div>
+                            <div class="strategy-content">
+                                For "What are the causes and solutions?" questions:
+                                <div class="template-box">
+                                    <div class="template-title">Structure</div>
+                                    <div class="template-content">
+<strong>Introduction:</strong> Paraphrase problem + state you will discuss causes and solutions
+
+<strong>Body 1:</strong> Causes (2-3 causes with explanations)
+"One of the main causes of this problem is..."
+"Another contributing factor is..."
+
+<strong>Body 2:</strong> Solutions (2-3 solutions with explanations)
+"To address this issue, governments could..."
+"Furthermore, individuals can..."
+
+<strong>Conclusion:</strong> Summarize causes and solutions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number writing">6</div>
+                                <div class="strategy-title">Linking Words for Cohesion</div>
+                            </div>
+                            <div class="strategy-content">
+                                <div class="phrase-grid">
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Adding Ideas</div>
+                                        <ul class="phrase-list">
+                                            <li>Furthermore, Moreover</li>
+                                            <li>In addition, Additionally</li>
+                                            <li>What is more</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Contrasting</div>
+                                        <ul class="phrase-list">
+                                            <li>However, Nevertheless</li>
+                                            <li>On the other hand</li>
+                                            <li>In contrast, Conversely</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Giving Examples</div>
+                                        <ul class="phrase-list">
+                                            <li>For example, For instance</li>
+                                            <li>To illustrate this</li>
+                                            <li>A case in point is</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Cause & Effect</div>
+                                        <ul class="phrase-list">
+                                            <li>Therefore, Consequently</li>
+                                            <li>As a result, Thus</li>
+                                            <li>This leads to</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speaking Strategies -->
+            <div id="speaking-section" class="content-section">
+                <div class="full-width-card">
+                    <div class="card-title">&#127908; IELTS Speaking Overview</div>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">The IELTS Speaking test takes 11-14 minutes and is conducted face-to-face with an examiner. It has 3 parts.</p>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div style="background: #fce7f3; padding: 1rem; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Part 1: Introduction (4-5 mins)</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Familiar topics: work, study, hometown, hobbies</div>
+                        </div>
+                        <div style="background: #fce7f3; padding: 1rem; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Part 2: Long Turn (3-4 mins)</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">1 min preparation, 1-2 min speaking on cue card</div>
+                        </div>
+                        <div style="background: #fce7f3; padding: 1rem; border-radius: 10px;">
+                            <div style="font-weight: 700; color: var(--gray-900);">Part 3: Discussion (4-5 mins)</div>
+                            <div style="font-size: 0.85rem; color: var(--gray-600);">Abstract questions related to Part 2 topic</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--gray-600); font-size: 0.9rem;"><strong>Marking Criteria (25% each):</strong> Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation</p>
+                </div>
+
+                <div class="strategy-section">
+                    <h2 class="section-title">Key Strategies</h2>
+                    <div class="strategy-grid">
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">1</div>
+                                <div class="strategy-title">Part 1: Extend Your Answers</div>
+                            </div>
+                            <div class="strategy-content">
+                                Don't give one-word answers! Aim for 2-3 sentences per question.
+                                <ul>
+                                    <li>Answer the question directly</li>
+                                    <li>Give a reason or explanation</li>
+                                    <li>Add an example or personal detail</li>
+                                </ul>
+                                <div class="template-box">
+                                    <div class="template-title">Example: "Do you like your job?"</div>
+                                    <div class="template-content">
+"Yes, I really enjoy my work as a nurse. I find it incredibly rewarding to help patients recover and see them leave the hospital in better health. Actually, just last week I received a thank-you card from a patient's family, which reminded me why I chose this career."
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">2</div>
+                                <div class="strategy-title">Buying Time Phrases</div>
+                            </div>
+                            <div class="strategy-content">
+                                Use natural fillers while you think - this shows fluency!
+                                <div class="phrase-grid">
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Thinking Phrases</div>
+                                        <ul class="phrase-list">
+                                            <li>"That's an interesting question..."</li>
+                                            <li>"Let me think about that..."</li>
+                                            <li>"I've never really thought about it before, but..."</li>
+                                            <li>"Well, to be honest..."</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Clarification</div>
+                                        <ul class="phrase-list">
+                                            <li>"Could you repeat that, please?"</li>
+                                            <li>"Do you mean...?"</li>
+                                            <li>"Sorry, what do you mean by...?"</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="tip-box info">
+                                    <div class="tip-box-title">&#128161; Important</div>
+                                    <div class="tip-box-content">Asking for repetition or clarification does NOT affect your score! Your score depends on language production, not comprehension.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">3</div>
+                                <div class="strategy-title">Part 2: Use the Preparation Time</div>
+                            </div>
+                            <div class="strategy-content">
+                                You have 1 minute to prepare - use it wisely!
+                                <ul>
+                                    <li>Make brief notes for each bullet point on the cue card</li>
+                                    <li>Think of specific examples and details</li>
+                                    <li>Plan a simple structure: introduction, main points, conclusion</li>
+                                    <li>Don't write full sentences - just keywords</li>
+                                </ul>
+                                <div class="template-box">
+                                    <div class="template-title">Part 2 Response Structure</div>
+                                    <div class="template-content">
+<strong>Opening:</strong> "I'd like to talk about..."
+<strong>Address each bullet point</strong> in order
+<strong>Use discourse markers:</strong> "The reason why..." / "What made it special was..."
+<strong>Closing:</strong> "So that's why I chose to talk about..."
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">4</div>
+                                <div class="strategy-title">Part 3: Express Complex Ideas</div>
+                            </div>
+                            <div class="strategy-content">
+                                Part 3 asks for opinions on abstract topics - show range!
+                                <div class="phrase-grid">
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Giving Opinions</div>
+                                        <ul class="phrase-list">
+                                            <li>"In my opinion..." / "I believe that..."</li>
+                                            <li>"From my perspective..."</li>
+                                            <li>"As far as I'm concerned..."</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Speculating</div>
+                                        <ul class="phrase-list">
+                                            <li>"I suppose that..." / "I imagine..."</li>
+                                            <li>"It's quite likely that..."</li>
+                                            <li>"There's a possibility that..."</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Comparing</div>
+                                        <ul class="phrase-list">
+                                            <li>"Compared to..." / "In contrast to..."</li>
+                                            <li>"While...on the other hand..."</li>
+                                            <li>"Unlike...however..."</li>
+                                        </ul>
+                                    </div>
+                                    <div class="phrase-card">
+                                        <div class="phrase-category">Generalizing</div>
+                                        <ul class="phrase-list">
+                                            <li>"Generally speaking..."</li>
+                                            <li>"On the whole..."</li>
+                                            <li>"By and large..."</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">5</div>
+                                <div class="strategy-title">Common Part 1 Topics</div>
+                            </div>
+                            <div class="strategy-content">
+                                Prepare answers for these frequently asked topics:
+                                <ul>
+                                    <li><strong>Primary:</strong> Work, Study, Hometown, Home/Accommodation</li>
+                                    <li><strong>Common:</strong> Family, Friends, Daily routine, Food, Transport</li>
+                                    <li><strong>Additional:</strong> Hobbies, Music, Reading, Technology, Weather, Holidays, Sports, Shopping, Clothes</li>
+                                </ul>
+                                <div class="tip-box success">
+                                    <div class="tip-box-title">&#10003; Practice Strategy</div>
+                                    <div class="tip-box-content">Practice speaking about each topic for 30-60 seconds. Record yourself and listen back to identify areas for improvement.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="strategy-card">
+                            <div class="strategy-card-header">
+                                <div class="strategy-number speaking">6</div>
+                                <div class="strategy-title">Self-Correction Technique</div>
+                            </div>
+                            <div class="strategy-content">
+                                Making mistakes is fine - but correcting them shows awareness!
+                                <ul>
+                                    <li>If you make a grammar mistake, correct it naturally</li>
+                                    <li>Use phrases like: "I mean..." / "What I meant was..."</li>
+                                    <li>Don't stop or apologize excessively</li>
+                                    <li>Keep speaking - fluency matters!</li>
+                                </ul>
+                                <div class="template-box">
+                                    <div class="template-title">Example of Self-Correction</div>
+                                    <div class="template-content">
+"I go to work yesterday...sorry, I went to work yesterday and had a really busy shift."
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function showSection(section) {
+            // Update tabs
+            document.querySelectorAll('.section-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.section-tab.${section}`).classList.add('active');
+
+            // Update sections
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.getElementById(section + '-section').classList.add('active');
+        }
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - Pro Member`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

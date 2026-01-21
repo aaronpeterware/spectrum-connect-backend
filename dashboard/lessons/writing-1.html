@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lesson 1: Introduction to IELTS Writing | IELTS Nurse</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1195924096051102');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --writing-primary: #f59e0b;
+            --writing-dark: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            text-decoration: none;
+            color: var(--gray-600);
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        .user-level {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray-400);
+        }
+
+        .breadcrumb .current {
+            color: var(--gray-900);
+            font-weight: 500;
+        }
+
+        /* Lesson Header */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bar */
+        .lesson-progress-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-200);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: var(--writing-primary);
+            white-space: nowrap;
+        }
+
+        /* Content Sections */
+        .lesson-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Task Comparison */
+        .task-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .task-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+        }
+
+        .task-card.task-1 {
+            border-color: #dbeafe;
+        }
+
+        .task-card.task-2 {
+            border-color: #fef3c7;
+        }
+
+        .task-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .task-card.task-1 .task-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .task-card.task-2 .task-badge {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .task-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .task-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-details {
+            list-style: none;
+        }
+
+        .task-details li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .task-details li:last-child {
+            border-bottom: none;
+        }
+
+        .task-details li::before {
+            content: '>';
+            color: var(--writing-primary);
+            font-weight: 700;
+        }
+
+        /* Sample Question */
+        .sample-question {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .sample-label {
+            display: inline-block;
+            background: var(--writing-primary);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .sample-question h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .sample-question p {
+            line-height: 1.8;
+        }
+
+        /* Writing Tips */
+        .tips-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .tip-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border-left: 4px solid var(--writing-primary);
+        }
+
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef3c7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .tip-content h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-content p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Writing Area */
+        .writing-area-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .writing-prompt {
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .writing-prompt h4 {
+            font-weight: 600;
+            color: var(--accent-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .writing-prompt p {
+            color: var(--gray-700);
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.8;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: var(--writing-primary);
+        }
+
+        .writing-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .word-count {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .word-count strong {
+            color: var(--gray-900);
+        }
+
+        .word-count.warning strong {
+            color: var(--error);
+        }
+
+        .word-count.good strong {
+            color: var(--success);
+        }
+
+        /* AI Feedback Placeholder */
+        .ai-feedback-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .ai-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .ai-feedback-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-feedback-section p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .ai-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--writing-primary);
+            color: var(--writing-primary);
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .lesson-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* XP Reward */
+        .xp-reward {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+
+        .xp-reward.visible {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .xp-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .xp-amount {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .xp-text {
+            opacity: 0.9;
+        }
+
+        /* Nurse Tips */
+        .nurse-tips-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .nurse-tips-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 0.75rem;
+        }
+
+        .nurse-tips-box p {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nurse-tips-box ul {
+            margin-left: 1.25rem;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .nurse-tips-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* Sample Essay */
+        .sample-essay {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--writing-primary);
+        }
+
+        .sample-essay-label {
+            display: inline-block;
+            background: var(--writing-primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .sample-essay p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .sample-essay p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .task-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lesson-header {
+                padding: 1.5rem;
+            }
+            .lesson-title {
+                font-size: 1.5rem;
+            }
+            .lesson-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .lesson-actions {
+                flex-direction: column;
+            }
+            .action-group {
+                justify-content: stretch;
+            }
+            .action-group .btn {
+                flex: 1;
+            }
+            .ai-features {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../levels.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="CareForce" class="logo-img">
+                <span class="logo-tagline">IELTS for Nurses</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Dashboard</a></li>
+                <li><a href="../learning.html" class="active"><span class="nav-icon">&#128218;</span> Learning Paths</a></li>
+                <li><a href="../practice.html"><span class="nav-icon">&#127919;</span> Practice Tests</a></li>
+                <li><a href="../speaking.html"><span class="nav-icon">&#127908;</span> AI Speaking</a></li>
+                <li><a href="../writing.html"><span class="nav-icon">&#9997;&#65039;</span> Writing Lab</a></li>
+                <li><a href="../vocabulary.html"><span class="nav-icon">&#128209;</span> Vocabulary</a></li>
+            </ul>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Progress</div>
+                <ul class="sidebar-nav">
+                    <li><a href="../achievements.html"><span class="nav-icon">&#127942;</span> Achievements</a></li>
+                    <li><a href="../stats.html"><span class="nav-icon">&#128200;</span> Statistics</a></li>
+                </ul>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">...</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-level" id="userLevel">IELTS Student</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../learning.html">Learning Paths</a>
+                <span>&#8250;</span>
+                <a href="../learning.html#writing">Writing</a>
+                <span>&#8250;</span>
+                <span class="current">Lesson 1</span>
+            </nav>
+
+            <!-- Lesson Header -->
+            <header class="lesson-header">
+                <div class="lesson-badge">
+                    <span>&#9997;&#65039;</span> Writing Module | Beginner
+                </div>
+                <h1 class="lesson-title">Introduction to IELTS Writing</h1>
+                <p class="lesson-subtitle">Understand Task 1 and Task 2, and learn essential writing strategies for nurses</p>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <span>&#128337;</span> 35 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span>&#11088;</span> 50 XP reward
+                    </div>
+                    <div class="meta-item">
+                        <span>&#127891;</span> Lesson 1 of 10
+                    </div>
+                </div>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="lesson-progress-bar">
+                <span class="progress-label">Lesson Progress</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="lesson-progress" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0%</span>
+            </div>
+
+            <!-- Task Overview -->
+            <section class="lesson-section" id="task-overview">
+                <div class="section-header">
+                    <div class="section-icon">&#128203;</div>
+                    <div>
+                        <h2 class="section-title">Understanding IELTS Writing</h2>
+                        <p class="section-subtitle">Two distinct tasks that test different skills</p>
+                    </div>
+                </div>
+
+                <div class="task-comparison">
+                    <div class="task-card task-1">
+                        <span class="task-badge">TASK 1</span>
+                        <h3>Data Description</h3>
+                        <p>Describe visual information (graphs, charts, diagrams, maps, or processes) in your own words.</p>
+                        <ul class="task-details">
+                            <li>Minimum 150 words</li>
+                            <li>20 minutes recommended</li>
+                            <li>1/3 of total writing score</li>
+                            <li>Factual, objective tone</li>
+                            <li>No personal opinion</li>
+                        </ul>
+                    </div>
+                    <div class="task-card task-2">
+                        <span class="task-badge">TASK 2</span>
+                        <h3>Essay Writing</h3>
+                        <p>Write an essay responding to a point of view, argument, or problem.</p>
+                        <ul class="task-details">
+                            <li>Minimum 250 words</li>
+                            <li>40 minutes recommended</li>
+                            <li>2/3 of total writing score</li>
+                            <li>Clear argument structure</li>
+                            <li>Personal opinion often required</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="nurse-tips-box">
+                    <div class="nurse-tips-header">
+                        <span>&#129658;</span> Tips for Nurses
+                    </div>
+                    <p>Your healthcare experience is valuable in IELTS Writing! Common essay topics include:</p>
+                    <ul>
+                        <li>Healthcare systems and policies</li>
+                        <li>Public health and disease prevention</li>
+                        <li>Medical technology and ethics</li>
+                        <li>Aging populations and elderly care</li>
+                        <li>Mental health awareness</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Task 1 Sample -->
+            <section class="lesson-section" id="task1-sample">
+                <div class="section-header">
+                    <div class="section-icon">&#128200;</div>
+                    <div>
+                        <h2 class="section-title">Task 1 Example</h2>
+                        <p class="section-subtitle">Describing healthcare data</p>
+                    </div>
+                </div>
+
+                <div class="sample-question">
+                    <span class="sample-label">Sample Task 1 Question</span>
+                    <h4>The bar chart below shows the number of nurses per 1,000 population in five different countries in 2010 and 2020.</h4>
+                    <p>Summarize the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+                </div>
+
+                <div class="sample-essay">
+                    <span class="sample-essay-label">Band 7 Sample Introduction</span>
+                    <p>The bar chart compares the ratio of nurses to the general population across five nations over a ten-year period from 2010 to 2020.</p>
+                    <p>Overall, all five countries experienced an increase in their nurse-to-population ratios during this period, with Norway consistently maintaining the highest figures, while India showed the most significant growth rate.</p>
+                </div>
+
+                <div class="tips-grid" style="margin-top: 1.5rem;">
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128161;</div>
+                        <div class="tip-content">
+                            <h4>Paraphrase the Question</h4>
+                            <p>Never copy the question word-for-word. Rephrase using synonyms and different sentence structures.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128200;</div>
+                        <div class="tip-content">
+                            <h4>Include an Overview</h4>
+                            <p>Your second paragraph should summarize the main trends or patterns - this is essential for a high band score.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task 2 Sample -->
+            <section class="lesson-section" id="task2-sample">
+                <div class="section-header">
+                    <div class="section-icon">&#128221;</div>
+                    <div>
+                        <h2 class="section-title">Task 2 Example</h2>
+                        <p class="section-subtitle">Writing a healthcare-related essay</p>
+                    </div>
+                </div>
+
+                <div class="sample-question">
+                    <span class="sample-label">Sample Task 2 Question</span>
+                    <h4>Some people believe that healthcare should be free for everyone, while others think individuals should pay for their own medical care.</h4>
+                    <p>Discuss both views and give your own opinion.</p>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128221;</div>
+                        <div class="tip-content">
+                            <h4>Answer ALL Parts</h4>
+                            <p>This question asks you to: 1) Discuss why healthcare should be free, 2) Discuss why people should pay, 3) Give YOUR opinion. Missing any part will lower your score.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128173;</div>
+                        <div class="tip-content">
+                            <h4>Use Specific Examples</h4>
+                            <p>Support your arguments with real-world examples. Your nursing experience gives you authentic healthcare examples!</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#9989;</div>
+                        <div class="tip-content">
+                            <h4>Clear Structure</h4>
+                            <p>Introduction (paraphrase + thesis) > Body 1 (view 1) > Body 2 (view 2) > Conclusion (your opinion summary)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Writing Tips for Nurses -->
+            <section class="lesson-section" id="nurse-tips">
+                <div class="section-header">
+                    <div class="section-icon">&#129658;</div>
+                    <div>
+                        <h2 class="section-title">Writing Tips for Nurses</h2>
+                        <p class="section-subtitle">Leverage your healthcare background</p>
+                    </div>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128161;</div>
+                        <div class="tip-content">
+                            <h4>Use Your Experience</h4>
+                            <p>When essays relate to healthcare, draw from your nursing experience. "In my experience as a registered nurse..." adds authenticity to your writing.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128218;</div>
+                        <div class="tip-content">
+                            <h4>Medical Vocabulary</h4>
+                            <p>Use appropriate medical terms you know, but ensure clarity. "Patients" not "cases," "healthcare providers" not just "doctors."</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128203;</div>
+                        <div class="tip-content">
+                            <h4>Evidence-Based Thinking</h4>
+                            <p>Apply your clinical reasoning skills to essay writing. Just as you assess patients, assess arguments with evidence and examples.</p>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">&#128172;</div>
+                        <div class="tip-content">
+                            <h4>Professional Tone</h4>
+                            <p>Your professional communication skills transfer well to academic writing. Keep language formal but accessible.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Writing -->
+            <section class="lesson-section" id="practice">
+                <div class="section-header">
+                    <div class="section-icon">&#9997;&#65039;</div>
+                    <div>
+                        <h2 class="section-title">Practice Writing</h2>
+                        <p class="section-subtitle">Write a short response to get started</p>
+                    </div>
+                </div>
+
+                <div class="writing-area-container">
+                    <div class="writing-prompt">
+                        <h4>&#128221; Practice Task</h4>
+                        <p><strong>Write an introduction paragraph (2-3 sentences) for the following Task 2 question:</strong></p>
+                        <p style="margin-top: 0.5rem; font-style: italic;">"Many countries are experiencing a shortage of nurses. What are the causes of this problem, and what measures can be taken to address it?"</p>
+                    </div>
+
+                    <textarea class="writing-textarea" id="writing-input" placeholder="Write your introduction here...
+
+Example structure:
+1. Paraphrase the topic
+2. State what you will discuss in your essay"></textarea>
+
+                    <div class="writing-tools">
+                        <div class="word-count" id="word-count">
+                            Words: <strong>0</strong> / Target: 40-60
+                        </div>
+                        <button class="btn btn-purple" onclick="submitForReview()">
+                            <span>&#129302;</span> Submit for AI Review
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Feedback Section -->
+                <div class="ai-feedback-section">
+                    <div class="ai-icon">&#129302;</div>
+                    <h3>AI Writing Feedback</h3>
+                    <p>Get instant, detailed feedback on your writing from our AI tutor</p>
+                    <div class="ai-features">
+                        <div class="ai-feature"><span>&#10003;</span> Grammar Check</div>
+                        <div class="ai-feature"><span>&#10003;</span> Vocabulary Suggestions</div>
+                        <div class="ai-feature"><span>&#10003;</span> Structure Analysis</div>
+                        <div class="ai-feature"><span>&#10003;</span> Band Score Estimate</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- XP Reward -->
+            <div class="xp-reward" id="xp-reward">
+                <div class="xp-icon">&#127942;</div>
+                <div class="xp-amount">+50 XP</div>
+                <div class="xp-text">Lesson completed! Your writing journey begins!</div>
+            </div>
+
+            <!-- Lesson Actions -->
+            <div class="lesson-actions">
+                <div class="action-group">
+                    <a href="../learning.html" class="btn btn-outline">&#8592; Back to Module</a>
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-success" id="complete-btn" onclick="markComplete()">
+                        <span>&#10003;</span> Mark Complete
+                    </button>
+                    <a href="writing-2.html" class="btn btn-primary">
+                        Next Lesson <span>&#8594;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let progress = 0;
+
+        function updateProgress(amount) {
+            progress = Math.min(100, progress + amount);
+            document.getElementById('lesson-progress').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = progress + '%';
+        }
+
+        // Word count
+        const writingInput = document.getElementById('writing-input');
+        const wordCountDisplay = document.getElementById('word-count');
+
+        writingInput.addEventListener('input', function() {
+            const text = this.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const strong = wordCountDisplay.querySelector('strong');
+            strong.textContent = words;
+
+            wordCountDisplay.classList.remove('warning', 'good');
+            if (words > 0 && words < 30) {
+                wordCountDisplay.classList.add('warning');
+            } else if (words >= 40 && words <= 80) {
+                wordCountDisplay.classList.add('good');
+            }
+
+            // Update progress when writing
+            if (words >= 20 && !writingInput.dataset.progressAdded) {
+                updateProgress(20);
+                writingInput.dataset.progressAdded = 'true';
+            }
+        });
+
+        function submitForReview() {
+            const text = writingInput.value.trim();
+            if (text.split(/\s+/).length < 15) {
+                alert('Please write at least 15 words before submitting for review.');
+                return;
+            }
+
+            // Simulate AI review
+            alert('AI Feedback Placeholder:\n\nYour introduction would be analyzed for:\n\n' +
+                  '1. Task Response: Does it address the question?\n' +
+                  '2. Coherence: Is the structure logical?\n' +
+                  '3. Lexical Resource: Vocabulary range and accuracy\n' +
+                  '4. Grammar: Range and accuracy of structures\n\n' +
+                  'In the full version, you would receive detailed feedback and a band score estimate.');
+
+            updateProgress(15);
+        }
+
+        function markComplete() {
+            if (progress < 30) {
+                alert('Please read through more of the lesson content and try the writing practice before marking complete.');
+                return;
+            }
+
+            const btn = document.getElementById('complete-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>&#10003;</span> Completed!';
+            btn.style.background = 'var(--success)';
+
+            updateProgress(100 - progress);
+            document.getElementById('xp-reward').classList.add('visible');
+            document.getElementById('xp-reward').scrollIntoView({ behavior: 'smooth' });
+
+            // Record activity in progress tracker
+            if (typeof IELTSLevels !== 'undefined') {
+                IELTSLevels.recordActivity('lesson', {
+                    module: 'writing',
+                    progressIncrease: 5,
+                    timeMinutes: 15
+                });
+            }
+
+            // Update user stats in Supabase
+            updateUserLessonCount();
+        }
+
+        async function updateUserLessonCount() {
+            try {
+                const { data: { user } } = await supabaseClient.auth.getUser();
+                if (user) {
+                    const currentCount = user.user_metadata?.lessons_completed || 0;
+                    await supabaseClient.auth.updateUser({
+                        data: { lessons_completed: currentCount + 1 }
+                    });
+                }
+            } catch (e) {
+                console.log('Could not update lesson count:', e);
+            }
+        }
+
+        // Track scroll progress
+        document.addEventListener('scroll', function() {
+            const sections = ['task-overview', 'task1-sample', 'task2-sample', 'nurse-tips'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section && isInViewport(section) && !section.dataset.viewed) {
+                    section.dataset.viewed = 'true';
+                    updateProgress(8);
+                }
+            });
+        });
+
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        }
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - IELTS Student`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>AI Speaking Practice | Spectrum Connect - Your Personal Examiner</title>
+    <meta name="description" content="Practice IELTS speaking with your AI examiner Emma. Real conversations, real feedback, real improvement.">
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --primary-glow: rgba(124, 58, 237, 0.3);
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 50%, #fff7ed 100%);
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo-img { height: 36px; width: auto; }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--gray-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav { flex: 1; }
+        .nav-section { margin-bottom: 1.5rem; }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item:hover { background: var(--gray-100); color: var(--gray-900); }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .nav-item-icon { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        .nav-item-badge {
+            margin-left: auto;
+            background: var(--accent);
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            animation: pulse-badge 2s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-item.active .nav-item-badge { background: rgba(255,255,255,0.3); }
+
+        /* User Stats Card in Sidebar */
+        .sidebar-stats {
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            border-radius: 12px;
+            padding: 1.25rem;
+            color: white;
+            margin-top: auto;
+        }
+
+        .sidebar-stats-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-stats-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-stats-name { font-weight: 600; font-size: 0.9rem; }
+        .sidebar-stats-level { font-size: 0.75rem; color: var(--gray-400); }
+
+        .sidebar-xp-bar {
+            height: 6px;
+            background: var(--gray-700);
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .sidebar-xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 3px;
+            width: 65%;
+            transition: width 0.5s ease;
+        }
+
+        .sidebar-xp-text {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hub-badge {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .header-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .header-stat-icon { font-size: 1.25rem; }
+        .header-stat-value { font-weight: 700; color: var(--gray-900); }
+        .header-stat-label { font-size: 0.8rem; color: var(--gray-500); }
+
+        /* Practice Mode Selection */
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mode-card {
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+        }
+
+        .mode-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .mode-card-icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .mode-card-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+        .mode-card-desc { font-size: 0.7rem; opacity: 0.8; }
+        .mode-card-xp {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+        }
+        .mode-card:not(.active) .mode-card-xp {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Topic Selection Panel */
+        .topic-selector {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .topic-selector-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .topic-selector-title { font-weight: 700; color: var(--gray-900); }
+        .topic-selector-subtitle { font-size: 0.8rem; color: var(--gray-500); }
+
+        .topic-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-btn {
+            padding: 0.6rem 1.25rem;
+            background: var(--gray-100);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .topic-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .topic-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Main Practice Interface */
+        .practice-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 1.5rem;
+            max-width: 1400px;
+        }
+
+        .practice-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* AI Examiner Card */
+        .examiner-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .examiner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+        }
+
+        .examiner-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .examiner-avatar-wrap {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .examiner-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .examiner-avatar.speaking {
+            animation: avatar-pulse 0.5s infinite alternate;
+        }
+
+        @keyframes avatar-pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+            100% { transform: scale(1.05); box-shadow: 0 4px 30px rgba(124, 58, 237, 0.3); }
+        }
+
+        .examiner-ring {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .examiner-avatar.speaking ~ .examiner-ring {
+            animation: ring-expand 1s infinite;
+        }
+
+        @keyframes ring-expand {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .examiner-status {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 16px;
+            height: 16px;
+            background: var(--success);
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .examiner-info { flex: 1; }
+
+        .examiner-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .examiner-badge {
+            background: var(--primary);
+            color: white;
+            font-size: 0.6rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .examiner-role {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .speaking-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--success-light);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .speaking-indicator.active { opacity: 1; }
+
+        .speaking-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .speaking-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: dot-bounce 0.6s infinite;
+        }
+
+        .speaking-dot:nth-child(2) { animation-delay: 0.1s; }
+        .speaking-dot:nth-child(3) { animation-delay: 0.2s; }
+
+        @keyframes dot-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Waveform Visualization */
+        .waveform-container {
+            height: 60px;
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 0 1.5rem;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .waveform-bar {
+            width: 3px;
+            background: var(--gray-300);
+            border-radius: 2px;
+            height: 20px;
+            transition: height 0.05s, background 0.2s;
+        }
+
+        .waveform-container.active .waveform-bar {
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        /* Message Bubble */
+        .message-section { margin-bottom: 1rem; }
+
+        .message-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .message-bubble {
+            background: linear-gradient(135deg, var(--gray-50) 0%, white 100%);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            font-size: 1.05rem;
+            color: var(--gray-800);
+            line-height: 1.7;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .typing-dots {
+            display: none;
+            gap: 6px;
+            padding: 0.5rem 0;
+        }
+
+        .typing-dots.active { display: flex; }
+
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typing-bounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing-bounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .replay-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: var(--gray-100);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .replay-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cue Card for Part 2 */
+        .cue-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .cue-card.visible { display: block; }
+
+        .cue-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+
+        .cue-card-topic {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+        }
+
+        .cue-card-points { list-style: none; }
+
+        .cue-card-points li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray-700);
+        }
+
+        .cue-card-points li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .prep-timer-box {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .prep-timer-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--accent-dark);
+        }
+
+        .prep-timer-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .prep-start-btn {
+            margin-top: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .prep-start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .prep-start-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .prep-start-btn.recording {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        .prep-timer-value.running {
+            color: var(--primary);
+            animation: pulse 1s infinite;
+        }
+
+        .prep-timer-value.finished {
+            color: var(--success);
+        }
+
+        /* Recording Card */
+        .recording-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .timer-section { margin-bottom: 1.5rem; }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--gray-900);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+
+        .timer-display.recording { color: var(--danger); }
+
+        .timer-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Microphone Button */
+        .mic-section { margin-bottom: 2rem; }
+
+        .mic-button-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .mic-button {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 40px var(--primary-glow);
+        }
+
+        .mic-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(124, 58, 237, 0.4);
+        }
+
+        .mic-button:active { transform: scale(0.98); }
+
+        .mic-button.recording {
+            background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4);
+            animation: mic-glow 1.5s infinite;
+        }
+
+        @keyframes mic-glow {
+            0%, 100% { box-shadow: 0 10px 40px rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 10px 60px rgba(239, 68, 68, 0.6); }
+        }
+
+        .mic-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            border: 3px solid var(--danger);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .mic-button.recording ~ .mic-pulse {
+            animation: pulse-ring 1.5s infinite;
+        }
+
+        .mic-button.recording ~ .mic-pulse:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+        }
+
+        .mic-instruction {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--gray-600);
+        }
+
+        .mic-instruction strong { color: var(--gray-800); }
+
+        /* Audio Level Bars */
+        .audio-level-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 1.5rem;
+            height: 50px;
+        }
+
+        .audio-level-bar {
+            width: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            height: 20px;
+            transition: height 0.05s, background 0.1s;
+        }
+
+        .audio-level-wrap.active .audio-level-bar {
+            background: linear-gradient(180deg, var(--success) 0%, var(--primary) 100%);
+        }
+
+        /* Transcription Section */
+        .transcription-section {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .transcription-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .live-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 0.6rem;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            animation: live-blink 1.5s infinite;
+        }
+
+        @keyframes live-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .transcription-text {
+            font-size: 1rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        .transcription-text.placeholder {
+            color: var(--gray-400);
+            font-style: italic;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Right Panel - Feedback */
+        .feedback-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Score Card */
+        .score-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .score-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .score-card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+        }
+
+        .score-card-badge {
+            background: var(--gray-100);
+            color: var(--gray-500);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .score-card-badge.success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .overall-score {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            color: white;
+            margin-bottom: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overall-score::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        }
+
+        .overall-score-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .overall-score-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .overall-score-change {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .score-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .score-item {
+            background: var(--gray-50);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .score-item-label {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .score-item-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .score-item-bar {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .score-item-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s ease;
+            width: 0%;
+        }
+
+        .fill-excellent { background: linear-gradient(90deg, var(--success) 0%, #34d399 100%); }
+        .fill-good { background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%); }
+        .fill-average { background: linear-gradient(90deg, var(--warning) 0%, #fbbf24 100%); }
+        .fill-needs-work { background: linear-gradient(90deg, var(--danger) 0%, #f87171 100%); }
+
+        /* Feedback Details */
+        .feedback-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .feedback-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .feedback-section { margin-bottom: 1rem; }
+        .feedback-section:last-child { margin-bottom: 0; }
+
+        .feedback-section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .feedback-content {
+            background: var(--gray-50);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .feedback-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.75rem;
+        }
+
+        .feedback-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .feedback-tag.success { background: var(--success-light); color: var(--success); }
+        .feedback-tag.warning { background: var(--warning-light); color: var(--accent-dark); }
+        .feedback-tag.error { background: var(--danger-light); color: var(--danger); }
+        .feedback-tag.info { background: var(--primary-light); color: var(--primary-dark); }
+
+        /* Model Answer Card */
+        .model-answer-card {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid var(--success);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .model-answer-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .model-answer-text {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Practice Points Card */
+        .practice-points-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .practice-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .practice-point:last-child { border-bottom: none; }
+
+        .practice-point-num {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .practice-point-text {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        /* XP Card */
+        .xp-card {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+        }
+
+        .xp-card-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+            margin-bottom: 0.25rem;
+        }
+
+        .xp-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        .xp-breakdown {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .xp-item {
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+        }
+
+        .xp-item span { font-weight: 700; }
+
+        /* Session History */
+        .history-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .history-title {
+            font-weight: 700;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .history-view-all {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover { background: var(--gray-100); }
+
+        .history-date { text-align: center; min-width: 50px; }
+        .history-date-day { font-size: 1.25rem; font-weight: 800; color: var(--gray-900); }
+        .history-date-month { font-size: 0.65rem; color: var(--gray-500); text-transform: uppercase; }
+        .history-details { flex: 1; }
+        .history-topic { font-weight: 600; font-size: 0.85rem; color: var(--gray-800); }
+        .history-meta { font-size: 0.75rem; color: var(--gray-500); }
+        .history-score { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .loading-overlay.active { display: flex; }
+
+        .loading-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-subtext {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Error Toast */
+        .error-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(200%);
+            background: var(--danger);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.3);
+            z-index: 3000;
+            transition: transform 0.3s;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .error-toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            .practice-container { grid-template-columns: 1fr; }
+            .feedback-panel {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; }
+            .mobile-menu-btn { display: flex; }
+            .mode-selector { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .mode-selector { grid-template-columns: repeat(2, 1fr); }
+            .feedback-panel { grid-template-columns: 1fr; }
+            .header-stats { display: none; }
+            .mic-button { width: 120px; height: 120px; font-size: 2.5rem; }
+            .timer-display { font-size: 2.5rem; }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Mobile Bottom Navigation - CRITICAL: Fixed at bottom */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            height: auto !important;
+            min-height: 56px;
+            background: white !important;
+            border-top: 1px solid var(--gray-200);
+            padding: 0.5rem 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            z-index: 9999 !important;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            /* GPU acceleration */
+            -webkit-transform: translate3d(0, 0, 0) !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray-500);
+            padding: 0.5rem 0.75rem;
+            border-radius: 12px;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+
+        .mobile-nav-item:active {
+            transform: scale(0.95);
+            background: var(--gray-100);
+        }
+
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+
+        .mobile-nav-item.active .mobile-nav-icon {
+            background: var(--primary-bg);
+        }
+
+        .mobile-nav-icon {
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        .mobile-nav-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-bottom-nav {
+                display: block;
+            }
+
+            body {
+                padding-bottom: 80px;
+            }
+
+            .main-content {
+                padding-bottom: 100px;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+        <span id="menu-icon">&#9776;</span>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <a href="/dashboard/" class="sidebar-logo">
+            <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+            <span class="logo-tagline">Social Skills</span>
+        </a>
+
+                <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Learn</div>
+                <a href="/dashboard/" class="nav-item">
+                    <span class="nav-item-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="/dashboard/learning.html" class="nav-item">
+                    <span class="nav-item-icon">📚</span>
+                    Modules
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Community</div>
+                <a href="community.html" class="nav-item">
+                    <span class="nav-item-icon">👥</span>
+                    Community
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Progress</div>
+                <a href="/dashboard/progress.html" class="nav-item">
+                    <span class="nav-item-icon">📈</span>
+                    My Progress
+                </a>
+                <a href="/dashboard/achievements.html" class="nav-item">
+                    <span class="nav-item-icon">🏆</span>
+                    Achievements
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="/dashboard/store.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Store
+                </a>
+                <a href="/dashboard/settings.html" class="nav-item">
+                    <span class="nav-item-icon">⚙️</span>
+                    Settings
+                </a>
+                <a href="/dashboard/billing.html" class="nav-item">
+                    <span class="nav-item-icon">💳</span>
+                    Billing
+                </a>
+            </div>
+        </nav>
+
+        <!-- User Stats -->
+        <div class="sidebar-stats">
+            <div class="sidebar-stats-header">
+                <div class="sidebar-stats-avatar" id="userAvatar">...</div>
+                <div>
+                    <div class="sidebar-stats-name" id="userName">Loading...</div>
+                    <div class="sidebar-stats-level" id="userLevel">Pro Member</div>
+                </div>
+            </div>
+            <div class="sidebar-xp-bar">
+                <div class="sidebar-xp-fill" id="xp-bar-fill" style="width: 65%;"></div>
+            </div>
+            <div class="sidebar-xp-text">
+                <span id="current-xp">6,540 XP</span>
+                <span id="next-level-xp">10,000 XP</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+            <div>
+                <div class="page-title-section">
+                    <h1 class="page-title">AI Speaking Practice</h1>
+                    <span class="hub-badge">Voice AI</span>
+                </div>
+                <p class="page-subtitle">Real conversations with your AI examiner Emma - powered by advanced voice technology</p>
+            </div>
+            <div class="header-stats">
+                <div class="header-stat">
+                    <span class="header-stat-icon">&#128293;</span>
+                    <div>
+                        <div class="header-stat-value" id="streak-value">7 days</div>
+                        <div class="header-stat-label">Streak</div>
+                    </div>
+                </div>
+                <div class="header-stat">
+                    <span class="header-stat-icon">&#127942;</span>
+                    <div>
+                        <div class="header-stat-value" id="questions-value">47/100</div>
+                        <div class="header-stat-label">Questions</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Practice Mode Selection -->
+        <div class="mode-selector">
+            <div class="mode-card active" data-mode="quick" onclick="selectMode('quick')">
+                <div class="mode-card-icon">&#9889;</div>
+                <div class="mode-card-title">Quick Practice</div>
+                <div class="mode-card-desc">1 question</div>
+                <span class="mode-card-xp">+15 XP</span>
+            </div>
+            <div class="mode-card" data-mode="part1" onclick="selectMode('part1')">
+                <div class="mode-card-icon">&#128100;</div>
+                <div class="mode-card-title">Part 1</div>
+                <div class="mode-card-desc">5 questions</div>
+                <span class="mode-card-xp">+25 XP</span>
+            </div>
+            <div class="mode-card" data-mode="part2" onclick="selectMode('part2')">
+                <div class="mode-card-icon">&#128196;</div>
+                <div class="mode-card-title">Part 2</div>
+                <div class="mode-card-desc">Cue Card</div>
+                <span class="mode-card-xp">+40 XP</span>
+            </div>
+            <div class="mode-card" data-mode="part3" onclick="selectMode('part3')">
+                <div class="mode-card-icon">&#128172;</div>
+                <div class="mode-card-title">Part 3</div>
+                <div class="mode-card-desc">Discussion</div>
+                <span class="mode-card-xp">+35 XP</span>
+            </div>
+            <div class="mode-card" data-mode="healthcare" onclick="selectMode('healthcare')">
+                <div class="mode-card-icon">&#129658;</div>
+                <div class="mode-card-title">Healthcare</div>
+                <div class="mode-card-desc">Nursing Focus</div>
+                <span class="mode-card-xp">+30 XP</span>
+            </div>
+            <div class="mode-card" data-mode="fulltest" onclick="selectMode('fulltest')">
+                <div class="mode-card-icon">&#127942;</div>
+                <div class="mode-card-title">Full Test</div>
+                <div class="mode-card-desc">11-14 mins</div>
+                <span class="mode-card-xp">+100 XP</span>
+            </div>
+        </div>
+
+        <!-- Topic Selection -->
+        <div class="topic-selector" id="topic-selector">
+            <div class="topic-selector-header">
+                <div>
+                    <div class="topic-selector-title">Choose Your Topic</div>
+                    <div class="topic-selector-subtitle">Select a topic to practice speaking about</div>
+                </div>
+            </div>
+            <div class="topic-grid" id="topic-grid">
+                <!-- Topics will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Main Practice Interface -->
+        <div class="practice-container">
+            <!-- Left Side - Conversation -->
+            <div class="practice-main">
+                <!-- AI Examiner Card -->
+                <div class="examiner-card">
+                    <div class="examiner-header">
+                        <div class="examiner-avatar-wrap">
+                            <div class="examiner-avatar" id="examiner-avatar">&#128105;&#8205;&#9877;&#65039;</div>
+                            <div class="examiner-ring"></div>
+                            <div class="examiner-status"></div>
+                        </div>
+                        <div class="examiner-info">
+                            <div class="examiner-name">
+                                Emma
+                                <span class="examiner-badge">AI Examiner</span>
+                            </div>
+                            <div class="examiner-role">Your personal IELTS speaking coach</div>
+                        </div>
+                        <div class="speaking-indicator" id="speaking-indicator">
+                            <div class="speaking-dots">
+                                <div class="speaking-dot"></div>
+                                <div class="speaking-dot"></div>
+                                <div class="speaking-dot"></div>
+                            </div>
+                            Speaking...
+                        </div>
+                    </div>
+
+                    <!-- Waveform Visualization -->
+                    <div class="waveform-container" id="waveform-container">
+                        <!-- Bars generated by JS -->
+                    </div>
+
+                    <!-- Message Section -->
+                    <div class="message-section">
+                        <div class="message-label">
+                            <span>&#128172;</span> Emma says:
+                        </div>
+                        <div class="message-bubble">
+                            <div class="typing-dots" id="typing-dots">
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                                <div class="typing-dot"></div>
+                            </div>
+                            <div id="examiner-message">
+                                Hello! I'm Emma, your AI speaking examiner. I'm here to help you practice for your IELTS speaking test. Select a topic above and click the microphone when you're ready to start speaking. Don't worry about making mistakes - that's how we learn!
+                            </div>
+                            <button class="replay-btn" id="replay-btn" onclick="replayLastMessage()" title="Replay audio">
+                                &#128266;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2 Cue Card (hidden by default) -->
+                <div class="cue-card" id="cue-card">
+                    <div class="cue-card-header">
+                        <span>&#128196;</span> Your Cue Card - You have 1 minute to prepare
+                    </div>
+                    <div class="cue-card-topic" id="cue-card-topic">
+                        Describe a time when you helped a patient who was anxious or scared
+                    </div>
+                    <ul class="cue-card-points" id="cue-card-points">
+                        <li>Who the patient was</li>
+                        <li>Why they were anxious</li>
+                        <li>How you helped them</li>
+                        <li>How you felt afterwards</li>
+                    </ul>
+                    <div class="prep-timer-box">
+                        <div class="prep-timer-value" id="prep-timer">01:00</div>
+                        <div class="prep-timer-label" id="prep-timer-label">Preparation Time</div>
+                        <button class="prep-start-btn" id="prep-start-btn" onclick="startPrepTimer()">
+                            Start Preparation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recording Card -->
+                <div class="recording-card">
+                    <div class="timer-section">
+                        <div class="timer-display" id="timer">00:00</div>
+                        <div class="timer-label" id="timer-label">Ready to practice</div>
+                    </div>
+
+                    <!-- Audio Level Indicator -->
+                    <div class="audio-level-wrap" id="audio-level">
+                        <!-- Bars generated by JS -->
+                    </div>
+
+                    <!-- Microphone Button -->
+                    <div class="mic-section">
+                        <div class="mic-button-wrap">
+                            <button class="mic-button" id="mic-button" onclick="toggleRecording()">
+                                <span id="mic-icon">&#127908;</span>
+                            </button>
+                            <div class="mic-pulse"></div>
+                            <div class="mic-pulse"></div>
+                        </div>
+                        <p class="mic-instruction" id="mic-instruction">
+                            Tap the microphone to <strong>start speaking</strong>
+                        </p>
+                    </div>
+
+                    <!-- User Transcription -->
+                    <div class="transcription-section">
+                        <div class="transcription-label">
+                            <span>&#128221;</span> Your Response
+                            <span class="live-badge hidden" id="live-badge">LIVE</span>
+                        </div>
+                        <div class="transcription-text placeholder" id="transcription">
+                            Your words will appear here as you speak...
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" onclick="skipQuestion()" id="skip-btn">
+                            Skip Question
+                        </button>
+                        <button class="btn btn-success btn-large" id="submit-btn" onclick="submitResponse()" disabled>
+                            &#10004; Get AI Feedback
+                        </button>
+                        <button class="btn btn-outline" onclick="getNewQuestion()" id="new-question-btn">
+                            New Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Feedback Panel -->
+            <div class="feedback-panel">
+                <!-- Score Card -->
+                <div class="score-card">
+                    <div class="score-card-header">
+                        <div class="score-card-title">Your Score</div>
+                        <div class="score-card-badge" id="score-badge">Complete a response</div>
+                    </div>
+
+                    <div class="overall-score">
+                        <div class="overall-score-label">Estimated Band Score</div>
+                        <div class="overall-score-value" id="overall-band">--</div>
+                        <div class="overall-score-change" id="score-change">
+                            Start speaking to get your score
+                        </div>
+                    </div>
+
+                    <div class="score-breakdown">
+                        <div class="score-item">
+                            <div class="score-item-label">Fluency</div>
+                            <div class="score-item-value" id="fluency-score">--</div>
+                            <div class="score-item-bar">
+                                <div class="score-item-fill fill-good" id="fluency-bar"></div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-item-label">Pronunciation</div>
+                            <div class="score-item-value" id="pronunciation-score">--</div>
+                            <div class="score-item-bar">
+                                <div class="score-item-fill fill-good" id="pronunciation-bar"></div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-item-label">Grammar</div>
+                            <div class="score-item-value" id="grammar-score">--</div>
+                            <div class="score-item-bar">
+                                <div class="score-item-fill fill-average" id="grammar-bar"></div>
+                            </div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-item-label">Vocabulary</div>
+                            <div class="score-item-value" id="vocabulary-score">--</div>
+                            <div class="score-item-bar">
+                                <div class="score-item-fill fill-good" id="vocabulary-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Details -->
+                <div class="feedback-card" id="feedback-card">
+                    <div class="feedback-card-header">
+                        <span>&#128161;</span> Personalized Feedback
+                    </div>
+
+                    <div class="feedback-section">
+                        <div class="feedback-section-header">
+                            <span>&#128172;</span> Fluency Analysis
+                        </div>
+                        <div class="feedback-content" id="fluency-feedback">
+                            Complete a speaking response to receive detailed fluency feedback.
+                        </div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <div class="feedback-section-header">
+                            <span>&#128221;</span> Grammar & Structure
+                        </div>
+                        <div class="feedback-content" id="grammar-feedback">
+                            I'll analyze your grammar usage and suggest improvements.
+                            <div class="feedback-tags" id="grammar-tags"></div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <div class="feedback-section-header">
+                            <span>&#128218;</span> Vocabulary Enhancement
+                        </div>
+                        <div class="feedback-content" id="vocabulary-feedback">
+                            I'll suggest better word choices and phrases.
+                            <div class="feedback-tags" id="vocab-tags"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Answer Card (hidden by default) -->
+                <div class="model-answer-card hidden" id="model-answer-card">
+                    <div class="model-answer-header">
+                        <span>&#11088;</span> Band 8+ Model Answer
+                    </div>
+                    <div class="model-answer-text" id="model-answer-text">
+                        Model answer will appear here after analysis.
+                    </div>
+                </div>
+
+                <!-- Practice Points (hidden by default) -->
+                <div class="practice-points-card hidden" id="practice-points-card">
+                    <div class="feedback-card-header">
+                        <span>&#127919;</span> Practice Points
+                    </div>
+                    <div id="practice-points-list">
+                        <!-- Points will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- XP Card -->
+                <div class="xp-card">
+                    <div class="xp-card-header">Session Progress</div>
+                    <div class="xp-value" id="session-xp">0 XP</div>
+                    <div class="xp-breakdown" id="xp-breakdown">
+                        <div class="xp-item">Questions: <span id="xp-questions">0</span></div>
+                        <div class="xp-item">Streak Bonus: <span>+10</span></div>
+                    </div>
+                </div>
+
+                <!-- Session History -->
+                <div class="history-card">
+                    <div class="history-header">
+                        <div class="history-title">
+                            <span>&#128197;</span> Recent Sessions
+                        </div>
+                        <a href="progress.html" class="history-view-all">View All</a>
+                    </div>
+                    <div class="history-list" id="history-list">
+                        <!-- History items populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loading-text">Analyzing your response...</div>
+            <div class="loading-subtext" id="loading-subtext">Emma is reviewing your speaking performance</div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="error-toast">
+        <span id="error-message">An error occurred</span>
+    </div>
+
+    <script>
+        // =========================================================
+        // WORLD-CLASS AI SPEAKING PRACTICE
+        // Real Voice AI with Eleven Labs + Claude Analysis
+        // =========================================================
+
+        // API Configuration
+        const API_CONFIG = {
+            ELEVEN_LABS_VOICE: '21m00Tcm4TlvDq8ikWAM', // Rachel - professional female voice
+            CLAUDE_MODEL: 'claude-3-haiku-20240307'
+        };
+
+        // Speaking Topics Database
+        const SPEAKING_TOPICS = {
+            part1: {
+                'Work & Career': [
+                    "What do you do for a living?",
+                    "Do you enjoy your job? Why or why not?",
+                    "What made you choose nursing as a career?",
+                    "Describe your typical workday.",
+                    "What skills are most important for your job?",
+                    "Do you prefer working alone or in a team?",
+                    "What would you like to change about your job?"
+                ],
+                'Health & Fitness': [
+                    "Do you do any regular exercise?",
+                    "What do you think is the key to staying healthy?",
+                    "How has your approach to health changed over the years?",
+                    "Do you think people in your country are generally healthy?",
+                    "What's your opinion on fast food?"
+                ],
+                'Hometown': [
+                    "Where is your hometown located?",
+                    "What do you like most about your hometown?",
+                    "Has your hometown changed much over the years?",
+                    "Would you recommend tourists visit your hometown?",
+                    "Do you think you will live there in the future?"
+                ],
+                'Daily Routine': [
+                    "What time do you usually wake up?",
+                    "Do you prefer mornings or evenings?",
+                    "What is the first thing you do after waking up?",
+                    "Has your daily routine changed recently?",
+                    "What would be your ideal daily routine?"
+                ],
+                'Hobbies': [
+                    "What do you enjoy doing in your free time?",
+                    "Have you taken up any new hobbies recently?",
+                    "Is there a hobby you would like to try?",
+                    "Do you prefer indoor or outdoor activities?",
+                    "How much time do you spend on your hobbies?"
+                ],
+                'Technology': [
+                    "How often do you use technology in your daily life?",
+                    "What's your favorite piece of technology?",
+                    "Do you think technology has improved healthcare?",
+                    "Are there any technologies you find difficult to use?",
+                    "How has technology changed the way you communicate?"
+                ]
+            },
+            part2: {
+                'General': [
+                    {
+                        topic: "Describe a time when you helped someone",
+                        points: ["Who you helped", "What the situation was", "How you helped them", "How you felt about helping"]
+                    },
+                    {
+                        topic: "Describe a skill you would like to learn",
+                        points: ["What the skill is", "Why you want to learn it", "How you would learn it", "How this skill would help you"]
+                    },
+                    {
+                        topic: "Describe a place you enjoy visiting",
+                        points: ["Where it is", "What you do there", "Who you go with", "Why you enjoy it"]
+                    }
+                ],
+                'Healthcare': [
+                    {
+                        topic: "Describe a time you helped a patient who was very anxious",
+                        points: ["Who the patient was", "Why they were anxious", "What you did to help", "How they responded"]
+                    },
+                    {
+                        topic: "Describe a challenging situation you faced at work",
+                        points: ["What the situation was", "Why it was challenging", "How you handled it", "What you learned"]
+                    },
+                    {
+                        topic: "Describe a colleague who has influenced you positively",
+                        points: ["Who this person is", "How you know them", "What qualities they have", "How they influenced you"]
+                    },
+                    {
+                        topic: "Describe a memorable patient you have cared for",
+                        points: ["Who the patient was", "What their condition was", "What care you provided", "Why they are memorable"]
+                    },
+                    {
+                        topic: "Describe an important skill you learned during your training",
+                        points: ["What the skill is", "How you learned it", "Why it is important", "How you use it now"]
+                    }
+                ]
+            },
+            part3: {
+                'Healthcare Systems': [
+                    "How do you think healthcare will change in the next 20 years?",
+                    "Should healthcare be free for everyone? Why or why not?",
+                    "What role does technology play in modern nursing?",
+                    "Do you think nurses should have more decision-making authority?",
+                    "How can we encourage more people to become nurses?",
+                    "What are the biggest challenges facing healthcare today?"
+                ],
+                'Society & Health': [
+                    "How should society better support elderly people?",
+                    "Do you think mental health is taken seriously enough?",
+                    "What responsibility do individuals have for their own health?",
+                    "Should governments do more to promote healthy lifestyles?",
+                    "How has the pandemic changed attitudes towards healthcare workers?"
+                ],
+                'Work & Life Balance': [
+                    "How can healthcare workers maintain work-life balance?",
+                    "Do you think shift work affects people's health?",
+                    "What support should employers provide for staff wellbeing?",
+                    "Is it possible to have a fulfilling career and personal life?",
+                    "How do different generations view work-life balance?"
+                ]
+            },
+            healthcare: {
+                'Patient Care': [
+                    "How do you approach caring for a patient who has just received a difficult diagnosis?",
+                    "Describe how you would handle a patient who refuses medication.",
+                    "What steps do you take to ensure patient safety during your shift?",
+                    "How do you maintain patient dignity during personal care?",
+                    "What would you do if a patient complained about their care?"
+                ],
+                'Medical Procedures': [
+                    "Can you walk me through how you prepare a patient for surgery?",
+                    "How do you explain complex procedures to patients?",
+                    "Describe the handover process at the end of your shift.",
+                    "What infection control measures do you follow daily?",
+                    "How do you handle medication administration?"
+                ],
+                'Communication': [
+                    "How do you communicate with family members about a patient's condition?",
+                    "Describe how you would deliver difficult news to a family.",
+                    "How do you handle language barriers with patients?",
+                    "What strategies work best with confused patients?",
+                    "How do you build rapport with anxious patients?"
+                ],
+                'Emergency Situations': [
+                    "Describe how you would respond to a cardiac arrest on your ward.",
+                    "What do you do when you notice a patient deteriorating rapidly?",
+                    "How do you prioritize when multiple patients need urgent attention?",
+                    "What is your experience with emergency medical situations?",
+                    "How do you stay calm during high-pressure situations?"
+                ],
+                'Teamwork': [
+                    "How do you work effectively with doctors and other professionals?",
+                    "Describe a time when teamwork was essential in patient care.",
+                    "How do you handle disagreements with colleagues?",
+                    "What makes a good healthcare team?",
+                    "How do you support junior staff members?"
+                ],
+                'Ethics': [
+                    "How do you handle situations where you disagree with a treatment decision?",
+                    "What would you do if you suspected a colleague wasn't following procedures?",
+                    "How do you balance patient autonomy with their best interests?",
+                    "Describe an ethical dilemma you have faced.",
+                    "How do you handle confidentiality concerns?"
+                ]
+            }
+        };
+
+        // Application State
+        const state = {
+            currentMode: 'quick',
+            currentCategory: 'Work & Career',
+            currentQuestion: '',
+            currentCueCard: null,
+            isRecording: false,
+            isSpeaking: false,
+            isPreparing: false,
+            elapsedSeconds: 0,
+            prepSeconds: 60,
+            userTranscription: '',
+            lastAudioBlob: null,
+            lastFeedback: null,
+            sessionXP: 0,
+            questionsAnswered: 0,
+            speechRecognition: null,
+            timerInterval: null,
+            prepTimerInterval: null,
+            audioContext: null,
+            analyser: null,
+            waveformAnimationId: null,
+            sessions: []
+        };
+
+        // =========================================================
+        // INITIALIZATION
+        // =========================================================
+
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            initWaveformBars();
+            initAudioLevelBars();
+            initSpeechRecognition();
+            loadUserData();
+            updateTopicSelector();
+            selectRandomQuestion();
+        }
+
+        function initWaveformBars() {
+            const container = document.getElementById('waveform-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 60; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'waveform-bar';
+                container.appendChild(bar);
+            }
+        }
+
+        function initAudioLevelBars() {
+            const container = document.getElementById('audio-level');
+            container.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'audio-level-bar';
+                container.appendChild(bar);
+            }
+        }
+
+        function initSpeechRecognition() {
+            if ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                state.speechRecognition = new SpeechRecognition();
+                state.speechRecognition.continuous = true;
+                state.speechRecognition.interimResults = true;
+                state.speechRecognition.lang = 'en-US';
+
+                state.speechRecognition.onresult = handleSpeechResult;
+                state.speechRecognition.onerror = handleSpeechError;
+                state.speechRecognition.onend = handleSpeechEnd;
+            } else {
+                showError('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+            }
+        }
+
+        function handleSpeechResult(event) {
+            let finalTranscript = '';
+            let interimTranscript = '';
+
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                const transcript = event.results[i][0].transcript;
+                if (event.results[i].isFinal) {
+                    finalTranscript += transcript + ' ';
+                } else {
+                    interimTranscript += transcript;
+                }
+            }
+
+            state.userTranscription += finalTranscript;
+            updateTranscriptionDisplay(state.userTranscription + interimTranscript);
+
+            // Enable submit button if there's content
+            const submitBtn = document.getElementById('submit-btn');
+            if ((state.userTranscription + interimTranscript).trim().length > 10) {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function handleSpeechError(event) {
+            console.error('Speech recognition error:', event.error);
+            if (event.error === 'no-speech' && state.isRecording) {
+                // Restart if no speech detected
+                try {
+                    state.speechRecognition.start();
+                } catch (e) {
+                    console.log('Recognition already started');
+                }
+            }
+        }
+
+        function handleSpeechEnd() {
+            if (state.isRecording) {
+                try {
+                    state.speechRecognition.start();
+                } catch (e) {
+                    console.log('Recognition restart failed');
+                }
+            }
+        }
+
+        // =========================================================
+        // MODE & TOPIC SELECTION
+        // =========================================================
+
+        function selectMode(mode) {
+            state.currentMode = mode;
+
+            // Update UI
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+
+            // Update timer label
+            const labels = {
+                quick: 'Quick Practice - 1 Question',
+                part1: 'Part 1 - Introduction & Interview',
+                part2: 'Part 2 - Long Turn (Cue Card)',
+                part3: 'Part 3 - Two-way Discussion',
+                healthcare: 'Healthcare & Nursing Practice',
+                fulltest: 'Full Speaking Test'
+            };
+            document.getElementById('timer-label').textContent = labels[mode];
+
+            // Show/hide cue card
+            const cueCard = document.getElementById('cue-card');
+            if (mode === 'part2') {
+                cueCard.classList.add('visible');
+            } else {
+                cueCard.classList.remove('visible');
+            }
+
+            // Update topic selector
+            updateTopicSelector();
+            selectRandomQuestion();
+        }
+
+        function updateTopicSelector() {
+            const grid = document.getElementById('topic-grid');
+            let categories = [];
+
+            switch (state.currentMode) {
+                case 'quick':
+                case 'part1':
+                    categories = Object.keys(SPEAKING_TOPICS.part1);
+                    break;
+                case 'part2':
+                    categories = Object.keys(SPEAKING_TOPICS.part2);
+                    break;
+                case 'part3':
+                    categories = Object.keys(SPEAKING_TOPICS.part3);
+                    break;
+                case 'healthcare':
+                    categories = Object.keys(SPEAKING_TOPICS.healthcare);
+                    break;
+                case 'fulltest':
+                    categories = ['Full Test Mode'];
+                    break;
+            }
+
+            grid.innerHTML = categories.map((cat, idx) => `
+                <button class="topic-btn ${idx === 0 ? 'active' : ''}"
+                        data-category="${cat}"
+                        onclick="selectCategory('${cat}')">
+                    ${cat}
+                </button>
+            `).join('');
+
+            state.currentCategory = categories[0];
+        }
+
+        function selectCategory(category) {
+            state.currentCategory = category;
+
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+
+            selectRandomQuestion();
+        }
+
+        function selectRandomQuestion() {
+            let questions;
+
+            switch (state.currentMode) {
+                case 'quick':
+                case 'part1':
+                    questions = SPEAKING_TOPICS.part1[state.currentCategory] || [];
+                    state.currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+                    displayQuestion(state.currentQuestion);
+                    break;
+                case 'part2':
+                    const cueCards = SPEAKING_TOPICS.part2[state.currentCategory] || [];
+                    state.currentCueCard = cueCards[Math.floor(Math.random() * cueCards.length)];
+                    displayCueCard(state.currentCueCard);
+                    break;
+                case 'part3':
+                    questions = SPEAKING_TOPICS.part3[state.currentCategory] || [];
+                    state.currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+                    displayQuestion(state.currentQuestion);
+                    break;
+                case 'healthcare':
+                    questions = SPEAKING_TOPICS.healthcare[state.currentCategory] || [];
+                    state.currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+                    displayQuestion(state.currentQuestion);
+                    break;
+                case 'fulltest':
+                    state.currentQuestion = "Let's begin the full speaking test. First, can you tell me your full name?";
+                    displayQuestion(state.currentQuestion);
+                    break;
+            }
+
+            // Speak the question
+            if (state.currentMode !== 'part2') {
+                speakQuestion(state.currentQuestion);
+            }
+        }
+
+        function displayQuestion(question) {
+            document.getElementById('examiner-message').textContent = question;
+            document.getElementById('cue-card').classList.remove('visible');
+        }
+
+        function displayCueCard(cueCard) {
+            if (!cueCard) return;
+
+            document.getElementById('cue-card-topic').textContent = cueCard.topic;
+            document.getElementById('cue-card-points').innerHTML =
+                cueCard.points.map(point => `<li>${point}</li>`).join('');
+            document.getElementById('cue-card').classList.add('visible');
+            document.getElementById('examiner-message').textContent =
+                `Here's your cue card. Read it carefully, then click "Start Preparation" when you're ready.`;
+
+            // Reset prep timer (don't auto-start)
+            resetPrepTimer();
+
+            state.currentQuestion = cueCard.topic;
+        }
+
+        // =========================================================
+        // PREPARATION TIMER
+        // =========================================================
+
+        function resetPrepTimer() {
+            // Clear any existing timer
+            if (state.prepTimerInterval) {
+                clearInterval(state.prepTimerInterval);
+                state.prepTimerInterval = null;
+            }
+
+            // Reset to 60 seconds
+            state.prepSeconds = 60;
+
+            // Update display
+            const timerEl = document.getElementById('prep-timer');
+            const labelEl = document.getElementById('prep-timer-label');
+            const btnEl = document.getElementById('prep-start-btn');
+
+            timerEl.textContent = '01:00';
+            timerEl.classList.remove('running', 'finished');
+            labelEl.textContent = 'Preparation Time';
+            btnEl.textContent = 'Start Preparation';
+            btnEl.disabled = false;
+            btnEl.classList.remove('recording');
+            btnEl.onclick = startPrepTimer; // Reset onclick handler
+        }
+
+        function startPrepTimer() {
+            const timerEl = document.getElementById('prep-timer');
+            const labelEl = document.getElementById('prep-timer-label');
+            const btnEl = document.getElementById('prep-start-btn');
+
+            // If timer already running, don't start again
+            if (state.prepTimerInterval) return;
+
+            // Speak the intro
+            const cueCard = state.currentCueCard;
+            if (cueCard) {
+                speakQuestion(`Here's your topic. ${cueCard.topic}. You have one minute to prepare.`);
+            }
+
+            // Update button
+            btnEl.textContent = 'Preparing...';
+            btnEl.disabled = true;
+            timerEl.classList.add('running');
+            labelEl.textContent = 'Time remaining';
+
+            // Start countdown
+            state.prepTimerInterval = setInterval(() => {
+                state.prepSeconds--;
+
+                // Update display
+                const mins = Math.floor(state.prepSeconds / 60);
+                const secs = state.prepSeconds % 60;
+                timerEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                // Timer finished
+                if (state.prepSeconds <= 0) {
+                    clearInterval(state.prepTimerInterval);
+                    state.prepTimerInterval = null;
+
+                    timerEl.textContent = "00:00";
+                    timerEl.classList.remove('running');
+                    timerEl.classList.add('finished');
+                    labelEl.textContent = "Time's up! Start speaking";
+                    btnEl.textContent = 'Start Speaking';
+                    btnEl.disabled = false;
+                    btnEl.classList.add('recording');
+                    btnEl.onclick = startRecording;
+
+                    // Notify user
+                    speakQuestion("Your preparation time is over. Please start speaking now. You should speak for 1 to 2 minutes.");
+                }
+            }, 1000);
+        }
+
+        // =========================================================
+        // ELEVEN LABS TEXT-TO-SPEECH
+        // =========================================================
+
+        async function speakQuestion(text) {
+            if (state.isSpeaking) return;
+
+            state.isSpeaking = true;
+
+            // Update UI
+            document.getElementById('examiner-avatar').classList.add('speaking');
+            document.getElementById('speaking-indicator').classList.add('active');
+            document.getElementById('waveform-container').classList.add('active');
+            startWaveformAnimation();
+
+            try {
+                // Use secure API endpoint for ElevenLabs TTS
+                const response = await fetch('/api/elevenlabs-tts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        voiceId: API_CONFIG.ELEVEN_LABS_VOICE
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to generate speech');
+                }
+
+                const audioBlob = await response.blob();
+                state.lastAudioBlob = audioBlob;
+
+                const audioUrl = URL.createObjectURL(audioBlob);
+                const audio = new Audio(audioUrl);
+
+                audio.onended = () => {
+                    state.isSpeaking = false;
+                    document.getElementById('examiner-avatar').classList.remove('speaking');
+                    document.getElementById('speaking-indicator').classList.remove('active');
+                    document.getElementById('waveform-container').classList.remove('active');
+                    stopWaveformAnimation();
+                    URL.revokeObjectURL(audioUrl);
+                };
+
+                audio.onerror = () => {
+                    state.isSpeaking = false;
+                    stopSpeakingUI();
+                    showError('Failed to play audio');
+                };
+
+                await audio.play();
+            } catch (error) {
+                console.error('TTS Error:', error);
+                state.isSpeaking = false;
+                stopSpeakingUI();
+                // Fallback to browser TTS
+                fallbackSpeak(text);
+            }
+        }
+
+        function fallbackSpeak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+
+                document.getElementById('examiner-avatar').classList.add('speaking');
+                document.getElementById('speaking-indicator').classList.add('active');
+
+                utterance.onend = () => {
+                    document.getElementById('examiner-avatar').classList.remove('speaking');
+                    document.getElementById('speaking-indicator').classList.remove('active');
+                };
+
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function stopSpeakingUI() {
+            document.getElementById('examiner-avatar').classList.remove('speaking');
+            document.getElementById('speaking-indicator').classList.remove('active');
+            document.getElementById('waveform-container').classList.remove('active');
+            stopWaveformAnimation();
+        }
+
+        function replayLastMessage() {
+            if (state.lastAudioBlob) {
+                const audioUrl = URL.createObjectURL(state.lastAudioBlob);
+                const audio = new Audio(audioUrl);
+
+                document.getElementById('examiner-avatar').classList.add('speaking');
+                document.getElementById('speaking-indicator').classList.add('active');
+                document.getElementById('waveform-container').classList.add('active');
+                startWaveformAnimation();
+
+                audio.onended = () => {
+                    stopSpeakingUI();
+                    URL.revokeObjectURL(audioUrl);
+                };
+
+                audio.play();
+            } else {
+                // Replay using TTS
+                const message = document.getElementById('examiner-message').textContent;
+                speakQuestion(message);
+            }
+        }
+
+        // Waveform Animation
+        function startWaveformAnimation() {
+            const bars = document.querySelectorAll('.waveform-bar');
+
+            function animateBars() {
+                bars.forEach((bar, i) => {
+                    const height = 15 + Math.random() * 35;
+                    bar.style.height = `${height}px`;
+                });
+                state.waveformAnimationId = requestAnimationFrame(animateBars);
+            }
+
+            animateBars();
+        }
+
+        function stopWaveformAnimation() {
+            if (state.waveformAnimationId) {
+                cancelAnimationFrame(state.waveformAnimationId);
+                state.waveformAnimationId = null;
+            }
+
+            document.querySelectorAll('.waveform-bar').forEach(bar => {
+                bar.style.height = '20px';
+            });
+        }
+
+        // =========================================================
+        // RECORDING FUNCTIONALITY
+        // =========================================================
+
+        function toggleRecording() {
+            if (state.isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                // Request microphone permission
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+                state.isRecording = true;
+                state.userTranscription = '';
+                state.elapsedSeconds = 0;
+
+                // Update UI
+                const micButton = document.getElementById('mic-button');
+                const micIcon = document.getElementById('mic-icon');
+                const timerDisplay = document.getElementById('timer');
+                const liveBadge = document.getElementById('live-badge');
+                const micInstruction = document.getElementById('mic-instruction');
+
+                micButton.classList.add('recording');
+                micIcon.innerHTML = '&#9632;'; // Stop icon
+                timerDisplay.classList.add('recording');
+                liveBadge.classList.remove('hidden');
+                micInstruction.innerHTML = 'Tap to <strong>stop recording</strong>';
+
+                // Start audio level visualization
+                startAudioLevelVisualization(stream);
+
+                // Start timer
+                state.timerInterval = setInterval(() => {
+                    state.elapsedSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+
+                // Start speech recognition
+                if (state.speechRecognition) {
+                    state.speechRecognition.start();
+                }
+
+                // Clear transcription
+                updateTranscriptionDisplay('');
+
+            } catch (error) {
+                console.error('Failed to start recording:', error);
+                showError('Please allow microphone access to record your speech.');
+            }
+        }
+
+        function stopRecording() {
+            state.isRecording = false;
+
+            // Update UI
+            const micButton = document.getElementById('mic-button');
+            const micIcon = document.getElementById('mic-icon');
+            const timerDisplay = document.getElementById('timer');
+            const liveBadge = document.getElementById('live-badge');
+            const micInstruction = document.getElementById('mic-instruction');
+            const audioLevel = document.getElementById('audio-level');
+
+            micButton.classList.remove('recording');
+            micIcon.innerHTML = '&#127908;'; // Mic icon
+            timerDisplay.classList.remove('recording');
+            liveBadge.classList.add('hidden');
+            micInstruction.innerHTML = 'Tap the microphone to <strong>start speaking</strong>';
+            audioLevel.classList.remove('active');
+
+            // Stop timer
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+
+            // Stop speech recognition
+            if (state.speechRecognition) {
+                state.speechRecognition.stop();
+            }
+
+            // Stop audio visualization
+            stopAudioLevelVisualization();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.elapsedSeconds / 60);
+            const seconds = state.elapsedSeconds % 60;
+            document.getElementById('timer').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateTranscriptionDisplay(text) {
+            const el = document.getElementById('transcription');
+            if (text && text.trim()) {
+                el.classList.remove('placeholder');
+                el.textContent = text;
+            } else {
+                el.classList.add('placeholder');
+                el.textContent = 'Your words will appear here as you speak...';
+            }
+        }
+
+        // Audio Level Visualization
+        function startAudioLevelVisualization(stream) {
+            state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            state.analyser = state.audioContext.createAnalyser();
+            const source = state.audioContext.createMediaStreamSource(stream);
+            source.connect(state.analyser);
+
+            state.analyser.fftSize = 64;
+            const bufferLength = state.analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            const bars = document.querySelectorAll('.audio-level-bar');
+            document.getElementById('audio-level').classList.add('active');
+
+            function animate() {
+                if (!state.isRecording) return;
+
+                state.analyser.getByteFrequencyData(dataArray);
+
+                bars.forEach((bar, i) => {
+                    const value = dataArray[i % bufferLength] || 0;
+                    const height = Math.max(10, (value / 255) * 50);
+                    bar.style.height = `${height}px`;
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        function stopAudioLevelVisualization() {
+            if (state.audioContext) {
+                state.audioContext.close();
+                state.audioContext = null;
+            }
+
+            document.querySelectorAll('.audio-level-bar').forEach(bar => {
+                bar.style.height = '20px';
+            });
+        }
+
+        // =========================================================
+        // AI ANALYSIS WITH CLAUDE
+        // =========================================================
+
+        async function submitResponse() {
+            const transcript = state.userTranscription.trim();
+
+            if (!transcript || transcript.length < 10) {
+                showError('Please speak a longer response before submitting.');
+                return;
+            }
+
+            // Stop recording if still active
+            if (state.isRecording) {
+                stopRecording();
+            }
+
+            // Show loading overlay
+            showLoading('Analyzing your response...', 'Emma is reviewing your speaking performance');
+
+            try {
+                const feedback = await analyzeWithClaude(transcript, state.currentQuestion);
+                state.lastFeedback = feedback;
+
+                // Update UI with feedback
+                displayFeedback(feedback);
+
+                // Award XP
+                awardXP(feedback.bandScore);
+
+                // Save session
+                saveSession(feedback);
+
+                // Speak feedback summary
+                speakFeedbackSummary(feedback);
+
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showError('Failed to analyze your response. Please try again.');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function analyzeWithClaude(transcript, question) {
+            const prompt = `You are an expert IELTS speaking examiner with years of experience. Analyze this spoken response and provide detailed, constructive feedback.
+
+Question asked: "${question}"
+
+Candidate's response: "${transcript}"
+
+Analyze the response thoroughly and provide feedback in the following JSON format. Be specific, helpful, and encouraging:
+
+{
+    "bandScore": 6.5,
+    "fluency": {
+        "score": 6.5,
+        "feedback": "Detailed feedback on fluency and coherence, noting specific examples from the response",
+        "fillerWords": ["um", "uh", "like"],
+        "pauseAnalysis": "Analysis of pauses and hesitations",
+        "strengths": ["specific strength 1", "specific strength 2"],
+        "improvements": ["specific improvement area 1"]
+    },
+    "pronunciation": {
+        "score": 6.5,
+        "feedback": "Feedback on pronunciation clarity and natural speech patterns",
+        "difficultWords": ["words that may need practice"],
+        "tips": ["specific pronunciation tip"]
+    },
+    "grammar": {
+        "score": 6.5,
+        "feedback": "Analysis of grammatical range and accuracy",
+        "errors": [
+            {"error": "specific error from response", "correction": "corrected version", "explanation": "brief explanation"}
+        ],
+        "goodUsage": ["examples of good grammar from response"],
+        "suggestions": ["advanced structures they could use"]
+    },
+    "vocabulary": {
+        "score": 6.5,
+        "feedback": "Analysis of lexical resource",
+        "wordsUsed": ["notable vocabulary from their response"],
+        "suggestions": ["better/more sophisticated alternatives"],
+        "topicVocabulary": ["relevant words they could incorporate"],
+        "collocations": ["useful collocations for this topic"]
+    },
+    "coherence": {
+        "score": 6.5,
+        "feedback": "Analysis of response structure and organization",
+        "structure": "Comment on how well they organized their response",
+        "linkingWords": ["linking words they used well or could add"],
+        "improvements": ["specific suggestions for better coherence"]
+    },
+    "modelAnswer": "Provide a Band 8+ model answer to this question that demonstrates excellent fluency, vocabulary, grammar, and coherence. Make it sound natural and conversational, about 100-150 words.",
+    "practicePoints": [
+        "Specific, actionable practice point 1",
+        "Specific, actionable practice point 2",
+        "Specific, actionable practice point 3"
+    ],
+    "overallFeedback": "2-3 sentences of encouraging overall feedback highlighting their main strength and key area for improvement"
+}
+
+Important scoring guidelines:
+- Band 5: Limited, basic response with noticeable errors
+- Band 6: Competent with some errors, adequate vocabulary
+- Band 7: Good command, handles complex language, occasional errors
+- Band 8: Very good command, rare errors, sophisticated vocabulary
+- Band 9: Expert, full fluency, complete accuracy
+
+Be accurate but also encouraging. Focus on specific examples from their actual response.`;
+
+            // Use a proxy endpoint for Claude API calls from browser
+            // For production, you would need a backend endpoint
+            const response = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': 'sk-ant-api03-placeholder', // Replace with actual key via backend
+                    'anthropic-version': '2023-06-01',
+                    'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                    model: API_CONFIG.CLAUDE_MODEL,
+                    max_tokens: 2048,
+                    messages: [{
+                        role: 'user',
+                        content: prompt
+                    }]
+                })
+            });
+
+            if (!response.ok) {
+                // If API call fails, use local analysis as fallback
+                console.warn('Claude API unavailable, using local analysis');
+                return localAnalysis(transcript, question);
+            }
+
+            const data = await response.json();
+            const content = data.content[0].text;
+
+            // Extract JSON from response
+            const jsonMatch = content.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+                return JSON.parse(jsonMatch[0]);
+            }
+
+            throw new Error('Invalid response format');
+        }
+
+        // Local analysis fallback when API is unavailable
+        function localAnalysis(transcript, question) {
+            const wordCount = transcript.split(/\s+/).length;
+            const sentences = transcript.split(/[.!?]+/).filter(s => s.trim()).length;
+            const avgWordsPerSentence = wordCount / Math.max(sentences, 1);
+
+            // Detect filler words
+            const fillerPattern = /\b(um|uh|er|ah|like|you know|basically|actually|so|well)\b/gi;
+            const fillerMatches = transcript.match(fillerPattern) || [];
+            const fillerWords = [...new Set(fillerMatches.map(f => f.toLowerCase()))];
+
+            // Calculate basic scores
+            let baseScore = 6.0;
+
+            // Adjust for length
+            if (wordCount > 80) baseScore += 0.5;
+            if (wordCount > 120) baseScore += 0.5;
+            if (wordCount < 30) baseScore -= 0.5;
+
+            // Adjust for filler words
+            const fillerRatio = fillerMatches.length / wordCount;
+            if (fillerRatio > 0.1) baseScore -= 0.5;
+            if (fillerRatio < 0.03) baseScore += 0.25;
+
+            // Adjust for sentence variety
+            if (avgWordsPerSentence > 15 && avgWordsPerSentence < 25) baseScore += 0.25;
+
+            baseScore = Math.max(4, Math.min(8.5, baseScore));
+
+            return {
+                bandScore: Math.round(baseScore * 2) / 2,
+                fluency: {
+                    score: baseScore,
+                    feedback: `You spoke for ${Math.round(state.elapsedSeconds)} seconds and used ${wordCount} words. ${wordCount > 60 ? 'Good length for this response!' : 'Try to expand your answers more.'}`,
+                    fillerWords: fillerWords,
+                    pauseAnalysis: fillerMatches.length > 3 ? 'Some hesitations detected - practice speaking more fluently' : 'Generally smooth delivery',
+                    strengths: ['Attempted to answer the question directly'],
+                    improvements: ['Practice speaking for longer without hesitation']
+                },
+                pronunciation: {
+                    score: baseScore,
+                    feedback: 'Continue practicing clear pronunciation. Record yourself and listen back.',
+                    difficultWords: [],
+                    tips: ['Focus on word stress and intonation patterns']
+                },
+                grammar: {
+                    score: baseScore - 0.5,
+                    feedback: 'Review your grammatical structures for accuracy.',
+                    errors: [],
+                    goodUsage: [],
+                    suggestions: ['Try using more complex sentence structures']
+                },
+                vocabulary: {
+                    score: baseScore,
+                    feedback: 'Expand your vocabulary range with topic-specific terms.',
+                    wordsUsed: [],
+                    suggestions: ['Use more descriptive adjectives', 'Include idiomatic expressions'],
+                    topicVocabulary: ['Consider topic-specific terminology'],
+                    collocations: []
+                },
+                coherence: {
+                    score: baseScore,
+                    feedback: 'Work on organizing your response with clear introduction and conclusion.',
+                    structure: 'Try using a clear structure: introduction, main points, conclusion',
+                    linkingWords: ['firstly', 'however', 'in addition', 'therefore', 'in conclusion'],
+                    improvements: ['Use more linking words to connect your ideas']
+                },
+                modelAnswer: `A strong response to this question would include specific examples, detailed descriptions, and personal opinions. Start by directly addressing the question, then provide 2-3 supporting points with examples. Conclude by summarizing your main point or adding a final thought.`,
+                practicePoints: [
+                    'Record yourself answering similar questions and listen back',
+                    'Practice using linking words to connect your ideas',
+                    'Expand your vocabulary with topic-specific words'
+                ],
+                overallFeedback: `Good effort! Your response showed ${wordCount > 50 ? 'adequate' : 'developing'} fluency. Focus on expanding your answers with more specific examples and using a wider range of vocabulary.`
+            };
+        }
+
+        function displayFeedback(feedback) {
+            // Update overall score
+            document.getElementById('overall-band').textContent = feedback.bandScore.toFixed(1);
+            document.getElementById('score-badge').textContent = getBandLabel(feedback.bandScore);
+            document.getElementById('score-badge').classList.add('success');
+            document.getElementById('score-change').textContent = feedback.overallFeedback || 'Analysis complete!';
+
+            // Update individual scores
+            updateScoreItem('fluency', feedback.fluency.score);
+            updateScoreItem('pronunciation', feedback.pronunciation.score);
+            updateScoreItem('grammar', feedback.grammar.score);
+            updateScoreItem('vocabulary', feedback.vocabulary.score);
+
+            // Update detailed feedback
+            document.getElementById('fluency-feedback').innerHTML = `
+                ${feedback.fluency.feedback}
+                ${feedback.fluency.fillerWords.length > 0 ? `
+                    <div class="feedback-tags">
+                        <span class="feedback-tag warning">Filler words: ${feedback.fluency.fillerWords.join(', ')}</span>
+                    </div>
+                ` : ''}
+            `;
+
+            document.getElementById('grammar-feedback').innerHTML = `
+                ${feedback.grammar.feedback}
+                <div class="feedback-tags" id="grammar-tags">
+                    ${feedback.grammar.errors.map(e => `
+                        <span class="feedback-tag error" title="${e.explanation || ''}">"${e.error}" -> "${e.correction}"</span>
+                    `).join('')}
+                    ${feedback.grammar.goodUsage.map(g => `
+                        <span class="feedback-tag success">${g}</span>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('vocabulary-feedback').innerHTML = `
+                ${feedback.vocabulary.feedback}
+                <div class="feedback-tags" id="vocab-tags">
+                    ${feedback.vocabulary.suggestions.map(s => `
+                        <span class="feedback-tag info">Try: ${s}</span>
+                    `).join('')}
+                    ${feedback.vocabulary.topicVocabulary.map(t => `
+                        <span class="feedback-tag success">${t}</span>
+                    `).join('')}
+                </div>
+            `;
+
+            // Show model answer
+            if (feedback.modelAnswer) {
+                document.getElementById('model-answer-text').textContent = feedback.modelAnswer;
+                document.getElementById('model-answer-card').classList.remove('hidden');
+            }
+
+            // Show practice points
+            if (feedback.practicePoints && feedback.practicePoints.length > 0) {
+                document.getElementById('practice-points-list').innerHTML =
+                    feedback.practicePoints.map((point, idx) => `
+                        <div class="practice-point">
+                            <div class="practice-point-num">${idx + 1}</div>
+                            <div class="practice-point-text">${point}</div>
+                        </div>
+                    `).join('');
+                document.getElementById('practice-points-card').classList.remove('hidden');
+            }
+        }
+
+        function updateScoreItem(type, score) {
+            document.getElementById(`${type}-score`).textContent = score.toFixed(1);
+
+            const bar = document.getElementById(`${type}-bar`);
+            const percentage = (score / 9) * 100;
+            bar.style.width = `${percentage}%`;
+
+            // Update color based on score
+            bar.className = 'score-item-fill';
+            if (score >= 7.5) bar.classList.add('fill-excellent');
+            else if (score >= 6.5) bar.classList.add('fill-good');
+            else if (score >= 5.5) bar.classList.add('fill-average');
+            else bar.classList.add('fill-needs-work');
+        }
+
+        function getBandLabel(score) {
+            if (score >= 8) return 'Expert User';
+            if (score >= 7) return 'Good User';
+            if (score >= 6) return 'Competent User';
+            if (score >= 5) return 'Modest User';
+            return 'Developing';
+        }
+
+        function speakFeedbackSummary(feedback) {
+            const summary = `Your estimated band score is ${feedback.bandScore}. ${feedback.overallFeedback}`;
+            speakQuestion(summary);
+        }
+
+        // =========================================================
+        // XP & PROGRESS TRACKING
+        // =========================================================
+
+        function awardXP(bandScore) {
+            const xpRewards = {
+                quick: 15,
+                part1: 25,
+                part2: 40,
+                part3: 35,
+                healthcare: 30,
+                fulltest: 100
+            };
+
+            let xpEarned = xpRewards[state.currentMode] || 15;
+
+            // Bonus for high scores
+            if (bandScore >= 7) xpEarned += 10;
+            if (bandScore >= 8) xpEarned += 15;
+
+            state.sessionXP += xpEarned;
+            state.questionsAnswered++;
+
+            // Update display
+            document.getElementById('session-xp').textContent = `${state.sessionXP} XP`;
+            document.getElementById('xp-questions').textContent = state.questionsAnswered;
+
+            // Save to localStorage
+            saveUserProgress(xpEarned);
+        }
+
+        function saveUserProgress(xpEarned) {
+            let userData = JSON.parse(localStorage.getItem('speaking_user_data') || '{}');
+            userData.totalXP = (userData.totalXP || 0) + xpEarned;
+            userData.totalQuestions = (userData.totalQuestions || 0) + 1;
+            userData.lastSession = new Date().toISOString();
+            localStorage.setItem('speaking_user_data', JSON.stringify(userData));
+        }
+
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('speaking_user_data') || '{}');
+            const sessions = JSON.parse(localStorage.getItem('speaking_sessions') || '[]');
+
+            if (userData.totalQuestions) {
+                document.getElementById('questions-value').textContent = `${userData.totalQuestions}/100`;
+            }
+
+            // Update session history
+            displaySessionHistory(sessions.slice(0, 5));
+        }
+
+        function saveSession(feedback) {
+            const session = {
+                date: new Date().toISOString(),
+                mode: state.currentMode,
+                topic: state.currentCategory,
+                question: state.currentQuestion,
+                transcript: state.userTranscription,
+                bandScore: feedback.bandScore,
+                duration: state.elapsedSeconds
+            };
+
+            let sessions = JSON.parse(localStorage.getItem('speaking_sessions') || '[]');
+            sessions.unshift(session);
+            sessions = sessions.slice(0, 20); // Keep last 20 sessions
+            localStorage.setItem('speaking_sessions', JSON.stringify(sessions));
+
+            displaySessionHistory(sessions.slice(0, 5));
+        }
+
+        function displaySessionHistory(sessions) {
+            const container = document.getElementById('history-list');
+
+            if (sessions.length === 0) {
+                container.innerHTML = '<p style="color: var(--gray-400); text-align: center; padding: 1rem;">No sessions yet. Start practicing!</p>';
+                return;
+            }
+
+            container.innerHTML = sessions.map(session => {
+                const date = new Date(session.date);
+                return `
+                    <div class="history-item">
+                        <div class="history-date">
+                            <div class="history-date-day">${date.getDate()}</div>
+                            <div class="history-date-month">${date.toLocaleString('default', { month: 'short' })}</div>
+                        </div>
+                        <div class="history-details">
+                            <div class="history-topic">${session.mode.charAt(0).toUpperCase() + session.mode.slice(1)} - ${session.topic}</div>
+                            <div class="history-meta">${Math.round(session.duration / 60)} min practice</div>
+                        </div>
+                        <div class="history-score">${session.bandScore.toFixed(1)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // UTILITY FUNCTIONS
+        // =========================================================
+
+        function getNewQuestion() {
+            // Reset state
+            state.userTranscription = '';
+            state.elapsedSeconds = 0;
+            updateTimerDisplay();
+            updateTranscriptionDisplay('');
+            document.getElementById('submit-btn').disabled = true;
+
+            // Hide feedback cards
+            document.getElementById('model-answer-card').classList.add('hidden');
+            document.getElementById('practice-points-card').classList.add('hidden');
+
+            // Get new question
+            selectRandomQuestion();
+        }
+
+        function skipQuestion() {
+            getNewQuestion();
+        }
+
+        function showLoading(text, subtext) {
+            document.getElementById('loading-text').textContent = text;
+            document.getElementById('loading-subtext').textContent = subtext;
+            document.getElementById('loading-overlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').classList.remove('active');
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('error-toast');
+            document.getElementById('error-message').textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Space bar to toggle recording (when not in input)
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                toggleRecording();
+            }
+
+            // Enter to submit
+            if (e.code === 'Enter' && e.ctrlKey) {
+                submitResponse();
+            }
+
+            // N for new question
+            if (e.code === 'KeyN' && e.ctrlKey) {
+                e.preventDefault();
+                getNewQuestion();
+            }
+        });
+    </script>
+
+    <!-- Bottom navigation handled by mobile.js -->
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - Pro Member`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Practice Tests - Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --xp-gold: #fbbf24;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--gray-900);
+            padding: 1.5rem;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link:hover {
+            background: var(--gray-800);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-link-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .page-subtitle {
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        .xp-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .xp-badge-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Quick Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-icon.purple { background: #f3e8ff; }
+        .stat-card-icon.blue { background: #dbeafe; }
+        .stat-card-icon.green { background: #d1fae5; }
+        .stat-card-icon.orange { background: #fef3c7; }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Test Categories */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .section-link {
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Full Mock Tests */
+        .mock-tests-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .mock-test-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mock-test-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);
+        }
+
+        .mock-test-card.recommended {
+            border-color: var(--primary);
+            background: linear-gradient(180deg, #faf5ff 0%, white 100%);
+        }
+
+        .mock-test-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .mock-test-badge.gold {
+            background: linear-gradient(135deg, var(--xp-gold) 0%, #f59e0b 100%);
+        }
+
+        .mock-test-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .mock-test-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+        }
+
+        .mock-test-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .mock-test-meta {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .mock-test-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .mock-test-details {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mock-test-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .mock-test-detail-icon {
+            color: var(--gray-400);
+        }
+
+        .xp-reward {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef3c7;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .mock-test-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Section-Specific Tests */
+        .section-tests-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .section-test-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .section-test-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .section-test-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-test-icon.listening { background: #dbeafe; }
+        .section-test-icon.reading { background: #d1fae5; }
+        .section-test-icon.writing { background: #fef3c7; }
+        .section-test-icon.speaking { background: #fce7f3; }
+
+        .section-test-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .section-test-meta {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .section-test-xp {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        /* Difficulty Levels */
+        .difficulty-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .difficulty-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .difficulty-tab:hover {
+            background: var(--gray-200);
+        }
+
+        .difficulty-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .difficulty-tab.easy { background: #d1fae5; color: #059669; }
+        .difficulty-tab.medium { background: #fef3c7; color: #d97706; }
+        .difficulty-tab.hard { background: #fee2e2; color: #dc2626; }
+
+        /* Test History */
+        .history-table {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+
+        .history-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr 120px;
+            padding: 1rem 1.5rem;
+            background: var(--gray-50);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+
+        .history-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr 120px;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--gray-100);
+            align-items: center;
+        }
+
+        .history-row:last-child {
+            border-bottom: none;
+        }
+
+        .history-row:hover {
+            background: var(--gray-50);
+        }
+
+        .history-test-name {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .history-test-type {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .history-score {
+            font-weight: 700;
+        }
+
+        .history-score.high { color: var(--success); }
+        .history-score.medium { color: var(--warning); }
+        .history-score.low { color: var(--danger); }
+
+        .history-xp {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        .history-action {
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .history-action:hover {
+            text-decoration: underline;
+        }
+
+        /* Recommended Tests */
+        .recommended-section {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .recommended-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .recommended-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .recommended-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .recommended-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .recommended-tests {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .recommended-test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .recommended-test-card:hover {
+            border-color: var(--primary);
+        }
+
+        .recommended-test-reason {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .recommended-test-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .recommended-test-meta {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* Band Score Legend */
+        .band-score-legend {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .band-legend-title {
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .band-legend-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+        }
+
+        .band-legend-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .band-legend-score {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .band-legend-label {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-400);
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+        }
+
+        .test-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .test-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .test-option:hover {
+            border-color: var(--primary-light);
+        }
+
+        .test-option.selected {
+            border-color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .test-option input {
+            display: none;
+        }
+
+        .test-option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .test-option.selected .test-option-radio {
+            border-color: var(--primary);
+        }
+
+        .test-option.selected .test-option-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .test-option-content {
+            flex: 1;
+        }
+
+        .test-option-title {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .test-option-desc {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mock-tests-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-tests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .recommended-tests {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-tests-grid {
+                grid-template-columns: 1fr;
+            }
+            .history-header,
+            .history-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .band-legend-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Loading Overlay with Auto-Hide */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: autoHideLoading 0.5s ease-out 2s forwards;
+        }
+
+        .loading-spinner-large {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        .loading-text {
+            color: var(--gray-600);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes autoHideLoading {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
+        /* Mobile Bottom Navigation - CRITICAL: Fixed at bottom */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            top: auto !important;
+            height: auto !important;
+            min-height: 56px;
+            background: white !important;
+            border-top: 1px solid var(--gray-200);
+            padding: 0.5rem 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            z-index: 9999 !important;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            /* GPU acceleration */
+            -webkit-transform: translate3d(0, 0, 0) !important;
+            transform: translate3d(0, 0, 0) !important;
+        }
+
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--gray-500);
+            padding: 0.5rem 0.75rem;
+            border-radius: 12px;
+            transition: all 0.2s;
+            min-width: 60px;
+        }
+
+        .mobile-nav-item:active {
+            transform: scale(0.95);
+            background: var(--gray-100);
+        }
+
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+
+        .mobile-nav-item.active .mobile-nav-icon {
+            background: var(--primary-bg);
+        }
+
+        .mobile-nav-icon {
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 0.25rem;
+            transition: background 0.2s;
+        }
+
+        .mobile-nav-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-bottom-nav {
+                display: block;
+            }
+
+            body {
+                padding-bottom: 80px;
+            }
+
+            .main-content {
+                padding-bottom: 100px;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner-large"></div>
+        <div class="loading-text">Loading practice tests...</div>
+    </div>
+
+    <!-- Sidebar -->
+        <nav class="sidebar">
+        <a href="/dashboard/" class="sidebar-logo">
+            <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+            <span class="logo-tagline">Social Skills</span>
+        </a>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Learn</div>
+            <a href="index.html" class="nav-link">
+                <span class="nav-link-icon">📊</span>
+                Dashboard
+            </a>
+            <a href="learning.html" class="nav-link">
+                <span class="nav-link-icon">📚</span>
+                Modules
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Community</div>
+            <a href="community.html" class="nav-link">
+                <span class="nav-link-icon">👥</span>
+                Community
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Progress</div>
+            <a href="progress.html" class="nav-link">
+                <span class="nav-link-icon">📈</span>
+                My Progress
+            </a>
+            <a href="achievements.html" class="nav-link">
+                <span class="nav-link-icon">🏆</span>
+                Achievements
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Account</div>
+            <a href="settings.html" class="nav-link">
+                <span class="nav-link-icon">⚙️</span>
+                Settings
+            </a>
+            <a href="billing.html" class="nav-link">
+                <span class="nav-link-icon">💳</span>
+                Billing
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Practice Tests</h1>
+                <p class="page-subtitle">Take full mock tests or practice individual sections</p>
+            </div>
+            <div class="xp-badge">
+                <span class="xp-badge-icon">&#11088;</span>
+                <span id="headerXp">0 XP</span>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon purple">&#128221;</div>
+                <div class="stat-value" id="testsCompleted">0</div>
+                <div class="stat-label">Tests Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon blue">&#127942;</div>
+                <div class="stat-value" id="avgBandScore">-</div>
+                <div class="stat-label">Average Band Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon green">&#128200;</div>
+                <div class="stat-value" id="scoreImprovement">-</div>
+                <div class="stat-label">Score Improvement</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon orange">&#11088;</div>
+                <div class="stat-value" id="totalXp">0</div>
+                <div class="stat-label">Total XP Earned</div>
+            </div>
+        </div>
+
+        <!-- Recommended Tests -->
+        <div class="recommended-section">
+            <div class="recommended-header">
+                <div class="recommended-icon">&#129504;</div>
+                <div>
+                    <div class="recommended-title">Recommended for You</div>
+                    <div class="recommended-subtitle">Based on your weak areas and learning patterns</div>
+                </div>
+            </div>
+            <div class="recommended-tests">
+                <div class="recommended-test-card">
+                    <div class="recommended-test-reason">
+                        <span>&#9888;</span> Writing needs practice
+                    </div>
+                    <div class="recommended-test-name">Writing Task 2 - Band 7 Focus</div>
+                    <div class="recommended-test-meta">Essay structure & vocabulary</div>
+                </div>
+                <div class="recommended-test-card">
+                    <div class="recommended-test-reason">
+                        <span>&#128293;</span> Keep the streak going
+                    </div>
+                    <div class="recommended-test-name">Quick Listening Practice</div>
+                    <div class="recommended-test-meta">15 min | Section 3 focus</div>
+                </div>
+                <div class="recommended-test-card">
+                    <div class="recommended-test-reason">
+                        <span>&#127891;</span> Ready for challenge
+                    </div>
+                    <div class="recommended-test-name">Full Mock Test #5</div>
+                    <div class="recommended-test-meta">All 4 sections | +500 XP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Mock Tests -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Full Mock Tests</h2>
+                <a href="progress.html" class="section-link">View All Tests</a>
+            </div>
+
+            <div class="mock-tests-grid">
+                <div class="mock-test-card recommended">
+                    <div class="mock-test-badge gold">+500 XP</div>
+                    <div class="mock-test-header">
+                        <div class="mock-test-icon">&#128203;</div>
+                        <div>
+                            <div class="mock-test-title">Academic Mock Test 1</div>
+                            <div class="mock-test-meta">Full IELTS Simulation</div>
+                        </div>
+                    </div>
+                    <p class="mock-test-description">Complete all 4 sections under real test conditions. Includes medical and healthcare-focused content perfect for nursing candidates.</p>
+                    <div class="mock-test-details">
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128337;</span>
+                            2h 45min
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128196;</span>
+                            4 Sections
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#127793;</span>
+                            Medium
+                        </div>
+                    </div>
+                    <div class="mock-test-footer">
+                        <div class="xp-reward">
+                            <span>&#11088;</span> 500 XP on completion
+                        </div>
+                        <button class="btn btn-primary" onclick="openTestModal('full', 'Academic Mock Test 1')">Start Test</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-card">
+                    <div class="mock-test-badge">New</div>
+                    <div class="mock-test-header">
+                        <div class="mock-test-icon">&#128203;</div>
+                        <div>
+                            <div class="mock-test-title">Academic Mock Test 2</div>
+                            <div class="mock-test-meta">Healthcare Focus</div>
+                        </div>
+                    </div>
+                    <p class="mock-test-description">Advanced test with challenging passages about Australian healthcare system and nursing procedures.</p>
+                    <div class="mock-test-details">
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128337;</span>
+                            2h 45min
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128196;</span>
+                            4 Sections
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128293;</span>
+                            Hard
+                        </div>
+                    </div>
+                    <div class="mock-test-footer">
+                        <div class="xp-reward">
+                            <span>&#11088;</span> 600 XP on completion
+                        </div>
+                        <button class="btn btn-primary" onclick="openTestModal('full', 'Academic Mock Test 2')">Start Test</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-card">
+                    <div class="mock-test-header">
+                        <div class="mock-test-icon">&#127919;</div>
+                        <div>
+                            <div class="mock-test-title">Quick Practice Test</div>
+                            <div class="mock-test-meta">30-Minute Challenge</div>
+                        </div>
+                    </div>
+                    <p class="mock-test-description">Short practice with one section from each module. Perfect for daily practice or when you're short on time.</p>
+                    <div class="mock-test-details">
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128337;</span>
+                            30 min
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128196;</span>
+                            Mixed
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#127793;</span>
+                            Easy
+                        </div>
+                    </div>
+                    <div class="mock-test-footer">
+                        <div class="xp-reward">
+                            <span>&#11088;</span> 150 XP on completion
+                        </div>
+                        <button class="btn btn-outline" onclick="openTestModal('quick', 'Quick Practice Test')">Start Test</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-card">
+                    <div class="mock-test-header">
+                        <div class="mock-test-icon">&#128170;</div>
+                        <div>
+                            <div class="mock-test-title">Weakness Buster</div>
+                            <div class="mock-test-meta">Personalized Practice</div>
+                        </div>
+                    </div>
+                    <p class="mock-test-description">AI-generated test focusing on your weak areas. Targets the specific question types and topics where you need improvement.</p>
+                    <div class="mock-test-details">
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#128337;</span>
+                            45 min
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#129504;</span>
+                            AI-Personalized
+                        </div>
+                        <div class="mock-test-detail">
+                            <span class="mock-test-detail-icon">&#127919;</span>
+                            Adaptive
+                        </div>
+                    </div>
+                    <div class="mock-test-footer">
+                        <div class="xp-reward">
+                            <span>&#11088;</span> 250 XP on completion
+                        </div>
+                        <button class="btn btn-outline" onclick="openTestModal('adaptive', 'Weakness Buster')">Start Test</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section-Specific Tests with Progressive Difficulty -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Progressive Practice Tests</h2>
+            </div>
+
+            <div class="difficulty-tabs">
+                <button class="difficulty-tab active" onclick="filterDifficulty('all')">All Levels</button>
+                <button class="difficulty-tab" style="background: #d1fae5; color: #059669;" onclick="filterDifficulty(1)">Level 1</button>
+                <button class="difficulty-tab" style="background: #dbeafe; color: #2563eb;" onclick="filterDifficulty(2)">Level 2</button>
+                <button class="difficulty-tab" style="background: #fef3c7; color: #d97706;" onclick="filterDifficulty(3)">Level 3</button>
+                <button class="difficulty-tab" style="background: #fed7aa; color: #c2410c;" onclick="filterDifficulty(4)">Level 4</button>
+                <button class="difficulty-tab" style="background: #fecaca; color: #dc2626;" onclick="filterDifficulty(5)">Level 5</button>
+            </div>
+
+            <div class="section-tests-grid" id="section-tests-grid">
+                <!-- Listening Tests -->
+                <a href="test-listening.html" class="section-test-card">
+                    <div class="section-test-icon listening">&#127911;</div>
+                    <div class="section-test-title">Listening Test</div>
+                    <div class="section-test-meta">Progressive | Level <span id="listening-level">1</span></div>
+                    <div style="height: 6px; background: var(--gray-200); border-radius: 3px; margin: 0.5rem 0;">
+                        <div id="listening-progress" style="height: 100%; background: var(--primary); border-radius: 3px; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <div class="section-test-xp">
+                        <span>&#11088;</span> +10-50 XP per question
+                    </div>
+                </a>
+
+                <!-- Reading Tests -->
+                <a href="test-reading.html" class="section-test-card">
+                    <div class="section-test-icon reading">&#128214;</div>
+                    <div class="section-test-title">Reading Test</div>
+                    <div class="section-test-meta">Progressive | Level <span id="reading-level">1</span></div>
+                    <div style="height: 6px; background: var(--gray-200); border-radius: 3px; margin: 0.5rem 0;">
+                        <div id="reading-progress" style="height: 100%; background: var(--success); border-radius: 3px; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <div class="section-test-xp">
+                        <span>&#11088;</span> +10-50 XP per question
+                    </div>
+                </a>
+
+                <!-- Writing Tests -->
+                <a href="test-writing.html" class="section-test-card">
+                    <div class="section-test-icon writing">&#9999;</div>
+                    <div class="section-test-title">Writing Test</div>
+                    <div class="section-test-meta">Progressive | Level <span id="writing-level">1</span></div>
+                    <div style="height: 6px; background: var(--gray-200); border-radius: 3px; margin: 0.5rem 0;">
+                        <div id="writing-progress" style="height: 100%; background: var(--warning); border-radius: 3px; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <div class="section-test-xp">
+                        <span>&#11088;</span> +10-50 XP per prompt
+                    </div>
+                </a>
+
+                <!-- Speaking Tests -->
+                <a href="test-speaking.html" class="section-test-card">
+                    <div class="section-test-icon speaking">&#127908;</div>
+                    <div class="section-test-title">Speaking Practice</div>
+                    <div class="section-test-meta">Progressive | Level <span id="speaking-level">1</span></div>
+                    <div style="height: 6px; background: var(--gray-200); border-radius: 3px; margin: 0.5rem 0;">
+                        <div id="speaking-progress" style="height: 100%; background: #ec4899; border-radius: 3px; width: 0%; transition: width 0.3s;"></div>
+                    </div>
+                    <div class="section-test-xp">
+                        <span>&#11088;</span> +10-50 XP per topic
+                    </div>
+                </a>
+            </div>
+
+            <!-- Difficulty Level Legend -->
+            <div style="margin-top: 1.5rem; background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--gray-200);">
+                <h4 style="font-weight: 700; margin-bottom: 1rem; color: var(--gray-900);">Progressive Difficulty Levels</h4>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+                    <div style="text-align: center;">
+                        <div style="background: #d1fae5; color: #059669; padding: 0.5rem; border-radius: 8px; font-weight: 700;">Level 1</div>
+                        <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem;">Beginner</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-400);">+10 XP</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: #dbeafe; color: #2563eb; padding: 0.5rem; border-radius: 8px; font-weight: 700;">Level 2</div>
+                        <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem;">Elementary</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-400);">+15 XP</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: #fef3c7; color: #d97706; padding: 0.5rem; border-radius: 8px; font-weight: 700;">Level 3</div>
+                        <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem;">Intermediate</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-400);">+25 XP</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: #fed7aa; color: #c2410c; padding: 0.5rem; border-radius: 8px; font-weight: 700;">Level 4</div>
+                        <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem;">Advanced</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-400);">+35 XP</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: #fecaca; color: #dc2626; padding: 0.5rem; border-radius: 8px; font-weight: 700;">Level 5</div>
+                        <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 0.5rem;">Expert</div>
+                        <div style="font-size: 0.75rem; color: var(--gray-400);">+50 XP</div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--gray-500);">
+                    <strong>How it works:</strong> Complete 70% of questions at your current level to unlock the next level. Questions include medical/nursing specific scenarios to prepare you for healthcare work in Australia.
+                </p>
+            </div>
+        </div>
+
+        <!-- Test History -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Test History</h2>
+                <a href="progress.html" class="section-link">View All History</a>
+            </div>
+
+            <div class="history-table" id="test-history-container">
+                <!-- Empty state for new users -->
+                <div class="empty-state" id="empty-history" style="text-align: center; padding: 3rem 2rem; background: var(--gray-50); border-radius: 12px;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">&#128221;</div>
+                    <h3 style="color: var(--gray-700); margin-bottom: 0.5rem;">No Tests Completed Yet</h3>
+                    <p style="color: var(--gray-500); margin-bottom: 1.5rem;">Start practicing to track your progress and earn XP!</p>
+                    <a href="#listening-tests" class="btn btn-primary" style="display: inline-block; padding: 0.75rem 1.5rem; text-decoration: none;">Take Your First Test</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Band Score Legend -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">IELTS Band Score Guide</h2>
+            </div>
+
+            <div class="band-score-legend">
+                <div class="band-legend-title">Understanding Your Scores</div>
+                <div class="band-legend-grid">
+                    <div class="band-legend-item">
+                        <div class="band-legend-score" style="color: var(--danger);">5.0-5.5</div>
+                        <div class="band-legend-label">Modest User</div>
+                    </div>
+                    <div class="band-legend-item">
+                        <div class="band-legend-score" style="color: var(--warning);">6.0-6.5</div>
+                        <div class="band-legend-label">Competent User</div>
+                    </div>
+                    <div class="band-legend-item">
+                        <div class="band-legend-score" style="color: var(--success);">7.0-7.5</div>
+                        <div class="band-legend-label">Good User</div>
+                    </div>
+                    <div class="band-legend-item">
+                        <div class="band-legend-score" style="color: var(--primary);">8.0-8.5</div>
+                        <div class="band-legend-label">Very Good User</div>
+                    </div>
+                    <div class="band-legend-item">
+                        <div class="band-legend-score" style="color: var(--gray-900);">9.0</div>
+                        <div class="band-legend-label">Expert User</div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--gray-500);">
+                    <strong>Nursing requirement:</strong> Most Australian nursing boards require a minimum of Band 7.0 in each component or an overall score of 7.0.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Test Modal -->
+    <div class="modal" id="test-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeTestModal()">&times;</button>
+            <h3 class="modal-title" id="modal-test-name">Start Test</h3>
+            <p class="modal-subtitle">Choose your test preferences</p>
+
+            <div class="test-options">
+                <label class="test-option selected" onclick="selectOption(this)">
+                    <input type="radio" name="timing" value="timed" checked>
+                    <div class="test-option-radio"></div>
+                    <div class="test-option-content">
+                        <div class="test-option-title">Timed Mode</div>
+                        <div class="test-option-desc">Real test conditions with countdown timer</div>
+                    </div>
+                </label>
+                <label class="test-option" onclick="selectOption(this)">
+                    <input type="radio" name="timing" value="untimed">
+                    <div class="test-option-radio"></div>
+                    <div class="test-option-content">
+                        <div class="test-option-title">Practice Mode</div>
+                        <div class="test-option-desc">No time limit - focus on understanding</div>
+                    </div>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeTestModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="startTest()">Begin Test</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let currentUser = null;
+        let currentTestName = '';
+        let currentTestType = '';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            loadProgressLevels();
+        });
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+
+                currentUser = user;
+                hideLoading();
+                updateUserStats(user);
+            } catch (error) {
+                console.error('Auth check error:', error);
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function hideLoading() {
+            const loading = document.querySelector('.loading-overlay');
+            if (loading) {
+                loading.style.animation = 'autoHideLoading 0.3s ease-out forwards';
+            }
+        }
+
+        function updateUserStats(user) {
+            // Get user metadata
+            const testsCompleted = user.user_metadata?.tests_completed || 0;
+            const lessonsCompleted = user.user_metadata?.lessons_completed || 0;
+            const xp = (lessonsCompleted * 50) + (testsCompleted * 100);
+
+            // Update header XP
+            document.getElementById('headerXp').textContent = `${xp.toLocaleString()} XP`;
+            document.getElementById('totalXp').textContent = xp.toLocaleString();
+            document.getElementById('testsCompleted').textContent = testsCompleted;
+
+            // Load from localStorage for more detailed stats
+            const stored = localStorage.getItem('ielts_question_progress');
+            if (stored) {
+                try {
+                    const progress = JSON.parse(stored);
+                    if (progress.totalXP) {
+                        const totalXP = progress.totalXP + xp;
+                        document.getElementById('headerXp').textContent = `${totalXP.toLocaleString()} XP`;
+                        document.getElementById('totalXp').textContent = totalXP.toLocaleString();
+                    }
+                    if (progress.completedQuestions) {
+                        document.getElementById('testsCompleted').textContent =
+                            testsCompleted + Math.floor(progress.completedQuestions.length / 10);
+                    }
+                } catch (e) {
+                    console.log('Error parsing progress');
+                }
+            }
+
+            // Set estimated band score based on progress
+            const estimatedBand = Math.min(9, 5 + (xp / 1000));
+            if (xp > 0) {
+                document.getElementById('avgBandScore').textContent = estimatedBand.toFixed(1);
+                document.getElementById('scoreImprovement').textContent = '+' + (estimatedBand - 5).toFixed(1);
+            }
+        }
+
+        function openTestModal(type, name) {
+            currentTestType = type;
+            currentTestName = name;
+            document.getElementById('modal-test-name').textContent = name;
+            document.getElementById('test-modal').classList.add('active');
+        }
+
+        function closeTestModal() {
+            document.getElementById('test-modal').classList.remove('active');
+        }
+
+        function selectOption(element) {
+            document.querySelectorAll('.test-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        }
+
+        function startTest() {
+            const timing = document.querySelector('input[name="timing"]:checked').value;
+            const params = new URLSearchParams({
+                test: currentTestName,
+                mode: timing
+            });
+
+            // Route to appropriate test page based on type
+            if (currentTestType === 'full') {
+                window.location.href = `test-listening.html?${params.toString()}&full=true`;
+            } else if (currentTestType === 'quick') {
+                window.location.href = `test-listening.html?${params.toString()}&quick=true`;
+            } else {
+                window.location.href = `test-listening.html?${params.toString()}`;
+            }
+        }
+
+        function filterDifficulty(level) {
+            document.querySelectorAll('.difficulty-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            // In production, this would filter the displayed tests
+            console.log('Filtering by:', level);
+        }
+
+        // Close modal on outside click
+        document.getElementById('test-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeTestModal();
+        });
+
+        // Load progress levels from localStorage
+        function loadProgressLevels() {
+            try {
+                const stored = localStorage.getItem('ielts_question_progress');
+                if (stored) {
+                    const progress = JSON.parse(stored);
+                    const modules = ['listening', 'reading', 'writing', 'speaking'];
+
+                    modules.forEach(module => {
+                        const levelEl = document.getElementById(`${module}-level`);
+                        const progressEl = document.getElementById(`${module}-progress`);
+
+                        if (levelEl && progress.unlockedLevels) {
+                            levelEl.textContent = progress.unlockedLevels[module] || 1;
+                        }
+
+                        // Calculate progress percentage for current level
+                        if (progressEl && progress.completedQuestions) {
+                            const level = progress.unlockedLevels?.[module] || 1;
+                            // Estimate progress based on completed questions
+                            const moduleQuestions = progress.completedQuestions.filter(q =>
+                                q.startsWith(module.charAt(0).toUpperCase())
+                            ).length;
+                            const estimatedTotal = 5; // Questions per level
+                            const percent = Math.min(100, (moduleQuestions / estimatedTotal) * 100);
+                            progressEl.style.width = `${percent}%`;
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error('Error loading progress:', e);
+            }
+        }
+    </script>
+    <script src="questions.js"></script>
+
+    <!-- Bottom navigation handled by mobile.js -->
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

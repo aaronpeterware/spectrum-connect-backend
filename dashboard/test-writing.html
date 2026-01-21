@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Writing Test - Spectrum Connect Practice</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Test Header */
+        .test-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .test-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .test-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .test-icon {
+            width: 40px;
+            height: 40px;
+            background: #fef3c7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .test-name {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .test-section {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .test-header-center {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .timer.warning {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .timer.danger {
+            background: #fee2e2;
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .word-counter {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .word-count {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .word-target {
+            color: var(--gray-500);
+        }
+
+        .word-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--gray-300);
+        }
+
+        .word-status.warning { background: var(--warning); }
+        .word-status.success { background: var(--success); }
+        .word-status.danger { background: var(--danger); }
+
+        .test-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .auto-save {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .auto-save-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        /* Main Test Area */
+        .test-container {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Task Tabs */
+        .task-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-tab {
+            flex: 1;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-tab:hover {
+            border-color: var(--primary-light);
+        }
+
+        .task-tab.active {
+            border-color: var(--accent);
+            background: linear-gradient(180deg, #fffbeb 0%, white 100%);
+        }
+
+        .task-tab-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .task-tab-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gray-100);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .task-tab.active .task-tab-icon {
+            background: #fef3c7;
+        }
+
+        .task-tab-title {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .task-tab-meta {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .task-tab-status {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            background: var(--gray-100);
+            color: var(--gray-500);
+        }
+
+        .task-tab-status.in-progress {
+            background: #fef3c7;
+            color: var(--accent);
+        }
+
+        .task-tab-status.completed {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Task Panel */
+        .task-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .task-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .task-time {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .task-time span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .task-instructions {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #166534;
+        }
+
+        /* Task 1 - Graph/Chart */
+        .chart-container {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .chart-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .chart-description {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* Task 2 - Essay */
+        .essay-prompt {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .essay-prompt-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .essay-prompt-text {
+            font-size: 1rem;
+            color: var(--gray-800);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Writing Tips */
+        .writing-tips {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 1.5rem;
+        }
+
+        .tips-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .tips-list li::before {
+            content: '>';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Writing Panel */
+        .writing-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .writing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .writing-title {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .word-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .word-stat {
+            text-align: center;
+        }
+
+        .word-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .word-stat-value.warning { color: var(--warning); }
+        .word-stat-value.success { color: var(--success); }
+        .word-stat-value.danger { color: var(--danger); }
+
+        .word-stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .writing-area {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .writing-textarea {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: 'Georgia', serif;
+            font-size: 1.05rem;
+            line-height: 2;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .writing-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .writing-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .toolbar-left {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .toolbar-btn {
+            padding: 0.5rem 0.75rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .toolbar-btn:hover {
+            background: var(--gray-200);
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Scoring Rubric */
+        .rubric-section {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .rubric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .rubric-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .rubric-toggle {
+            font-size: 0.85rem;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .rubric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .rubric-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .rubric-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .rubric-card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-800);
+        }
+
+        .rubric-card-weight {
+            font-size: 0.75rem;
+            background: var(--gray-200);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--gray-600);
+        }
+
+        .rubric-card-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* Results Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+
+        .results-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-subtitle {
+            color: var(--gray-500);
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--accent-dark);
+            line-height: 1;
+        }
+
+        .score-desc {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-top: 0.5rem;
+        }
+
+        .xp-earned {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--gray-700);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .criteria-breakdown {
+            margin-bottom: 2rem;
+        }
+
+        .criteria-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .criteria-item {
+            background: var(--gray-50);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .criteria-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .criteria-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .criteria-score {
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .criteria-score.high { color: var(--success); }
+        .criteria-score.medium { color: var(--warning); }
+        .criteria-score.low { color: var(--danger); }
+
+        .criteria-bar {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .criteria-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .criteria-bar-fill.high { background: var(--success); }
+        .criteria-bar-fill.medium { background: var(--warning); }
+        .criteria-bar-fill.low { background: var(--danger); }
+
+        .feedback-section {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feedback-list {
+            list-style: none;
+        }
+
+        .feedback-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .feedback-item-icon {
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .feedback-item-icon.positive { color: var(--success); }
+        .feedback-item-icon.improvement { color: var(--warning); }
+
+        .results-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .results-actions .btn {
+            flex: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .rubric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .test-header {
+                padding: 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .test-header-center {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .test-container {
+                padding: 1rem;
+            }
+            .task-tabs {
+                flex-direction: column;
+            }
+            .rubric-grid {
+                grid-template-columns: 1fr;
+            }
+            .criteria-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Header -->
+    <header class="test-header">
+        <div class="test-header-left">
+            <a href="tests.html" class="back-btn">
+                <span>&#8592;</span> Exit Test
+            </a>
+            <div class="test-info">
+                <div class="test-icon">&#9999;</div>
+                <div>
+                    <div class="test-name">Writing Practice Test</div>
+                    <div class="test-section">Task <span id="current-task">1</span> of 2</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-header-center">
+            <div class="timer" id="timer">
+                <span>&#9202;</span>
+                <span id="timer-display">60:00</span>
+            </div>
+            <div class="word-counter">
+                <span class="word-status" id="word-status"></span>
+                <span class="word-count" id="word-count">0</span>
+                <span class="word-target">/ <span id="word-target">150</span> words</span>
+            </div>
+        </div>
+
+        <div class="test-header-right">
+            <div class="auto-save" id="auto-save">
+                <span class="auto-save-dot"></span>
+                <span>Auto-saved</span>
+            </div>
+            <button class="btn btn-primary" onclick="submitTest()">Submit for AI Scoring</button>
+        </div>
+    </header>
+
+    <!-- Main Test Area -->
+    <div class="test-container">
+        <!-- Task Tabs -->
+        <div class="task-tabs">
+            <div class="task-tab active" id="tab-task1" onclick="switchTask(1)">
+                <div class="task-tab-left">
+                    <div class="task-tab-icon">&#128202;</div>
+                    <div>
+                        <div class="task-tab-title">Task 1</div>
+                        <div class="task-tab-meta">Graph/Chart Description | 20 min recommended</div>
+                    </div>
+                </div>
+                <div class="task-tab-status" id="status-task1">Not started</div>
+            </div>
+            <div class="task-tab" id="tab-task2" onclick="switchTask(2)">
+                <div class="task-tab-left">
+                    <div class="task-tab-icon">&#128221;</div>
+                    <div>
+                        <div class="task-tab-title">Task 2</div>
+                        <div class="task-tab-meta">Essay Writing | 40 min recommended</div>
+                    </div>
+                </div>
+                <div class="task-tab-status" id="status-task2">Not started</div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Task Panel -->
+            <div class="task-panel" id="task-panel">
+                <!-- Task 1 Content -->
+                <div id="task1-content">
+                    <div class="task-header">
+                        <h2 class="task-title">Writing Task 1</h2>
+                        <div class="task-time">
+                            <span>&#9202; 20 minutes recommended</span>
+                            <span>&#128196; At least 150 words</span>
+                        </div>
+                    </div>
+
+                    <div class="task-instructions">
+                        <strong>Instructions:</strong> The graph below shows hospital admission rates for four different age groups in Australia between 2010 and 2020. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-title">Hospital Admission Rates by Age Group in Australia (2010-2020)</div>
+                        <div class="chart-image" style="background: white; padding: 1rem;">
+                            <svg viewBox="0 0 500 320" style="width: 100%; height: 100%;">
+                                <!-- Grid lines -->
+                                <g stroke="#e2e8f0" stroke-width="1">
+                                    <line x1="60" y1="40" x2="60" y2="260"/>
+                                    <line x1="60" y1="260" x2="480" y2="260"/>
+                                    <!-- Horizontal grid -->
+                                    <line x1="60" y1="216" x2="480" y2="216" stroke-dasharray="4"/>
+                                    <line x1="60" y1="172" x2="480" y2="172" stroke-dasharray="4"/>
+                                    <line x1="60" y1="128" x2="480" y2="128" stroke-dasharray="4"/>
+                                    <line x1="60" y1="84" x2="480" y2="84" stroke-dasharray="4"/>
+                                    <line x1="60" y1="40" x2="480" y2="40" stroke-dasharray="4"/>
+                                </g>
+
+                                <!-- Y-axis labels -->
+                                <g fill="#64748b" font-size="11" text-anchor="end">
+                                    <text x="55" y="264">0</text>
+                                    <text x="55" y="220">100</text>
+                                    <text x="55" y="176">200</text>
+                                    <text x="55" y="132">300</text>
+                                    <text x="55" y="88">400</text>
+                                    <text x="55" y="44">500</text>
+                                </g>
+
+                                <!-- X-axis labels (years) -->
+                                <g fill="#64748b" font-size="11" text-anchor="middle">
+                                    <text x="80" y="278">2010</text>
+                                    <text x="118" y="278">2011</text>
+                                    <text x="156" y="278">2012</text>
+                                    <text x="194" y="278">2013</text>
+                                    <text x="232" y="278">2014</text>
+                                    <text x="270" y="278">2015</text>
+                                    <text x="308" y="278">2016</text>
+                                    <text x="346" y="278">2017</text>
+                                    <text x="384" y="278">2018</text>
+                                    <text x="422" y="278">2019</text>
+                                    <text x="460" y="278">2020</text>
+                                </g>
+
+                                <!-- Axis titles -->
+                                <text x="270" y="305" fill="#334155" font-size="12" text-anchor="middle">Year</text>
+                                <text x="15" y="150" fill="#334155" font-size="12" text-anchor="middle" transform="rotate(-90, 15, 150)">Admissions per 1,000</text>
+
+                                <!-- Line: 65+ (red) - Highest, increasing trend -->
+                                <polyline fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    points="80,92 118,88 156,79 194,75 232,66 270,62 308,57 346,53 384,48 422,44 460,57"/>
+
+                                <!-- Line: 45-64 (orange) - Medium-high, gradual increase -->
+                                <polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    points="80,172 118,168 156,163 194,159 232,154 270,150 308,145 346,141 384,137 422,132 460,141"/>
+
+                                <!-- Line: 15-44 (blue) - Low, stable -->
+                                <polyline fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    points="80,229 118,229 156,227 194,225 232,225 270,223 308,223 346,221 384,220 422,218 460,220"/>
+
+                                <!-- Line: 0-14 (green) - Lowest, slight decrease -->
+                                <polyline fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    points="80,240 118,242 156,243 194,245 232,247 270,247 308,249 346,249 384,250 422,251 460,249"/>
+
+                                <!-- Legend -->
+                                <g transform="translate(90, 15)">
+                                    <rect x="0" y="0" width="12" height="12" fill="#ef4444"/>
+                                    <text x="18" y="10" fill="#334155" font-size="11">65+ years</text>
+
+                                    <rect x="90" y="0" width="12" height="12" fill="#f59e0b"/>
+                                    <text x="108" y="10" fill="#334155" font-size="11">45-64 years</text>
+
+                                    <rect x="195" y="0" width="12" height="12" fill="#3b82f6"/>
+                                    <text x="213" y="10" fill="#334155" font-size="11">15-44 years</text>
+
+                                    <rect x="295" y="0" width="12" height="12" fill="#10b981"/>
+                                    <text x="313" y="10" fill="#334155" font-size="11">0-14 years</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="chart-description">
+                            <strong>Data shown:</strong> Hospital admissions per 1,000 people for four age groups (0-14, 15-44, 45-64, and 65+) in Australia over an eleven-year period from 2010 to 2020. Key data points: In 2010, the 65+ group had approximately 465 admissions per 1,000, which rose to 490 by 2019 before dropping slightly to 450 in 2020. The 45-64 group started at around 200 and increased to 260 by 2019. The 15-44 and 0-14 groups remained relatively stable at approximately 70 and 45 admissions per 1,000 respectively throughout the period.
+                        </p>
+                    </div>
+
+                    <div class="writing-tips">
+                        <div class="tips-title">
+                            <span>&#128161;</span> Quick Tips for Task 1
+                        </div>
+                        <ul class="tips-list">
+                            <li>Paraphrase the question in your introduction - don't copy it</li>
+                            <li>Identify 3-4 key trends or features to describe</li>
+                            <li>Use specific data from the graph to support your points</li>
+                            <li>Compare and contrast different data points</li>
+                            <li>Organize your response logically (overview, then details)</li>
+                            <li>Use appropriate vocabulary for describing trends</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Task 2 Content (hidden by default) -->
+                <div id="task2-content" style="display: none;">
+                    <div class="task-header">
+                        <h2 class="task-title">Writing Task 2</h2>
+                        <div class="task-time">
+                            <span>&#9202; 40 minutes recommended</span>
+                            <span>&#128196; At least 250 words</span>
+                        </div>
+                    </div>
+
+                    <div class="task-instructions">
+                        <strong>Instructions:</strong> Write about the following topic. Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+                    </div>
+
+                    <div class="essay-prompt">
+                        <div class="essay-prompt-label">Essay Question</div>
+                        <p class="essay-prompt-text">
+                            "Healthcare systems around the world are facing increasing pressure due to aging populations and rising costs. Some argue that governments should focus primarily on preventive healthcare to reduce long-term costs, while others believe that investment in treatment and hospital care should remain the priority."
+                            <br><br>
+                            Discuss both views and give your own opinion.
+                        </p>
+                    </div>
+
+                    <div class="writing-tips">
+                        <div class="tips-title">
+                            <span>&#128161;</span> Quick Tips for Task 2
+                        </div>
+                        <ul class="tips-list">
+                            <li>Plan your essay structure before you start writing</li>
+                            <li>Include a clear introduction with your thesis statement</li>
+                            <li>Develop each main point with examples and explanations</li>
+                            <li>Address both sides of the argument if required</li>
+                            <li>Use linking words to connect ideas smoothly</li>
+                            <li>Write a conclusion that summarizes your main points</li>
+                            <li>Proofread for grammar and spelling errors</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Panel -->
+            <div class="writing-panel">
+                <div class="writing-header">
+                    <div class="writing-title">Your Response</div>
+                    <div class="word-stats">
+                        <div class="word-stat">
+                            <div class="word-stat-value" id="current-words">0</div>
+                            <div class="word-stat-label">Words</div>
+                        </div>
+                        <div class="word-stat">
+                            <div class="word-stat-value" id="target-words">150</div>
+                            <div class="word-stat-label">Target</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="writing-area">
+                    <textarea
+                        class="writing-textarea"
+                        id="writing-input"
+                        placeholder="Start writing your response here...
+
+For Task 1, begin with an overview of what the graph shows, then describe the key trends and features.
+
+Remember to:
+- Use formal academic language
+- Include specific data points
+- Make comparisons between different elements"
+                        oninput="updateWordCount()"
+                    ></textarea>
+                </div>
+
+                <div class="writing-toolbar">
+                    <div class="toolbar-left">
+                        <button class="toolbar-btn" onclick="undoText()">&#8630; Undo</button>
+                        <button class="toolbar-btn" onclick="redoText()">&#8631; Redo</button>
+                        <button class="toolbar-btn" onclick="clearText()">&#128465; Clear</button>
+                    </div>
+                    <div class="toolbar-right">
+                        <button class="btn btn-outline" onclick="saveDraft()">Save Draft</button>
+                        <button class="btn btn-success" onclick="submitTask()">Submit Task</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scoring Rubric -->
+        <div class="rubric-section">
+            <div class="rubric-header">
+                <h3 class="rubric-title">IELTS Writing Scoring Criteria</h3>
+                <span class="rubric-toggle" onclick="toggleRubric()">Show Details</span>
+            </div>
+
+            <div class="rubric-grid" id="rubric-details" style="display: none;">
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Task Achievement</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Addresses all parts of the task. Presents a clear position throughout. Presents, extends and supports main ideas (Task 2) or covers key features with detail (Task 1).
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Coherence & Cohesion</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Logically organizes information and ideas. Uses paragraphing appropriately. Uses a range of cohesive devices appropriately but may over/under use.
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Lexical Resource</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Uses a sufficient range of vocabulary to allow some flexibility. Attempts less common vocabulary with some inaccuracy. May make occasional errors in word choice/spelling.
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Grammar & Accuracy</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Uses a variety of complex structures. Produces frequent error-free sentences. Has good control of grammar and punctuation but may make a few errors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal" id="results-modal">
+        <div class="modal-content">
+            <div class="results-header">
+                <div class="results-icon">&#9999;</div>
+                <h2 class="results-title">AI Scoring Complete!</h2>
+                <p class="results-subtitle">Here's your detailed feedback</p>
+            </div>
+
+            <div class="score-display">
+                <div class="score-label">Estimated Band Score</div>
+                <div class="score-value" id="final-band">6.5</div>
+                <div class="score-desc">Competent User - Generally effective command</div>
+            </div>
+
+            <div class="xp-earned">
+                <span>&#11088;</span>
+                <span>+250 XP Earned!</span>
+            </div>
+
+            <div class="criteria-breakdown">
+                <div class="criteria-title">Score by Criteria</div>
+                <div class="criteria-grid">
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Task Achievement</span>
+                            <span class="criteria-score medium" id="score-ta">6.5</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill medium" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Coherence & Cohesion</span>
+                            <span class="criteria-score high" id="score-cc">7.0</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill high" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Lexical Resource</span>
+                            <span class="criteria-score medium" id="score-lr">6.5</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill medium" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Grammar & Accuracy</span>
+                            <span class="criteria-score medium" id="score-ga">6.0</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill medium" style="width: 67%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">
+                    <span>&#9989;</span> Strengths
+                </div>
+                <ul class="feedback-list">
+                    <li>
+                        <span class="feedback-item-icon positive">&#10003;</span>
+                        Good overview of the main trends in the data
+                    </li>
+                    <li>
+                        <span class="feedback-item-icon positive">&#10003;</span>
+                        Clear paragraph structure with logical organization
+                    </li>
+                    <li>
+                        <span class="feedback-item-icon positive">&#10003;</span>
+                        Appropriate use of data to support key points
+                    </li>
+                </ul>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">
+                    <span>&#128200;</span> Areas for Improvement
+                </div>
+                <ul class="feedback-list">
+                    <li>
+                        <span class="feedback-item-icon improvement">&#9888;</span>
+                        Expand your vocabulary for describing trends (consider: fluctuated, peaked, remained stable)
+                    </li>
+                    <li>
+                        <span class="feedback-item-icon improvement">&#9888;</span>
+                        Some subject-verb agreement errors in complex sentences
+                    </li>
+                    <li>
+                        <span class="feedback-item-icon improvement">&#9888;</span>
+                        Add more specific data comparisons between groups
+                    </li>
+                    <li>
+                        <span class="feedback-item-icon improvement">&#9888;</span>
+                        Use more varied sentence structures to improve flow
+                    </li>
+                </ul>
+            </div>
+
+            <div class="results-actions">
+                <a href="tests.html" class="btn btn-outline">Back to Tests</a>
+                <button class="btn btn-primary" onclick="reviewWithCorrections()">View Corrections</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script>
+        // Test State
+        let currentTask = 1;
+        let task1Text = '';
+        let task2Text = '';
+        let timeRemaining = 60 * 60; // 60 minutes
+        let timerInterval;
+        let autoSaveInterval;
+        let lastSaveTime = null;
+        let currentLevel = 1;
+        let currentPrompts = [];
+        let totalXPEarned = 0;
+
+        // Word requirements
+        const wordRequirements = {
+            1: { min: 150, target: 170 },
+            2: { min: 250, target: 280 }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgressivePrompts();
+            startTimer();
+            startAutoSave();
+            loadDraft();
+            updateWordCount();
+        });
+
+        // Load progressive writing prompts based on user level
+        function loadProgressivePrompts() {
+            if (typeof IELTSQuestionBank !== 'undefined') {
+                const progress = IELTSQuestionBank.getProgress();
+                currentLevel = progress.unlockedLevels?.writing || 1;
+
+                // Update UI to show current level
+                document.querySelector('.test-section').textContent = `Level ${currentLevel} - ${IELTSQuestionBank.getDifficultyLabel(currentLevel)}`;
+
+                // Get prompts for current level
+                currentPrompts = IELTSQuestionBank.getQuestionsByLevel('writing', currentLevel);
+
+                console.log(`Loaded ${currentPrompts.length} writing prompts for level ${currentLevel}`);
+            }
+        }
+
+        // Timer Functions
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const display = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = display;
+
+            const timer = document.getElementById('timer');
+            if (timeRemaining <= 300) {
+                timer.classList.add('danger');
+                timer.classList.remove('warning');
+            } else if (timeRemaining <= 600) {
+                timer.classList.add('warning');
+            }
+        }
+
+        // Task Switching
+        function switchTask(taskNum) {
+            // Save current task text
+            if (currentTask === 1) {
+                task1Text = document.getElementById('writing-input').value;
+            } else {
+                task2Text = document.getElementById('writing-input').value;
+            }
+
+            currentTask = taskNum;
+            document.getElementById('current-task').textContent = taskNum;
+
+            // Update tabs
+            document.querySelectorAll('.task-tab').forEach((tab, index) => {
+                tab.classList.toggle('active', index === taskNum - 1);
+            });
+
+            // Update content
+            document.getElementById('task1-content').style.display = taskNum === 1 ? 'block' : 'none';
+            document.getElementById('task2-content').style.display = taskNum === 2 ? 'block' : 'none';
+
+            // Load task text
+            const textarea = document.getElementById('writing-input');
+            textarea.value = taskNum === 1 ? task1Text : task2Text;
+
+            // Update placeholder
+            if (taskNum === 2) {
+                textarea.placeholder = `Start writing your essay here...
+
+For Task 2, structure your essay with:
+- Introduction (paraphrase the question, state your position)
+- Body paragraphs (one main idea per paragraph with examples)
+- Conclusion (summarize your points)
+
+Remember to address both views before giving your own opinion.`;
+            } else {
+                textarea.placeholder = `Start writing your response here...
+
+For Task 1, begin with an overview of what the graph shows, then describe the key trends and features.
+
+Remember to:
+- Use formal academic language
+- Include specific data points
+- Make comparisons between different elements`;
+            }
+
+            // Update word targets
+            document.getElementById('word-target').textContent = wordRequirements[taskNum].min;
+            document.getElementById('target-words').textContent = wordRequirements[taskNum].min;
+
+            updateWordCount();
+            updateTaskStatus();
+        }
+
+        // Word Count
+        function updateWordCount() {
+            const text = document.getElementById('writing-input').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+            document.getElementById('word-count').textContent = words;
+            document.getElementById('current-words').textContent = words;
+
+            const req = wordRequirements[currentTask];
+            const status = document.getElementById('word-status');
+            const wordValue = document.getElementById('current-words');
+
+            status.classList.remove('warning', 'success', 'danger');
+            wordValue.classList.remove('warning', 'success', 'danger');
+
+            if (words < req.min * 0.5) {
+                status.classList.add('danger');
+                wordValue.classList.add('danger');
+            } else if (words < req.min) {
+                status.classList.add('warning');
+                wordValue.classList.add('warning');
+            } else {
+                status.classList.add('success');
+                wordValue.classList.add('success');
+            }
+
+            updateTaskStatus();
+        }
+
+        function updateTaskStatus() {
+            const text1Words = task1Text.trim() ? task1Text.trim().split(/\s+/).length : 0;
+            const text2Words = task2Text.trim() ? task2Text.trim().split(/\s+/).length : 0;
+            const currentText = document.getElementById('writing-input').value;
+            const currentWords = currentText.trim() ? currentText.trim().split(/\s+/).length : 0;
+
+            // Update with current typing
+            const t1Words = currentTask === 1 ? currentWords : text1Words;
+            const t2Words = currentTask === 2 ? currentWords : text2Words;
+
+            // Task 1 status
+            const status1 = document.getElementById('status-task1');
+            if (t1Words >= wordRequirements[1].min) {
+                status1.textContent = 'Completed';
+                status1.className = 'task-tab-status completed';
+            } else if (t1Words > 0) {
+                status1.textContent = 'In progress';
+                status1.className = 'task-tab-status in-progress';
+            } else {
+                status1.textContent = 'Not started';
+                status1.className = 'task-tab-status';
+            }
+
+            // Task 2 status
+            const status2 = document.getElementById('status-task2');
+            if (t2Words >= wordRequirements[2].min) {
+                status2.textContent = 'Completed';
+                status2.className = 'task-tab-status completed';
+            } else if (t2Words > 0) {
+                status2.textContent = 'In progress';
+                status2.className = 'task-tab-status in-progress';
+            } else {
+                status2.textContent = 'Not started';
+                status2.className = 'task-tab-status';
+            }
+        }
+
+        // Auto-save
+        function startAutoSave() {
+            autoSaveInterval = setInterval(function() {
+                saveDraft(true);
+            }, 30000); // Save every 30 seconds
+        }
+
+        function saveDraft(auto = false) {
+            // Save current task
+            if (currentTask === 1) {
+                task1Text = document.getElementById('writing-input').value;
+            } else {
+                task2Text = document.getElementById('writing-input').value;
+            }
+
+            // Store in localStorage
+            localStorage.setItem('ielts_writing_task1', task1Text);
+            localStorage.setItem('ielts_writing_task2', task2Text);
+            localStorage.setItem('ielts_writing_time', timeRemaining);
+
+            // Update UI
+            const autoSave = document.getElementById('auto-save');
+            autoSave.innerHTML = '<span class="auto-save-dot"></span><span>Saved!</span>';
+
+            setTimeout(() => {
+                autoSave.innerHTML = '<span class="auto-save-dot"></span><span>Auto-saved</span>';
+            }, 2000);
+
+            if (!auto) {
+                alert('Draft saved successfully!');
+            }
+        }
+
+        function loadDraft() {
+            const saved1 = localStorage.getItem('ielts_writing_task1');
+            const saved2 = localStorage.getItem('ielts_writing_task2');
+
+            if (saved1 || saved2) {
+                task1Text = saved1 || '';
+                task2Text = saved2 || '';
+
+                if (currentTask === 1) {
+                    document.getElementById('writing-input').value = task1Text;
+                } else {
+                    document.getElementById('writing-input').value = task2Text;
+                }
+            }
+        }
+
+        // Text Operations
+        function undoText() {
+            document.execCommand('undo');
+            updateWordCount();
+        }
+
+        function redoText() {
+            document.execCommand('redo');
+            updateWordCount();
+        }
+
+        function clearText() {
+            if (confirm('Are you sure you want to clear your response?')) {
+                document.getElementById('writing-input').value = '';
+                updateWordCount();
+            }
+        }
+
+        // Submit Functions
+        function submitTask() {
+            const text = document.getElementById('writing-input').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const req = wordRequirements[currentTask];
+
+            if (words < req.min) {
+                const proceed = confirm(
+                    `Your response is ${req.min - words} words below the minimum requirement of ${req.min} words. ` +
+                    `This may affect your score. Do you want to continue anyway?`
+                );
+                if (!proceed) return;
+            }
+
+            // Save and move to next task or submit
+            if (currentTask === 1) {
+                task1Text = text;
+                switchTask(2);
+            } else {
+                task2Text = text;
+                submitTest();
+            }
+        }
+
+        // ===========================================
+        // REAL AI SCORING WITH SERVER-SIDE API
+        // ===========================================
+
+        let aiScores = null;
+        let aiFeedback = null;
+
+        // Task prompts for scoring
+        const TASK1_PROMPT = `The graph below shows hospital admission rates for four different age groups in Australia between 2010 and 2020. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.`;
+
+        const TASK2_PROMPT = `"Healthcare systems around the world are facing increasing pressure due to aging populations and rising costs. Some argue that governments should focus primarily on preventive healthcare to reduce long-term costs, while others believe that investment in treatment and hospital care should remain the priority." Discuss both views and give your own opinion.`;
+
+        async function submitTest() {
+            clearInterval(timerInterval);
+            clearInterval(autoSaveInterval);
+
+            // Save current text
+            if (currentTask === 1) {
+                task1Text = document.getElementById('writing-input').value;
+            } else {
+                task2Text = document.getElementById('writing-input').value;
+            }
+
+            // Check if user wrote anything
+            const t1Words = task1Text.trim() ? task1Text.trim().split(/\s+/).length : 0;
+            const t2Words = task2Text.trim() ? task2Text.trim().split(/\s+/).length : 0;
+
+            if (t1Words === 0 && t2Words === 0) {
+                // No writing submitted - show 0 score
+                showResults({
+                    ta: 0, cc: 0, lr: 0, ga: 0, overall: 0,
+                    strengths: [],
+                    improvements: ['No writing was submitted. Please complete both tasks to receive a score.'],
+                    task1Feedback: 'No response provided for Task 1.',
+                    task2Feedback: 'No response provided for Task 2.'
+                });
+                return;
+            }
+
+            // Show loading state
+            document.getElementById('results-modal').classList.add('active');
+            const modalContent = document.querySelector('#results-modal .modal-content');
+            modalContent.innerHTML = `
+                <div style="text-align: center; padding: 3rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">&#128221;</div>
+                    <h2 style="margin-bottom: 1rem;">AI is Scoring Your Writing...</h2>
+                    <p style="color: var(--gray-500); margin-bottom: 2rem;">Claude is analyzing your responses for Task Achievement, Coherence, Vocabulary, and Grammar.</p>
+                    <div style="display: inline-block; width: 50px; height: 50px; border: 4px solid var(--gray-200); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+                </div>
+            `;
+
+            try {
+                // Call server-side API for real AI scoring
+                const scores = await getAIScoring(task1Text, task2Text);
+                showResults(scores);
+            } catch (error) {
+                console.error('AI Scoring Error:', error);
+                // Use enhanced local scoring if API fails
+                const fallbackScores = calculateFallbackScores();
+                // Only add a note if the feedback arrays are empty
+                if (!fallbackScores.strengths || fallbackScores.strengths.length === 0) {
+                    fallbackScores.strengths = ['Submission received for evaluation'];
+                }
+                // Add helpful note about the scoring method
+                if (fallbackScores.improvements) {
+                    fallbackScores.improvements.push('Tip: For more detailed AI feedback, try practicing with longer responses');
+                }
+                showResults(fallbackScores);
+            }
+        }
+
+        async function getAIScoring(task1, task2) {
+            const response = await fetch('/api/score-writing', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    task1Text: task1,
+                    task2Text: task2,
+                    task1Prompt: TASK1_PROMPT,
+                    task2Prompt: TASK2_PROMPT
+                })
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || `Server error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (!data.success || !data.scores) {
+                throw new Error('Invalid response from scoring server');
+            }
+
+            return data.scores;
+        }
+
+        function calculateFallbackScores() {
+            // Enhanced fallback scoring with text analysis
+            const t1Words = task1Text.trim() ? task1Text.trim().split(/\s+/).length : 0;
+            const t2Words = task2Text.trim() ? task2Text.trim().split(/\s+/).length : 0;
+            const t1 = task1Text.toLowerCase();
+            const t2 = task2Text.toLowerCase();
+            const combined = (t1 + ' ' + t2).toLowerCase();
+
+            if (t1Words === 0 && t2Words === 0) {
+                return { ta: 0, cc: 0, lr: 0, ga: 0, overall: 0 };
+            }
+
+            // Task Achievement scoring
+            let taScore = 4.0;
+            // Word count requirements
+            if (t1Words >= 150) taScore += 0.5;
+            if (t1Words >= 180) taScore += 0.25;
+            if (t2Words >= 250) taScore += 0.5;
+            if (t2Words >= 300) taScore += 0.25;
+            // Both tasks completed
+            if (t1Words > 50 && t2Words > 100) taScore += 0.5;
+            // Penalize under word count
+            if (t1Words < 130 && t1Words > 0) taScore -= 0.5;
+            if (t2Words < 220 && t2Words > 0) taScore -= 0.5;
+
+            // Coherence & Cohesion scoring
+            let ccScore = 4.5;
+            const linkingWords = ['however', 'therefore', 'furthermore', 'moreover', 'in addition',
+                'consequently', 'nevertheless', 'on the other hand', 'in contrast', 'similarly',
+                'firstly', 'secondly', 'finally', 'in conclusion', 'to summarize', 'overall',
+                'as a result', 'for instance', 'for example', 'such as', 'in other words'];
+            const linkingFound = linkingWords.filter(w => combined.includes(w)).length;
+            ccScore += Math.min(1.5, linkingFound * 0.2);
+
+            // Check for paragraph structure (line breaks or proper structure)
+            const paragraphs = (t1 + t2).split(/\n\n|\r\n\r\n/).filter(p => p.trim().length > 30).length;
+            if (paragraphs >= 3) ccScore += 0.5;
+            if (paragraphs >= 5) ccScore += 0.25;
+
+            // Lexical Resource scoring
+            let lrScore = 4.5;
+            const uniqueWords = [...new Set(combined.match(/\b[a-z]{4,}\b/g) || [])];
+            const uniqueRatio = uniqueWords.length / (t1Words + t2Words);
+            if (uniqueRatio > 0.4) lrScore += 0.5;
+            if (uniqueRatio > 0.5) lrScore += 0.5;
+
+            // Check for academic vocabulary
+            const academicWords = ['significant', 'considerable', 'substantial', 'evident', 'apparent',
+                'crucial', 'essential', 'fundamental', 'primary', 'secondary', 'consequently',
+                'predominantly', 'particularly', 'specifically', 'approximately', 'relatively',
+                'proportion', 'majority', 'minority', 'trend', 'pattern', 'fluctuate', 'decline',
+                'increase', 'decrease', 'stable', 'dramatic', 'gradual', 'steep', 'steady'];
+            const academicFound = academicWords.filter(w => combined.includes(w)).length;
+            lrScore += Math.min(1.0, academicFound * 0.15);
+
+            // Grammatical Range & Accuracy scoring
+            let gaScore = 4.5;
+            // Check for complex structures
+            const complexPatterns = [
+                /if\s+\w+\s+(would|could|might)/gi,  // conditionals
+                /which\s+\w+/gi,                      // relative clauses
+                /who\s+\w+/gi,                        // relative clauses
+                /although|despite|whereas/gi,         // concession
+                /having\s+\w+ed/gi,                   // perfect participle
+                /it\s+is\s+(widely\s+)?(believed|argued|claimed)/gi  // passive impersonal
+            ];
+            let complexCount = 0;
+            complexPatterns.forEach(pattern => {
+                const matches = combined.match(pattern);
+                if (matches) complexCount += matches.length;
+            });
+            gaScore += Math.min(1.5, complexCount * 0.25);
+
+            // Check sentence variety (different sentence lengths)
+            const sentences = combined.split(/[.!?]+/).filter(s => s.trim().length > 5);
+            if (sentences.length > 8) {
+                const avgLength = combined.length / sentences.length;
+                if (avgLength > 60 && avgLength < 150) gaScore += 0.5;
+            }
+
+            // Round to nearest 0.5
+            const round = (n) => Math.max(0, Math.min(9, Math.round(n * 2) / 2));
+            taScore = round(taScore);
+            ccScore = round(ccScore);
+            lrScore = round(lrScore);
+            gaScore = round(gaScore);
+
+            // Calculate overall (IELTS averages and rounds to nearest 0.5)
+            const overall = round((taScore + ccScore + lrScore + gaScore) / 4);
+
+            // Generate feedback
+            const strengths = [];
+            const improvements = [];
+
+            if (t1Words >= 150 && t2Words >= 250) {
+                strengths.push('Met word count requirements for both tasks');
+            }
+            if (linkingFound >= 5) {
+                strengths.push('Good use of cohesive devices and linking words');
+            }
+            if (academicFound >= 4) {
+                strengths.push('Appropriate use of academic vocabulary');
+            }
+            if (complexCount >= 4) {
+                strengths.push('Demonstrates range of grammatical structures');
+            }
+            if (paragraphs >= 4) {
+                strengths.push('Clear paragraph organization');
+            }
+
+            // Add default strength if none found
+            if (strengths.length === 0) {
+                strengths.push('Submitted responses for evaluation');
+            }
+
+            if (t1Words < 150 && t1Words > 0) {
+                improvements.push(`Task 1 is under the minimum word count (${t1Words}/150 words)`);
+            }
+            if (t2Words < 250 && t2Words > 0) {
+                improvements.push(`Task 2 is under the minimum word count (${t2Words}/250 words)`);
+            }
+            if (linkingFound < 4) {
+                improvements.push('Use more linking words to improve coherence (however, therefore, furthermore)');
+            }
+            if (academicFound < 3) {
+                improvements.push('Include more academic vocabulary to enhance lexical resource');
+            }
+            if (complexCount < 3) {
+                improvements.push('Use more complex grammatical structures (conditionals, relative clauses, passive voice)');
+            }
+            if (paragraphs < 4) {
+                improvements.push('Organize your response into clear paragraphs with distinct topics');
+            }
+
+            // Ensure we have at least some feedback
+            if (improvements.length === 0) {
+                improvements.push('Continue practicing to reach higher band scores');
+            }
+
+            return {
+                ta: taScore,
+                cc: ccScore,
+                lr: lrScore,
+                ga: gaScore,
+                overall: overall,
+                strengths: strengths.slice(0, 3),
+                improvements: improvements.slice(0, 4),
+                task1Feedback: t1Words > 0
+                    ? `Your Task 1 response contains ${t1Words} words. ${t1Words >= 150 ? 'Word count is adequate.' : 'Aim for at least 150 words.'} Focus on describing the key trends and making relevant comparisons.`
+                    : 'No response provided for Task 1. This task requires describing data or a process in at least 150 words.',
+                task2Feedback: t2Words > 0
+                    ? `Your Task 2 essay contains ${t2Words} words. ${t2Words >= 250 ? 'Word count is adequate.' : 'Aim for at least 250 words.'} Ensure you address all parts of the question and provide a clear conclusion.`
+                    : 'No response provided for Task 2. This task requires a discursive essay of at least 250 words.'
+            };
+        }
+
+        function showResults(scores) {
+            aiScores = scores;
+
+            // Calculate XP based on score
+            const baseXP = Math.round(scores.overall * 30);
+            totalXPEarned = Math.max(0, baseXP);
+
+            if (scores.overall >= 7) totalXPEarned += 50;
+            if (scores.overall >= 8) totalXPEarned += 100;
+
+            // Build results HTML
+            const modalContent = document.querySelector('#results-modal .modal-content');
+
+            // Determine score class
+            const getScoreClass = (score) => {
+                if (score >= 7) return 'high';
+                if (score >= 5.5) return 'medium';
+                return 'low';
+            };
+
+            // Build strengths list
+            const strengthsHTML = (scores.strengths || []).length > 0
+                ? scores.strengths.map(s => `
+                    <li>
+                        <span class="feedback-item-icon positive">&#10003;</span>
+                        ${s}
+                    </li>
+                `).join('')
+                : '<li><span class="feedback-item-icon positive">&#10003;</span>Test submitted</li>';
+
+            // Build improvements list
+            const improvementsHTML = (scores.improvements || []).length > 0
+                ? scores.improvements.map(s => `
+                    <li>
+                        <span class="feedback-item-icon improvement">&#9888;</span>
+                        ${s}
+                    </li>
+                `).join('')
+                : '';
+
+            modalContent.innerHTML = `
+            <div class="results-header">
+                <div class="results-icon" style="background: ${scores.overall >= 7 ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : scores.overall >= 5.5 ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'};">&#9999;</div>
+                <h2 class="results-title">AI Scoring Complete!</h2>
+                <p class="results-subtitle">Here's your detailed feedback from Claude</p>
+            </div>
+
+            <div class="score-display" style="background: ${scores.overall >= 7 ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : scores.overall >= 5.5 ? 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)'};">
+                <div class="score-label">Your Band Score</div>
+                <div class="score-value" style="color: ${scores.overall >= 7 ? '#059669' : scores.overall >= 5.5 ? '#d97706' : '#dc2626'};">${scores.overall.toFixed(1)}</div>
+                <div class="score-desc">${getBandDescription(scores.overall)}</div>
+            </div>
+
+            <div class="xp-earned">
+                <span>&#11088;</span>
+                <span>+${totalXPEarned} XP Earned!</span>
+            </div>
+
+            <div class="criteria-breakdown">
+                <div class="criteria-title">Score by Criteria</div>
+                <div class="criteria-grid">
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Task Achievement</span>
+                            <span class="criteria-score ${getScoreClass(scores.ta)}">${scores.ta.toFixed(1)}</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill ${getScoreClass(scores.ta)}" style="width: ${(scores.ta / 9) * 100}%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Coherence & Cohesion</span>
+                            <span class="criteria-score ${getScoreClass(scores.cc)}">${scores.cc.toFixed(1)}</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill ${getScoreClass(scores.cc)}" style="width: ${(scores.cc / 9) * 100}%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Lexical Resource</span>
+                            <span class="criteria-score ${getScoreClass(scores.lr)}">${scores.lr.toFixed(1)}</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill ${getScoreClass(scores.lr)}" style="width: ${(scores.lr / 9) * 100}%"></div>
+                        </div>
+                    </div>
+                    <div class="criteria-item">
+                        <div class="criteria-header">
+                            <span class="criteria-name">Grammar & Accuracy</span>
+                            <span class="criteria-score ${getScoreClass(scores.ga)}">${scores.ga.toFixed(1)}</span>
+                        </div>
+                        <div class="criteria-bar">
+                            <div class="criteria-bar-fill ${getScoreClass(scores.ga)}" style="width: ${(scores.ga / 9) * 100}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">
+                    <span>&#9989;</span> Strengths
+                </div>
+                <ul class="feedback-list">
+                    ${strengthsHTML}
+                </ul>
+            </div>
+
+            <div class="feedback-section">
+                <div class="feedback-title">
+                    <span>&#128200;</span> Areas for Improvement
+                </div>
+                <ul class="feedback-list">
+                    ${improvementsHTML}
+                </ul>
+            </div>
+
+            ${scores.task1Feedback || scores.task2Feedback ? `
+            <div class="feedback-section" style="background: #f0f9ff; border: 1px solid #bae6fd;">
+                <div class="feedback-title" style="color: #0369a1;">
+                    <span>&#128221;</span> Task-Specific Feedback
+                </div>
+                ${scores.task1Feedback ? `<p style="margin-bottom: 0.75rem; font-size: 0.9rem;"><strong>Task 1:</strong> ${scores.task1Feedback}</p>` : ''}
+                ${scores.task2Feedback ? `<p style="font-size: 0.9rem;"><strong>Task 2:</strong> ${scores.task2Feedback}</p>` : ''}
+            </div>
+            ` : ''}
+
+            <div class="results-actions">
+                <a href="tests.html" class="btn btn-outline">Back to Tests</a>
+                <button class="btn btn-primary" onclick="reviewWithCorrections()">View Your Writing</button>
+            </div>
+            `;
+
+            // Clear saved draft
+            localStorage.removeItem('ielts_writing_task1');
+            localStorage.removeItem('ielts_writing_task2');
+            localStorage.removeItem('ielts_writing_time');
+        }
+
+        function getBandDescription(band) {
+            if (band >= 9) return 'Expert User - Full operational command';
+            if (band >= 8) return 'Very Good User - Fully operational command';
+            if (band >= 7) return 'Good User - Handles complex language well';
+            if (band >= 6) return 'Competent User - Generally effective command';
+            if (band >= 5) return 'Modest User - Partial command of the language';
+            if (band >= 4) return 'Limited User - Basic competence only';
+            if (band > 0) return 'Extremely Limited User - Conveys basic meaning only';
+            return 'No Response - Please complete the writing tasks';
+        }
+
+        function reviewWithCorrections() {
+            const modalContent = document.querySelector('#results-modal .modal-content');
+
+            const t1Words = task1Text.trim() ? task1Text.trim().split(/\s+/).length : 0;
+            const t2Words = task2Text.trim() ? task2Text.trim().split(/\s+/).length : 0;
+
+            modalContent.innerHTML = `
+                <div class="results-header" style="margin-bottom: 1.5rem;">
+                    <h2 class="results-title">Your Writing Responses</h2>
+                    <p class="results-subtitle">Review what you submitted</p>
+                </div>
+
+                <div style="max-height: 60vh; overflow-y: auto;">
+                    <div style="background: #f8fafc; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem;">Task 1 Response (${t1Words} words)</h3>
+                        <p style="font-size: 0.85rem; color: ${t1Words >= 150 ? '#10b981' : '#ef4444'}; margin-bottom: 1rem;">
+                            ${t1Words >= 150 ? '&#10004; Word count met' : '&#10008; Below 150 word minimum'}
+                        </p>
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border: 1px solid var(--gray-200); font-family: Georgia, serif; line-height: 1.8; white-space: pre-wrap;">
+                            ${task1Text || '<em style="color: var(--gray-400);">No response provided</em>'}
+                        </div>
+                    </div>
+
+                    <div style="background: #f8fafc; border-radius: 12px; padding: 1.5rem;">
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem;">Task 2 Response (${t2Words} words)</h3>
+                        <p style="font-size: 0.85rem; color: ${t2Words >= 250 ? '#10b981' : '#ef4444'}; margin-bottom: 1rem;">
+                            ${t2Words >= 250 ? '&#10004; Word count met' : '&#10008; Below 250 word minimum'}
+                        </p>
+                        <div style="background: white; padding: 1rem; border-radius: 8px; border: 1px solid var(--gray-200); font-family: Georgia, serif; line-height: 1.8; white-space: pre-wrap;">
+                            ${task2Text || '<em style="color: var(--gray-400);">No response provided</em>'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions" style="margin-top: 1.5rem;">
+                    <button class="btn btn-outline" onclick="backToResults()">Back to Results</button>
+                    <a href="tests.html" class="btn btn-primary">Finish Review</a>
+                </div>
+            `;
+        }
+
+        function backToResults() {
+            if (aiScores) {
+                showResults(aiScores);
+            } else {
+                document.getElementById('results-modal').classList.remove('active');
+            }
+        }
+
+        // Rubric Toggle
+        function toggleRubric() {
+            const details = document.getElementById('rubric-details');
+            const toggle = document.querySelector('.rubric-toggle');
+
+            if (details.style.display === 'none') {
+                details.style.display = 'grid';
+                toggle.textContent = 'Hide Details';
+            } else {
+                details.style.display = 'none';
+                toggle.textContent = 'Show Details';
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('results-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

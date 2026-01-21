@@ -1,0 +1,117 @@
+{
+  "scrape_date": "2026-01-17",
+  "status": "partial_failure",
+  "notes": "The provided model UUIDs do not appear to exist on secrets.ai. All three URLs redirected to the main browse/models page instead of specific model profiles. The UUIDs (b2c8e8f4-7a3d-4e9c-8b5f-2d1a3c4e5f6a, a1b2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6, 1a2b3c4d-5e6f-7a8b-9c0d-e1f2a3b4c5d6) appear to be placeholder/example UUIDs that don't correspond to actual models.",
+  "models": [
+    {
+      "id": "b2c8e8f4-7a3d-4e9c-8b5f-2d1a3c4e5f6a",
+      "name": "Jake",
+      "requested_url": "https://www.secrets.ai/model/b2c8e8f4-7a3d-4e9c-8b5f-2d1a3c4e5f6a",
+      "status": "not_found",
+      "error": "Model page not found - redirected to browse page",
+      "images": []
+    },
+    {
+      "id": "a1b2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6",
+      "name": "Marcus",
+      "requested_url": "https://www.secrets.ai/model/a1b2c3d4-5e6f-7a8b-9c0d-e1f2a3b4c5d6",
+      "status": "not_found",
+      "error": "Model page not found - redirected to browse page",
+      "images": []
+    },
+    {
+      "id": "1a2b3c4d-5e6f-7a8b-9c0d-e1f2a3b4c5d6",
+      "name": "Ethan",
+      "requested_url": "https://www.secrets.ai/model/1a2b3c4d-5e6f-7a8b-9c0d-e1f2a3b4c5d6",
+      "status": "not_found",
+      "error": "Model page not found - redirected to browse page",
+      "images": []
+    }
+  ],
+  "fallback_images_from_browse_page": {
+    "description": "These images were found on the browse page that the URLs redirected to. They are female model avatars, not the requested male models.",
+    "logo": "https://cdn.secrets.ai/assets/icons/logo.webp",
+    "model_avatars": [
+      {
+        "name": "Megan",
+        "uuid": "0f9b91d2-b3a6-41b1-96ca-b3cbbef76818",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzBmOWI5MWQyLWIzYTYtNDFiMS05NmNhLWIzY2JiZWY3NjgxOC9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.ZjVoyDf_11Ypt5TVE_BQ4qjEYQqJU_lM_DfEOGfp_9U"
+      },
+      {
+        "name": "Grace",
+        "uuid": "1c50e472-2d04-43f9-96c4-e5f6b69cd247",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzFjNTBlNDcyLTJkMDQtNDNmOS05NmM0LWU1ZjZiNjljZDI0Ny9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.0oS351jv-mKQYIjuJUPKiowqaBJmPpCY-a2plgSslCU"
+      },
+      {
+        "name": "Julia",
+        "uuid": "a6895f9a-f05f-4919-a23d-7086b86a0d3b",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzL2E2ODk1ZjlhLWYwNWYtNDkxOS1hMjNkLTcwODZiODZhMGQzYi9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.dYL6iIC4VaKJDCt8Htreui8EHN-8b0wvcZt8Qge2otc"
+      },
+      {
+        "name": "Bianca",
+        "uuid": "017156a0-f35b-4794-95d7-f6f030e57516",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzAxNzE1NmEwLWYzNWItNDc5NC05NWQ3LWY2ZjAzMGU1NzUxNi9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.3Dv0a-eUoQ-EXXDXqEUKeTiMjtae7yIP12H94EMcZcQ"
+      },
+      {
+        "name": "Raven",
+        "uuid": "87d5ba7f-479c-4f9d-8492-80e1a8f57042",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzg3ZDViYTdmLTQ3OWMtNGY5ZC04NDkyLTgwZTFhOGY1NzA0Mi9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.FRt_iGgPY9W5z-UhAJyjL9IjQkuY3KDPIm6B5WqdctE"
+      },
+      {
+        "name": "Skye",
+        "uuid": "462eb513-4883-4bfd-96ef-f62910078d07",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzQ2MmViNTEzLTQ4ODMtNGJmZC05NmVmLWY2MjkxMDA3OGQwNy9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.CFr7RKvOwHVvQMStcXc5I_q_PArXdHVrPWMB-0CH7bY"
+      },
+      {
+        "name": "Sarah",
+        "uuid": "ce4aa2d7-cdb3-439c-ad74-49ed0adab1de",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzL2NlNGFhMmQ3LWNkYjMtNDM5Yy1hZDc0LTQ5ZWQwYWRhYjFkZS9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.tMons8jTHA6tghznOEe5LAeS4_78MVpuJDJSRZH7cJI"
+      },
+      {
+        "name": "Paige",
+        "uuid": "97f6c0b1-cd5e-48e4-9cd1-73ee55b31920",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzk3ZjZjMGIxLWNkNWUtNDhlNC05Y2QxLTczZWU1NWIzMTkyMC9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.YlFeRzgpYbZYr4SF0QBsOEnRS1ciE4UArvWF7gs04g4"
+      },
+      {
+        "name": "Claire",
+        "uuid": "cb128f80-486d-4892-87fb-fb0cf3998962",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzL2NiMTI4ZjgwLTQ4NmQtNDg5Mi04N2ZiLWZiMGNmMzk5ODk2Mi9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.9oQ5ZSuIytYIumqq6LSTz-rSHUSLtjwAvDRBFib5GlE"
+      },
+      {
+        "name": "Monica",
+        "uuid": "ffd8cdf9-826f-4358-a9c0-677a846df325",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzL2ZmZDhjZGY5LTgyNmYtNDM1OC1hOWMwLTY3N2E4NDZkZjMyNS9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.F0nEgc5AcuejVgi-F_qrWG1924yW4J7gpV06DfXrWTY"
+      },
+      {
+        "name": "Poppy",
+        "uuid": "5ba1e0f5-3e7d-41f0-bede-b4be4df88ac0",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzViYTFlMGY1LTNlN2QtNDFmMC1iZWRlLWI0YmU0ZGY4OGFjMC9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.FLXuyzVsumdtpkduOF9DFlkuD-AHeU1I7yb1dRpu5_A"
+      },
+      {
+        "name": "Clara",
+        "uuid": "e46e09d7-91e6-48b0-ac83-3fe90235dda4",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzL2U0NmUwOWQ3LTkxZTYtNDhiMC1hYzgzLTNmZTkwMjM1ZGRhNC9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.VyigtoP8T0PljWIFhQvHxDHjQhABjf0EIemvEkyHWWI"
+      },
+      {
+        "name": "Kylie",
+        "uuid": "838af014-3172-4f62-b79c-44c68ec3314d",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzgzOGFmMDE0LTMxNzItNGY2Mi1iNzljLTQ0YzY4ZWMzMzE0ZC9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.RrV058T5UfInRbgSu13iatUwg3Cyo9DFrdC4xuwYthY"
+      },
+      {
+        "name": "Liv",
+        "uuid": "66b9d537-a1b7-4815-91c6-101352794056",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzY2YjlkNTM3LWExYjctNDgxNS05MWM2LTEwMTM1Mjc5NDA1Ni9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.npSb44Lj0FVi7yoQVgZLSOeCtN786O-HshjKpCkPJi0"
+      },
+      {
+        "name": "Amara",
+        "uuid": "8cc835e1-f364-48dd-8ea5-6a58ac7fd9ec",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzhjYzgzNWUxLWYzNjQtNDhkZC04ZWE1LTZhNThhYzdmZDllYy9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.IK10BGcd0Vc1XTVA3ITbjcLqQ0yx7CxCLR9qFlpxpS4"
+      },
+      {
+        "name": "Chloe",
+        "uuid": "5ecd8e8c-750c-470e-9f71-586d67125cfe",
+        "avatar_url": "https://cdn.secrets.ai/eyJhbGciOiJIUzI1NiJ9.eyJidWNrZXQiOiJtb2RlbHMiLCJwYXRoIjoibW9kZWxzLzVlY2Q4ZThjLTc1MGMtNDcwZS05ZjcxLTU4NmQ2NzEyNWNmZS9hdmF0YXIud2VicCIsImV4cCI6MTc2ODY5NDQwMH0.iTTZILVPxV5jN8eFZi8PY_4IWpzFuG8dsWJI5c-KYkA"
+      }
+    ]
+  }
+}

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Spectrum Connect! | Your Trial Has Started</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    fbq('track', 'StartTrial', {
+        content_name: 'Spectrum Connect Pro',
+        value: 49.00,
+        currency: 'AUD'
+    });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #5B54E8;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 0;
+        }
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+        .logo-spectrum { color: #7B5B98; }
+        .logo-connect { color: #3B9B90; }
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
+        .container { max-width: 650px; text-align: center; }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes fadeUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00B894 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: scaleIn 0.5s ease-out;
+            box-shadow: 0 10px 40px rgba(0, 212, 170, 0.3);
+            font-size: 50px;
+        }
+        .trial-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.5s ease-out 0.1s both;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.5s ease-out 0.2s both;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2.5rem;
+            animation: fadeUp 0.5s ease-out 0.3s both;
+            line-height: 1.6;
+        }
+        .next-steps {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: left;
+            animation: fadeUp 0.5s ease-out 0.4s both;
+        }
+        .next-steps h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-align: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .step {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .step:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            color: white;
+        }
+        .step-content h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .step-content p { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+        .step-content a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .step-content a:hover { text-decoration: underline; }
+        .cta-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--gradient);
+            border-radius: 16px;
+            animation: fadeUp 0.5s ease-out 0.5s both;
+            color: white;
+            text-align: center;
+        }
+        .cta-box p { margin-bottom: 1rem; font-size: 1.1rem; }
+        .cta-box a {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        .cta-box a:hover { transform: translateY(-2px); }
+        .trial-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 12px;
+            animation: fadeUp 0.5s ease-out 0.6s both;
+        }
+        .trial-info p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .trial-info strong { color: var(--accent); }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#9B7BB8"/>
+                            <stop offset="100%" style="stop-color:#7B5B98"/>
+                        </linearGradient>
+                        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5BBBB0"/>
+                            <stop offset="100%" style="stop-color:#3B9B90"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div style="display:flex;flex-direction:column;line-height:1.1;">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <div class="success-icon">🎉</div>
+
+            <div class="trial-badge">7-Day Free Trial Activated</div>
+
+            <h1>Welcome to Spectrum Connect!</h1>
+            <p class="subtitle">Your free trial has started. You now have full access to all Pro features for the next 7 days.</p>
+
+            <div class="next-steps">
+                <h2>Get Started in 3 Steps</h2>
+
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>Check your email</h3>
+                        <p>We've sent your login details and a link to access your dashboard. Check your inbox (and spam folder, just in case).</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>Start Module 1: Conversation Fundamentals</h3>
+                        <p>Begin with the basics. Learn how to start conversations, keep them going, and read common social cues.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>Join the community</h3>
+                        <p>Introduce yourself in our Skool community. Meet others on the same journey and get support when you need it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <p><strong>Ready to start your journey?</strong></p>
+                <a href="/dashboard/">Access Your Dashboard</a>
+            </div>
+
+            <div class="trial-info">
+                <p><strong>Your trial ends in 7 days.</strong> You won't be charged until your trial ends. Cancel anytime from your account settings if it's not right for you - no questions asked.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Spectrum Connect. Built with care for the autism community.</p>
+        <p style="margin-top: 0.5rem;"><a href="mailto:support@spectrumconnect.app">Need help? Contact support</a></p>
+    </footer>
+</body>
+</html>

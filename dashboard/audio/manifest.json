@@ -1,0 +1,69 @@
+{
+  "sections": [
+    {
+      "id": 1,
+      "title": "Medical Appointment Booking",
+      "type": "conversation",
+      "files": [
+        "section1_01.mp3",
+        "section1_02.mp3",
+        "section1_03.mp3",
+        "section1_04.mp3",
+        "section1_05.mp3",
+        "section1_06.mp3",
+        "section1_07.mp3",
+        "section1_08.mp3",
+        "section1_09.mp3",
+        "section1_10.mp3",
+        "section1_11.mp3",
+        "section1_12.mp3",
+        "section1_13.mp3",
+        "section1_14.mp3",
+        "section1_15.mp3",
+        "section1_16.mp3",
+        "section1_17.mp3",
+        "section1_18.mp3",
+        "section1_19.mp3",
+        "section1_20.mp3",
+        "section1_21.mp3",
+        "section1_22.mp3",
+        "section1_23.mp3"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Hospital Orientation",
+      "type": "monologue",
+      "files": [
+        "section2_full.mp3"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Academic Discussion",
+      "type": "discussion",
+      "files": [
+        "section3_01.mp3",
+        "section3_02.mp3",
+        "section3_03.mp3",
+        "section3_04.mp3",
+        "section3_05.mp3",
+        "section3_06.mp3",
+        "section3_07.mp3",
+        "section3_08.mp3",
+        "section3_09.mp3",
+        "section3_10.mp3",
+        "section3_11.mp3",
+        "section3_12.mp3"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Academic Lecture",
+      "type": "lecture",
+      "files": [
+        "section4_full.mp3"
+      ]
+    }
+  ]
+}

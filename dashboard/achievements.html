@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Achievements | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --sidebar-width: 280px;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Light Theme */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 0;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #7B5B98; font-weight: 400; font-size: 1.1rem; }
+        .logo-connect { color: #3B9B90; font-weight: 700; font-size: 1.1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-card:hover { background: var(--gray-100); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            overflow: hidden;
+        }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--gray-900); }
+        .user-plan { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+        }
+
+        /* Points Summary */
+        .points-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .points-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .points-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .points-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .points-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .points-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Next Achievable Badges */
+        .next-badges {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .next-badges h2 {
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .next-badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .next-badge-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .next-badge-icon {
+            font-size: 2.5rem;
+            filter: grayscale(50%);
+        }
+
+        .next-badge-info {
+            flex: 1;
+        }
+
+        .next-badge-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .next-badge-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+        }
+
+        .next-badge-progress {
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .next-badge-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, #fbbf24 100%);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .next-badge-percent {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        /* Badge Categories */
+        .badge-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .badge-section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .badge-section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .badge-section-icon.onboarding { background: #fef3c7; }
+        .badge-section-icon.learning { background: #dbeafe; }
+        .badge-section-icon.practice { background: #d1fae5; }
+        .badge-section-icon.streak { background: #fed7aa; }
+        .badge-section-icon.social { background: #fce7f3; }
+        .badge-section-icon.store { background: #e0f2fe; }
+        .badge-section-icon.special { background: #e0e7ff; }
+
+        .badge-section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .badge-section-count {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Badge Grid */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .badge-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .badge-card.locked {
+            background: var(--gray-100);
+        }
+
+        .badge-card.locked .badge-icon {
+            filter: grayscale(100%);
+            opacity: 0.5;
+        }
+
+        .badge-card.locked .badge-name,
+        .badge-card.locked .badge-desc {
+            color: var(--gray-400);
+        }
+
+        .badge-card.unlocked {
+            border: 2px solid var(--success);
+        }
+
+        .badge-card.unlocked::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 40px 40px 0;
+            border-color: transparent var(--success) transparent transparent;
+        }
+
+        .badge-unlocked-check {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            color: white;
+            font-size: 0.75rem;
+            z-index: 1;
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .badge-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .badge-xp {
+            display: inline-block;
+            background: var(--gray-100);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .badge-card.unlocked .badge-xp {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        /* Shine animation for unlocked badges */
+        .badge-card.unlocked .badge-icon {
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        /* Responsive */
+        /* Mobile Header */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 0 1rem;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .mobile-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .mobile-header .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .mobile-header .logo-text {
+            font-size: 0.9rem;
+        }
+
+        .mobile-back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1200px) {
+            .points-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .next-badges-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-header {
+                display: flex;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+                padding-top: 80px;
+            }
+
+            .page-header {
+                margin-bottom: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .page-header p {
+                font-size: 0.9rem;
+            }
+
+            .points-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .points-card {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .points-icon {
+                font-size: 1.5rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .points-value {
+                font-size: 1.5rem;
+            }
+
+            .points-label {
+                font-size: 0.75rem;
+            }
+
+            .next-badges {
+                padding: 1.25rem;
+                border-radius: 16px;
+                margin-bottom: 1.5rem;
+            }
+
+            .next-badges h2 {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+
+            .next-badges-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .next-badge-card {
+                padding: 1rem;
+            }
+
+            .next-badge-icon {
+                font-size: 2rem;
+            }
+
+            .next-badge-name {
+                font-size: 0.9rem;
+            }
+
+            .badge-section {
+                margin-bottom: 2rem;
+            }
+
+            .badge-section-header {
+                margin-bottom: 1rem;
+            }
+
+            .badge-section-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+
+            .badge-section-title {
+                font-size: 1.1rem;
+            }
+
+            .badge-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .badge-card {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .badge-icon {
+                font-size: 2.25rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .badge-name {
+                font-size: 0.9rem;
+            }
+
+            .badge-desc {
+                font-size: 0.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .badge-xp {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0.75rem;
+                padding-top: 75px;
+            }
+
+            .points-summary {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .points-card {
+                padding: 0.75rem;
+            }
+
+            .points-value {
+                font-size: 1.25rem;
+            }
+
+            .badge-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .badge-card {
+                padding: 0.75rem;
+            }
+
+            .badge-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Overlay with Auto-Hide */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: autoHideLoading 0.5s ease-out 2s forwards;
+        }
+
+        .loading-spinner-large {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        .loading-text {
+            color: var(--gray-600);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes autoHideLoading {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner-large"></div>
+        <div class="loading-text">Loading achievements...</div>
+    </div>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <a href="community.html" class="logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                      stroke="url(#purpleGradMobile)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                      stroke="url(#tealGradMobile)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                <defs>
+                    <linearGradient id="purpleGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#9B7BB8"/>
+                        <stop offset="100%" style="stop-color:#7B5B98"/>
+                    </linearGradient>
+                    <linearGradient id="tealGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#5BBBB0"/>
+                        <stop offset="100%" style="stop-color:#3B9B90"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="logo-text">Spectrum Connect</span>
+        </a>
+        <a href="community.html" class="mobile-back-btn">← Back</a>
+    </div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="" class="sidebar-logo">
+                    <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                              stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                              stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                        <defs>
+                            <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#9B7BB8"/>
+                                <stop offset="100%" style="stop-color:#7B5B98"/>
+                            </linearGradient>
+                            <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#5BBBB0"/>
+                                <stop offset="100%" style="stop-color:#3B9B90"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="logo-text">
+                        <span class="logo-spectrum">Spectrum</span>
+                        <span class="logo-connect">Connect</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="community.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Community
+                    </a>
+                    <a href="learning.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Classroom
+                    </a>
+                    <a href="companion.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        AI Companion
+                    </a>
+                    <a href="messages.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Messages
+                    </a>
+                    <a href="matches.html" class="nav-item" style="background: linear-gradient(135deg, rgba(255, 107, 157, 0.08) 0%, rgba(108, 99, 255, 0.08) 100%);">
+                        <svg viewBox="0 0 24 24" fill="#FF6B9D" stroke="#FF6B9D" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span style="background: linear-gradient(135deg, #FF6B9D 0%, #6C63FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;">Find Matches</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Personal</div>
+                    <a href="progress.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                        My Progress
+                    </a>
+                    <a href="achievements.html" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        Achievements
+                    </a>
+                    <a href="store.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Store
+                    </a>
+                    <a href="settings.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card" onclick="window.location.href='/dashboard/settings.html'">
+                    <div class="user-avatar" id="user-avatar">SC</div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Welcome!</div>
+                        <div class="user-plan" id="user-plan">Pro Trial • 7 days left</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Achievements</h1>
+                <p>Collect badges and earn XP as you master social skills!</p>
+            </div>
+
+            <!-- Points Summary -->
+            <div class="points-summary">
+                <div class="points-card featured">
+                    <div class="points-icon">⭐</div>
+                    <div class="points-value" id="totalXP">0</div>
+                    <div class="points-label">Total XP</div>
+                </div>
+                <div class="points-card">
+                    <div class="points-icon">🏆</div>
+                    <div class="points-value" id="badgesEarned">0</div>
+                    <div class="points-label">Badges Earned</div>
+                </div>
+                <div class="points-card">
+                    <div class="points-icon">🔒</div>
+                    <div class="points-value" id="badgesLocked">0</div>
+                    <div class="points-label">Badges Remaining</div>
+                </div>
+                <div class="points-card">
+                    <div class="points-icon">📈</div>
+                    <div class="points-value" id="completionRate">0%</div>
+                    <div class="points-label">Completion Rate</div>
+                </div>
+            </div>
+
+            <!-- Next Achievable Badges -->
+            <div class="next-badges">
+                <h2>🎯 Almost There!</h2>
+                <div class="next-badges-grid" id="nextBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Getting Started Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon onboarding">🎉</div>
+                    <div>
+                        <div class="badge-section-title">Getting Started</div>
+                        <div class="badge-section-count" id="onboardingCount">0/4 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="onboardingBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Learning Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon learning">📚</div>
+                    <div>
+                        <div class="badge-section-title">Learning</div>
+                        <div class="badge-section-count" id="learningCount">0/5 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="learningBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Practice Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon practice">🎯</div>
+                    <div>
+                        <div class="badge-section-title">Practice</div>
+                        <div class="badge-section-count" id="practiceCount">0/6 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="practiceBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Streak Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon streak">🔥</div>
+                    <div>
+                        <div class="badge-section-title">Streak</div>
+                        <div class="badge-section-count" id="streakCount">0/5 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="streakBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Social Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon social">👥</div>
+                    <div>
+                        <div class="badge-section-title">Social</div>
+                        <div class="badge-section-count" id="socialCount">0/5 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="socialBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Store Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon store">🛒</div>
+                    <div>
+                        <div class="badge-section-title">Store</div>
+                        <div class="badge-section-count" id="storeCount">0/5 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="storeBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Special Badges -->
+            <div class="badge-section">
+                <div class="badge-section-header">
+                    <div class="badge-section-icon special">💎</div>
+                    <div>
+                        <div class="badge-section-title">Special</div>
+                        <div class="badge-section-count" id="specialCount">0/7 unlocked</div>
+                    </div>
+                </div>
+                <div class="badge-grid" id="specialBadges">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="levels.js"></script>
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let currentUser = null;
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (user) {
+                    currentUser = user;
+                    syncProgressWithUser(user);
+                }
+                // Don't redirect - allow page to work without login
+                return true;
+            } catch (error) {
+                // Don't redirect - allow page to work without login
+                console.log('Auth check failed, continuing anyway');
+                return true;
+            }
+        }
+
+        function syncProgressWithUser(user) {
+            // Get current localStorage progress
+            let progress = IELTSLevels.getProgress();
+
+            // Sync with Supabase user metadata
+            const meta = user.user_metadata || {};
+
+            // Update stats from Supabase if available
+            if (meta.lessons_completed !== undefined) {
+                progress.stats.lessonsCompleted = Math.max(progress.stats.lessonsCompleted, meta.lessons_completed || 0);
+            }
+            if (meta.tests_completed !== undefined) {
+                progress.stats.testsCompleted = Math.max(progress.stats.testsCompleted, meta.tests_completed || 0);
+            }
+            if (meta.streak_days !== undefined) {
+                progress.streak = Math.max(progress.streak, meta.streak_days || 0);
+            }
+
+            // Calculate XP from activities
+            const calculatedXP = (progress.stats.lessonsCompleted * 50) +
+                                (progress.stats.testsCompleted * 150) +
+                                (progress.stats.speakingSessions * 30) +
+                                (progress.streak * 20);
+
+            progress.xp = Math.max(progress.xp, calculatedXP);
+
+            // Save synced progress
+            IELTSLevels.saveProgress(progress);
+
+            // Check for any new achievements based on current stats
+            IELTSLevels.checkAchievements();
+        }
+
+        function hideLoading() {
+            const loading = document.querySelector('.loading-overlay');
+            if (loading) {
+                loading.style.animation = 'autoHideLoading 0.3s ease-out forwards';
+            }
+        }
+
+        function loadAchievements() {
+            const progress = IELTSLevels.getProgress();
+            const achievements = IELTSLevels.getAllAchievements();
+
+            // Calculate totals
+            let totalBadges = 0;
+            let earnedBadges = 0;
+
+            Object.values(achievements).forEach(category => {
+                totalBadges += category.length;
+                earnedBadges += category.filter(a => a.unlocked).length;
+            });
+
+            // Update summary
+            document.getElementById('totalXP').textContent = progress.xp.toLocaleString();
+            document.getElementById('badgesEarned').textContent = earnedBadges;
+            document.getElementById('badgesLocked').textContent = totalBadges - earnedBadges;
+            document.getElementById('completionRate').textContent = Math.round((earnedBadges / totalBadges) * 100) + '%';
+
+            // Next achievable badges
+            const nextBadges = IELTSLevels.getNextAchievableBadges(3);
+            const nextBadgesContainer = document.getElementById('nextBadges');
+
+            if (nextBadges.length > 0) {
+                nextBadgesContainer.innerHTML = nextBadges.map(badge => `
+                    <div class="next-badge-card">
+                        <div class="next-badge-icon">${badge.icon}</div>
+                        <div class="next-badge-info">
+                            <div class="next-badge-name">${badge.name}</div>
+                            <div class="next-badge-desc">${badge.description}</div>
+                            <div class="next-badge-progress">
+                                <div class="next-badge-progress-fill" style="width: ${badge.progressPercent}%"></div>
+                            </div>
+                            <div class="next-badge-percent">${Math.round(badge.progressPercent)}% complete</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                nextBadgesContainer.innerHTML = '<p style="text-align:center; color: #666;">Complete activities to start unlocking badges!</p>';
+            }
+
+            // Render badge categories
+            renderBadgeCategory('onboarding', achievements.onboarding);
+            renderBadgeCategory('learning', achievements.learning);
+            renderBadgeCategory('practice', achievements.practice);
+            renderBadgeCategory('streak', achievements.streak);
+            renderBadgeCategory('social', achievements.social);
+            renderBadgeCategory('store', achievements.store);
+            renderBadgeCategory('special', achievements.special);
+        }
+
+        function renderBadgeCategory(categoryId, badges) {
+            const container = document.getElementById(categoryId + 'Badges');
+            const countEl = document.getElementById(categoryId + 'Count');
+
+            const unlockedCount = badges.filter(b => b.unlocked).length;
+            countEl.textContent = `${unlockedCount}/${badges.length} unlocked`;
+
+            container.innerHTML = badges.map(badge => `
+                <div class="badge-card ${badge.unlocked ? 'unlocked' : 'locked'}">
+                    ${badge.unlocked ? '<span class="badge-unlocked-check">✓</span>' : ''}
+                    <span class="badge-icon">${badge.icon}</span>
+                    <div class="badge-name">${badge.name}</div>
+                    <div class="badge-desc">${badge.description}</div>
+                    <div class="badge-xp">+${badge.xp} XP</div>
+                </div>
+            `).join('');
+        }
+
+        // Load user profile data for sidebar - THIS EXACT LOGIC MUST BE ON ALL PAGES
+        function loadUserProfile() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            // Priority: profile settings avatar > onboarding photo
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+
+            // Priority: Check all possible name sources
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            // Update sidebar user card
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+        }
+
+        // Load on page ready
+        document.addEventListener('DOMContentLoaded', async function() {
+            loadUserProfile();
+            const isAuth = await checkAuth();
+            if (isAuth) {
+                loadAchievements();
+                hideLoading();
+            }
+        });
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

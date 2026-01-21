@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Speaking Practice - Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --pink: #ec4899;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .page-header {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .page-title-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .page-icon {
+            width: 40px;
+            height: 40px;
+            background: #fce7f3;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .page-title {
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .page-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .xp-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-desc {
+            color: var(--gray-600);
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink) 0%, #db2777 100%);
+            color: white;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .overview-stat {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .overview-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .overview-stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Parts Grid */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .part-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .part-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .part-card-header {
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .part-card-header.part1 {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .part-card-header.part2 {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        }
+
+        .part-card-header.part3 {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+
+        .part-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .part-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .part-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .part-card-body {
+            padding: 1.5rem;
+        }
+
+        .part-description {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .part-format {
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .part-format-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            margin-bottom: 0.5rem;
+        }
+
+        .part-format-text {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .part-card-footer {
+            padding: 1.5rem;
+            padding-top: 0;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .part-card-footer .btn {
+            flex: 1;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        /* Sample Questions Section */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .section-link {
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary-light);
+        }
+
+        .question-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .question-part {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .question-part.part1 { background: #dbeafe; color: #1d4ed8; }
+        .question-part.part2 { background: #fce7f3; color: #be185d; }
+        .question-part.part3 { background: #d1fae5; color: #047857; }
+
+        .question-topic {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .question-text {
+            font-size: 1rem;
+            color: var(--gray-800);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .question-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .question-btn:hover {
+            background: var(--gray-200);
+        }
+
+        .question-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .question-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Recording Section */
+        .recording-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .recording-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .recording-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .recording-placeholder {
+            background: var(--gray-50);
+            border: 2px dashed var(--gray-300);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .recording-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pink) 0%, #db2777 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+
+        .recording-placeholder h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .recording-placeholder p {
+            color: var(--gray-500);
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .recording-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .recording-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .recording-feature-icon {
+            color: var(--success);
+        }
+
+        /* AI Practice Section */
+        .ai-section {
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .ai-content h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .ai-content p {
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .ai-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--gray-300);
+        }
+
+        .ai-features li::before {
+            content: '>';
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .ai-visual {
+            background: var(--gray-800);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .ai-chat {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ai-message {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .ai-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .ai-avatar.ai {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .ai-avatar.user {
+            background: var(--gray-600);
+        }
+
+        .ai-bubble {
+            background: var(--gray-700);
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 85%;
+        }
+
+        .ai-message.user .ai-bubble {
+            background: var(--primary);
+            margin-left: auto;
+        }
+
+        .ai-waveform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 30px;
+            margin-top: 1rem;
+        }
+
+        .wave-bar {
+            width: 4px;
+            background: var(--primary-light);
+            border-radius: 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) { height: 10px; animation-delay: 0s; }
+        .wave-bar:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { height: 15px; animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { height: 25px; animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { height: 18px; animation-delay: 0.4s; }
+        .wave-bar:nth-child(6) { height: 22px; animation-delay: 0.5s; }
+        .wave-bar:nth-child(7) { height: 12px; animation-delay: 0.6s; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+
+        /* Scoring Rubric */
+        .rubric-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .rubric-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+        }
+
+        .rubric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .rubric-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .rubric-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .rubric-card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-800);
+        }
+
+        .rubric-card-weight {
+            font-size: 0.75rem;
+            background: var(--gray-200);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--gray-600);
+        }
+
+        .rubric-card-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* Band Score Guide */
+        .band-guide {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .band-guide-title {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 1rem;
+        }
+
+        .band-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+        }
+
+        .band-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .band-score {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .band-label {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .parts-grid {
+                grid-template-columns: 1fr;
+            }
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+            .rubric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .overview-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1rem;
+            }
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            .rubric-grid {
+                grid-template-columns: 1fr;
+            }
+            .band-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .overview-stats {
+                grid-template-columns: 1fr;
+            }
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-left">
+            <a href="tests.html" class="back-btn">
+                <span>&#8592;</span> Back to Tests
+            </a>
+            <div class="page-title-section">
+                <div class="page-icon">&#127908;</div>
+                <div>
+                    <div class="page-title">Speaking Practice</div>
+                    <div class="page-subtitle">Prepare for your IELTS Speaking test</div>
+                </div>
+            </div>
+        </div>
+        <div class="xp-badge">
+            <span>&#11088;</span>
+            <span>+200 XP Available</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <div class="overview-header">
+                <div>
+                    <h1 class="overview-title">IELTS Speaking Test Overview</h1>
+                    <p class="overview-desc">
+                        The Speaking test is a face-to-face interview with an examiner. It lasts 11-14 minutes and assesses your spoken English across three parts.
+                    </p>
+                </div>
+                <a href="speaking.html" class="btn btn-pink">
+                    <span>&#129302;</span> Start AI Speaking Practice
+                </a>
+            </div>
+
+            <div class="overview-stats">
+                <div class="overview-stat">
+                    <div class="overview-stat-value">11-14</div>
+                    <div class="overview-stat-label">Minutes Total</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-stat-value">3</div>
+                    <div class="overview-stat-label">Parts</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-stat-value">4</div>
+                    <div class="overview-stat-label">Scoring Criteria</div>
+                </div>
+                <div class="overview-stat">
+                    <div class="overview-stat-value">Band 7+</div>
+                    <div class="overview-stat-label">Target for Nursing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parts Grid -->
+        <div class="parts-grid">
+            <!-- Part 1 -->
+            <div class="part-card">
+                <div class="part-card-header part1">
+                    <div class="part-number">Part 1</div>
+                    <div class="part-title">Introduction & Interview</div>
+                    <div class="part-duration">&#9202; 4-5 minutes</div>
+                </div>
+                <div class="part-card-body">
+                    <p class="part-description">
+                        The examiner will introduce themselves and ask you to confirm your identity. Then they will ask general questions about familiar topics like home, family, work, studies, and interests.
+                    </p>
+                    <div class="part-format">
+                        <div class="part-format-title">What to Expect</div>
+                        <div class="part-format-text">
+                            8-12 questions on 2-3 familiar topics. Answers should be 2-4 sentences - not too short, not too long.
+                        </div>
+                    </div>
+                </div>
+                <div class="part-card-footer">
+                    <button class="btn btn-outline" onclick="showSampleQuestions(1)">View Questions</button>
+                    <button class="btn btn-primary" onclick="startPractice(1)">Practice</button>
+                </div>
+            </div>
+
+            <!-- Part 2 -->
+            <div class="part-card">
+                <div class="part-card-header part2">
+                    <div class="part-number">Part 2</div>
+                    <div class="part-title">Individual Long Turn</div>
+                    <div class="part-duration">&#9202; 3-4 minutes</div>
+                </div>
+                <div class="part-card-body">
+                    <p class="part-description">
+                        You will be given a task card with a topic and points to cover. You have 1 minute to prepare, then must speak for 1-2 minutes. The examiner may ask follow-up questions.
+                    </p>
+                    <div class="part-format">
+                        <div class="part-format-title">What to Expect</div>
+                        <div class="part-format-text">
+                            Task card with 4-5 bullet points to cover. Use the preparation time wisely - make brief notes.
+                        </div>
+                    </div>
+                </div>
+                <div class="part-card-footer">
+                    <button class="btn btn-outline" onclick="showSampleQuestions(2)">View Questions</button>
+                    <button class="btn btn-primary" onclick="startPractice(2)">Practice</button>
+                </div>
+            </div>
+
+            <!-- Part 3 -->
+            <div class="part-card">
+                <div class="part-card-header part3">
+                    <div class="part-number">Part 3</div>
+                    <div class="part-title">Two-way Discussion</div>
+                    <div class="part-duration">&#9202; 4-5 minutes</div>
+                </div>
+                <div class="part-card-body">
+                    <p class="part-description">
+                        The examiner will ask deeper questions related to the Part 2 topic. This tests your ability to discuss abstract ideas, give opinions, and analyze issues.
+                    </p>
+                    <div class="part-format">
+                        <div class="part-format-title">What to Expect</div>
+                        <div class="part-format-text">
+                            4-6 discussion questions requiring extended answers. Express and justify opinions with examples.
+                        </div>
+                    </div>
+                </div>
+                <div class="part-card-footer">
+                    <button class="btn btn-outline" onclick="showSampleQuestions(3)">View Questions</button>
+                    <button class="btn btn-primary" onclick="startPractice(3)">Practice</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Questions -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Sample Questions</h2>
+                <a href="speaking.html" class="section-link">View All Questions</a>
+            </div>
+
+            <div class="questions-grid">
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part1">Part 1</span>
+                        <span class="question-topic">Work & Career</span>
+                    </div>
+                    <p class="question-text">"What do you do for a living?" / "Why did you choose to become a nurse?"</p>
+                    <div class="question-actions">
+                        <button class="question-btn">See Sample Answer</button>
+                        <button class="question-btn primary" onclick="practiceQuestion(1)">Practice</button>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part1">Part 1</span>
+                        <span class="question-topic">Healthcare</span>
+                    </div>
+                    <p class="question-text">"What do you think is the most challenging aspect of working in healthcare?"</p>
+                    <div class="question-actions">
+                        <button class="question-btn">See Sample Answer</button>
+                        <button class="question-btn primary" onclick="practiceQuestion(2)">Practice</button>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part2">Part 2</span>
+                        <span class="question-topic">Experience</span>
+                    </div>
+                    <p class="question-text">"Describe a time when you had to explain a medical procedure to a patient who was nervous or worried."</p>
+                    <div class="question-actions">
+                        <button class="question-btn">See Sample Answer</button>
+                        <button class="question-btn primary" onclick="practiceQuestion(3)">Practice</button>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part3">Part 3</span>
+                        <span class="question-topic">Healthcare Systems</span>
+                    </div>
+                    <p class="question-text">"How do you think healthcare systems should balance the use of technology with personal patient care?"</p>
+                    <div class="question-actions">
+                        <button class="question-btn">See Sample Answer</button>
+                        <button class="question-btn primary" onclick="practiceQuestion(4)">Practice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recording Practice -->
+        <div class="recording-section">
+            <div class="recording-header">
+                <h2 class="recording-title">Record Your Practice</h2>
+            </div>
+
+            <div class="recording-placeholder">
+                <div class="recording-icon">&#127908;</div>
+                <h3>Self-Recording Practice</h3>
+                <p>Record yourself answering questions and play back to identify areas for improvement. Compare with sample answers.</p>
+                <button class="btn btn-primary" onclick="startRecording()">
+                    <span>&#128308;</span> Start Recording
+                </button>
+                <div class="recording-features">
+                    <div class="recording-feature">
+                        <span class="recording-feature-icon">&#10003;</span>
+                        <span>Unlimited recordings</span>
+                    </div>
+                    <div class="recording-feature">
+                        <span class="recording-feature-icon">&#10003;</span>
+                        <span>Playback at different speeds</span>
+                    </div>
+                    <div class="recording-feature">
+                        <span class="recording-feature-icon">&#10003;</span>
+                        <span>Save for later review</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Practice Section -->
+        <div class="ai-section">
+            <div class="ai-grid">
+                <div class="ai-content">
+                    <h2>Practice with AI Speaking Tutor</h2>
+                    <p>
+                        Get real-time, conversational speaking practice with our AI examiner. It listens, responds naturally, and provides instant feedback on your pronunciation, fluency, and vocabulary.
+                    </p>
+                    <ul class="ai-features">
+                        <li>Real-time voice conversations in natural English</li>
+                        <li>Instant feedback on pronunciation and fluency</li>
+                        <li>Unlimited practice sessions available 24/7</li>
+                        <li>Healthcare and nursing-focused scenarios</li>
+                        <li>Band score estimates after each session</li>
+                    </ul>
+                    <a href="speaking.html" class="btn btn-pink">
+                        <span>&#129302;</span> Start AI Practice Session
+                    </a>
+                </div>
+
+                <div class="ai-visual">
+                    <div class="ai-chat">
+                        <div class="ai-message">
+                            <div class="ai-avatar ai">&#129302;</div>
+                            <div class="ai-bubble">
+                                Let's practice Part 1. First, can you tell me about your current job? What do you do?
+                            </div>
+                        </div>
+                        <div class="ai-message user">
+                            <div class="ai-bubble">
+                                I'm a registered nurse working in a public hospital. I've been in this role for about three years, mainly in the emergency department...
+                            </div>
+                            <div class="ai-avatar user">&#128100;</div>
+                        </div>
+                        <div class="ai-message">
+                            <div class="ai-avatar ai">&#129302;</div>
+                            <div class="ai-bubble">
+                                Great answer! Good use of present tense and specific details. Now, what do you enjoy most about your work?
+                            </div>
+                        </div>
+                        <div class="ai-waveform">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scoring Rubric -->
+        <div class="rubric-section">
+            <h2 class="rubric-title">Speaking Scoring Criteria</h2>
+
+            <div class="rubric-grid">
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Fluency & Coherence</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Speaks at length without noticeable effort. Uses a range of connectives and discourse markers with some flexibility. May demonstrate language-related hesitation or repetition.
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Lexical Resource</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Uses vocabulary resource flexibly to discuss a variety of topics. Uses some less common and idiomatic vocabulary. May produce occasional errors in word choice or collocation.
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Grammar Range & Accuracy</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Uses a range of complex structures with some flexibility. Frequently produces error-free sentences though some grammatical mistakes persist. Good control of grammar and punctuation.
+                    </p>
+                </div>
+
+                <div class="rubric-card">
+                    <div class="rubric-card-header">
+                        <span class="rubric-card-title">Pronunciation</span>
+                        <span class="rubric-card-weight">25%</span>
+                    </div>
+                    <p class="rubric-card-desc">
+                        Uses a range of pronunciation features with mixed control. Shows some effective use of features but may struggle to sustain accurate pronunciation. Generally understood throughout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="band-guide">
+                <div class="band-guide-title">Band Score Descriptors for Speaking</div>
+                <div class="band-grid">
+                    <div class="band-item">
+                        <div class="band-score" style="color: var(--danger);">5.0-5.5</div>
+                        <div class="band-label">Modest</div>
+                    </div>
+                    <div class="band-item">
+                        <div class="band-score" style="color: var(--warning);">6.0-6.5</div>
+                        <div class="band-label">Competent</div>
+                    </div>
+                    <div class="band-item">
+                        <div class="band-score" style="color: var(--success);">7.0-7.5</div>
+                        <div class="band-label">Good</div>
+                    </div>
+                    <div class="band-item">
+                        <div class="band-score" style="color: var(--primary);">8.0-8.5</div>
+                        <div class="band-label">Very Good</div>
+                    </div>
+                    <div class="band-item">
+                        <div class="band-score">9.0</div>
+                        <div class="band-label">Expert</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Speaking Test Tips</h2>
+            </div>
+
+            <div class="questions-grid">
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part1">General</span>
+                        <span class="question-topic">Before the Test</span>
+                    </div>
+                    <p class="question-text">
+                        Practice speaking English daily, even if it's just talking to yourself. Record and listen back. Focus on common topics like work, family, hobbies, and hometown.
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part1">Part 1</span>
+                        <span class="question-topic">Strategy</span>
+                    </div>
+                    <p class="question-text">
+                        Give answers that are 2-4 sentences long. Don't give one-word answers, but don't ramble either. Add a reason or example to extend your response naturally.
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part2">Part 2</span>
+                        <span class="question-topic">Strategy</span>
+                    </div>
+                    <p class="question-text">
+                        Use your 1-minute preparation time wisely. Write key words, not full sentences. Follow the bullet points on the card. Aim to speak for the full 2 minutes.
+                    </p>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-card-header">
+                        <span class="question-part part3">Part 3</span>
+                        <span class="question-topic">Strategy</span>
+                    </div>
+                    <p class="question-text">
+                        Give extended answers with opinions and examples. Use phrases like "In my view...", "For instance...", "On the other hand...". Show you can discuss abstract ideas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showSampleQuestions(part) {
+            const questions = {
+                1: [
+                    "What do you do for a living?",
+                    "Why did you choose nursing as a career?",
+                    "What do you enjoy most about your work?",
+                    "What are the challenges of working as a nurse?",
+                    "How do you relax after a long shift?",
+                    "Do you think you'll continue in this career?"
+                ],
+                2: [
+                    "Describe a time when you helped a patient who was very nervous or scared.",
+                    "Describe a memorable experience from your nursing career.",
+                    "Describe a skill that is important in healthcare.",
+                    "Describe a healthcare professional who inspired you.",
+                    "Describe a time when you had to work under pressure."
+                ],
+                3: [
+                    "How do you think healthcare will change in the future?",
+                    "What qualities make a good nurse?",
+                    "Should healthcare be free for everyone?",
+                    "How important is technology in modern healthcare?",
+                    "What are the biggest health challenges facing society today?"
+                ]
+            };
+
+            const questionList = questions[part].map(q => `- ${q}`).join('\n');
+            alert(`Part ${part} Sample Questions:\n\n${questionList}`);
+        }
+
+        function startPractice(part) {
+            alert(`Starting Part ${part} practice mode...\n\nIn the full version, this would launch an interactive practice session with AI feedback.`);
+        }
+
+        function practiceQuestion(id) {
+            alert(`Loading practice session for question ${id}...\n\nIn the full version, this would start a recording session with timer and sample answer comparison.`);
+        }
+
+        function startRecording() {
+            // Check for browser support
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Your browser does not support audio recording. Please use a modern browser like Chrome, Firefox, or Safari.');
+                return;
+            }
+
+            alert('Recording feature placeholder.\n\nIn the full version, this would:\n1. Request microphone permission\n2. Start recording your response\n3. Allow playback and comparison with sample answers');
+        }
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

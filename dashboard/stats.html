@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>Statistics | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-100);
+        }
+
+        /* Sidebar - Light Theme */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #7B5B98; font-weight: 400; font-size: 1.1rem; }
+        .logo-connect { color: #3B9B90; font-weight: 700; font-size: 1.1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section { margin-bottom: 1.5rem; }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-card:hover { background: var(--gray-100); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            overflow: hidden;
+        }
+
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-plan { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+        }
+
+        /* Stats Overview Grid */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-icon.purple { background: var(--primary-bg); }
+        .stat-card-icon.green { background: #d1fae5; }
+        .stat-card-icon.blue { background: #dbeafe; }
+        .stat-card-icon.orange { background: #fef3c7; }
+        .stat-card-icon.pink { background: #fce7f3; }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card-label {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .stat-card-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .stat-card-trend.up { color: var(--success); }
+        .stat-card-trend.down { color: var(--error); }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        /* Time Period Selector */
+        .period-selector {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .period-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-200);
+            background: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .period-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .period-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Activity Chart Placeholder */
+        .chart-container {
+            height: 300px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 200px;
+            padding: 1rem;
+        }
+
+        .chart-bar {
+            width: 30px;
+            background: var(--gradient);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s ease;
+        }
+
+        .chart-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-align: center;
+        }
+
+        /* Module Distribution */
+        .module-distribution {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .module-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .module-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .module-name {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        .module-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        /* Activity Heatmap */
+        .activity-heatmap {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .heatmap-label {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            padding-bottom: 0.5rem;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            background: var(--gray-100);
+        }
+
+        .heatmap-cell.level-1 { background: #c7d2fe; }
+        .heatmap-cell.level-2 { background: #a5b4fc; }
+        .heatmap-cell.level-3 { background: #818cf8; }
+        .heatmap-cell.level-4 { background: var(--primary); }
+
+        /* Recent Activity List */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .activity-icon.lesson { background: var(--primary-bg); }
+        .activity-icon.achievement { background: #fef3c7; }
+        .activity-icon.streak { background: #fce7f3; }
+
+        .activity-info { flex: 1; }
+
+        .activity-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .activity-xp {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-overview { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .stats-overview { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#9B7BB8"/>
+                            <stop offset="100%" style="stop-color:#7B5B98"/>
+                        </linearGradient>
+                        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5BBBB0"/>
+                            <stop offset="100%" style="stop-color:#3B9B90"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Main</div>
+                <a href="/dashboard/" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Dashboard
+                </a>
+                <a href="/dashboard/learning.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Course Modules
+                </a>
+                <a href="/dashboard/community.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Community
+                </a>
+                <a href="/dashboard/messages.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Messages
+                </a>
+                <a href="/dashboard/companion.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Companion
+                </a>
+                <a href="/dashboard/matches.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    Matches
+                    <span class="nav-badge new">New</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Progress</div>
+                <a href="/dashboard/progress.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    My Progress
+                </a>
+                <a href="/dashboard/stats.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                    Statistics
+                </a>
+                <a href="/dashboard/achievements.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    Achievements
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Resources</div>
+                <a href="/dashboard/resources.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Downloads & Guides
+                </a>
+                <a href="/dashboard/help.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Help & Support
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Account</div>
+                <a href="/dashboard/store.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Store
+                </a>
+                <a href="/dashboard/settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Settings
+                </a>
+                <a href="/dashboard/billing.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Billing & Invoices
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card" onclick="window.location.href='/dashboard/settings.html'">
+                <div class="user-avatar" id="user-avatar">SC</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-name">Welcome!</div>
+                    <div class="user-plan" id="user-plan">Pro Trial</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>Your Statistics</h1>
+            <p>Detailed analytics about your learning journey and progress over time</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-card-icon purple">&#128218;</div>
+                <div class="stat-card-value" id="totalLessons">0</div>
+                <div class="stat-card-label">Total Lessons</div>
+                <div class="stat-card-trend up" id="lessonsTrend">+3 this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon green">&#9201;</div>
+                <div class="stat-card-value" id="totalTime">0h</div>
+                <div class="stat-card-label">Time Spent</div>
+                <div class="stat-card-trend up" id="timeTrend">+2h this week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon orange">&#128293;</div>
+                <div class="stat-card-value" id="longestStreak">0</div>
+                <div class="stat-card-label">Longest Streak</div>
+                <div class="stat-card-trend" id="streakStatus">Keep going!</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon pink">&#127942;</div>
+                <div class="stat-card-value" id="totalAchievements">0</div>
+                <div class="stat-card-label">Achievements</div>
+                <div class="stat-card-trend up" id="achievementsTrend">+1 this week</div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+            <!-- Activity Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Weekly Activity</h3>
+                        <p class="card-subtitle">Lessons completed per day</p>
+                    </div>
+                    <div class="period-selector">
+                        <button class="period-btn active">Week</button>
+                        <button class="period-btn">Month</button>
+                        <button class="period-btn">Year</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-bars" id="activityChart">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div style="display: flex; justify-content: space-between; width: 100%; padding: 0 1rem;">
+                        <span class="chart-label">Mon</span>
+                        <span class="chart-label">Tue</span>
+                        <span class="chart-label">Wed</span>
+                        <span class="chart-label">Thu</span>
+                        <span class="chart-label">Fri</span>
+                        <span class="chart-label">Sat</span>
+                        <span class="chart-label">Sun</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module Distribution -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Time by Module</h3>
+                        <p class="card-subtitle">Where you spend your time</p>
+                    </div>
+                </div>
+                <div class="module-distribution" id="moduleDistribution">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Heatmap -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Activity Heatmap</h3>
+                    <p class="card-subtitle">Your learning consistency over the past 4 weeks</p>
+                </div>
+            </div>
+            <div class="activity-heatmap" id="activityHeatmap">
+                <div class="heatmap-label">Mon</div>
+                <div class="heatmap-label">Tue</div>
+                <div class="heatmap-label">Wed</div>
+                <div class="heatmap-label">Thu</div>
+                <div class="heatmap-label">Fri</div>
+                <div class="heatmap-label">Sat</div>
+                <div class="heatmap-label">Sun</div>
+                <!-- Heatmap cells generated by JS -->
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Recent Activity</h3>
+                    <p class="card-subtitle">Your latest learning activities</p>
+                </div>
+            </div>
+            <div class="activity-list" id="activityList">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Module data
+        const MODULES = [
+            { id: 1, title: 'Conversation Fundamentals', color: '#6C63FF' },
+            { id: 2, title: 'Reading Social Cues', color: '#00D4AA' },
+            { id: 3, title: 'Building Friendships', color: '#FF6B9D' },
+            { id: 4, title: 'Dating Basics', color: '#f59e0b' },
+            { id: 5, title: 'Deeper Connections', color: '#8b5cf6' },
+            { id: 6, title: 'Social Confidence', color: '#3b82f6' }
+        ];
+
+        // Get progress from localStorage
+        function getProgress() {
+            return JSON.parse(localStorage.getItem('spectrumProgress') || '{"completedLessons":[],"moduleProgress":{},"unlockedModules":[1]}');
+        }
+
+        // Load user profile
+        function loadUserProfile() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+        }
+
+        // Load statistics
+        function loadStats() {
+            const progress = getProgress();
+            const completedLessons = progress.completedLessons.length;
+            const streak = parseInt(localStorage.getItem('spectrumStreak') || '0');
+            const longestStreak = parseInt(localStorage.getItem('spectrumLongestStreak') || streak.toString());
+
+            // Update stats cards
+            document.getElementById('totalLessons').textContent = completedLessons;
+            document.getElementById('totalTime').textContent = Math.round(completedLessons * 15 / 60) + 'h';
+            document.getElementById('longestStreak').textContent = longestStreak;
+
+            // Calculate achievements
+            let achievements = 0;
+            if (completedLessons >= 1) achievements++;
+            if (completedLessons >= 5) achievements++;
+            if (completedLessons >= 10) achievements++;
+            if (streak >= 7) achievements++;
+            if (longestStreak >= 14) achievements++;
+            document.getElementById('totalAchievements').textContent = achievements;
+        }
+
+        // Render activity chart
+        function renderActivityChart() {
+            const chartContainer = document.getElementById('activityChart');
+            const dayData = [2, 3, 1, 4, 2, 5, 3]; // Sample data
+
+            chartContainer.innerHTML = dayData.map((value, index) =>
+                `<div class="chart-bar" style="height: ${value * 40}px;"></div>`
+            ).join('');
+        }
+
+        // Render module distribution
+        function renderModuleDistribution() {
+            const container = document.getElementById('moduleDistribution');
+            const progress = getProgress();
+
+            const moduleData = MODULES.map(module => {
+                const completed = progress.completedLessons.filter(k => k.startsWith(`m${module.id}`)).length;
+                return {
+                    ...module,
+                    time: completed * 15
+                };
+            }).filter(m => m.time > 0);
+
+            if (moduleData.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--gray-500);">
+                        <p>Start learning to see your time distribution!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = moduleData.map(module => `
+                <div class="module-item">
+                    <div class="module-color" style="background: ${module.color}"></div>
+                    <div class="module-name">${module.title}</div>
+                    <div class="module-value">${module.time} min</div>
+                </div>
+            `).join('');
+        }
+
+        // Render activity heatmap
+        function renderHeatmap() {
+            const container = document.getElementById('activityHeatmap');
+            const existingLabels = container.innerHTML;
+
+            // Generate 28 cells (4 weeks)
+            let cells = '';
+            for (let i = 0; i < 28; i++) {
+                const level = Math.floor(Math.random() * 5); // 0-4
+                const levelClass = level > 0 ? `level-${level}` : '';
+                cells += `<div class="heatmap-cell ${levelClass}"></div>`;
+            }
+
+            container.innerHTML = existingLabels + cells;
+        }
+
+        // Render recent activity
+        function renderRecentActivity() {
+            const container = document.getElementById('activityList');
+            const progress = getProgress();
+
+            const activities = [
+                { type: 'lesson', title: 'Completed "Starting Conversations"', time: '2 hours ago', xp: '+50' },
+                { type: 'achievement', title: 'Earned "First Step" badge', time: 'Yesterday', xp: '+100' },
+                { type: 'streak', title: '3-day streak achieved!', time: '2 days ago', xp: '+25' },
+                { type: 'lesson', title: 'Completed "Body Language Basics"', time: '3 days ago', xp: '+50' }
+            ];
+
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon ${activity.type}">
+                        ${activity.type === 'lesson' ? '&#128218;' : activity.type === 'achievement' ? '&#127942;' : '&#128293;'}
+                    </div>
+                    <div class="activity-info">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                    <div class="activity-xp">${activity.xp} XP</div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            loadStats();
+            renderActivityChart();
+            renderModuleDistribution();
+            renderHeatmap();
+            renderRecentActivity();
+        });
+
+        // Period selector
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

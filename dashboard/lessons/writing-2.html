@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lesson 2: Task 1 - Data Description | IELTS Nurse</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1195924096051102');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --writing-primary: #f59e0b;
+            --writing-dark: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            text-decoration: none;
+            color: var(--gray-600);
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        .user-level {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray-400);
+        }
+
+        .breadcrumb .current {
+            color: var(--gray-900);
+            font-weight: 500;
+        }
+
+        /* Lesson Header */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bar */
+        .lesson-progress-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-200);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: var(--writing-primary);
+            white-space: nowrap;
+        }
+
+        /* Content Sections */
+        .lesson-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Graph Types Grid */
+        .graph-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .graph-type-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .graph-type-card:hover {
+            border-color: var(--writing-primary);
+            transform: translateY(-2px);
+        }
+
+        .graph-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .graph-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .graph-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* Structure Cards */
+        .structure-step {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--writing-primary);
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--writing-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .step-content .example {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+            font-style: italic;
+            color: var(--gray-700);
+            font-size: 0.85rem;
+        }
+
+        /* Vocabulary Section */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .vocab-category {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .vocab-category h4 {
+            font-weight: 600;
+            color: var(--writing-primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vocab-list {
+            list-style: none;
+        }
+
+        .vocab-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        .vocab-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Writing Area */
+        .writing-prompt {
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .writing-prompt h4 {
+            font-weight: 600;
+            color: var(--accent-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .writing-prompt p {
+            color: var(--gray-700);
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.8;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .writing-textarea:focus {
+            outline: none;
+            border-color: var(--writing-primary);
+        }
+
+        .writing-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .word-count {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .word-count strong {
+            color: var(--gray-900);
+        }
+
+        .word-count.good strong {
+            color: var(--success);
+        }
+
+        .word-count.warning strong {
+            color: var(--error);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--writing-primary) 0%, var(--writing-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--writing-primary);
+            color: var(--writing-primary);
+        }
+
+        /* Action Buttons */
+        .lesson-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* XP Reward */
+        .xp-reward {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+
+        .xp-reward.visible {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .xp-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .xp-amount {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .xp-text {
+            opacity: 0.9;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+
+        .tips-text {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .graph-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lesson-header {
+                padding: 1.5rem;
+            }
+            .lesson-title {
+                font-size: 1.5rem;
+            }
+            .lesson-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .lesson-actions {
+                flex-direction: column;
+            }
+            .action-group {
+                justify-content: stretch;
+            }
+            .action-group .btn {
+                flex: 1;
+            }
+            .graph-types {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../levels.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="CareForce" class="logo-img">
+                <span class="logo-tagline">IELTS for Nurses</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Dashboard</a></li>
+                <li><a href="../learning.html" class="active"><span class="nav-icon">&#128218;</span> Learning Paths</a></li>
+                <li><a href="../practice.html"><span class="nav-icon">&#127919;</span> Practice Tests</a></li>
+                <li><a href="../speaking.html"><span class="nav-icon">&#127908;</span> AI Speaking</a></li>
+                <li><a href="../writing.html"><span class="nav-icon">&#9997;&#65039;</span> Writing Lab</a></li>
+                <li><a href="../vocabulary.html"><span class="nav-icon">&#128209;</span> Vocabulary</a></li>
+            </ul>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Progress</div>
+                <ul class="sidebar-nav">
+                    <li><a href="../achievements.html"><span class="nav-icon">&#127942;</span> Achievements</a></li>
+                    <li><a href="../stats.html"><span class="nav-icon">&#128200;</span> Statistics</a></li>
+                </ul>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">...</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-level" id="userLevel">IELTS Student</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../learning.html">Learning Paths</a>
+                <span>&#8250;</span>
+                <a href="../learning.html#writing">Writing</a>
+                <span>&#8250;</span>
+                <span class="current">Lesson 2</span>
+            </nav>
+
+            <!-- Lesson Header -->
+            <header class="lesson-header">
+                <div class="lesson-badge">
+                    <span>&#9997;&#65039;</span> Writing Module | Beginner
+                </div>
+                <h1 class="lesson-title">Task 1: Data Description</h1>
+                <p class="lesson-subtitle">Learn to describe charts, graphs, and diagrams accurately and efficiently</p>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <span>&#128337;</span> 40 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span>&#11088;</span> 50 XP reward
+                    </div>
+                    <div class="meta-item">
+                        <span>&#127891;</span> Lesson 2 of 10
+                    </div>
+                </div>
+            </header>
+
+            <!-- Progress Bar -->
+            <div class="lesson-progress-bar">
+                <span class="progress-label">Lesson Progress</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="lesson-progress" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0%</span>
+            </div>
+
+            <!-- Types of Visual Data -->
+            <section class="lesson-section" id="graph-types">
+                <div class="section-header">
+                    <div class="section-icon">&#128200;</div>
+                    <div>
+                        <h2 class="section-title">Types of Visual Data</h2>
+                        <p class="section-subtitle">Know what you might encounter in Task 1</p>
+                    </div>
+                </div>
+
+                <div class="graph-types">
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#128202;</div>
+                        <div class="graph-name">Bar Chart</div>
+                        <div class="graph-desc">Compare quantities across categories</div>
+                    </div>
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#128200;</div>
+                        <div class="graph-name">Line Graph</div>
+                        <div class="graph-desc">Show changes over time</div>
+                    </div>
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#129516;</div>
+                        <div class="graph-name">Pie Chart</div>
+                        <div class="graph-desc">Show proportions of a whole</div>
+                    </div>
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#128203;</div>
+                        <div class="graph-name">Table</div>
+                        <div class="graph-desc">Numerical data in rows/columns</div>
+                    </div>
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#128736;</div>
+                        <div class="graph-name">Process Diagram</div>
+                        <div class="graph-desc">Steps in a procedure</div>
+                    </div>
+                    <div class="graph-type-card">
+                        <div class="graph-icon">&#128506;</div>
+                        <div class="graph-name">Map</div>
+                        <div class="graph-desc">Changes to a location</div>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-header">
+                        <span>&#129658;</span> Healthcare Relevance
+                    </div>
+                    <p class="tips-text">Nurses often work with charts showing patient statistics, staffing levels, or healthcare trends. Your familiarity with medical data is an advantage!</p>
+                </div>
+            </section>
+
+            <!-- Structure Section -->
+            <section class="lesson-section" id="structure">
+                <div class="section-header">
+                    <div class="section-icon">&#128221;</div>
+                    <div>
+                        <h2 class="section-title">Task 1 Structure</h2>
+                        <p class="section-subtitle">The 4-paragraph approach</p>
+                    </div>
+                </div>
+
+                <div class="structure-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Introduction (1-2 sentences)</h4>
+                        <p>Paraphrase the question. Describe what the chart shows without copying word-for-word.</p>
+                        <div class="example">
+                            "The bar chart illustrates the number of registered nurses per 1,000 residents in five countries between 2010 and 2020."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="structure-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Overview (2-3 sentences)</h4>
+                        <p>Summarize the main trends or patterns. This is CRUCIAL for a high band score!</p>
+                        <div class="example">
+                            "Overall, all five nations saw an increase in nurse ratios, with Norway maintaining the highest figures throughout. The most dramatic growth was observed in Australia."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="structure-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Body Paragraph 1 (3-4 sentences)</h4>
+                        <p>Describe specific data from the first group or time period. Include numbers!</p>
+                        <div class="example">
+                            "In 2010, Norway led with 17.3 nurses per 1,000 people, followed by Australia at 10.8. The UK and Canada had similar figures of approximately 9.5 and 9.2 respectively..."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="structure-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Body Paragraph 2 (3-4 sentences)</h4>
+                        <p>Describe the remaining data. Make comparisons where relevant.</p>
+                        <div class="example">
+                            "By 2020, Australia had experienced the most significant increase, rising to 14.2 nurses per 1,000 population - a growth of approximately 32%..."
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vocabulary Section -->
+            <section class="lesson-section" id="vocabulary">
+                <div class="section-header">
+                    <div class="section-icon">&#128209;</div>
+                    <div>
+                        <h2 class="section-title">Essential Vocabulary</h2>
+                        <p class="section-subtitle">Words and phrases for describing data</p>
+                    </div>
+                </div>
+
+                <div class="vocab-grid">
+                    <div class="vocab-category">
+                        <h4>&#128200; Upward Trends</h4>
+                        <ul class="vocab-list">
+                            <li>increased / rose / grew</li>
+                            <li>climbed / surged / soared</li>
+                            <li>a sharp/gradual increase</li>
+                            <li>an upward trend</li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-category">
+                        <h4>&#128201; Downward Trends</h4>
+                        <ul class="vocab-list">
+                            <li>decreased / fell / dropped</li>
+                            <li>declined / plummeted / sank</li>
+                            <li>a significant/slight decrease</li>
+                            <li>a downward trend</li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-category">
+                        <h4>&#128260; Stable/No Change</h4>
+                        <ul class="vocab-list">
+                            <li>remained stable / constant</li>
+                            <li>stayed the same / unchanged</li>
+                            <li>leveled off / plateaued</li>
+                            <li>fluctuated slightly</li>
+                        </ul>
+                    </div>
+
+                    <div class="vocab-category">
+                        <h4>&#128290; Comparisons</h4>
+                        <ul class="vocab-list">
+                            <li>compared to / in comparison with</li>
+                            <li>higher/lower than</li>
+                            <li>the highest/lowest</li>
+                            <li>approximately / roughly / around</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice Section -->
+            <section class="lesson-section" id="practice">
+                <div class="section-header">
+                    <div class="section-icon">&#9997;&#65039;</div>
+                    <div>
+                        <h2 class="section-title">Practice Writing</h2>
+                        <p class="section-subtitle">Write an overview paragraph</p>
+                    </div>
+                </div>
+
+                <div class="writing-prompt">
+                    <h4>&#128221; Practice Task</h4>
+                    <p><strong>Write an overview paragraph (2-3 sentences) for this data:</strong></p>
+                    <p style="margin-top: 0.5rem;">A bar chart shows hospital bed occupancy rates in four countries (USA, UK, Australia, Japan) from 2015 to 2023. The USA had the lowest rate but showed consistent growth. Japan had the highest rate throughout, though it declined slightly. The UK and Australia showed fluctuations.</p>
+                </div>
+
+                <textarea class="writing-textarea" id="writing-input" placeholder="Write your overview paragraph here...
+
+Remember:
+1. Summarize the main trends (don't describe every detail)
+2. Mention the extremes (highest/lowest)
+3. Note any significant patterns"></textarea>
+
+                <div class="writing-tools">
+                    <div class="word-count" id="word-count">
+                        Words: <strong>0</strong> / Target: 30-50
+                    </div>
+                    <button class="btn btn-purple" onclick="submitForReview()">
+                        <span>&#129302;</span> Submit for AI Review
+                    </button>
+                </div>
+            </section>
+
+            <!-- XP Reward -->
+            <div class="xp-reward" id="xp-reward">
+                <div class="xp-icon">&#127942;</div>
+                <div class="xp-amount">+50 XP</div>
+                <div class="xp-text">Lesson completed! You're mastering Task 1!</div>
+            </div>
+
+            <!-- Lesson Actions -->
+            <div class="lesson-actions">
+                <div class="action-group">
+                    <a href="writing-1.html" class="btn btn-outline">&#8592; Previous Lesson</a>
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-success" id="complete-btn" onclick="markComplete()">
+                        <span>&#10003;</span> Mark Complete
+                    </button>
+                    <a href="../learning.html" class="btn btn-primary">
+                        Back to Module <span>&#8594;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let progress = 0;
+
+        function updateProgress(amount) {
+            progress = Math.min(100, progress + amount);
+            document.getElementById('lesson-progress').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = progress + '%';
+        }
+
+        // Word count
+        const writingInput = document.getElementById('writing-input');
+        const wordCountDisplay = document.getElementById('word-count');
+
+        writingInput.addEventListener('input', function() {
+            const text = this.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const strong = wordCountDisplay.querySelector('strong');
+            strong.textContent = words;
+
+            wordCountDisplay.classList.remove('warning', 'good');
+            if (words > 0 && words < 20) {
+                wordCountDisplay.classList.add('warning');
+            } else if (words >= 30 && words <= 60) {
+                wordCountDisplay.classList.add('good');
+            }
+
+            if (words >= 15 && !writingInput.dataset.progressAdded) {
+                updateProgress(20);
+                writingInput.dataset.progressAdded = 'true';
+            }
+        });
+
+        function submitForReview() {
+            const text = writingInput.value.trim();
+            if (text.split(/\s+/).length < 10) {
+                alert('Please write at least 10 words before submitting for review.');
+                return;
+            }
+
+            alert('AI Feedback Placeholder:\n\nYour overview would be analyzed for:\n\n' +
+                  '1. Does it summarize the main trend?\n' +
+                  '2. Does it mention highest/lowest values?\n' +
+                  '3. Is the language appropriate for Task 1?\n' +
+                  '4. Is it the right length (2-3 sentences)?\n\n' +
+                  'In the full version, you would receive detailed feedback.');
+
+            updateProgress(15);
+        }
+
+        function markComplete() {
+            if (progress < 30) {
+                alert('Please read through more of the lesson content and try the writing practice before marking complete.');
+                return;
+            }
+
+            const btn = document.getElementById('complete-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>&#10003;</span> Completed!';
+            btn.style.background = 'var(--success)';
+
+            updateProgress(100 - progress);
+            document.getElementById('xp-reward').classList.add('visible');
+            document.getElementById('xp-reward').scrollIntoView({ behavior: 'smooth' });
+
+            if (typeof IELTSLevels !== 'undefined') {
+                IELTSLevels.recordActivity('lesson', {
+                    module: 'writing',
+                    progressIncrease: 5,
+                    timeMinutes: 25
+                });
+            }
+
+            updateUserLessonCount();
+        }
+
+        async function updateUserLessonCount() {
+            try {
+                const { data: { user } } = await supabaseClient.auth.getUser();
+                if (user) {
+                    const currentCount = user.user_metadata?.lessons_completed || 0;
+                    await supabaseClient.auth.updateUser({
+                        data: { lessons_completed: currentCount + 1 }
+                    });
+                }
+            } catch (e) {
+                console.log('Could not update lesson count:', e);
+            }
+        }
+
+        // Track scroll progress
+        document.addEventListener('scroll', function() {
+            const sections = ['graph-types', 'structure', 'vocabulary'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section && isInViewport(section) && !section.dataset.viewed) {
+                    section.dataset.viewed = 'true';
+                    updateProgress(10);
+                }
+            });
+        });
+
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        }
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - IELTS Student`;
+            }
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+Logo Sources for IELTS Landing/Signup Pages
+============================================
+
+The following logo images are referenced from external URLs:
+
+1. IELTS Logo (Red "IELTS" text)
+   URL: https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/IELTS_logo.svg/200px-IELTS_logo.svg.png
+
+2. Australian Government Coat of Arms
+   URL: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Coat_of_Arms_of_Australia.svg/150px-Coat_of_Arms_of_Australia.svg.png
+
+3. NDIS Logo (Purple)
+   URL: https://upload.wikimedia.org/wikipedia/en/thumb/5/5a/NDIS_logo.svg/200px-NDIS_logo.svg.png
+
+4. AHPRA Logo (Blue radiating lines forming Australia shape)
+   URL: https://www.ahpra.gov.au/images/default-source/default-album/ahpra-logo.png
+
+Note: These logos are loaded directly from the external URLs in the HTML.
+If you need local copies, download them to this folder and update the src
+attributes in:
+- /ielts/index.html (Trusted By section)
+- /ielts/dashboard/login.html (Trusted By section)

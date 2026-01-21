@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Leaderboard | Spectrum Connect</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '901418715687298');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7B5B98;
+            --primary-light: #9B7BB8;
+            --primary-dark: #5B4B78;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--gray-900);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-800);
+            color: white;
+        }
+
+        .sidebar-nav a.active {
+            background: var(--gray-800);
+            color: white;
+            border-left-color: var(--primary);
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            padding: 1rem 1.5rem 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            margin-top: 1rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: white;
+            color: var(--gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-select:hover {
+            border-color: var(--primary-light);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Top 3 Podium */
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+        }
+
+        .podium-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .podium-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .podium-avatar.gold {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+
+        .podium-avatar.silver {
+            background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+        }
+
+        .podium-avatar.bronze {
+            background: linear-gradient(135deg, #cd7f32 0%, #b87333 100%);
+        }
+
+        .podium-crown {
+            position: absolute;
+            top: -20px;
+            font-size: 1.5rem;
+        }
+
+        .podium-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .podium-country {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.5rem;
+        }
+
+        .podium-xp {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .podium-xp span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+
+        .podium-stand {
+            width: 120px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .podium-stand.gold {
+            background: linear-gradient(180deg, #ffd700 0%, #daa520 100%);
+            height: 100px;
+        }
+
+        .podium-stand.silver {
+            background: linear-gradient(180deg, #c0c0c0 0%, #a8a8a8 100%);
+            height: 70px;
+        }
+
+        .podium-stand.bronze {
+            background: linear-gradient(180deg, #cd7f32 0%, #b87333 100%);
+            height: 50px;
+        }
+
+        /* Your Rank Card */
+        .your-rank {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .your-rank-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .your-rank-position {
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.9;
+        }
+
+        .your-rank-details h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .your-rank-details p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .your-rank-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .your-rank-stat {
+            text-align: center;
+        }
+
+        .your-rank-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .your-rank-stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Leaderboard Table */
+        .leaderboard-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 100px;
+            padding: 1rem 1.5rem;
+            background: var(--gray-50);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 100px;
+            padding: 1rem 1.5rem;
+            align-items: center;
+            border-bottom: 1px solid var(--gray-100);
+            transition: all 0.2s;
+        }
+
+        .leaderboard-row:hover {
+            background: var(--gray-50);
+        }
+
+        .leaderboard-row.current-user {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+            border-left: 4px solid var(--primary);
+        }
+
+        .leaderboard-rank {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--gray-700);
+        }
+
+        .leaderboard-rank.top-3 {
+            font-size: 1.5rem;
+        }
+
+        .leaderboard-rank.rank-1 { color: var(--gold); }
+        .leaderboard-rank.rank-2 { color: var(--silver); }
+        .leaderboard-rank.rank-3 { color: var(--bronze); }
+
+        .leaderboard-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .leaderboard-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+        }
+
+        .leaderboard-country {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .leaderboard-level {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .level-badge.starter { background: #f1f5f9; color: #64748b; }
+        .level-badge.bronze { background: #fef3c7; color: #92400e; }
+        .level-badge.silver { background: #f1f5f9; color: #475569; }
+        .level-badge.gold { background: #fef3c7; color: #b45309; }
+        .level-badge.platinum { background: #e0e7ff; color: #4338ca; }
+        .level-badge.diamond { background: #dbeafe; color: #1d4ed8; }
+
+        .leaderboard-xp {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .leaderboard-xp span {
+            font-weight: 400;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        .leaderboard-action {
+            text-align: right;
+        }
+
+        .challenge-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .challenge-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .challenge-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Weekly Banner */
+        .weekly-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .weekly-banner-text {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .weekly-banner-icon {
+            font-size: 1.5rem;
+        }
+
+        .weekly-banner h3 {
+            font-size: 1rem;
+            color: var(--gray-900);
+        }
+
+        .weekly-banner p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .weekly-timer {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--gray-700);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .podium {
+                flex-direction: column;
+                align-items: center;
+            }
+            .podium-item {
+                order: 0;
+            }
+            .podium-item:nth-child(2) {
+                order: -1;
+            }
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 60px 1fr 100px 80px;
+            }
+            .leaderboard-header > :nth-child(4),
+            .leaderboard-row > :nth-child(4) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .filters {
+                width: 100%;
+            }
+            .filter-select {
+                flex: 1;
+            }
+            .your-rank {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 50px 1fr 80px;
+            }
+            .leaderboard-header > :nth-child(3),
+            .leaderboard-row > :nth-child(3),
+            .leaderboard-header > :nth-child(5),
+            .leaderboard-row > :nth-child(5) {
+                display: none;
+            }
+        }
+
+        /* Loading Overlay with Auto-Hide */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: autoHideLoading 0.5s ease-out 2s forwards;
+        }
+
+        .loading-spinner-large {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        .loading-text {
+            color: var(--gray-600);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes autoHideLoading {
+            to {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner-large"></div>
+        <div class="loading-text">Loading leaderboard...</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="Spectrum Connect" class="logo-img">
+                <span class="logo-tagline">Social Skills</span>
+            </a>
+
+                        <ul class="sidebar-nav">
+                <li><a href="index.html"><span class="nav-icon">📊</span> Dashboard</a></li>
+            </ul>
+
+            <div class="sidebar-section">Learn</div>
+            <ul class="sidebar-nav">
+                <li><a href="learning.html"><span class="nav-icon">📚</span> Modules</a></li>
+                
+            </ul>
+
+            <div class="sidebar-section">Community</div>
+            <ul class="sidebar-nav">
+                <li><a href="community.html"><span class="nav-icon">👥</span> Community</a></li>
+            </ul>
+
+            <div class="sidebar-section">Progress</div>
+            <ul class="sidebar-nav">
+                <li><a href="progress.html"><span class="nav-icon">📈</span> My Progress</a></li>
+                <li><a href="achievements.html"><span class="nav-icon">🏆</span> Achievements</a></li>
+            </ul>
+
+            <div class="sidebar-section">Account</div>
+            <ul class="sidebar-nav">
+                <li><a href="settings.html"><span class="nav-icon">⚙️</span> Settings</a></li>
+                <li><a href="billing.html"><span class="nav-icon">💳</span> Billing</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1>Leaderboard</h1>
+                    <p>Compete with nurses from around the world!</p>
+                </div>
+                <div class="filters">
+                    <select class="filter-select" id="timeFilter">
+                        <option value="weekly">This Week</option>
+                        <option value="monthly">This Month</option>
+                        <option value="alltime">All Time</option>
+                    </select>
+                    <select class="filter-select" id="countryFilter">
+                        <option value="all">All Countries</option>
+                        <option value="PH">Philippines</option>
+                        <option value="IN">India</option>
+                        <option value="NP">Nepal</option>
+                        <option value="KE">Kenya</option>
+                        <option value="NG">Nigeria</option>
+                        <option value="GB">United Kingdom</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Weekly Banner -->
+            <div class="weekly-banner">
+                <div class="weekly-banner-text">
+                    <span class="weekly-banner-icon">🏁</span>
+                    <div>
+                        <h3>Weekly Competition</h3>
+                        <p>Top 10 win exclusive badges and bonus XP!</p>
+                    </div>
+                </div>
+                <div class="weekly-timer" id="weeklyTimer">5d 12h left</div>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <div class="podium">
+                <div class="podium-item" id="secondPlace">
+                    <div class="podium-avatar silver">
+                        <span>JM</span>
+                    </div>
+                    <div class="podium-name">Juan Mendez</div>
+                    <div class="podium-country">Philippines</div>
+                    <div class="podium-xp">2,340 <span>XP</span></div>
+                    <div class="podium-stand silver">2</div>
+                </div>
+                <div class="podium-item" id="firstPlace">
+                    <div class="podium-avatar gold">
+                        <span class="podium-crown">👑</span>
+                        <span>PR</span>
+                    </div>
+                    <div class="podium-name">Priya Sharma</div>
+                    <div class="podium-country">India</div>
+                    <div class="podium-xp">2,890 <span>XP</span></div>
+                    <div class="podium-stand gold">1</div>
+                </div>
+                <div class="podium-item" id="thirdPlace">
+                    <div class="podium-avatar bronze">
+                        <span>AC</span>
+                    </div>
+                    <div class="podium-name">Aisha Chen</div>
+                    <div class="podium-country">Kenya</div>
+                    <div class="podium-xp">2,180 <span>XP</span></div>
+                    <div class="podium-stand bronze">3</div>
+                </div>
+            </div>
+
+            <!-- Your Rank -->
+            <div class="your-rank">
+                <div class="your-rank-info">
+                    <div class="your-rank-position">#<span id="yourRank">24</span></div>
+                    <div class="your-rank-details">
+                        <h3>Your Position</h3>
+                        <p>Keep going! You're 340 XP from the top 20</p>
+                    </div>
+                </div>
+                <div class="your-rank-stats">
+                    <div class="your-rank-stat">
+                        <div class="your-rank-stat-value" id="yourWeeklyXP">580</div>
+                        <div class="your-rank-stat-label">XP This Week</div>
+                    </div>
+                    <div class="your-rank-stat">
+                        <div class="your-rank-stat-value" id="yourLevel">Gold</div>
+                        <div class="your-rank-stat-label">Current Level</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Table -->
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <div>Rank</div>
+                    <div>User</div>
+                    <div>Level</div>
+                    <div>XP This Week</div>
+                    <div>Action</div>
+                </div>
+                <div id="leaderboardBody">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="levels.js"></script>
+    <script>
+        // Sample leaderboard data
+        const leaderboardData = [
+            { rank: 1, name: 'Priya Sharma', initials: 'PS', country: 'India', countryCode: 'IN', level: 'Diamond', xp: 2890, color: '#7c3aed' },
+            { rank: 2, name: 'Juan Mendez', initials: 'JM', country: 'Philippines', countryCode: 'PH', level: 'Platinum', xp: 2340, color: '#3b82f6' },
+            { rank: 3, name: 'Aisha Chen', initials: 'AC', country: 'Kenya', countryCode: 'KE', level: 'Platinum', xp: 2180, color: '#10b981' },
+            { rank: 4, name: 'Maria Santos', initials: 'MS', country: 'Philippines', countryCode: 'PH', level: 'Gold', xp: 1950, color: '#f59e0b' },
+            { rank: 5, name: 'Raj Patel', initials: 'RP', country: 'India', countryCode: 'IN', level: 'Gold', xp: 1820, color: '#ec4899' },
+            { rank: 6, name: 'Sarah Johnson', initials: 'SJ', country: 'United Kingdom', countryCode: 'GB', level: 'Gold', xp: 1780, color: '#8b5cf6' },
+            { rank: 7, name: 'Chen Wei', initials: 'CW', country: 'Nepal', countryCode: 'NP', level: 'Gold', xp: 1650, color: '#06b6d4' },
+            { rank: 8, name: 'Fatima Ahmed', initials: 'FA', country: 'Nigeria', countryCode: 'NG', level: 'Silver', xp: 1540, color: '#14b8a6' },
+            { rank: 9, name: 'David Lee', initials: 'DL', country: 'Philippines', countryCode: 'PH', level: 'Silver', xp: 1480, color: '#f97316' },
+            { rank: 10, name: 'Emma Wilson', initials: 'EW', country: 'United Kingdom', countryCode: 'GB', level: 'Silver', xp: 1420, color: '#84cc16' },
+            // Continue with more users...
+            { rank: 11, name: 'Kumar Singh', initials: 'KS', country: 'India', countryCode: 'IN', level: 'Silver', xp: 1380, color: '#22c55e' },
+            { rank: 12, name: 'Rose Garcia', initials: 'RG', country: 'Philippines', countryCode: 'PH', level: 'Silver', xp: 1320, color: '#a855f7' },
+            { rank: 13, name: 'James Brown', initials: 'JB', country: 'Kenya', countryCode: 'KE', level: 'Silver', xp: 1280, color: '#0ea5e9' },
+            { rank: 14, name: 'Li Ming', initials: 'LM', country: 'Nepal', countryCode: 'NP', level: 'Bronze', xp: 1190, color: '#f43f5e' },
+            { rank: 15, name: 'Grace Okonkwo', initials: 'GO', country: 'Nigeria', countryCode: 'NG', level: 'Bronze', xp: 1120, color: '#6366f1' },
+            { rank: 16, name: 'Michael Torres', initials: 'MT', country: 'Philippines', countryCode: 'PH', level: 'Bronze', xp: 1050, color: '#eab308' },
+            { rank: 17, name: 'Anita Desai', initials: 'AD', country: 'India', countryCode: 'IN', level: 'Bronze', xp: 980, color: '#10b981' },
+            { rank: 18, name: 'Peter Kim', initials: 'PK', country: 'Nepal', countryCode: 'NP', level: 'Bronze', xp: 920, color: '#7c3aed' },
+            { rank: 19, name: 'Sophie Martin', initials: 'SM', country: 'United Kingdom', countryCode: 'GB', level: 'Bronze', xp: 870, color: '#f59e0b' },
+            { rank: 20, name: 'Blessing Ade', initials: 'BA', country: 'Nigeria', countryCode: 'NG', level: 'Bronze', xp: 820, color: '#ec4899' },
+        ];
+
+        // Current user data
+        const currentUser = {
+            rank: 24,
+            name: 'You',
+            initials: 'ME',
+            country: 'Philippines',
+            countryCode: 'PH',
+            level: 'Gold',
+            xp: 580,
+            color: '#7c3aed'
+        };
+
+        function getLevelClass(level) {
+            return level.toLowerCase();
+        }
+
+        function getLevelIcon(level) {
+            const icons = {
+                'Starter': '🌱',
+                'Bronze': '🥉',
+                'Silver': '🥈',
+                'Gold': '🥇',
+                'Platinum': '💎',
+                'Diamond': '👑'
+            };
+            return icons[level] || '🌱';
+        }
+
+        function getCountryFlag(code) {
+            const flags = {
+                'PH': '🇵🇭',
+                'IN': '🇮🇳',
+                'NP': '🇳🇵',
+                'KE': '🇰🇪',
+                'NG': '🇳🇬',
+                'GB': '🇬🇧'
+            };
+            return flags[code] || '🌍';
+        }
+
+        function renderLeaderboard(data, userRank = 24) {
+            const container = document.getElementById('leaderboardBody');
+
+            // Add users 4-20 (top 3 shown in podium)
+            let html = data.slice(3, 20).map((user, index) => {
+                const isCurrentUser = user.rank === userRank;
+                return `
+                    <div class="leaderboard-row ${isCurrentUser ? 'current-user' : ''}">
+                        <div class="leaderboard-rank">${user.rank}</div>
+                        <div class="leaderboard-user">
+                            <div class="leaderboard-avatar" style="background: ${user.color}">${user.initials}</div>
+                            <div>
+                                <div class="leaderboard-name">${user.name}${isCurrentUser ? ' (You)' : ''}</div>
+                                <div class="leaderboard-country">${getCountryFlag(user.countryCode)} ${user.country}</div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-level">
+                            <span class="level-badge ${getLevelClass(user.level)}">${getLevelIcon(user.level)} ${user.level}</span>
+                        </div>
+                        <div class="leaderboard-xp">${user.xp.toLocaleString()} <span>XP</span></div>
+                        <div class="leaderboard-action">
+                            <button class="challenge-btn" ${isCurrentUser ? 'disabled' : ''} onclick="challengeUser('${user.name}')">
+                                ${isCurrentUser ? 'You' : 'Challenge'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Add spacer for current user if not in top 20
+            if (userRank > 20) {
+                html += `
+                    <div class="leaderboard-row" style="background: var(--gray-100); justify-content: center; padding: 0.5rem;">
+                        <span style="color: var(--gray-400);">...</span>
+                    </div>
+                    <div class="leaderboard-row current-user">
+                        <div class="leaderboard-rank">${currentUser.rank}</div>
+                        <div class="leaderboard-user">
+                            <div class="leaderboard-avatar" style="background: ${currentUser.color}">${currentUser.initials}</div>
+                            <div>
+                                <div class="leaderboard-name">${currentUser.name}</div>
+                                <div class="leaderboard-country">${getCountryFlag(currentUser.countryCode)} ${currentUser.country}</div>
+                            </div>
+                        </div>
+                        <div class="leaderboard-level">
+                            <span class="level-badge ${getLevelClass(currentUser.level)}">${getLevelIcon(currentUser.level)} ${currentUser.level}</span>
+                        </div>
+                        <div class="leaderboard-xp">${currentUser.xp.toLocaleString()} <span>XP</span></div>
+                        <div class="leaderboard-action">
+                            <button class="challenge-btn" disabled>You</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function challengeUser(name) {
+            alert(`Challenge sent to ${name}! They'll be notified to compete with you this week.`);
+        }
+
+        function updateWeeklyTimer() {
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const daysUntilSunday = (7 - dayOfWeek) % 7 || 7;
+            const hoursRemaining = 24 - now.getHours();
+
+            document.getElementById('weeklyTimer').textContent = `${daysUntilSunday}d ${hoursRemaining}h left`;
+        }
+
+        function filterLeaderboard() {
+            const countryFilter = document.getElementById('countryFilter').value;
+
+            let filteredData = [...leaderboardData];
+
+            if (countryFilter !== 'all') {
+                filteredData = leaderboardData.filter(user => user.countryCode === countryFilter);
+                // Reassign ranks for filtered data
+                filteredData = filteredData.map((user, index) => ({ ...user, rank: index + 1 }));
+            }
+
+            renderLeaderboard(filteredData);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLeaderboard(leaderboardData);
+            updateWeeklyTimer();
+
+            // Update timer every minute
+            setInterval(updateWeeklyTimer, 60000);
+
+            // Filter listeners
+            document.getElementById('countryFilter').addEventListener('change', filterLeaderboard);
+            document.getElementById('timeFilter').addEventListener('change', filterLeaderboard);
+
+            // Load user progress and update their stats
+            if (typeof IELTSLevels !== 'undefined') {
+                const progress = IELTSLevels.getProgress();
+                const levelInfo = IELTSLevels.getLevelInfo(progress.xp);
+
+                document.getElementById('yourWeeklyXP').textContent = IELTSLevels.getWeeklyXP();
+                document.getElementById('yourLevel').textContent = levelInfo.current.name;
+            }
+        });
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

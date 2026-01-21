@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lesson 1: Introduction to IELTS Reading | IELTS Nurse</title>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1195924096051102');
+    fbq('track', 'PageView');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --primary-dark: #6d28d9;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --error: #ef4444;
+            --dark: #0f172a;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --reading-primary: #10b981;
+            --reading-dark: #059669;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: auto;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(124, 58, 237, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            text-decoration: none;
+            color: var(--gray-600);
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-nav a:hover {
+            background: var(--gray-100);
+            color: var(--gray-900);
+        }
+
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .sidebar-nav .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        .sidebar-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+        }
+
+        .user-level {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            max-width: 1000px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--gray-500);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--gray-400);
+        }
+
+        .breadcrumb .current {
+            color: var(--gray-900);
+            font-weight: 500;
+        }
+
+        /* Lesson Header */
+        .lesson-header {
+            background: linear-gradient(135deg, var(--reading-primary) 0%, var(--reading-dark) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Timer */
+        .timer-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .timer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timer-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .timer-text h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .timer-text p {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .timer-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timer-clock {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--reading-primary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .timer-btn.start {
+            background: var(--reading-primary);
+            color: white;
+        }
+
+        .timer-btn.start:hover {
+            background: var(--reading-dark);
+        }
+
+        .timer-btn.stop {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Content Sections */
+        .lesson-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--reading-primary) 0%, var(--reading-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Reading Passage */
+        .reading-passage {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--reading-primary);
+        }
+
+        .passage-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .passage-text {
+            color: var(--gray-700);
+            line-height: 1.8;
+        }
+
+        .passage-text p {
+            margin-bottom: 1rem;
+        }
+
+        .passage-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlighted-vocab {
+            background: #fef3c7;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            cursor: help;
+            position: relative;
+        }
+
+        .highlighted-vocab:hover::after {
+            content: attr(data-definition);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gray-900);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 10;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Vocabulary Highlights */
+        .vocab-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .vocab-highlight {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .vocab-word {
+            font-weight: 700;
+            color: var(--reading-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .vocab-def {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* Strategy Tips */
+        .strategy-cards {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .strategy-card {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            border-left: 4px solid var(--reading-primary);
+        }
+
+        .strategy-number {
+            width: 32px;
+            height: 32px;
+            background: var(--reading-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .strategy-content h4 {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .strategy-content p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Questions */
+        .question-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-type-badge {
+            display: inline-block;
+            background: var(--reading-primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--reading-primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .options-list {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            border-color: var(--reading-primary);
+            background: #ecfdf5;
+        }
+
+        .option-item.selected {
+            border-color: var(--reading-primary);
+            background: #ecfdf5;
+        }
+
+        .option-item.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+
+        .option-item.incorrect {
+            border-color: var(--error);
+            background: #fef2f2;
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-radio {
+            border-color: var(--reading-primary);
+            background: var(--reading-primary);
+        }
+
+        .option-item.correct .option-radio {
+            border-color: var(--success);
+            background: var(--success);
+        }
+
+        .option-item.incorrect .option-radio {
+            border-color: var(--error);
+            background: var(--error);
+        }
+
+        .option-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            display: none;
+        }
+
+        .option-item.selected .option-radio::after,
+        .option-item.correct .option-radio::after,
+        .option-item.incorrect .option-radio::after {
+            display: block;
+        }
+
+        .option-text {
+            color: var(--gray-700);
+        }
+
+        /* True/False/Not Given */
+        .tfng-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tfng-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            background: white;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tfng-btn:hover {
+            border-color: var(--reading-primary);
+        }
+
+        .tfng-btn.selected {
+            border-color: var(--reading-primary);
+            background: #ecfdf5;
+            color: var(--reading-primary);
+        }
+
+        .tfng-btn.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .tfng-btn.incorrect {
+            border-color: var(--error);
+            background: #fef2f2;
+            color: var(--error);
+        }
+
+        /* Feedback */
+        .feedback-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback-box.correct {
+            background: var(--success-light);
+            display: block;
+        }
+
+        .feedback-box.incorrect {
+            background: #fef2f2;
+            display: block;
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .feedback-box.correct .feedback-title {
+            color: var(--success);
+        }
+
+        .feedback-box.incorrect .feedback-title {
+            color: var(--error);
+        }
+
+        .feedback-text {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .passage-reference {
+            background: #fef3c7;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .passage-reference strong {
+            color: var(--accent-dark);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--reading-primary) 0%, var(--reading-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 2px solid var(--gray-300);
+            color: var(--gray-700);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--reading-primary);
+            color: var(--reading-primary);
+        }
+
+        .check-answer-btn {
+            margin-top: 1rem;
+        }
+
+        /* Action Buttons */
+        .lesson-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* XP Reward */
+        .xp-reward {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+
+        .xp-reward.visible {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .xp-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .xp-amount {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .xp-text {
+            opacity: 0.9;
+        }
+
+        /* Tips Box */
+        .tips-box {
+            background: #fef3c7;
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tips-text {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        /* Progress Bar */
+        .lesson-progress-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-200);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--reading-primary) 0%, var(--reading-dark) 100%);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: var(--reading-primary);
+            white-space: nowrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .vocab-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .timer-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .lesson-header {
+                padding: 1.5rem;
+            }
+            .lesson-title {
+                font-size: 1.5rem;
+            }
+            .lesson-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .lesson-actions {
+                flex-direction: column;
+            }
+            .action-group {
+                justify-content: stretch;
+            }
+            .action-group .btn {
+                flex: 1;
+            }
+            .tfng-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../levels.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="/dashboard/" class="sidebar-logo">
+                <img src="/images/logo.png" alt="CareForce" class="logo-img">
+                <span class="logo-tagline">IELTS for Nurses</span>
+            </a>
+
+            <ul class="sidebar-nav">
+                <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Dashboard</a></li>
+                <li><a href="../learning.html" class="active"><span class="nav-icon">&#128218;</span> Learning Paths</a></li>
+                <li><a href="../practice.html"><span class="nav-icon">&#127919;</span> Practice Tests</a></li>
+                <li><a href="../speaking.html"><span class="nav-icon">&#127908;</span> AI Speaking</a></li>
+                <li><a href="../writing.html"><span class="nav-icon">&#9997;&#65039;</span> Writing Lab</a></li>
+                <li><a href="../vocabulary.html"><span class="nav-icon">&#128209;</span> Vocabulary</a></li>
+            </ul>
+
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Progress</div>
+                <ul class="sidebar-nav">
+                    <li><a href="../achievements.html"><span class="nav-icon">&#127942;</span> Achievements</a></li>
+                    <li><a href="../stats.html"><span class="nav-icon">&#128200;</span> Statistics</a></li>
+                </ul>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">...</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Loading...</div>
+                    <div class="user-level" id="userLevel">IELTS Student</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../learning.html">Learning Paths</a>
+                <span>&#8250;</span>
+                <a href="../learning.html#reading">Reading</a>
+                <span>&#8250;</span>
+                <span class="current">Lesson 1</span>
+            </nav>
+
+            <!-- Lesson Header -->
+            <header class="lesson-header">
+                <div class="lesson-badge">
+                    <span>&#128214;</span> Reading Module | Beginner
+                </div>
+                <h1 class="lesson-title">Introduction to IELTS Reading</h1>
+                <p class="lesson-subtitle">Master reading comprehension with healthcare-focused passages and strategies</p>
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <span>&#128337;</span> 30 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span>&#11088;</span> 50 XP reward
+                    </div>
+                    <div class="meta-item">
+                        <span>&#127891;</span> Lesson 1 of 10
+                    </div>
+                </div>
+            </header>
+
+            <!-- Timer Bar -->
+            <div class="timer-bar">
+                <div class="timer-info">
+                    <div class="timer-icon">&#9201;</div>
+                    <div class="timer-text">
+                        <h4>Timed Practice Mode</h4>
+                        <p>Practice reading under exam conditions (recommended: 20 minutes)</p>
+                    </div>
+                </div>
+                <div class="timer-display">
+                    <span class="timer-clock" id="timer">20:00</span>
+                    <button class="timer-btn start" id="timer-btn" onclick="toggleTimer()">Start Timer</button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="lesson-progress-bar">
+                <span class="progress-label">Lesson Progress</span>
+                <div class="progress-track">
+                    <div class="progress-fill" id="lesson-progress" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0%</span>
+            </div>
+
+            <!-- Reading Strategies -->
+            <section class="lesson-section" id="strategies">
+                <div class="section-header">
+                    <div class="section-icon">&#128161;</div>
+                    <div>
+                        <h2 class="section-title">Reading Strategies</h2>
+                        <p class="section-subtitle">Key techniques for IELTS Reading success</p>
+                    </div>
+                </div>
+
+                <div class="strategy-cards">
+                    <div class="strategy-card">
+                        <span class="strategy-number">1</span>
+                        <div class="strategy-content">
+                            <h4>Skim First, Read Later</h4>
+                            <p>Spend 2-3 minutes skimming the passage for main ideas before diving into questions. Look at headings, first sentences of paragraphs, and any bold or italicized words.</p>
+                        </div>
+                    </div>
+                    <div class="strategy-card">
+                        <span class="strategy-number">2</span>
+                        <div class="strategy-content">
+                            <h4>Identify Keywords</h4>
+                            <p>Underline key words in questions (names, dates, specific terms). These help you locate relevant information quickly in the passage.</p>
+                        </div>
+                    </div>
+                    <div class="strategy-card">
+                        <span class="strategy-number">3</span>
+                        <div class="strategy-content">
+                            <h4>Don't Read Every Word</h4>
+                            <p>You have about 20 minutes per passage. Scan for specific information rather than reading every word carefully.</p>
+                        </div>
+                    </div>
+                    <div class="strategy-card">
+                        <span class="strategy-number">4</span>
+                        <div class="strategy-content">
+                            <h4>Watch for Paraphrasing</h4>
+                            <p>Questions rarely use the exact words from the passage. Look for synonyms and rephrased ideas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <div class="tips-header">
+                        <span>&#128161;</span> Nurse's Advantage
+                    </div>
+                    <p class="tips-text">Your medical background gives you an edge! Many IELTS passages cover health topics. Use your nursing knowledge to understand context faster, but always base answers on what's written in the passage.</p>
+                </div>
+            </section>
+
+            <!-- Reading Passage -->
+            <section class="lesson-section" id="passage">
+                <div class="section-header">
+                    <div class="section-icon">&#128196;</div>
+                    <div>
+                        <h2 class="section-title">Practice Passage</h2>
+                        <p class="section-subtitle">Read this healthcare-focused passage carefully</p>
+                    </div>
+                </div>
+
+                <div class="reading-passage">
+                    <h3 class="passage-title">The Evolution of Patient-Centred Care in Australian Hospitals</h3>
+                    <div class="passage-text">
+                        <p>Over the past two decades, Australian healthcare has undergone a significant transformation in its approach to patient care. The traditional model, where healthcare professionals made decisions with minimal patient input, has gradually given way to a more <span class="highlighted-vocab" data-definition="Working together with patients as partners">collaborative</span> approach known as patient-centred care (PCC). This shift recognises that patients are experts in their own experiences and should be active participants in their healthcare journey.</p>
+
+                        <p>Research conducted by the Australian Institute of Health and Welfare (AIHW) in 2019 found that hospitals implementing PCC frameworks reported a 23% improvement in patient satisfaction scores and a 15% reduction in <span class="highlighted-vocab" data-definition="Patients returning to hospital shortly after discharge">readmission rates</span>. These findings suggest that when patients feel heard and involved in their care decisions, health outcomes improve significantly.</p>
+
+                        <p>Central to patient-centred care is effective communication between healthcare providers and patients. Nurses, who spend the most time with patients, play a <span class="highlighted-vocab" data-definition="Essential or extremely important">pivotal</span> role in this model. They are often the first to identify patient concerns, translate complex medical information into understandable terms, and advocate for patient preferences during interdisciplinary team discussions.</p>
+
+                        <p>However, implementing PCC is not without challenges. Time constraints in busy hospital environments can limit meaningful patient interactions. Additionally, some healthcare professionals trained under the traditional model may initially resist changing their practice. Cultural and language barriers can also complicate communication, particularly in Australia's diverse population.</p>
+
+                        <p>To address these challenges, many Australian hospitals have introduced specific <span class="highlighted-vocab" data-definition="Actions taken to achieve a particular goal">initiatives</span>. Interpreter services have been expanded, patient liaison officers have been appointed, and staff training programs now include modules on cultural competency and communication skills. The Royal Melbourne Hospital, for instance, reduced its patient complaint rate by 40% after implementing a comprehensive PCC training program for all clinical staff.</p>
+                    </div>
+                </div>
+
+                <!-- Vocabulary Highlights -->
+                <div class="vocab-highlights">
+                    <div class="vocab-highlight">
+                        <div class="vocab-word">Patient-centred care (PCC)</div>
+                        <div class="vocab-def">An approach that respects and responds to individual patient preferences, needs, and values</div>
+                    </div>
+                    <div class="vocab-highlight">
+                        <div class="vocab-word">Interdisciplinary</div>
+                        <div class="vocab-def">Involving two or more academic, scientific, or artistic disciplines</div>
+                    </div>
+                    <div class="vocab-highlight">
+                        <div class="vocab-word">Advocate</div>
+                        <div class="vocab-def">To publicly support or recommend a particular cause or policy</div>
+                    </div>
+                    <div class="vocab-highlight">
+                        <div class="vocab-word">Cultural competency</div>
+                        <div class="vocab-def">The ability to understand and interact effectively with people from different cultures</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comprehension Questions -->
+            <section class="lesson-section" id="questions">
+                <div class="section-header">
+                    <div class="section-icon">&#128221;</div>
+                    <div>
+                        <h2 class="section-title">Comprehension Questions</h2>
+                        <p class="section-subtitle">Answer based on the passage above</p>
+                    </div>
+                </div>
+
+                <!-- Question 1: True/False/Not Given -->
+                <div class="question-card" id="question-1">
+                    <span class="question-type-badge">True / False / Not Given</span>
+                    <span class="question-number">1</span>
+                    <p class="question-text">Patient-centred care means healthcare professionals make all decisions without consulting patients.</p>
+                    <div class="tfng-options">
+                        <button class="tfng-btn" onclick="selectTFNG(this, 1)">TRUE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 1)" data-correct="true">FALSE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 1)">NOT GIVEN</button>
+                    </div>
+                    <button class="btn btn-primary check-answer-btn" onclick="checkTFNG(1)">Check Answer</button>
+                    <div class="feedback-box" id="feedback-1">
+                        <p class="feedback-title">Correct!</p>
+                        <p class="feedback-text">The passage states that PCC is a "collaborative approach" where "patients are experts in their own experiences and should be active participants" - the opposite of professionals making all decisions alone.</p>
+                        <div class="passage-reference">
+                            <strong>Reference:</strong> "This shift recognises that patients are experts in their own experiences and should be active participants in their healthcare journey."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2: Multiple Choice -->
+                <div class="question-card" id="question-2">
+                    <span class="question-type-badge">Multiple Choice</span>
+                    <span class="question-number">2</span>
+                    <p class="question-text">According to the AIHW research, hospitals with PCC frameworks showed:</p>
+                    <ul class="options-list">
+                        <li class="option-item" onclick="selectOption(this, 2)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">A) 23% reduction in readmission rates</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 2)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">B) 15% improvement in patient satisfaction</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 2)" data-correct="true">
+                            <span class="option-radio"></span>
+                            <span class="option-text">C) 23% improvement in patient satisfaction and 15% reduction in readmissions</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 2)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">D) 40% reduction in patient complaints</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary check-answer-btn" onclick="checkAnswer(2)">Check Answer</button>
+                    <div class="feedback-box" id="feedback-2">
+                        <p class="feedback-title">Correct!</p>
+                        <p class="feedback-text">The passage clearly states "23% improvement in patient satisfaction scores and a 15% reduction in readmission rates."</p>
+                        <div class="passage-reference">
+                            <strong>Reference:</strong> Paragraph 2 - "hospitals implementing PCC frameworks reported a 23% improvement in patient satisfaction scores and a 15% reduction in readmission rates"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3: True/False/Not Given -->
+                <div class="question-card" id="question-3">
+                    <span class="question-type-badge">True / False / Not Given</span>
+                    <span class="question-number">3</span>
+                    <p class="question-text">Doctors spend more time with patients than nurses in Australian hospitals.</p>
+                    <div class="tfng-options">
+                        <button class="tfng-btn" onclick="selectTFNG(this, 3)">TRUE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 3)" data-correct="true">FALSE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 3)">NOT GIVEN</button>
+                    </div>
+                    <button class="btn btn-primary check-answer-btn" onclick="checkTFNG(3)">Check Answer</button>
+                    <div class="feedback-box" id="feedback-3">
+                        <p class="feedback-title">Correct!</p>
+                        <p class="feedback-text">The passage states that "Nurses... spend the most time with patients" - which means doctors do NOT spend more time with patients than nurses.</p>
+                        <div class="passage-reference">
+                            <strong>Reference:</strong> Paragraph 3 - "Nurses, who spend the most time with patients, play a pivotal role in this model."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4: Multiple Choice -->
+                <div class="question-card" id="question-4">
+                    <span class="question-type-badge">Multiple Choice</span>
+                    <span class="question-number">4</span>
+                    <p class="question-text">Which is NOT mentioned as a challenge to implementing patient-centred care?</p>
+                    <ul class="options-list">
+                        <li class="option-item" onclick="selectOption(this, 4)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">A) Time constraints</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 4)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">B) Resistance from some healthcare professionals</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 4)" data-correct="true">
+                            <span class="option-radio"></span>
+                            <span class="option-text">C) Lack of government funding</span>
+                        </li>
+                        <li class="option-item" onclick="selectOption(this, 4)">
+                            <span class="option-radio"></span>
+                            <span class="option-text">D) Cultural and language barriers</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary check-answer-btn" onclick="checkAnswer(4)">Check Answer</button>
+                    <div class="feedback-box" id="feedback-4">
+                        <p class="feedback-title">Correct!</p>
+                        <p class="feedback-text">The passage mentions time constraints, professional resistance, and cultural/language barriers as challenges, but government funding is never mentioned.</p>
+                        <div class="passage-reference">
+                            <strong>Reference:</strong> Paragraph 4 lists challenges including "Time constraints," "some healthcare professionals... may initially resist," and "Cultural and language barriers."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5: True/False/Not Given -->
+                <div class="question-card" id="question-5">
+                    <span class="question-type-badge">True / False / Not Given</span>
+                    <span class="question-number">5</span>
+                    <p class="question-text">The Royal Melbourne Hospital's PCC training program lasted for six months.</p>
+                    <div class="tfng-options">
+                        <button class="tfng-btn" onclick="selectTFNG(this, 5)">TRUE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 5)">FALSE</button>
+                        <button class="tfng-btn" onclick="selectTFNG(this, 5)" data-correct="true">NOT GIVEN</button>
+                    </div>
+                    <button class="btn btn-primary check-answer-btn" onclick="checkTFNG(5)">Check Answer</button>
+                    <div class="feedback-box" id="feedback-5">
+                        <p class="feedback-title">Correct!</p>
+                        <p class="feedback-text">While the passage mentions the Royal Melbourne Hospital's program and its results (40% reduction in complaints), it does not specify how long the training program lasted.</p>
+                        <div class="passage-reference">
+                            <strong>Reference:</strong> The passage only states the program was "comprehensive" but provides no information about duration.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- XP Reward -->
+            <div class="xp-reward" id="xp-reward">
+                <div class="xp-icon">&#127942;</div>
+                <div class="xp-amount">+50 XP</div>
+                <div class="xp-text">Lesson completed! Excellent reading skills!</div>
+            </div>
+
+            <!-- Lesson Actions -->
+            <div class="lesson-actions">
+                <div class="action-group">
+                    <a href="../learning.html" class="btn btn-outline">&#8592; Back to Module</a>
+                </div>
+                <div class="action-group">
+                    <button class="btn btn-success" id="complete-btn" onclick="markComplete()">
+                        <span>&#10003;</span> Mark Complete
+                    </button>
+                    <a href="reading-2.html" class="btn btn-primary">
+                        Next Lesson <span>&#8594;</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let progress = 0;
+        let selectedAnswers = {};
+        let selectedTFNG = {};
+        let timerInterval = null;
+        let timeRemaining = 20 * 60; // 20 minutes in seconds
+
+        function updateProgress(amount) {
+            progress = Math.min(100, progress + amount);
+            document.getElementById('lesson-progress').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = progress + '%';
+        }
+
+        // Timer functions
+        function toggleTimer() {
+            const btn = document.getElementById('timer-btn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Start Timer';
+                btn.classList.remove('stop');
+                btn.classList.add('start');
+            } else {
+                timerInterval = setInterval(updateTimer, 1000);
+                btn.textContent = 'Stop Timer';
+                btn.classList.remove('start');
+                btn.classList.add('stop');
+                updateProgress(5);
+            }
+        }
+
+        function updateTimer() {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                alert('Time is up! In the real IELTS test, you would need to stop writing.');
+                return;
+            }
+            timeRemaining--;
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent =
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Question selection
+        function selectOption(element, questionNum) {
+            const question = document.getElementById('question-' + questionNum);
+            const options = question.querySelectorAll('.option-item');
+
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedAnswers[questionNum] = element;
+        }
+
+        function selectTFNG(element, questionNum) {
+            const question = document.getElementById('question-' + questionNum);
+            const buttons = question.querySelectorAll('.tfng-btn');
+
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTFNG[questionNum] = element;
+        }
+
+        function checkAnswer(questionNum) {
+            const question = document.getElementById('question-' + questionNum);
+            const feedback = document.getElementById('feedback-' + questionNum);
+            const selected = selectedAnswers[questionNum];
+
+            if (!selected) {
+                alert('Please select an answer first.');
+                return;
+            }
+
+            const isCorrect = selected.dataset.correct === 'true';
+            const options = question.querySelectorAll('.option-item');
+
+            options.forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.dataset.correct === 'true') {
+                    opt.classList.add('correct');
+                } else if (opt === selected && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            feedback.classList.remove('correct', 'incorrect');
+            feedback.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+            if (!isCorrect) {
+                feedback.querySelector('.feedback-title').textContent = 'Not quite!';
+            }
+
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            question.querySelector('.check-answer-btn').style.display = 'none';
+
+            if (isCorrect) {
+                updateProgress(12);
+            }
+        }
+
+        function checkTFNG(questionNum) {
+            const question = document.getElementById('question-' + questionNum);
+            const feedback = document.getElementById('feedback-' + questionNum);
+            const selected = selectedTFNG[questionNum];
+
+            if (!selected) {
+                alert('Please select an answer first.');
+                return;
+            }
+
+            const isCorrect = selected.dataset.correct === 'true';
+            const buttons = question.querySelectorAll('.tfng-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.dataset.correct === 'true') {
+                    btn.classList.add('correct');
+                } else if (btn === selected && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            feedback.classList.remove('correct', 'incorrect');
+            feedback.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+            if (!isCorrect) {
+                feedback.querySelector('.feedback-title').textContent = 'Not quite!';
+            }
+
+            buttons.forEach(btn => btn.disabled = true);
+            question.querySelector('.check-answer-btn').style.display = 'none';
+
+            if (isCorrect) {
+                updateProgress(12);
+            }
+        }
+
+        function markComplete() {
+            if (progress < 40) {
+                alert('Please complete more questions before marking the lesson complete.');
+                return;
+            }
+
+            const btn = document.getElementById('complete-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>&#10003;</span> Completed!';
+            btn.style.background = 'var(--success)';
+
+            updateProgress(100 - progress);
+            document.getElementById('xp-reward').classList.add('visible');
+            document.getElementById('xp-reward').scrollIntoView({ behavior: 'smooth' });
+
+            // Record activity in progress tracker
+            if (typeof IELTSLevels !== 'undefined') {
+                IELTSLevels.recordActivity('lesson', {
+                    module: 'reading',
+                    progressIncrease: 5,
+                    timeMinutes: 15
+                });
+            }
+
+            // Update user stats in Supabase
+            updateUserLessonCount();
+        }
+
+        async function updateUserLessonCount() {
+            try {
+                const { data: { user } } = await supabaseClient.auth.getUser();
+                if (user) {
+                    const currentCount = user.user_metadata?.lessons_completed || 0;
+                    await supabaseClient.auth.updateUser({
+                        data: { lessons_completed: currentCount + 1 }
+                    });
+                }
+            } catch (e) {
+                console.log('Could not update lesson count:', e);
+            }
+        }
+
+        // Track scroll progress
+        document.addEventListener('scroll', function() {
+            const sections = ['strategies', 'passage'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section && isInViewport(section) && !section.dataset.viewed) {
+                    section.dataset.viewed = 'true';
+                    updateProgress(8);
+                }
+            });
+        });
+
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        }
+    </script>
+
+    <script>
+        // Supabase configuration
+        const SUPABASE_URL = 'https://zncpkkzuxshhcafzehns.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpuY3Bra3p1eHNoaGNhZnplaG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgwMzE0MzcsImV4cCI6MjA4MzYwNzQzN30.CvMcAbkfTwSTPxZw_7hrcn1dSQQw8bIlggIH44JKMIo';
+
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function checkAuth() {
+            try {
+                const { data: { user }, error } = await supabaseClient.auth.getUser();
+                if (error || !user) {
+                    window.location.href = '/dashboard/login.html';
+                    return;
+                }
+                updateUserProfile(user);
+            } catch (error) {
+                window.location.href = '/dashboard/login.html';
+            }
+        }
+
+        function updateUserProfile(user) {
+            const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Student';
+            const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            const avatarEl = document.getElementById('userAvatar');
+            const nameEl = document.getElementById('userName');
+            const levelEl = document.getElementById('userLevel');
+
+            if (avatarEl) avatarEl.textContent = initials;
+            if (nameEl) nameEl.textContent = fullName;
+            if (levelEl) {
+                const xp = parseInt(localStorage.getItem('ielts_user_xp') || '0');
+                const level = Math.floor(xp / 500) + 1;
+                levelEl.textContent = `Level ${level} - IELTS Student`;
+            }
+        }
+
+        // Call checkAuth on page load
+        checkAuth();
+    </script>
+</body>
+</html>

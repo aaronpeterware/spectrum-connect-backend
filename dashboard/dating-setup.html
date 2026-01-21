@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Set Up Your Dating Profile | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --pink: #FF6B9D;
+            --pink-light: #FF8DB5;
+            --teal: #5BBBB0;
+            --purple: #9B7BB8;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: var(--gray-900);
+        }
+
+        .setup-container {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gray-200);
+            z-index: 100;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink) 0%, var(--primary) 100%);
+            transition: width 0.5s ease;
+            width: 0%;
+            border-radius: 0 3px 3px 0;
+        }
+
+        /* Progress Steps Indicator */
+        .progress-steps {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 101;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            width: 24px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--pink) 0%, var(--primary) 100%);
+        }
+
+        .progress-dot.completed {
+            background: var(--primary);
+        }
+
+        /* Steps */
+        .step {
+            display: none;
+            padding: 24px;
+            padding-top: 40px;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .step-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .step-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .step-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        /* Photo Upload Section */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .photo-slot {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            border: 2px dashed var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+            position: relative;
+            background: var(--gray-50);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 80px; /* Ensure touch target size */
+        }
+
+        .photo-slot:hover,
+        .photo-slot:active {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+            transform: scale(0.98);
+        }
+
+        .photo-slot.filled {
+            border: none;
+        }
+
+        .photo-slot.filled:active {
+            transform: scale(0.98);
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-slot .add-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        .photo-slot.main {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .photo-slot.main .add-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 32px;
+        }
+
+        .photo-slot .remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            min-height: 32px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .photo-slot .remove-btn:active {
+            background: rgba(0,0,0,0.8);
+            transform: scale(0.95);
+        }
+
+        .photo-tip {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        /* Gender Selection */
+        .gender-options {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .gender-card {
+            flex: 1;
+            min-width: 90px;
+            max-width: 140px;
+            padding: 20px 12px;
+            border-radius: 20px;
+            border: 2px solid var(--gray-200);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 100px;
+        }
+
+        .gender-card:hover,
+        .gender-card:active {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .gender-card:active {
+            transform: scale(0.98);
+        }
+
+        .gender-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1) 0%, rgba(255, 107, 157, 0.1) 100%);
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .gender-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .gender-label {
+            font-weight: 600;
+            color: var(--gray-800);
+            font-size: 0.9rem;
+        }
+
+        .section-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Interest Selection */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .interest-chip {
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid var(--gray-200);
+            background: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px; /* Touch-friendly */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .interest-chip:hover,
+        .interest-chip:active {
+            border-color: var(--primary);
+        }
+
+        .interest-chip:active {
+            transform: scale(0.97);
+        }
+
+        .interest-chip.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .interest-chip .icon {
+            font-size: 1.1rem;
+        }
+
+        /* Bio Section */
+        .bio-prompts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .bio-prompt {
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-200);
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 60px;
+        }
+
+        .bio-prompt:hover,
+        .bio-prompt:active {
+            border-color: var(--primary);
+        }
+
+        .bio-prompt:active {
+            transform: scale(0.99);
+        }
+
+        .bio-prompt.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .bio-prompt-label {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .bio-prompt-text {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .bio-textarea {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid var(--gray-200);
+            font-size: 16px !important; /* Prevents iOS zoom */
+            font-family: inherit;
+            resize: none;
+            min-height: 140px;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .bio-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+
+        .bio-textarea::placeholder {
+            color: var(--gray-400);
+        }
+
+        .ai-generate-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+            min-height: 52px; /* Touch-friendly */
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .ai-generate-btn:hover,
+        .ai-generate-btn:active {
+            opacity: 0.9;
+        }
+
+        .ai-generate-btn:active {
+            transform: scale(0.99);
+        }
+
+        .ai-generate-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 8px;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 24px;
+            padding-bottom: calc(16px + var(--safe-area-bottom));
+            background: white;
+            border-top: 1px solid var(--gray-100);
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            min-height: 52px; /* Touch-friendly */
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            flex: 0 0 auto;
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:active {
+            background: var(--gray-200);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--primary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+            pointer-events: auto;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:active {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Scanning Animation */
+        .scanning-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            color: white;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .scanning-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .scanning-heart {
+            font-size: 80px;
+            animation: pulse 1.5s ease-in-out infinite;
+            margin-bottom: 24px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .scanning-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .scanning-subtext {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .scanning-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .scanning-dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+
+        .scanning-dot:nth-child(2) { animation-delay: 0.2s; }
+        .scanning-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+        }
+
+        /* Step padding for nav buttons */
+        .step {
+            padding-bottom: 100px;
+        }
+
+        /* Hidden file input */
+        #photoInput {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .setup-container {
+                max-width: 100%;
+            }
+            .nav-buttons {
+                max-width: 100%;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .step {
+                padding: 20px 16px;
+                padding-top: 50px; /* Space for progress indicator */
+                padding-bottom: 110px; /* Space for nav buttons */
+            }
+
+            .step-header {
+                margin-bottom: 24px;
+            }
+
+            .step-icon {
+                font-size: 42px;
+                margin-bottom: 12px;
+            }
+
+            .step-title {
+                font-size: 1.5rem;
+            }
+
+            .step-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .section-label {
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+
+            /* Photo grid adjustments */
+            .photo-grid {
+                gap: 10px;
+            }
+
+            .photo-slot .add-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+
+            .photo-slot.main .add-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 28px;
+            }
+
+            /* Gender cards on mobile */
+            .gender-options {
+                gap: 10px;
+            }
+
+            .gender-card {
+                padding: 16px 10px;
+                min-height: 90px;
+            }
+
+            .gender-icon {
+                font-size: 32px;
+                margin-bottom: 6px;
+            }
+
+            .gender-label {
+                font-size: 0.85rem;
+            }
+
+            /* Interest chips */
+            .interests-grid {
+                gap: 8px;
+            }
+
+            .interest-chip {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+                min-height: 42px;
+            }
+
+            /* Bio section */
+            .bio-prompts {
+                gap: 10px;
+            }
+
+            .bio-prompt {
+                padding: 14px;
+            }
+
+            .bio-textarea {
+                min-height: 120px;
+                padding: 14px;
+            }
+
+            .ai-generate-btn {
+                padding: 14px;
+                min-height: 50px;
+            }
+        }
+
+        /* Small mobile adjustments */
+        @media (max-width: 375px) {
+            .step {
+                padding: 16px 12px;
+                padding-top: 45px;
+            }
+
+            .step-title {
+                font-size: 1.35rem;
+            }
+
+            .gender-options {
+                gap: 8px;
+            }
+
+            .gender-card {
+                padding: 14px 8px;
+                min-width: 80px;
+            }
+
+            .gender-icon {
+                font-size: 28px;
+            }
+
+            .gender-label {
+                font-size: 0.8rem;
+            }
+
+            .interest-chip {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .nav-buttons {
+                padding: 12px 16px;
+            }
+
+            .btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Keyboard handling - prevent inputs from being covered */
+        @supports (-webkit-touch-callout: none) {
+            /* iOS specific */
+            .bio-textarea:focus {
+                scroll-margin-bottom: 150px;
+            }
+        }
+    </style>
+</head>
+<body data-no-mobile-nav data-no-mobile-header>
+    <div class="setup-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Progress Steps Indicator -->
+        <div class="progress-steps" id="progressSteps">
+            <div class="progress-dot active" data-step="1"></div>
+            <div class="progress-dot" data-step="2"></div>
+            <div class="progress-dot" data-step="3"></div>
+            <div class="progress-dot" data-step="4"></div>
+        </div>
+
+        <!-- Step 1: Photos -->
+        <div class="step active" id="step1">
+            <div class="step-header">
+                <div class="step-icon">📸</div>
+                <h1 class="step-title">Add Your Photos</h1>
+                <p class="step-subtitle">Show off your personality! Add at least 2 photos to continue.</p>
+            </div>
+
+            <div class="photo-grid">
+                <div class="photo-slot main" data-slot="0" onclick="selectPhoto(0)">
+                    <div class="add-icon">+</div>
+                </div>
+                <div class="photo-slot" data-slot="1" onclick="selectPhoto(1)">
+                    <div class="add-icon">+</div>
+                </div>
+                <div class="photo-slot" data-slot="2" onclick="selectPhoto(2)">
+                    <div class="add-icon">+</div>
+                </div>
+                <div class="photo-slot" data-slot="3" onclick="selectPhoto(3)">
+                    <div class="add-icon">+</div>
+                </div>
+                <div class="photo-slot" data-slot="4" onclick="selectPhoto(4)">
+                    <div class="add-icon">+</div>
+                </div>
+            </div>
+
+            <p class="photo-tip">Tip: Photos with your face clearly visible get 3x more matches!</p>
+        </div>
+
+        <!-- Step 2: Gender & Preferences -->
+        <div class="step" id="step2">
+            <div class="step-header">
+                <div class="step-icon">💜</div>
+                <h1 class="step-title">About You</h1>
+                <p class="step-subtitle">Help us find your perfect match</p>
+            </div>
+
+            <p class="section-label">I am a...</p>
+            <div class="gender-options" id="genderOptions">
+                <div class="gender-card" data-gender="man" onclick="selectGender('man')">
+                    <div class="gender-icon">👨</div>
+                    <div class="gender-label">Man</div>
+                </div>
+                <div class="gender-card" data-gender="woman" onclick="selectGender('woman')">
+                    <div class="gender-icon">👩</div>
+                    <div class="gender-label">Woman</div>
+                </div>
+                <div class="gender-card" data-gender="nonbinary" onclick="selectGender('nonbinary')">
+                    <div class="gender-icon">🧑</div>
+                    <div class="gender-label">Non-binary</div>
+                </div>
+            </div>
+
+            <p class="section-label">Interested in meeting...</p>
+            <div class="gender-options" id="preferenceOptions">
+                <div class="gender-card" data-pref="men" onclick="selectPreference('men')">
+                    <div class="gender-icon">👨</div>
+                    <div class="gender-label">Men</div>
+                </div>
+                <div class="gender-card" data-pref="women" onclick="selectPreference('women')">
+                    <div class="gender-icon">👩</div>
+                    <div class="gender-label">Women</div>
+                </div>
+                <div class="gender-card" data-pref="everyone" onclick="selectPreference('everyone')">
+                    <div class="gender-icon">💕</div>
+                    <div class="gender-label">Everyone</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Interests -->
+        <div class="step" id="step3">
+            <div class="step-header">
+                <div class="step-icon">✨</div>
+                <h1 class="step-title">Your Interests</h1>
+                <p class="step-subtitle">Select at least 3 things you enjoy. This helps us find compatible matches!</p>
+            </div>
+
+            <div class="interests-grid" id="interestsGrid">
+                <!-- Gaming & Tech -->
+                <div class="interest-chip" data-interest="gaming" onclick="toggleInterest(this)">
+                    <span class="icon">🎮</span> Gaming
+                </div>
+                <div class="interest-chip" data-interest="anime" onclick="toggleInterest(this)">
+                    <span class="icon">🎌</span> Anime
+                </div>
+                <div class="interest-chip" data-interest="technology" onclick="toggleInterest(this)">
+                    <span class="icon">💻</span> Technology
+                </div>
+                <div class="interest-chip" data-interest="coding" onclick="toggleInterest(this)">
+                    <span class="icon">👨‍💻</span> Coding
+                </div>
+
+                <!-- Creative -->
+                <div class="interest-chip" data-interest="art" onclick="toggleInterest(this)">
+                    <span class="icon">🎨</span> Art
+                </div>
+                <div class="interest-chip" data-interest="music" onclick="toggleInterest(this)">
+                    <span class="icon">🎵</span> Music
+                </div>
+                <div class="interest-chip" data-interest="writing" onclick="toggleInterest(this)">
+                    <span class="icon">✍️</span> Writing
+                </div>
+                <div class="interest-chip" data-interest="photography" onclick="toggleInterest(this)">
+                    <span class="icon">📷</span> Photography
+                </div>
+
+                <!-- Outdoors -->
+                <div class="interest-chip" data-interest="nature" onclick="toggleInterest(this)">
+                    <span class="icon">🌿</span> Nature
+                </div>
+                <div class="interest-chip" data-interest="hiking" onclick="toggleInterest(this)">
+                    <span class="icon">🥾</span> Hiking
+                </div>
+                <div class="interest-chip" data-interest="fishing" onclick="toggleInterest(this)">
+                    <span class="icon">🎣</span> Fishing
+                </div>
+                <div class="interest-chip" data-interest="gardening" onclick="toggleInterest(this)">
+                    <span class="icon">🌱</span> Gardening
+                </div>
+
+                <!-- Entertainment -->
+                <div class="interest-chip" data-interest="movies" onclick="toggleInterest(this)">
+                    <span class="icon">🎬</span> Movies
+                </div>
+                <div class="interest-chip" data-interest="tv-shows" onclick="toggleInterest(this)">
+                    <span class="icon">📺</span> TV Shows
+                </div>
+                <div class="interest-chip" data-interest="reading" onclick="toggleInterest(this)">
+                    <span class="icon">📚</span> Reading
+                </div>
+                <div class="interest-chip" data-interest="podcasts" onclick="toggleInterest(this)">
+                    <span class="icon">🎙️</span> Podcasts
+                </div>
+
+                <!-- Collectibles & Hobbies -->
+                <div class="interest-chip" data-interest="collecting" onclick="toggleInterest(this)">
+                    <span class="icon">🎁</span> Collecting
+                </div>
+                <div class="interest-chip" data-interest="puzzles" onclick="toggleInterest(this)">
+                    <span class="icon">🧩</span> Puzzles
+                </div>
+                <div class="interest-chip" data-interest="board-games" onclick="toggleInterest(this)">
+                    <span class="icon">🎲</span> Board Games
+                </div>
+                <div class="interest-chip" data-interest="lego" onclick="toggleInterest(this)">
+                    <span class="icon">🧱</span> LEGO
+                </div>
+
+                <!-- Learning -->
+                <div class="interest-chip" data-interest="science" onclick="toggleInterest(this)">
+                    <span class="icon">🔬</span> Science
+                </div>
+                <div class="interest-chip" data-interest="history" onclick="toggleInterest(this)">
+                    <span class="icon">🏛️</span> History
+                </div>
+                <div class="interest-chip" data-interest="space" onclick="toggleInterest(this)">
+                    <span class="icon">🚀</span> Space
+                </div>
+                <div class="interest-chip" data-interest="languages" onclick="toggleInterest(this)">
+                    <span class="icon">🗣️</span> Languages
+                </div>
+
+                <!-- Lifestyle -->
+                <div class="interest-chip" data-interest="cooking" onclick="toggleInterest(this)">
+                    <span class="icon">🍳</span> Cooking
+                </div>
+                <div class="interest-chip" data-interest="baking" onclick="toggleInterest(this)">
+                    <span class="icon">🧁</span> Baking
+                </div>
+                <div class="interest-chip" data-interest="fitness" onclick="toggleInterest(this)">
+                    <span class="icon">💪</span> Fitness
+                </div>
+                <div class="interest-chip" data-interest="yoga" onclick="toggleInterest(this)">
+                    <span class="icon">🧘</span> Yoga
+                </div>
+
+                <!-- Animals -->
+                <div class="interest-chip" data-interest="cats" onclick="toggleInterest(this)">
+                    <span class="icon">🐱</span> Cats
+                </div>
+                <div class="interest-chip" data-interest="dogs" onclick="toggleInterest(this)">
+                    <span class="icon">🐕</span> Dogs
+                </div>
+                <div class="interest-chip" data-interest="animals" onclick="toggleInterest(this)">
+                    <span class="icon">🦋</span> Animals
+                </div>
+
+                <!-- Social -->
+                <div class="interest-chip" data-interest="coffee" onclick="toggleInterest(this)">
+                    <span class="icon">☕</span> Coffee
+                </div>
+                <div class="interest-chip" data-interest="travel" onclick="toggleInterest(this)">
+                    <span class="icon">✈️</span> Travel
+                </div>
+                <div class="interest-chip" data-interest="crafts" onclick="toggleInterest(this)">
+                    <span class="icon">🎀</span> Crafts
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Bio -->
+        <div class="step" id="step4">
+            <div class="step-header">
+                <div class="step-icon">💬</div>
+                <h1 class="step-title">Write Your Bio</h1>
+                <p class="step-subtitle">Tell potential matches a bit about yourself, or let AI help you!</p>
+            </div>
+
+            <p class="section-label">Choose a prompt to get started:</p>
+            <div class="bio-prompts" id="bioPrompts">
+                <div class="bio-prompt" data-prompt="passionate" onclick="selectBioPrompt(this)">
+                    <div class="bio-prompt-label">What I'm passionate about</div>
+                    <div class="bio-prompt-text">"I could talk for hours about..."</div>
+                </div>
+                <div class="bio-prompt" data-prompt="weekend" onclick="selectBioPrompt(this)">
+                    <div class="bio-prompt-label">My ideal weekend</div>
+                    <div class="bio-prompt-text">"You'll usually find me..."</div>
+                </div>
+                <div class="bio-prompt" data-prompt="looking" onclick="selectBioPrompt(this)">
+                    <div class="bio-prompt-label">What I'm looking for</div>
+                    <div class="bio-prompt-text">"I'm hoping to meet someone who..."</div>
+                </div>
+                <div class="bio-prompt" data-prompt="fun-fact" onclick="selectBioPrompt(this)">
+                    <div class="bio-prompt-label">Fun fact about me</div>
+                    <div class="bio-prompt-text">"Something unique about me is..."</div>
+                </div>
+            </div>
+
+            <textarea class="bio-textarea" id="bioText" placeholder="Write something about yourself..." maxlength="500"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/500</div>
+
+            <button class="ai-generate-btn" id="aiGenerateBtn" onclick="generateBio()">
+                <span>✨</span> Generate Bio with AI
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" id="backBtn" onclick="prevStep()" style="display: none;">Back</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()" disabled>Continue</button>
+        </div>
+
+        <!-- Scanning Overlay -->
+        <div class="scanning-overlay" id="scanningOverlay">
+            <div class="scanning-heart">💜</div>
+            <div class="scanning-text">Finding Your Matches</div>
+            <div class="scanning-subtext">Scanning compatible profiles near you...</div>
+            <div class="scanning-dots">
+                <div class="scanning-dot"></div>
+                <div class="scanning-dot"></div>
+                <div class="scanning-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+
+    <script>
+        // State
+        let currentStep = 1;
+        const totalSteps = 4;
+        let selectedPhotoSlot = null;
+
+        const profile = {
+            photos: [null, null, null, null, null],
+            gender: null,
+            preference: null,
+            interests: [],
+            bio: '',
+            bioPrompt: null
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            checkStepValidity();
+
+            // Bio textarea character count - handle multiple events for mobile compatibility
+            const bioText = document.getElementById('bioText');
+            const updateBio = function() {
+                document.getElementById('charCount').textContent = this.value.length;
+                profile.bio = this.value;
+                checkStepValidity();
+            };
+            bioText.addEventListener('input', updateBio);
+            bioText.addEventListener('keyup', updateBio);
+            bioText.addEventListener('change', updateBio);
+            bioText.addEventListener('blur', updateBio);
+
+            // Add touch/click listener to next button for mobile
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.addEventListener('touchend', function(e) {
+                if (!this.disabled) {
+                    e.preventDefault();
+                    nextStep();
+                }
+            });
+            nextBtn.addEventListener('click', function(e) {
+                console.log('Button clicked, disabled:', this.disabled);
+            });
+        });
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Update progress dots
+            document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+                dot.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    dot.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            document.getElementById('backBtn').style.display = step > 1 ? 'block' : 'none';
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = step === totalSteps ? 'Find Matches' : 'Continue';
+
+            checkStepValidity();
+        }
+
+        function nextStep() {
+            console.log('nextStep called, currentStep:', currentStep, 'bio length:', profile.bio.length);
+            if (currentStep < totalSteps) {
+                currentStep++;
+                showStep(currentStep);
+                updateProgress();
+            } else {
+                completeSetup();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+                updateProgress();
+            }
+        }
+
+        function checkStepValidity() {
+            const nextBtn = document.getElementById('nextBtn');
+            let valid = false;
+
+            switch(currentStep) {
+                case 1:
+                    // Need at least 2 photos
+                    const photoCount = profile.photos.filter(p => p !== null).length;
+                    valid = photoCount >= 2;
+                    break;
+                case 2:
+                    // Need gender and preference
+                    valid = profile.gender && profile.preference;
+                    break;
+                case 3:
+                    // Need at least 3 interests
+                    valid = profile.interests.length >= 3;
+                    break;
+                case 4:
+                    // Need bio with at least 20 chars
+                    valid = profile.bio.length >= 20;
+                    console.log('Bio validation - length:', profile.bio.length, 'valid:', valid);
+                    break;
+            }
+
+            nextBtn.disabled = !valid;
+            console.log('Step', currentStep, 'valid:', valid, 'button disabled:', nextBtn.disabled);
+        }
+
+        // Photo handling
+        function selectPhoto(slot) {
+            selectedPhotoSlot = slot;
+            document.getElementById('photoInput').click();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                profile.photos[selectedPhotoSlot] = e.target.result;
+                updatePhotoSlot(selectedPhotoSlot, e.target.result);
+                checkStepValidity();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function updatePhotoSlot(slot, imageData) {
+            const slotEl = document.querySelector(`.photo-slot[data-slot="${slot}"]`);
+            slotEl.classList.add('filled');
+            slotEl.innerHTML = `
+                <img src="${imageData}" alt="Photo ${slot + 1}">
+                <button class="remove-btn" onclick="event.stopPropagation(); removePhoto(${slot})">&times;</button>
+            `;
+        }
+
+        function removePhoto(slot) {
+            profile.photos[slot] = null;
+            const slotEl = document.querySelector(`.photo-slot[data-slot="${slot}"]`);
+            slotEl.classList.remove('filled');
+            slotEl.innerHTML = '<div class="add-icon">+</div>';
+            checkStepValidity();
+        }
+
+        // Gender selection
+        function selectGender(gender) {
+            profile.gender = gender;
+            document.querySelectorAll('#genderOptions .gender-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.gender === gender);
+            });
+            checkStepValidity();
+        }
+
+        function selectPreference(pref) {
+            profile.preference = pref;
+            document.querySelectorAll('#preferenceOptions .gender-card').forEach(card => {
+                card.classList.toggle('selected', card.dataset.pref === pref);
+            });
+            checkStepValidity();
+        }
+
+        // Interest selection
+        function toggleInterest(el) {
+            const interest = el.dataset.interest;
+            const idx = profile.interests.indexOf(interest);
+
+            if (idx > -1) {
+                profile.interests.splice(idx, 1);
+                el.classList.remove('selected');
+            } else {
+                profile.interests.push(interest);
+                el.classList.add('selected');
+            }
+
+            checkStepValidity();
+        }
+
+        // Bio handling
+        function selectBioPrompt(el) {
+            document.querySelectorAll('.bio-prompt').forEach(p => p.classList.remove('selected'));
+            el.classList.add('selected');
+            profile.bioPrompt = el.dataset.prompt;
+
+            const bioText = document.getElementById('bioText');
+            const prompts = {
+                'passionate': "I could talk for hours about ",
+                'weekend': "You'll usually find me ",
+                'looking': "I'm hoping to meet someone who ",
+                'fun-fact': "Something unique about me is "
+            };
+
+            if (bioText.value.length === 0) {
+                bioText.value = prompts[profile.bioPrompt];
+                profile.bio = bioText.value;
+                bioText.focus();
+                document.getElementById('charCount').textContent = bioText.value.length;
+                checkStepValidity();
+            }
+        }
+
+        function generateBio() {
+            const btn = document.getElementById('aiGenerateBtn');
+            const bioText = document.getElementById('bioText');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳</span> Generating...';
+
+            // Simulate AI generation
+            setTimeout(() => {
+                const interestList = profile.interests.slice(0, 3).map(i => {
+                    const icons = {
+                        'gaming': 'gaming', 'anime': 'anime', 'music': 'music',
+                        'art': 'art', 'nature': 'nature', 'movies': 'movies',
+                        'reading': 'reading', 'cooking': 'cooking', 'cats': 'cats',
+                        'dogs': 'dogs', 'technology': 'tech', 'science': 'science'
+                    };
+                    return icons[i] || i;
+                }).join(', ');
+
+                const bios = [
+                    `Hey there! I'm someone who finds joy in the little things - a good ${profile.interests[0] || 'conversation'}, cozy nights in, and genuine connections. I'm on the spectrum and proud of it. Looking for someone who appreciates authenticity and doesn't mind my deep dives into topics I love. Let's skip the small talk and get to the good stuff!`,
+                    `Neurodivergent and loving it! My happy place involves ${interestList || 'my favorite hobbies'}. I value honesty, clear communication, and people who say what they mean. If you're looking for someone who'll remember every detail about your favorite things and genuinely listen, that's me!`,
+                    `Looking for my person who gets that sometimes I need quiet time, and other times I'll excitedly share everything about ${profile.interests[0] || 'my interests'}. I believe the best relationships are built on understanding and acceptance. Bonus points if you love ${profile.interests[1] || 'deep conversations'}!`
+                ];
+
+                const randomBio = bios[Math.floor(Math.random() * bios.length)];
+                bioText.value = randomBio;
+                profile.bio = randomBio;
+                document.getElementById('charCount').textContent = randomBio.length;
+
+                btn.disabled = false;
+                btn.innerHTML = '<span>✨</span> Generate Bio with AI';
+                checkStepValidity();
+            }, 2000);
+        }
+
+        // Complete setup
+        function completeSetup() {
+            // Save profile
+            const existingProfile = JSON.parse(localStorage.getItem('spectrum_user_profile') || '{}');
+            const updatedProfile = {
+                ...existingProfile,
+                datingProfile: profile,
+                datingSetupComplete: true
+            };
+            localStorage.setItem('spectrum_user_profile', JSON.stringify(updatedProfile));
+            localStorage.setItem('spectrum_dating_profile', JSON.stringify(profile));
+
+            // Show scanning animation
+            document.getElementById('scanningOverlay').classList.add('active');
+
+            // Simulate scanning and go to matches page
+            setTimeout(() => {
+                window.location.href = 'matches.html';
+            }, 3500);
+        }
+    </script>
+
+    <!-- Mobile navigation handled by mobile.js -->
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

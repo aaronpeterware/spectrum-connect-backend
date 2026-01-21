@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Community Management | Spectrum Connect Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0a0c",
+                        "surface-dark": "#161618",
+                        "spectrum-purple": "#7c3aed",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div class="flex min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="w-64 border-r border-slate-200 dark:border-slate-800 flex flex-col bg-white dark:bg-surface-dark sticky top-0 h-screen">
+            <div class="p-6 flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">waves</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-sm font-bold tracking-tight">Spectrum Connect</h1>
+                    <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Admin Console</p>
+                </div>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="text-sm">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/users.html">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="text-sm">Users</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/analytics.html">
+                    <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    <span class="text-sm">Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium" href="/admin/community.html">
+                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                    <span class="text-sm">Community</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/billing.html">
+                    <span class="material-symbols-outlined text-[20px]">payments</span>
+                    <span class="text-sm">Billing</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/settings.html">
+                    <span class="material-symbols-outlined text-[20px]">settings</span>
+                    <span class="text-sm">Settings</span>
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/dashboard/">
+                    <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <span class="text-sm">Back to App</span>
+                </a>
+                <div class="flex items-center gap-3 p-3 mt-2 rounded-xl bg-slate-100 dark:bg-slate-800/50">
+                    <div class="size-8 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold" id="adminAvatar">AD</div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-xs font-semibold truncate" id="adminName">Admin</p>
+                        <p class="text-[10px] text-slate-500 truncate">Super Admin</p>
+                    </div>
+                    <span class="material-symbols-outlined text-[18px] text-slate-400 cursor-pointer hover:text-red-500" onclick="logout()">logout</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-background-light dark:bg-background-dark">
+            <!-- TopNavBar -->
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-surface-dark/50 backdrop-blur-md px-8 flex items-center justify-between sticky top-0 z-10">
+                <div class="flex items-center gap-4 flex-1">
+                    <div class="relative w-full max-w-md">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+                        <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-slate-500" placeholder="Search posts, comments, or users..." type="text" id="searchInput" oninput="filterPosts()"/>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative" onclick="toggleTheme()">
+                        <span class="material-symbols-outlined text-[22px]" id="themeIcon">dark_mode</span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors relative">
+                        <span class="material-symbols-outlined text-[22px]">notifications</span>
+                        <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark" id="notifBadge"></span>
+                    </button>
+                    <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" onclick="refreshData()">
+                        <span class="material-symbols-outlined text-[22px]">refresh</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8 space-y-8">
+                <!-- Breadcrumbs & Title -->
+                <div class="flex flex-col gap-1">
+                    <nav class="flex items-center gap-2 text-xs font-medium text-slate-500">
+                        <a class="hover:text-primary" href="/admin/">Admin</a>
+                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                        <span class="text-slate-900 dark:text-slate-300">Community</span>
+                    </nav>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold tracking-tight">Community Management</h2>
+                        <div class="flex items-center gap-3">
+                            <select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 px-4 text-sm focus:ring-2 focus:ring-primary/50" id="statusFilter" onchange="filterPosts()">
+                                <option value="all">All Posts</option>
+                                <option value="active">Active</option>
+                                <option value="flagged">Flagged</option>
+                                <option value="hidden">Hidden</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">article</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Total Posts</p>
+                        <h3 class="text-2xl font-bold mt-1" id="totalPosts">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">comment</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Total Comments</p>
+                        <h3 class="text-2xl font-bold mt-1" id="totalComments">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">flag</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Flagged Content</p>
+                        <h3 class="text-2xl font-bold mt-1" id="flaggedContent">0</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="size-10 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-sm font-medium">Total Engagement</p>
+                        <h3 class="text-2xl font-bold mt-1" id="totalEngagement">0</h3>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex gap-6">
+                        <button class="tab-btn active pb-3 text-sm font-semibold text-primary border-b-2 border-primary" data-tab="posts" onclick="switchTab('posts')">Posts</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="reports" onclick="switchTab('reports')">Reports</button>
+                        <button class="tab-btn pb-3 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300" data-tab="moderation" onclick="switchTab('moderation')">Moderation Log</button>
+                    </div>
+                </div>
+
+                <!-- Posts Tab -->
+                <div id="postsTab" class="tab-content">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                    <tr>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Author</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Content</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Category</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Engagement</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Status</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="postsTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <!-- Posts will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reportsTab" class="tab-content hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="p-8 text-center">
+                            <div class="size-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-4">
+                                <span class="material-symbols-outlined text-3xl">check_circle</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">No Pending Reports</h3>
+                            <p class="text-slate-500 text-sm">All reported content has been reviewed. Great job!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderation Log Tab -->
+                <div id="moderationTab" class="tab-content hidden">
+                    <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                    <tr>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Date</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Moderator</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Action</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Target</th>
+                                        <th class="text-left py-3 px-4 font-semibold text-slate-600 dark:text-slate-400">Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="moderationLogBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <!-- Moderation log will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Contributors -->
+                <div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                    <h3 class="text-lg font-semibold mb-4">Top Contributors</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="topContributors">
+                        <!-- Top contributors will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div id="postModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white dark:bg-surface-dark rounded-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h3 class="text-lg font-semibold">Post Details</h3>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-6" id="modalContent">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample posts data (will merge with localStorage data)
+        const samplePosts = [
+            {
+                id: 1,
+                author: 'Sarah M.',
+                avatar: 'SM',
+                content: 'Just completed my first week of social skills training! The conversation starters module was really helpful.',
+                category: 'Success Stories',
+                likes: 24,
+                comments: 8,
+                status: 'active',
+                timestamp: '2 hours ago'
+            },
+            {
+                id: 2,
+                author: 'James K.',
+                avatar: 'JK',
+                content: 'Does anyone have tips for managing anxiety before a first date? The breathing exercises help but I need more strategies.',
+                category: 'Questions',
+                likes: 15,
+                comments: 12,
+                status: 'active',
+                timestamp: '5 hours ago'
+            },
+            {
+                id: 3,
+                author: 'Emily R.',
+                avatar: 'ER',
+                content: 'The body language module changed everything for me. I never realized how much I was missing in conversations!',
+                category: 'Tips',
+                likes: 42,
+                comments: 6,
+                status: 'active',
+                timestamp: '1 day ago'
+            },
+            {
+                id: 4,
+                author: 'Michael T.',
+                avatar: 'MT',
+                content: 'Weekly check-in: Made eye contact with 3 new people today. Small wins!',
+                category: 'Check-ins',
+                likes: 31,
+                comments: 15,
+                status: 'active',
+                timestamp: '1 day ago'
+            }
+        ];
+
+        let allPosts = [];
+        let moderationLog = [];
+
+        // Load data from localStorage
+        function loadData() {
+            // Load community data
+            const communityData = JSON.parse(localStorage.getItem('spectrumCommunityData') || '{}');
+            const userPosts = communityData.userPosts || [];
+
+            // Merge sample posts with user posts
+            allPosts = [...userPosts.map(p => ({
+                ...p,
+                status: p.status || 'active',
+                category: p.category || 'User Post'
+            })), ...samplePosts];
+
+            // Load moderation log
+            moderationLog = JSON.parse(localStorage.getItem('spectrumModerationLog') || '[]');
+
+            updateStats();
+            renderPosts();
+            renderModerationLog();
+            renderTopContributors();
+        }
+
+        function updateStats() {
+            const communityData = JSON.parse(localStorage.getItem('spectrumCommunityData') || '{}');
+            const postComments = communityData.postComments || {};
+
+            let totalComments = 0;
+            Object.values(postComments).forEach(comments => {
+                totalComments += comments.length;
+            });
+            allPosts.forEach(post => {
+                totalComments += (post.comments?.length || post.comments || 0);
+            });
+
+            let totalLikes = 0;
+            allPosts.forEach(post => {
+                totalLikes += (post.likes || 0);
+            });
+
+            const flaggedCount = allPosts.filter(p => p.status === 'flagged').length;
+
+            document.getElementById('totalPosts').textContent = allPosts.length;
+            document.getElementById('totalComments').textContent = totalComments;
+            document.getElementById('flaggedContent').textContent = flaggedCount;
+            document.getElementById('totalEngagement').textContent = totalLikes + totalComments;
+
+            // Update notification badge
+            if (flaggedCount > 0) {
+                document.getElementById('notifBadge').classList.remove('hidden');
+            } else {
+                document.getElementById('notifBadge').classList.add('hidden');
+            }
+        }
+
+        function renderPosts() {
+            const tbody = document.getElementById('postsTableBody');
+            const filter = document.getElementById('statusFilter').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            let filteredPosts = allPosts;
+
+            if (filter !== 'all') {
+                filteredPosts = filteredPosts.filter(p => p.status === filter);
+            }
+
+            if (search) {
+                filteredPosts = filteredPosts.filter(p =>
+                    p.content.toLowerCase().includes(search) ||
+                    p.author.toLowerCase().includes(search) ||
+                    (p.category && p.category.toLowerCase().includes(search))
+                );
+            }
+
+            tbody.innerHTML = filteredPosts.map(post => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="size-10 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold">
+                                ${post.avatar || post.author.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div>
+                                <p class="font-medium">${post.author}</p>
+                                <p class="text-xs text-slate-500">${post.timestamp || 'Recently'}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <p class="truncate max-w-xs">${post.content}</p>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                            ${post.category || 'General'}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-3 text-slate-500">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">favorite</span>
+                                ${post.likes || 0}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">comment</span>
+                                ${typeof post.comments === 'number' ? post.comments : (post.comments?.length || 0)}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${getStatusClass(post.status)}">
+                            ${post.status.charAt(0).toUpperCase() + post.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-2">
+                            <button onclick="viewPost(${post.id})" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-primary transition-colors" title="View">
+                                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                            </button>
+                            ${post.status === 'active' ? `
+                                <button onclick="flagPost(${post.id})" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-amber-500 transition-colors" title="Flag">
+                                    <span class="material-symbols-outlined text-[18px]">flag</span>
+                                </button>
+                                <button onclick="hidePost(${post.id})" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-red-500 transition-colors" title="Hide">
+                                    <span class="material-symbols-outlined text-[18px]">visibility_off</span>
+                                </button>
+                            ` : `
+                                <button onclick="restorePost(${post.id})" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-emerald-500 transition-colors" title="Restore">
+                                    <span class="material-symbols-outlined text-[18px]">restore</span>
+                                </button>
+                            `}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            if (filteredPosts.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-500">
+                            No posts found matching your criteria.
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'active': return 'bg-emerald-500/10 text-emerald-500';
+                case 'flagged': return 'bg-amber-500/10 text-amber-500';
+                case 'hidden': return 'bg-red-500/10 text-red-500';
+                default: return 'bg-slate-500/10 text-slate-500';
+            }
+        }
+
+        function renderModerationLog() {
+            const tbody = document.getElementById('moderationLogBody');
+
+            if (moderationLog.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-500">
+                            No moderation actions yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = moderationLog.slice(0, 20).map(log => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-4 px-4 text-slate-500">${log.date}</td>
+                    <td class="py-4 px-4 font-medium">${log.moderator}</td>
+                    <td class="py-4 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${log.action === 'hide' ? 'bg-red-500/10 text-red-500' : log.action === 'flag' ? 'bg-amber-500/10 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'}">
+                            ${log.action.charAt(0).toUpperCase() + log.action.slice(1)}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 truncate max-w-xs">${log.target}</td>
+                    <td class="py-4 px-4 text-slate-500">${log.reason}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderTopContributors() {
+            const container = document.getElementById('topContributors');
+
+            // Get user data
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const communityData = JSON.parse(localStorage.getItem('spectrumCommunityData') || '{}');
+
+            const contributors = [
+                { name: 'Emily R.', posts: 12, points: 580, avatar: 'ER' },
+                { name: 'Michael T.', posts: 9, points: 420, avatar: 'MT' },
+                { name: 'Sarah M.', posts: 8, points: 380, avatar: 'SM' }
+            ];
+
+            // Add current user if they have community points
+            if (onboardingData.name && communityData.communityPoints > 0) {
+                const userPosts = communityData.userPosts?.length || 0;
+                contributors.unshift({
+                    name: onboardingData.name,
+                    posts: userPosts,
+                    points: communityData.communityPoints,
+                    avatar: onboardingData.name.split(' ').map(n => n[0]).join('').toUpperCase(),
+                    isCurrentUser: true
+                });
+            }
+
+            // Sort by points and take top 4
+            contributors.sort((a, b) => b.points - a.points);
+            const top4 = contributors.slice(0, 4);
+
+            container.innerHTML = top4.map((contributor, index) => `
+                <div class="flex items-center gap-3 p-4 rounded-xl ${contributor.isCurrentUser ? 'bg-primary/5 border border-primary/20' : 'bg-slate-50 dark:bg-slate-800/50'}">
+                    <div class="text-lg font-bold text-slate-400">#${index + 1}</div>
+                    <div class="size-10 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white text-xs font-bold">
+                        ${contributor.avatar}
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium text-sm">${contributor.name} ${contributor.isCurrentUser ? '<span class="text-xs text-primary">(You)</span>' : ''}</p>
+                        <p class="text-xs text-slate-500">${contributor.posts} posts · ${contributor.points} pts</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-primary', 'border-b-2', 'border-primary');
+                btn.classList.add('text-slate-500');
+            });
+
+            const activeBtn = document.querySelector(`[data-tab="${tab}"]`);
+            activeBtn.classList.add('active', 'text-primary', 'border-b-2', 'border-primary');
+            activeBtn.classList.remove('text-slate-500');
+
+            // Show/hide tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`${tab}Tab`).classList.remove('hidden');
+        }
+
+        function viewPost(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (!post) return;
+
+            const modal = document.getElementById('postModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="size-12 rounded-full bg-gradient-to-br from-primary to-spectrum-purple flex items-center justify-center text-white font-bold">
+                        ${post.avatar || post.author.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <div>
+                        <p class="font-semibold">${post.author}</p>
+                        <p class="text-sm text-slate-500">${post.timestamp || 'Recently'}</p>
+                    </div>
+                    <span class="ml-auto px-3 py-1 rounded-full text-xs font-medium ${getStatusClass(post.status)}">
+                        ${post.status.charAt(0).toUpperCase() + post.status.slice(1)}
+                    </span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 mb-4">${post.content}</p>
+                <div class="flex items-center gap-4 text-sm text-slate-500 mb-6">
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[18px]">favorite</span>
+                        ${post.likes || 0} likes
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[18px]">comment</span>
+                        ${typeof post.comments === 'number' ? post.comments : (post.comments?.length || 0)} comments
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800">
+                        ${post.category || 'General'}
+                    </span>
+                </div>
+                <div class="flex gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    ${post.status === 'active' ? `
+                        <button onclick="flagPost(${post.id}); closeModal();" class="flex-1 py-2 px-4 rounded-lg bg-amber-500/10 text-amber-500 font-medium hover:bg-amber-500/20 transition-colors">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">flag</span>
+                            Flag Post
+                        </button>
+                        <button onclick="hidePost(${post.id}); closeModal();" class="flex-1 py-2 px-4 rounded-lg bg-red-500/10 text-red-500 font-medium hover:bg-red-500/20 transition-colors">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">visibility_off</span>
+                            Hide Post
+                        </button>
+                    ` : `
+                        <button onclick="restorePost(${post.id}); closeModal();" class="flex-1 py-2 px-4 rounded-lg bg-emerald-500/10 text-emerald-500 font-medium hover:bg-emerald-500/20 transition-colors">
+                            <span class="material-symbols-outlined text-[18px] align-middle mr-1">restore</span>
+                            Restore Post
+                        </button>
+                    `}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('postModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function flagPost(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (post) {
+                post.status = 'flagged';
+                addModerationLog('flag', post.content.substring(0, 50) + '...', 'Flagged for review');
+                renderPosts();
+                updateStats();
+            }
+        }
+
+        function hidePost(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (post) {
+                post.status = 'hidden';
+                addModerationLog('hide', post.content.substring(0, 50) + '...', 'Content hidden');
+                renderPosts();
+                updateStats();
+            }
+        }
+
+        function restorePost(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (post) {
+                post.status = 'active';
+                addModerationLog('restore', post.content.substring(0, 50) + '...', 'Content restored');
+                renderPosts();
+                updateStats();
+            }
+        }
+
+        function addModerationLog(action, target, reason) {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const moderatorName = onboardingData.name || 'Admin';
+
+            moderationLog.unshift({
+                date: new Date().toLocaleDateString(),
+                moderator: moderatorName,
+                action: action,
+                target: target,
+                reason: reason
+            });
+
+            localStorage.setItem('spectrumModerationLog', JSON.stringify(moderationLog));
+            renderModerationLog();
+        }
+
+        function filterPosts() {
+            renderPosts();
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.textContent = 'light_mode';
+                localStorage.setItem('adminTheme', 'light');
+            } else {
+                html.classList.add('dark');
+                icon.textContent = 'dark_mode';
+                localStorage.setItem('adminTheme', 'dark');
+            }
+        }
+
+        function refreshData() {
+            loadData();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('adminTheme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').textContent = 'light_mode';
+            }
+
+            // Load admin name
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            if (onboardingData.name) {
+                document.getElementById('adminName').textContent = onboardingData.name;
+                document.getElementById('adminAvatar').textContent = onboardingData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            }
+
+            loadData();
+        });
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close modal on backdrop click
+        document.getElementById('postModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+    </script>
+</body>
+</html>

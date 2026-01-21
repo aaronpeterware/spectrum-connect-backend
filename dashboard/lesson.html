@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Lesson | Spectrum Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.7;
+            background: var(--gray-100);
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 100;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+        .module-indicator {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+        .module-indicator strong {
+            color: var(--primary);
+        }
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .progress-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--gray-300);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .progress-dot.completed {
+            background: var(--accent);
+        }
+        .progress-dot.current {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        .progress-dot:hover {
+            transform: scale(1.3);
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .lesson-counter {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Main Content */
+        .lesson-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 2rem 4rem;
+        }
+
+        /* Lesson Header */
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-bg);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .lesson-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+        .lesson-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Personalized Welcome */
+        .personalized-intro {
+            background: linear-gradient(135deg, var(--primary-bg) 0%, #fff5f8 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray-200);
+        }
+        .personalized-intro p {
+            color: var(--gray-700);
+        }
+        .user-name {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Lesson Content */
+        .lesson-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray-200);
+        }
+        .lesson-content h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: var(--gray-800);
+        }
+        .lesson-content h2:first-child {
+            margin-top: 0;
+        }
+        .lesson-content h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--gray-700);
+        }
+        .lesson-content p {
+            margin-bottom: 1rem;
+            color: var(--gray-700);
+        }
+        .lesson-content ul, .lesson-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--gray-700);
+        }
+        .lesson-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .tip-box-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 0.5rem;
+        }
+        .tip-box p {
+            margin: 0;
+            color: var(--gray-700);
+        }
+
+        /* Example Box */
+        .example-box {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .example-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .example-dialogue {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.75rem;
+        }
+        .dialogue-line {
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--gray-200);
+        }
+        .dialogue-line:last-child {
+            margin-bottom: 0;
+        }
+        .dialogue-speaker {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+        .dialogue-speaker.other {
+            color: var(--secondary);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .warning-box-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interactive Exercise */
+        .exercise-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+        }
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .exercise-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .exercise-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .exercise-subtitle {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Question */
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+        .quiz-question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-bg);
+        }
+        .quiz-option.correct {
+            border-color: var(--accent);
+            background: #d1fae5;
+        }
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        .quiz-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-400);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .quiz-option.selected .quiz-radio {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+        .quiz-option.correct .quiz-radio {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+        .quiz-option.incorrect .quiz-radio {
+            border-color: #ef4444;
+            background: #ef4444;
+        }
+        .quiz-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        .quiz-option.selected .quiz-radio::after,
+        .quiz-option.correct .quiz-radio::after,
+        .quiz-option.incorrect .quiz-radio::after {
+            opacity: 1;
+        }
+        .quiz-option-text {
+            flex: 1;
+        }
+
+        /* Quiz Feedback */
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            display: none;
+        }
+        .quiz-feedback.show {
+            display: block;
+        }
+        .quiz-feedback.correct {
+            background: #d1fae5;
+            border: 1px solid var(--accent);
+        }
+        .quiz-feedback.incorrect {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+        }
+        .quiz-feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .quiz-feedback.correct .quiz-feedback-title {
+            color: var(--accent-dark);
+        }
+        .quiz-feedback.incorrect .quiz-feedback-title {
+            color: #dc2626;
+        }
+
+        /* Practice Scenario */
+        .practice-scenario {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .scenario-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .scenario-text {
+            font-style: italic;
+            color: var(--gray-700);
+        }
+
+        /* Text Input Exercise */
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.2s;
+        }
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .exercise-hint {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Exercise Actions & AI Feedback */
+        .exercise-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .feedback-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+        .feedback-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .feedback-btn.loading {
+            position: relative;
+        }
+        .feedback-btn.loading::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 0.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-feedback {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 100%);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ai-feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 212, 170, 0.3);
+        }
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+        .ai-name {
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+        .ai-feedback-content {
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+        .ai-feedback-content p {
+            margin-bottom: 0.75rem;
+        }
+        .ai-feedback-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Reflection Section */
+        .reflection-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .reflection-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .reflection-questions {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .reflection-questions li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray-700);
+        }
+        .reflection-questions li::before {
+            content: '?';
+            position: absolute;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Key Takeaways */
+        .takeaways-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray-200);
+        }
+        .takeaways-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .takeaway-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+        .takeaway-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        .takeaway-text {
+            color: var(--gray-700);
+        }
+
+        /* Bottom Navigation */
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .nav-btn-prev {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+        .nav-btn-prev:hover {
+            background: var(--gray-200);
+        }
+        .nav-btn-next {
+            background: var(--gradient);
+            color: white;
+            margin-left: auto;
+        }
+        .nav-btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+        .nav-btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .nav-btn-complete {
+            background: var(--accent);
+        }
+
+        /* Completion Modal */
+        .completion-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 2rem;
+        }
+        .completion-modal.show {
+            display: flex;
+        }
+        .completion-content {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            animation: popIn 0.3s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .completion-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+        }
+        .completion-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+        .completion-message {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+        .completion-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+        .completion-stat {
+            text-align: center;
+        }
+        .completion-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .completion-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+        .completion-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .completion-btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .completion-btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        .completion-btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-nav {
+                padding: 0 1rem;
+            }
+            .lesson-container {
+                padding: 84px 1rem 2rem;
+            }
+            .lesson-content, .exercise-section {
+                padding: 1.5rem;
+            }
+            .lesson-title {
+                font-size: 1.5rem;
+            }
+            .progress-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="learning.html" class="back-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back
+            </a>
+            <span class="module-indicator">Module <strong id="moduleNum">1</strong>: <span id="moduleName">Conversation Fundamentals</span></span>
+        </div>
+        <div class="nav-center">
+            <div class="progress-dots" id="progressDots"></div>
+        </div>
+        <div class="nav-right">
+            <span class="lesson-counter">Lesson <span id="currentLessonNum">1</span> of <span id="totalLessons">8</span></span>
+        </div>
+    </nav>
+
+    <main class="lesson-container">
+        <!-- Dynamic content loaded here -->
+        <div id="lessonContent"></div>
+
+        <div class="lesson-nav">
+            <button class="nav-btn nav-btn-prev" id="prevBtn" onclick="previousLesson()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Previous
+            </button>
+            <button class="nav-btn nav-btn-next" id="nextBtn" onclick="nextLesson()">
+                Next Lesson
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </main>
+
+    <!-- Completion Modal -->
+    <div class="completion-modal" id="completionModal">
+        <div class="completion-content">
+            <div class="completion-icon">&#127881;</div>
+            <h2 class="completion-title">Lesson Complete!</h2>
+            <p class="completion-message" id="completionMessage">Great job finishing this lesson. Keep up the momentum!</p>
+            <div class="completion-stats">
+                <div class="completion-stat">
+                    <div class="completion-stat-value" id="lessonScore">100%</div>
+                    <div class="completion-stat-label">Score</div>
+                </div>
+                <div class="completion-stat">
+                    <div class="completion-stat-value" id="moduleProgress">1/8</div>
+                    <div class="completion-stat-label">Module Progress</div>
+                </div>
+            </div>
+            <div class="completion-actions">
+                <button class="completion-btn completion-btn-primary" onclick="goToNextLesson()">Continue to Next Lesson</button>
+                <a href="learning.html" class="completion-btn completion-btn-secondary">Back to Modules</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="lesson-data.js"></script>
+    <script>
+        // Get user profile
+        function getUserName() {
+            const profile = JSON.parse(localStorage.getItem('spectrumProfile') || '{}');
+            return profile.name || 'Friend';
+        }
+
+        // Get/Set progress
+        function getProgress() {
+            return JSON.parse(localStorage.getItem('spectrumProgress') || '{"completedLessons":[],"moduleProgress":{}}');
+        }
+
+        function saveProgress(progress) {
+            localStorage.setItem('spectrumProgress', JSON.stringify(progress));
+        }
+
+        // URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentModule = parseInt(urlParams.get('module')) || 1;
+        let currentLesson = parseInt(urlParams.get('lesson')) || 1;
+
+        // Current lesson data
+        let lessonData = null;
+        let quizAnswers = {};
+        let quizSubmitted = false;
+        let quizScore = 0;
+        let exerciseCompleted = false;
+
+        // Initialize
+        function init() {
+            loadLesson();
+            updateNavigation();
+            renderProgressDots();
+        }
+
+        function loadLesson() {
+            const module = window.LESSON_DATA[`module${currentModule}`];
+            if (!module) {
+                window.location.href = 'learning.html';
+                return;
+            }
+
+            const lesson = module.lessons[currentLesson - 1];
+            if (!lesson) {
+                window.location.href = 'learning.html';
+                return;
+            }
+
+            lessonData = lesson;
+            document.getElementById('moduleNum').textContent = currentModule;
+            document.getElementById('moduleName').textContent = module.title;
+            document.getElementById('currentLessonNum').textContent = currentLesson;
+            document.getElementById('totalLessons').textContent = module.lessons.length;
+
+            document.title = `${lesson.title} | Spectrum Connect`;
+
+            renderLesson(lesson, module);
+            quizAnswers = {};
+            quizSubmitted = false;
+            quizScore = 0;
+            exerciseCompleted = false;
+            updateNextButtonState();
+        }
+
+        function renderLesson(lesson, module) {
+            const userName = getUserName();
+            const container = document.getElementById('lessonContent');
+
+            let html = `
+                <header class="lesson-header">
+                    <span class="lesson-badge">${lesson.badge || module.badge}</span>
+                    <h1 class="lesson-title">${lesson.title}</h1>
+                    <div class="lesson-meta">
+                        <span>&#128214; ${lesson.duration}</span>
+                        <span>&#127919; ${lesson.skill}</span>
+                    </div>
+                </header>
+
+                <div class="personalized-intro">
+                    <p>${lesson.intro.replace(/\{name\}/g, `<span class="user-name">${userName}</span>`)}</p>
+                </div>
+
+                <article class="lesson-content">
+                    ${lesson.content}
+                </article>
+            `;
+
+            // Add exercise if exists
+            if (lesson.exercise) {
+                html += renderExercise(lesson.exercise);
+            }
+
+            // Add quiz if exists
+            if (lesson.quiz) {
+                html += renderQuiz(lesson.quiz);
+            }
+
+            // Add reflection if exists
+            if (lesson.reflection) {
+                html += `
+                    <section class="reflection-section">
+                        <h3 class="reflection-title">&#128161; Reflect on This</h3>
+                        <ul class="reflection-questions">
+                            ${lesson.reflection.map(q => `<li>${q}</li>`).join('')}
+                        </ul>
+                    </section>
+                `;
+            }
+
+            // Add key takeaways
+            if (lesson.takeaways) {
+                html += `
+                    <section class="takeaways-section">
+                        <h3 class="takeaways-title">&#9989; Key Takeaways</h3>
+                        ${lesson.takeaways.map(t => `
+                            <div class="takeaway-item">
+                                <div class="takeaway-icon">&#10004;</div>
+                                <p class="takeaway-text">${t}</p>
+                            </div>
+                        `).join('')}
+                    </section>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderExercise(exercise) {
+            if (exercise.type === 'text') {
+                return `
+                    <section class="exercise-section">
+                        <div class="exercise-header">
+                            <div class="exercise-icon">&#9999;&#65039;</div>
+                            <div>
+                                <h3 class="exercise-title">${exercise.title}</h3>
+                                <p class="exercise-subtitle">${exercise.subtitle}</p>
+                            </div>
+                        </div>
+                        <div class="practice-scenario">
+                            <div class="scenario-label">Scenario</div>
+                            <p class="scenario-text">${exercise.scenario}</p>
+                        </div>
+                        <textarea class="exercise-input" placeholder="${exercise.placeholder}" id="exerciseInput"></textarea>
+                        <p class="exercise-hint">&#128161; ${exercise.hint}</p>
+                        <div class="exercise-actions">
+                            <button class="feedback-btn" onclick="getExerciseFeedback()">
+                                <span class="feedback-btn-icon">&#129302;</span>
+                                Get AI Feedback
+                            </button>
+                        </div>
+                        <div class="ai-feedback" id="aiFeedback" style="display: none;">
+                            <div class="ai-feedback-header">
+                                <span class="ai-avatar">&#129302;</span>
+                                <span class="ai-name">Coach Feedback</span>
+                            </div>
+                            <div class="ai-feedback-content" id="aiFeedbackContent"></div>
+                        </div>
+                    </section>
+                `;
+            }
+            return '';
+        }
+
+        function renderQuiz(quiz) {
+            return `
+                <section class="exercise-section">
+                    <div class="exercise-header">
+                        <div class="exercise-icon">&#127919;</div>
+                        <div>
+                            <h3 class="exercise-title">Quick Check</h3>
+                            <p class="exercise-subtitle">Test your understanding</p>
+                        </div>
+                    </div>
+                    ${quiz.questions.map((q, i) => `
+                        <div class="quiz-question" data-question="${i}">
+                            <p class="quiz-question-text">${i + 1}. ${q.question}</p>
+                            <div class="quiz-options">
+                                ${q.options.map((opt, j) => `
+                                    <div class="quiz-option" data-question="${i}" data-option="${j}" onclick="selectQuizOption(${i}, ${j})">
+                                        <div class="quiz-radio"></div>
+                                        <span class="quiz-option-text">${opt}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="quiz-feedback" id="feedback-${i}">
+                                <p class="quiz-feedback-title"></p>
+                                <p class="quiz-feedback-text"></p>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <button class="nav-btn nav-btn-next" style="margin-top: 1.5rem" onclick="submitQuiz()">Check Answers</button>
+                </section>
+            `;
+        }
+
+        function selectQuizOption(questionIdx, optionIdx) {
+            if (quizSubmitted) return;
+
+            quizAnswers[questionIdx] = optionIdx;
+
+            // Update UI
+            document.querySelectorAll(`.quiz-option[data-question="${questionIdx}"]`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`.quiz-option[data-question="${questionIdx}"][data-option="${optionIdx}"]`).classList.add('selected');
+        }
+
+        function submitQuiz() {
+            if (quizSubmitted) return;
+            quizSubmitted = true;
+
+            const quiz = lessonData.quiz;
+            let correct = 0;
+
+            quiz.questions.forEach((q, i) => {
+                const userAnswer = quizAnswers[i];
+                const isCorrect = userAnswer === q.correct;
+                if (isCorrect) correct++;
+
+                // Update option styles
+                document.querySelectorAll(`.quiz-option[data-question="${i}"]`).forEach((opt, j) => {
+                    opt.classList.remove('selected');
+                    if (j === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (j === userAnswer && !isCorrect) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                // Show feedback
+                const feedback = document.getElementById(`feedback-${i}`);
+                feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+                feedback.querySelector('.quiz-feedback-title').textContent = isCorrect ? 'Correct!' : 'Not quite';
+                feedback.querySelector('.quiz-feedback-text').textContent = q.explanation;
+            });
+
+            // Store quiz score
+            quizScore = Math.round((correct / quiz.questions.length) * 100);
+            updateNextButtonState();
+        }
+
+        function updateNavigation() {
+            const module = window.LESSON_DATA[`module${currentModule}`];
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // Previous button
+            if (currentLesson === 1 && currentModule === 1) {
+                prevBtn.style.visibility = 'hidden';
+            } else {
+                prevBtn.style.visibility = 'visible';
+            }
+
+            // Next button - check if last lesson
+            if (currentLesson >= module.lessons.length) {
+                nextBtn.innerHTML = `Complete Module <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+                nextBtn.classList.add('nav-btn-complete');
+            }
+        }
+
+        // Check if lesson requirements are met before enabling Next button
+        function updateNextButtonState() {
+            const nextBtn = document.getElementById('nextBtn');
+            const hasExercise = lessonData && lessonData.exercise;
+            const hasQuiz = lessonData && lessonData.quiz;
+
+            let requirementsMet = true;
+            let missingItems = [];
+
+            // Check exercise requirement
+            if (hasExercise && !exerciseCompleted) {
+                requirementsMet = false;
+                missingItems.push('exercise');
+            }
+
+            // Check quiz requirement
+            if (hasQuiz && !quizSubmitted) {
+                requirementsMet = false;
+                missingItems.push('quiz');
+            }
+
+            // Update button state
+            if (!requirementsMet) {
+                nextBtn.disabled = true;
+                const missing = missingItems.join(' and ');
+                nextBtn.title = `Complete the ${missing} first`;
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.title = '';
+            }
+        }
+
+        function renderProgressDots() {
+            const module = window.LESSON_DATA[`module${currentModule}`];
+            const progress = getProgress();
+            const container = document.getElementById('progressDots');
+
+            let html = '';
+            module.lessons.forEach((lesson, i) => {
+                const lessonNum = i + 1;
+                const lessonKey = `m${currentModule}l${lessonNum}`;
+                const isCompleted = progress.completedLessons.includes(lessonKey);
+                const isCurrent = lessonNum === currentLesson;
+
+                html += `<div class="progress-dot ${isCompleted ? 'completed' : ''} ${isCurrent ? 'current' : ''}"
+                         onclick="goToLesson(${lessonNum})" title="Lesson ${lessonNum}: ${lesson.title}"></div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function previousLesson() {
+            if (currentLesson > 1) {
+                currentLesson--;
+            } else if (currentModule > 1) {
+                currentModule--;
+                const prevModule = window.LESSON_DATA[`module${currentModule}`];
+                currentLesson = prevModule.lessons.length;
+            }
+            navigateToLesson();
+        }
+
+        function nextLesson() {
+            // Mark current lesson complete
+            markLessonComplete();
+
+            const module = window.LESSON_DATA[`module${currentModule}`];
+
+            if (currentLesson < module.lessons.length) {
+                showCompletionModal(false);
+            } else {
+                // Module complete
+                showCompletionModal(true);
+            }
+        }
+
+        function markLessonComplete() {
+            const progress = getProgress();
+            const lessonKey = `m${currentModule}l${currentLesson}`;
+
+            if (!progress.completedLessons.includes(lessonKey)) {
+                progress.completedLessons.push(lessonKey);
+            }
+
+            // Update module progress
+            const module = window.LESSON_DATA[`module${currentModule}`];
+            const moduleCompletedCount = progress.completedLessons.filter(k => k.startsWith(`m${currentModule}`)).length;
+            progress.moduleProgress[`module${currentModule}`] = Math.round((moduleCompletedCount / module.lessons.length) * 100);
+
+            // Check if module fully complete - unlock next module
+            if (moduleCompletedCount >= module.lessons.length) {
+                progress.unlockedModules = progress.unlockedModules || [1];
+                if (!progress.unlockedModules.includes(currentModule + 1)) {
+                    progress.unlockedModules.push(currentModule + 1);
+                }
+            }
+
+            saveProgress(progress);
+            renderProgressDots();
+        }
+
+        function showCompletionModal(isModuleComplete) {
+            const modal = document.getElementById('completionModal');
+            const userName = getUserName();
+            const progress = getProgress();
+            const module = window.LESSON_DATA[`module${currentModule}`];
+            const completedInModule = progress.completedLessons.filter(k => k.startsWith(`m${currentModule}`)).length;
+
+            // Calculate actual score
+            let displayScore = quizScore;
+            if (!lessonData.quiz) {
+                // If no quiz, show 100% for completing the exercise
+                displayScore = exerciseCompleted ? 100 : 0;
+            }
+
+            document.getElementById('lessonScore').textContent = `${displayScore}%`;
+            document.getElementById('moduleProgress').textContent = `${completedInModule}/${module.lessons.length}`;
+
+            if (isModuleComplete) {
+                document.querySelector('.completion-icon').innerHTML = '&#127942;';
+                document.querySelector('.completion-title').textContent = 'Module Complete!';
+                document.getElementById('completionMessage').textContent =
+                    `Amazing work, ${userName}! You've completed ${module.title}. You're ready for the next challenge!`;
+                document.querySelector('.completion-btn-primary').textContent = 'Start Next Module';
+            } else {
+                const scoreMessage = displayScore >= 80
+                    ? `Great job, ${userName}! You're making excellent progress.`
+                    : displayScore >= 50
+                    ? `Good effort, ${userName}! Review the material to strengthen your understanding.`
+                    : `Keep practicing, ${userName}! Consider re-reading this lesson.`;
+                document.getElementById('completionMessage').textContent = scoreMessage;
+            }
+
+            modal.classList.add('show');
+        }
+
+        function goToNextLesson() {
+            const module = window.LESSON_DATA[`module${currentModule}`];
+
+            if (currentLesson < module.lessons.length) {
+                currentLesson++;
+            } else if (currentModule < 6) {
+                currentModule++;
+                currentLesson = 1;
+            } else {
+                // All modules complete
+                window.location.href = 'learning.html';
+                return;
+            }
+
+            document.getElementById('completionModal').classList.remove('show');
+            navigateToLesson();
+        }
+
+        function goToLesson(lessonNum) {
+            currentLesson = lessonNum;
+            navigateToLesson();
+        }
+
+        function navigateToLesson() {
+            window.location.href = `lesson.html?module=${currentModule}&lesson=${currentLesson}`;
+        }
+
+        // Get AI feedback on exercise
+        async function getExerciseFeedback() {
+            const input = document.getElementById('exerciseInput');
+            const feedbackDiv = document.getElementById('aiFeedback');
+            const feedbackContent = document.getElementById('aiFeedbackContent');
+            const btn = document.querySelector('.feedback-btn');
+
+            if (!input || !input.value.trim()) {
+                alert('Please write something first before getting feedback!');
+                return;
+            }
+
+            // Show loading state
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btn.innerHTML = '<span class="feedback-btn-icon">&#129302;</span> Analyzing...';
+
+            try {
+                const exercise = lessonData.exercise;
+                const response = await fetch('/api/exercise-feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        exerciseType: exercise.title,
+                        scenario: exercise.scenario,
+                        userResponse: input.value.trim(),
+                        hint: exercise.hint,
+                        lessonContext: lessonData.title + ' - ' + lessonData.skill
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.feedback) {
+                    // Format feedback with paragraphs
+                    const formattedFeedback = data.feedback
+                        .split(/\n\n|\n/)
+                        .filter(p => p.trim())
+                        .map(p => `<p>${p}</p>`)
+                        .join('');
+
+                    feedbackContent.innerHTML = formattedFeedback;
+                    feedbackDiv.style.display = 'block';
+
+                    // Mark exercise as complete
+                    exerciseCompleted = true;
+                    updateNextButtonState();
+
+                    // Scroll to feedback
+                    feedbackDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    throw new Error(data.error || 'Failed to get feedback');
+                }
+
+            } catch (error) {
+                console.error('Feedback error:', error);
+                feedbackContent.innerHTML = `<p>Good effort! Your response shows you're thinking about the scenario. Keep practicing - each attempt builds your confidence. Remember: there's no perfect opener. A friendly, genuine approach is what matters most.</p>`;
+                feedbackDiv.style.display = 'block';
+
+                // Still mark exercise as complete even with fallback feedback
+                exerciseCompleted = true;
+                updateNextButtonState();
+            }
+
+            // Reset button
+            btn.disabled = false;
+            btn.classList.remove('loading');
+            btn.innerHTML = '<span class="feedback-btn-icon">&#129302;</span> Get More Feedback';
+        }
+
+        // Initialize on load
+        init();
+    </script>
+    <script src="/dashboard/js/mobile.js"></script>
+</body>
+</html>

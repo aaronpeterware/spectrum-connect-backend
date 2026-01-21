@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Spectrum">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <title>My Progress | Spectrum Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dashboard/css/mobile.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6C63FF;
+            --primary-light: #8B85FF;
+            --primary-dark: #5B54E8;
+            --primary-bg: #f0efff;
+            --secondary: #FF6B9D;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1A1A2E;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --sidebar-width: 280px;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-100);
+        }
+
+        /* Sidebar - Light Theme */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--gray-200);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-spectrum { color: #7B5B98; font-weight: 400; font-size: 1.1rem; }
+        .logo-connect { color: #3B9B90; font-weight: 700; font-size: 1.1rem; }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section { margin-bottom: 1.5rem; }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-400);
+            padding: 0 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+
+        .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-card:hover { background: var(--gray-100); }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            overflow: hidden;
+        }
+
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-info { flex: 1; min-width: 0; }
+        .user-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-plan { font-size: 0.75rem; color: var(--accent); font-weight: 500; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray-500);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-icon.purple { background: var(--primary-bg); }
+        .stat-card-icon.green { background: #d1fae5; }
+        .stat-card-icon.blue { background: #dbeafe; }
+        .stat-card-icon.orange { background: #fef3c7; }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card-label {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Progress Circle */
+        .progress-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-circle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .progress-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .progress-circle svg {
+            transform: rotate(-90deg);
+            width: 200px;
+            height: 200px;
+        }
+
+        .progress-circle-bg {
+            fill: none;
+            stroke: var(--gray-200);
+            stroke-width: 12;
+        }
+
+        .progress-circle-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48;
+            stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .progress-circle-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .progress-percent {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+
+        /* Streak Card */
+        .streak-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fef9c3 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border: 1px solid #fcd34d;
+        }
+
+        .streak-icon { font-size: 4rem; }
+
+        .streak-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .streak-info p {
+            color: var(--gray-600);
+        }
+
+        /* Module Progress */
+        .module-progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .module-progress-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+        }
+
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .module-icon.m1 { background: linear-gradient(135deg, #6C63FF 0%, #5B54E8 100%); }
+        .module-icon.m2 { background: linear-gradient(135deg, #00D4AA 0%, #00B894 100%); }
+        .module-icon.m3 { background: linear-gradient(135deg, #FF6B9D 0%, #e84a7f 100%); }
+        .module-icon.m4 { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .module-icon.m5 { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .module-icon.m6 { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+
+        .module-info { flex: 1; }
+
+        .module-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .module-bar-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .module-percent {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary);
+            min-width: 50px;
+            text-align: right;
+        }
+
+        /* Activity Calendar */
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .activity-day-label {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            padding-bottom: 0.5rem;
+        }
+
+        .activity-cell {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            background: var(--gray-100);
+        }
+
+        .activity-cell.level-1 { background: #c7d2fe; }
+        .activity-cell.level-2 { background: #a5b4fc; }
+        .activity-cell.level-3 { background: #818cf8; }
+        .activity-cell.level-4 { background: var(--primary); }
+
+        /* Achievements Preview */
+        .achievements-preview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .achievement-item {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: var(--gray-50);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .achievement-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .achievement-item.locked {
+            opacity: 0.5;
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .achievement-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .progress-overview { grid-template-columns: 1fr; }
+            .achievements-preview { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 70 Q5 50 25 30 Q45 10 50 35 Q55 10 75 30 Q95 50 75 70 Q55 90 50 65 Q45 90 25 70"
+                          stroke="url(#purpleGrad)" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M30 65 Q15 45 35 30 Q55 15 60 40 Q65 15 80 35 Q95 55 75 70 Q55 85 50 60"
+                          stroke="url(#tealGrad)" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.8" transform="translate(5, -5)"/>
+                    <defs>
+                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#9B7BB8"/>
+                            <stop offset="100%" style="stop-color:#7B5B98"/>
+                        </linearGradient>
+                        <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#5BBBB0"/>
+                            <stop offset="100%" style="stop-color:#3B9B90"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-spectrum">Spectrum</span>
+                    <span class="logo-connect">Connect</span>
+                </div>
+            </a>
+        </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="/dashboard/community.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Community
+                    </a>
+                    <a href="/dashboard/learning.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        Classroom
+                    </a>
+                    <a href="/dashboard/companion.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        AI Companion
+                    </a>
+                    <a href="/dashboard/messages.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Messages
+                    </a>
+                    <a href="/dashboard/matches.html" class="nav-item" style="background: linear-gradient(135deg, rgba(255, 107, 157, 0.08) 0%, rgba(108, 99, 255, 0.08) 100%);">
+                        <svg viewBox="0 0 24 24" fill="#FF6B9D" stroke="#FF6B9D" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span style="background: linear-gradient(135deg, #FF6B9D 0%, #6C63FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;">Find Matches</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Personal</div>
+                    <a href="/dashboard/progress.html" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                        My Progress
+                    </a>
+                    <a href="/dashboard/achievements.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        Achievements
+                    </a>
+                    <a href="/dashboard/store.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                        Store
+                    </a>
+                    <a href="/dashboard/settings.html" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card" onclick="window.location.href='/dashboard/settings.html'">
+                    <div class="user-avatar" id="user-avatar">SC</div>
+                    <div class="user-info">
+                        <div class="user-name" id="user-name">Welcome!</div>
+                        <div class="user-plan" id="user-plan">Pro Trial • 7 days left</div>
+                    </div>
+                </div>
+            </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h1>My Progress</h1>
+            <p>Track your social skills journey and see how far you've come!</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-icon purple">📚</div>
+                <div class="stat-card-value" id="lessonsCompleted">0</div>
+                <div class="stat-card-label">Lessons Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon green">✅</div>
+                <div class="stat-card-value" id="modulesCompleted">0</div>
+                <div class="stat-card-label">Modules Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon blue">🔥</div>
+                <div class="stat-card-value" id="currentStreak">0</div>
+                <div class="stat-card-label">Day Streak</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card-icon orange">⭐</div>
+                <div class="stat-card-value" id="userLevelNum">1</div>
+                <div class="stat-card-label">Current Level</div>
+            </div>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="progress-overview">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Overall Progress</h3>
+                </div>
+                <div class="progress-circle-container">
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6C63FF"/>
+                                    <stop offset="100%" stop-color="#FF6B9D"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-circle-bg" cx="100" cy="100" r="90"/>
+                            <circle class="progress-circle-fill" id="progressCircle" cx="100" cy="100" r="90"/>
+                        </svg>
+                        <div class="progress-circle-text">
+                            <div class="progress-percent" id="overallPercent">0%</div>
+                            <div class="progress-label">Complete</div>
+                        </div>
+                    </div>
+                    <div class="level-badge">
+                        <span id="levelIcon">🌱</span>
+                        <span id="levelName">Social Beginner</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="streak-card">
+                <div class="streak-icon">🔥</div>
+                <div class="streak-info">
+                    <h3><span id="streakDisplay">0</span> Day Streak!</h3>
+                    <p>Keep it up! Practice daily for best results. Consistency is key to building lasting social confidence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Progress -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Module Progress</h3>
+            </div>
+            <div class="module-progress-list" id="moduleProgressList">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <!-- Achievements Preview -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Recent Achievements</h3>
+                <a href="/dashboard/achievements.html" style="color: var(--primary); text-decoration: none; font-weight: 500;">View All →</a>
+            </div>
+            <div class="achievements-preview">
+                <div class="achievement-item" id="ach-first-lesson">
+                    <div class="achievement-icon">📖</div>
+                    <div class="achievement-name">First Step</div>
+                </div>
+                <div class="achievement-item locked" id="ach-streak-7">
+                    <div class="achievement-icon">🔥</div>
+                    <div class="achievement-name">Week Warrior</div>
+                </div>
+                <div class="achievement-item locked" id="ach-module-complete">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-name">Module Master</div>
+                </div>
+                <div class="achievement-item locked" id="ach-social-butterfly">
+                    <div class="achievement-icon">🦋</div>
+                    <div class="achievement-name">Social Butterfly</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Module data
+        const MODULES = [
+            { id: 1, title: 'Conversation Fundamentals', lessons: 9 },
+            { id: 2, title: 'Reading Social Cues', lessons: 10 },
+            { id: 3, title: 'Building Friendships', lessons: 8 },
+            { id: 4, title: 'Dating Basics', lessons: 10 },
+            { id: 5, title: 'Deeper Connections', lessons: 10 },
+            { id: 6, title: 'Social Confidence Mastery', lessons: 9 }
+        ];
+
+        const LEVEL_NAMES = [
+            { min: 0, name: 'Social Beginner', icon: '🌱' },
+            { min: 3, name: 'Conversation Starter', icon: '💬' },
+            { min: 7, name: 'Connection Builder', icon: '🤝' },
+            { min: 12, name: 'Social Explorer', icon: '🧭' },
+            { min: 18, name: 'Friendship Champion', icon: '⭐' },
+            { min: 25, name: 'Dating Navigator', icon: '💕' },
+            { min: 32, name: 'Social Strategist', icon: '🎯' },
+            { min: 40, name: 'Connection Master', icon: '👑' },
+            { min: 50, name: 'Social Butterfly', icon: '🦋' }
+        ];
+
+        // Get progress from localStorage
+        function getProgress() {
+            return JSON.parse(localStorage.getItem('spectrumProgress') || '{"completedLessons":[],"moduleProgress":{},"unlockedModules":[1]}');
+        }
+
+        // Load user profile - THIS EXACT LOGIC MUST BE ON ALL PAGES
+        function loadUserProfile() {
+            const onboardingData = JSON.parse(localStorage.getItem('spectrumOnboarding') || '{}');
+            const profileData = JSON.parse(localStorage.getItem('spectrum_user_profile') || localStorage.getItem('spectrumProfile') || '{}');
+
+            // Priority: profile settings avatar > onboarding photo
+            const userPhoto = profileData.avatar || onboardingData.photo || null;
+
+            // Priority: Check all possible name sources
+            const userName = profileData.fullName ||
+                           profileData.name ||
+                           localStorage.getItem('spectrum_user_name') ||
+                           localStorage.getItem('ielts_user_name') ||
+                           onboardingData.name ||
+                           (onboardingData.email ? onboardingData.email.split('@')[0] : null) ||
+                           'there';
+            const initials = userName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'SC';
+
+            // Update sidebar user card
+            document.getElementById('user-name').textContent = userName.split(' ')[0];
+            if (userPhoto) {
+                document.getElementById('user-avatar').innerHTML = `<img src="${userPhoto}" alt="Profile">`;
+            } else {
+                document.getElementById('user-avatar').textContent = initials;
+            }
+        }
+
+        // Calculate level
+        function calculateLevel(completedCount) {
+            for (let i = LEVEL_NAMES.length - 1; i >= 0; i--) {
+                if (completedCount >= LEVEL_NAMES[i].min) {
+                    return { level: i + 1, ...LEVEL_NAMES[i] };
+                }
+            }
+            return { level: 1, ...LEVEL_NAMES[0] };
+        }
+
+        // Load progress data
+        function loadProgress() {
+            const progress = getProgress();
+            const totalLessons = MODULES.reduce((sum, m) => sum + m.lessons, 0);
+            const completedLessons = progress.completedLessons.length;
+
+            // Count completed modules
+            let completedModules = 0;
+            MODULES.forEach(module => {
+                const moduleCompleted = progress.completedLessons.filter(k => k.startsWith(`m${module.id}`)).length;
+                if (moduleCompleted >= module.lessons) completedModules++;
+            });
+
+            // Get streak
+            const streak = parseInt(localStorage.getItem('spectrumStreak') || '0');
+
+            // Calculate level
+            const levelInfo = calculateLevel(completedLessons);
+
+            // Update stats
+            document.getElementById('lessonsCompleted').textContent = completedLessons;
+            document.getElementById('modulesCompleted').textContent = completedModules;
+            document.getElementById('currentStreak').textContent = streak;
+            document.getElementById('userLevelNum').textContent = levelInfo.level;
+
+            // Overall progress
+            const overallProgress = Math.round((completedLessons / totalLessons) * 100);
+            document.getElementById('overallPercent').textContent = overallProgress + '%';
+
+            // Animate progress circle
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 90;
+            const offset = circumference - (overallProgress / 100) * circumference;
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 100);
+
+            // Level badge
+            document.getElementById('levelIcon').textContent = levelInfo.icon;
+            document.getElementById('levelName').textContent = levelInfo.name;
+
+            // Streak display
+            document.getElementById('streakDisplay').textContent = streak;
+
+            // Module progress
+            renderModuleProgress(progress);
+
+            // Update achievements
+            updateAchievements(completedLessons, completedModules, streak);
+        }
+
+        function renderModuleProgress(progress) {
+            const container = document.getElementById('moduleProgressList');
+
+            container.innerHTML = MODULES.map(module => {
+                const completedInModule = progress.completedLessons.filter(k => k.startsWith(`m${module.id}`)).length;
+                const percent = Math.round((completedInModule / module.lessons) * 100);
+
+                return `
+                    <div class="module-progress-item">
+                        <div class="module-icon m${module.id}">${module.id}</div>
+                        <div class="module-info">
+                            <div class="module-name">${module.title}</div>
+                            <div class="module-bar">
+                                <div class="module-bar-fill" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                        <div class="module-percent">${percent}%</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateAchievements(lessons, modules, streak) {
+            // First Step - completed at least 1 lesson
+            if (lessons >= 1) {
+                document.getElementById('ach-first-lesson').classList.remove('locked');
+            }
+
+            // Week Warrior - 7 day streak
+            if (streak >= 7) {
+                document.getElementById('ach-streak-7').classList.remove('locked');
+            }
+
+            // Module Master - completed at least 1 module
+            if (modules >= 1) {
+                document.getElementById('ach-module-complete').classList.remove('locked');
+            }
+
+            // Social Butterfly - completed all modules
+            if (modules >= 6) {
+                document.getElementById('ach-social-butterfly').classList.remove('locked');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserProfile();
+            loadProgress();
+        });
+    </script>
+
+    <!-- Mobile JS -->
+    <script src="/dashboard/js/mobile.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
