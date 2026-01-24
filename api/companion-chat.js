@@ -1,3 +1,4 @@
+// Companion Chat API - Gemini Flash 2.0
 // Companion personalities
 const COMPANION_PERSONALITIES = {
   // Australian Women
