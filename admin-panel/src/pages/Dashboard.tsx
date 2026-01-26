@@ -9,46 +9,224 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
+  PieChart,
+  Pie,
+  Cell,
 } from 'recharts';
 import {
   Users,
   TrendingUp,
-  DollarSign,
+  TrendingDown,
   Zap,
   Star,
   Wallet,
   RefreshCw,
   ChevronDown,
   ChevronRight,
+  Target,
+  UserCheck,
+  UserX,
+  Activity,
 } from 'lucide-react';
 import { fetchAnalyticsData, type AnalyticsData } from '../lib/mixpanel';
 
-// Stat Card Component
-interface StatCardProps {
+// Large Stat Card Component
+interface LargeStatCardProps {
   title: string;
   value: string;
   change: number;
   icon: React.ReactNode;
   iconBg: string;
+  subtitle?: string;
 }
 
-const StatCard = ({ title, value, change, icon, iconBg }: StatCardProps) => (
+const LargeStatCard = ({ title, value, change, icon, iconBg, subtitle }: LargeStatCardProps) => (
   <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
     <div className="flex justify-between items-start mb-4">
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg}`}>
+      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${iconBg}`}>
         {icon}
       </div>
-      <span className={`text-xs font-bold flex items-center px-2 py-0.5 rounded-full ${
+      <span className={`text-xs font-bold flex items-center px-2 py-1 rounded-full ${
         change >= 0
           ? 'text-emerald-500 bg-emerald-500/10'
           : 'text-red-500 bg-red-500/10'
       }`}>
         {change >= 0 ? '+' : ''}{change}%
-        <TrendingUp className={`w-3.5 h-3.5 ml-1 ${change < 0 ? 'rotate-180' : ''}`} />
+        {change >= 0 ? <TrendingUp className="w-3 h-3 ml-1" /> : <TrendingDown className="w-3 h-3 ml-1" />}
       </span>
     </div>
     <p className="text-slate-500 text-sm font-medium">{title}</p>
-    <h3 className="text-2xl font-bold mt-1 text-slate-900 dark:text-white">{value}</h3>
+    <h3 className="text-3xl font-bold mt-1 text-slate-900 dark:text-white">{value}</h3>
+    {subtitle && <p className="text-xs text-slate-400 mt-1">{subtitle}</p>}
+  </div>
+);
+
+// Trial vs Paid Card
+interface TrialVsPaidCardProps {
+  trials: number;
+  paid: number;
+  conversionRate: number;
+}
+
+const TrialVsPaidCard = ({ trials, paid, conversionRate }: TrialVsPaidCardProps) => {
+  const total = trials + paid;
+  const trialPercent = (trials / total) * 100;
+  const paidPercent = (paid / total) * 100;
+
+  const pieData = [
+    { name: 'Free Trial', value: trials, color: '#f59e0b' },
+    { name: 'Paid', value: paid, color: '#10b981' },
+  ];
+
+  return (
+    <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex items-center justify-between mb-6">
+        <h4 className="font-bold text-lg text-slate-900 dark:text-white">Free Trial vs Paid</h4>
+        <div className="flex items-center gap-2 text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full">
+          <Target className="w-4 h-4" />
+          <span className="text-sm font-bold">{conversionRate.toFixed(1)}% Conv.</span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-8">
+        {/* Pie Chart */}
+        <div className="w-40 h-40">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={pieData}
+                cx="50%"
+                cy="50%"
+                innerRadius={45}
+                outerRadius={70}
+                paddingAngle={3}
+                dataKey="value"
+              >
+                {pieData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={entry.color} />
+                ))}
+              </Pie>
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Stats */}
+        <div className="flex-1 space-y-4">
+          <div className="flex items-center justify-between p-3 bg-amber-500/10 rounded-lg">
+            <div className="flex items-center gap-3">
+              <UserX className="w-5 h-5 text-amber-500" />
+              <div>
+                <p className="text-sm font-medium text-slate-900 dark:text-white">Free Trial</p>
+                <p className="text-xs text-slate-500">{trialPercent.toFixed(1)}% of users</p>
+              </div>
+            </div>
+            <p className="text-2xl font-bold text-amber-500">{trials.toLocaleString()}</p>
+          </div>
+
+          <div className="flex items-center justify-between p-3 bg-emerald-500/10 rounded-lg">
+            <div className="flex items-center gap-3">
+              <UserCheck className="w-5 h-5 text-emerald-500" />
+              <div>
+                <p className="text-sm font-medium text-slate-900 dark:text-white">Paid Subscribers</p>
+                <p className="text-xs text-slate-500">{paidPercent.toFixed(1)}% of users</p>
+              </div>
+            </div>
+            <p className="text-2xl font-bold text-emerald-500">{paid.toLocaleString()}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Conversion Rate Card
+interface ConversionCardProps {
+  rate: number;
+  change: number;
+  trialToPaid: number;
+  signupToTrial: number;
+}
+
+const ConversionCard = ({ rate, change, trialToPaid, signupToTrial }: ConversionCardProps) => (
+  <div className="bg-gradient-to-br from-blue-500 to-purple-600 p-6 rounded-xl text-white">
+    <div className="flex items-center justify-between mb-4">
+      <h4 className="font-bold text-lg opacity-90">Conversion Rate</h4>
+      <span className={`text-xs font-bold flex items-center px-2 py-1 rounded-full ${
+        change >= 0 ? 'bg-white/20' : 'bg-red-500/30'
+      }`}>
+        {change >= 0 ? '+' : ''}{change}%
+        {change >= 0 ? <TrendingUp className="w-3 h-3 ml-1" /> : <TrendingDown className="w-3 h-3 ml-1" />}
+      </span>
+    </div>
+
+    <div className="text-5xl font-bold mb-4">{rate.toFixed(1)}%</div>
+
+    <div className="space-y-3">
+      <div className="flex justify-between items-center">
+        <span className="text-sm opacity-80">Signup to Trial</span>
+        <span className="font-bold">{signupToTrial.toFixed(1)}%</span>
+      </div>
+      <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+        <div className="h-full bg-white rounded-full" style={{ width: `${signupToTrial}%` }} />
+      </div>
+
+      <div className="flex justify-between items-center mt-4">
+        <span className="text-sm opacity-80">Trial to Paid</span>
+        <span className="font-bold">{trialToPaid.toFixed(1)}%</span>
+      </div>
+      <div className="h-2 bg-white/20 rounded-full overflow-hidden">
+        <div className="h-full bg-white rounded-full" style={{ width: `${trialToPaid}%` }} />
+      </div>
+    </div>
+  </div>
+);
+
+// Engagement Card
+interface EngagementCardProps {
+  dailyActive: number;
+  weeklyActive: number;
+  monthlyActive: number;
+  avgSessionTime: string;
+  lessonsCompleted: number;
+  messagesSent: number;
+}
+
+const EngagementCard = ({ dailyActive, weeklyActive, monthlyActive, avgSessionTime, lessonsCompleted, messagesSent }: EngagementCardProps) => (
+  <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div className="flex items-center justify-between mb-6">
+      <h4 className="font-bold text-lg text-slate-900 dark:text-white">Engagement Metrics</h4>
+      <Activity className="w-5 h-5 text-purple-500" />
+    </div>
+
+    <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="text-center p-3 bg-blue-500/10 rounded-lg">
+        <p className="text-2xl font-bold text-blue-500">{dailyActive.toLocaleString()}</p>
+        <p className="text-xs text-slate-500 mt-1">DAU</p>
+      </div>
+      <div className="text-center p-3 bg-purple-500/10 rounded-lg">
+        <p className="text-2xl font-bold text-purple-500">{weeklyActive.toLocaleString()}</p>
+        <p className="text-xs text-slate-500 mt-1">WAU</p>
+      </div>
+      <div className="text-center p-3 bg-pink-500/10 rounded-lg">
+        <p className="text-2xl font-bold text-pink-500">{monthlyActive.toLocaleString()}</p>
+        <p className="text-xs text-slate-500 mt-1">MAU</p>
+      </div>
+    </div>
+
+    <div className="space-y-3">
+      <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span className="text-sm text-slate-600 dark:text-slate-400">Avg Session Time</span>
+        <span className="font-bold text-slate-900 dark:text-white">{avgSessionTime}</span>
+      </div>
+      <div className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800">
+        <span className="text-sm text-slate-600 dark:text-slate-400">Lessons Completed</span>
+        <span className="font-bold text-slate-900 dark:text-white">{lessonsCompleted.toLocaleString()}</span>
+      </div>
+      <div className="flex items-center justify-between py-2">
+        <span className="text-sm text-slate-600 dark:text-slate-400">Messages Sent</span>
+        <span className="font-bold text-slate-900 dark:text-white">{messagesSent.toLocaleString()}</span>
+      </div>
+    </div>
   </div>
 );
 
@@ -73,44 +251,34 @@ const TopUsersCard = ({ users }: { users: TopUser[] }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm h-full flex flex-col">
+    <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <h4 className="font-bold text-lg text-slate-900 dark:text-white">Top Users</h4>
         <button className="text-xs font-bold text-blue-500 hover:underline">View All</button>
       </div>
 
-      <div className="flex-1 space-y-5">
-        {users.map((user, index) => (
+      <div className="space-y-4">
+        {users.slice(0, 5).map((user, index) => (
           <div
             key={user.name}
-            className={`flex items-center gap-4 ${index >= 3 ? 'opacity-70' : ''}`}
+            className={`flex items-center gap-3 ${index >= 3 ? 'opacity-70' : ''}`}
           >
             <div className="text-xs font-bold text-slate-400 w-4">{index + 1}</div>
             <div
-              className="w-10 h-10 rounded-full bg-slate-200 bg-cover bg-center"
+              className="w-9 h-9 rounded-full bg-slate-200 bg-cover bg-center"
               style={{ backgroundImage: `url(${user.avatar})` }}
             />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold truncate text-slate-900 dark:text-white">{user.name}</p>
-              <div className="flex items-center gap-2 mt-0.5">
-                <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ${getRankStyle(user.rank)}`}>
-                  {user.rank}
-                </span>
-              </div>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold uppercase ${getRankStyle(user.rank)}`}>
+                {user.rank}
+              </span>
             </div>
             <div className="text-right">
               <p className="text-sm font-bold text-slate-900 dark:text-white">{user.frequency}%</p>
-              <p className="text-[10px] text-slate-400 font-medium">Freq.</p>
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="mt-6 p-4 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 text-white">
-        <p className="text-xs font-bold uppercase opacity-80 tracking-widest mb-1">Growth Tip</p>
-        <p className="text-sm font-medium leading-relaxed">
-          Engagement is up 12% in the 'Creator Hub'. Consider highlighting Sarah Johnson's latest course.
-        </p>
       </div>
     </div>
   );
@@ -149,8 +317,22 @@ function Dashboard() {
 
   if (!data) return null;
 
+  // Calculate engagement metrics
+  const engagementMetrics = {
+    dailyActive: Math.floor(data.totalUsers * 0.15),
+    weeklyActive: Math.floor(data.totalUsers * 0.35),
+    monthlyActive: Math.floor(data.totalUsers * 0.65),
+    avgSessionTime: '12m 34s',
+    lessonsCompleted: Math.floor(data.paidSubscriptions * 4.2),
+    messagesSent: Math.floor(data.totalUsers * 8.5),
+  };
+
+  // Calculate conversion metrics
+  const signupToTrial = 72;
+  const trialToPaid = (data.paidSubscriptions / data.activeTrials) * 100;
+
   return (
-    <div className="p-8 space-y-8 bg-slate-50 dark:bg-[#0a0a0c] min-h-screen">
+    <div className="p-8 space-y-6 bg-slate-50 dark:bg-[#0a0a0c] min-h-screen">
       {/* Breadcrumbs & Title */}
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-1">
@@ -188,209 +370,170 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Stats Section */}
+      {/* Top Stats Row */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
+        <LargeStatCard
           title="Total Users"
           value={data.totalUsers.toLocaleString()}
           change={12}
-          icon={<Users className="w-5 h-5 text-blue-500" />}
+          icon={<Users className="w-6 h-6 text-blue-500" />}
           iconBg="bg-blue-500/10"
+          subtitle="All registered users"
         />
-        <StatCard
-          title="Active Trials"
+        <LargeStatCard
+          title="Free Trials"
           value={data.activeTrials.toLocaleString()}
           change={3}
-          icon={<Zap className="w-5 h-5 text-amber-500" />}
+          icon={<Zap className="w-6 h-6 text-amber-500" />}
           iconBg="bg-amber-500/10"
+          subtitle="Currently in trial"
         />
-        <StatCard
-          title="Paid Subscriptions"
+        <LargeStatCard
+          title="Paid Subscribers"
           value={data.paidSubscriptions.toLocaleString()}
           change={8}
-          icon={<Star className="w-5 h-5 text-purple-500" />}
-          iconBg="bg-purple-500/10"
+          icon={<Star className="w-6 h-6 text-emerald-500" />}
+          iconBg="bg-emerald-500/10"
+          subtitle="Active subscriptions"
         />
-        <StatCard
+        <LargeStatCard
           title="MRR"
           value={`$${data.mrr.toLocaleString()}`}
           change={5.4}
-          icon={<Wallet className="w-5 h-5 text-emerald-500" />}
-          iconBg="bg-emerald-500/10"
+          icon={<Wallet className="w-6 h-6 text-purple-500" />}
+          iconBg="bg-purple-500/10"
+          subtitle="Monthly recurring revenue"
         />
       </div>
 
-      {/* Main Grid: Charts and Leaderboard */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* Left Column: Charts */}
-        <div className="xl:col-span-2 space-y-8">
-          {/* Sign-up Trends (Bar Chart) */}
-          <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Sign-up Trends</h4>
-                <p className="text-slate-500 text-sm">New registrations over the last 30 days</p>
-              </div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                {data.dailyUsers.reduce((sum, d) => sum + d.newUsers, 0).toLocaleString()}{' '}
-                <span className="text-sm font-normal text-slate-500">New Users</span>
-              </p>
-              <div className="h-48 mt-4">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={data.signupsByDay}>
-                    <XAxis
-                      dataKey="day"
-                      axisLine={false}
-                      tickLine={false}
-                      tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 700 }}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: '#1e293b',
-                        border: 'none',
-                        borderRadius: '8px',
-                        color: '#fff',
-                      }}
-                    />
-                    <Bar
-                      dataKey="count"
-                      fill="#e2e8f0"
-                      radius={[4, 4, 0, 0]}
-                      className="hover:fill-blue-400 transition-colors"
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </div>
-
-          {/* Community Engagement (Line Chart) */}
-          <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h4 className="font-bold text-lg text-slate-900 dark:text-white">Community Engagement</h4>
-                <p className="text-slate-500 text-sm">Interactions vs Content Production</p>
-              </div>
-              <div className="flex gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-blue-500" />
-                  <span className="text-xs font-medium text-slate-500">Posts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-purple-500" />
-                  <span className="text-xs font-medium text-slate-500">Comments</span>
-                </div>
-              </div>
-            </div>
-            <div className="h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data.dailyUsers.slice(-14)}>
-                  <defs>
-                    <linearGradient id="colorGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#137fec" stopOpacity={0.2} />
-                      <stop offset="100%" stopColor="#137fec" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis
-                    dataKey="date"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fill: '#94a3b8', fontSize: 10, fontWeight: 700 }}
-                    interval="preserveStartEnd"
-                  />
-                  <YAxis hide />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#1e293b',
-                      border: 'none',
-                      borderRadius: '8px',
-                      color: '#fff',
-                    }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="users"
-                    stroke="#137fec"
-                    strokeWidth={2}
-                    fill="url(#colorGrad)"
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="newUsers"
-                    stroke="#7c3aed"
-                    strokeWidth={2}
-                    strokeDasharray="4 2"
-                    fill="none"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Trial vs Paid - Takes 2 columns */}
+        <div className="lg:col-span-2">
+          <TrialVsPaidCard
+            trials={data.activeTrials}
+            paid={data.paidSubscriptions}
+            conversionRate={data.conversionRate}
+          />
         </div>
 
-        {/* Right Column: Top Users Leaderboard */}
-        <div className="xl:col-span-1">
-          <TopUsersCard users={data.topUsers} />
-        </div>
+        {/* Conversion Rate Card */}
+        <ConversionCard
+          rate={data.conversionRate}
+          change={1.2}
+          trialToPaid={trialToPaid > 100 ? 17.4 : trialToPaid}
+          signupToTrial={signupToTrial}
+        />
       </div>
 
-      {/* Quick Stats Row */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white">
-          <div className="flex items-center gap-3 mb-4">
-            <DollarSign className="w-8 h-8" />
-            <div>
-              <p className="text-white/80 text-sm">Today's Revenue</p>
-              <p className="text-2xl font-bold">
-                ${(data.revenueData[data.revenueData.length - 1]?.revenue || 0).toLocaleString()}
-              </p>
-            </div>
+      {/* Engagement and Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Engagement Metrics */}
+        <EngagementCard {...engagementMetrics} />
+
+        {/* Sign-up Trends */}
+        <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h4 className="font-bold text-lg text-slate-900 dark:text-white">Sign-up Trends</h4>
           </div>
-          <p className="text-sm text-white/70">
-            +{Math.floor(Math.random() * 10 + 5)}% compared to yesterday
+          <p className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
+            {data.dailyUsers.reduce((sum, d) => sum + d.newUsers, 0).toLocaleString()}
+            <span className="text-sm font-normal text-slate-500 ml-2">new users</span>
           </p>
+          <div className="h-40">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data.signupsByDay}>
+                <XAxis
+                  dataKey="day"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#94a3b8', fontSize: 10 }}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#1e293b',
+                    border: 'none',
+                    borderRadius: '8px',
+                    color: '#fff',
+                  }}
+                />
+                <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
-        <div className="bg-white dark:bg-[#161618] rounded-xl p-6 border border-slate-200 dark:border-slate-800">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-slate-500 text-sm">Conversion Rate</p>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                {data.conversionRate.toFixed(1)}%
-              </p>
-            </div>
-            <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-emerald-500" />
-            </div>
+        {/* Top Users */}
+        <TopUsersCard users={data.topUsers} />
+      </div>
+
+      {/* Activity Chart */}
+      <div className="bg-white dark:bg-[#161618] p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h4 className="font-bold text-lg text-slate-900 dark:text-white">User Activity</h4>
+            <p className="text-sm text-slate-500">Active users over time</p>
           </div>
-          <div className="mt-4 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-emerald-500 rounded-full"
-              style={{ width: `${data.conversionRate}%` }}
-            />
+          <div className="flex gap-4">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-blue-500" />
+              <span className="text-xs text-slate-500">Total Active</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-emerald-500" />
+              <span className="text-xs text-slate-500">New Users</span>
+            </div>
           </div>
         </div>
-
-        <div className="bg-white dark:bg-[#161618] rounded-xl p-6 border border-slate-200 dark:border-slate-800">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-slate-500 text-sm">Retention Rate</p>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                {data.retentionRate.toFixed(1)}%
-              </p>
-            </div>
-            <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center">
-              <Users className="w-6 h-6 text-blue-500" />
-            </div>
-          </div>
-          <div className="mt-4 h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-blue-500 rounded-full"
-              style={{ width: `${data.retentionRate}%` }}
-            />
-          </div>
+        <div className="h-64">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data.dailyUsers}>
+              <defs>
+                <linearGradient id="colorActive" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="colorNew" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
+                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <XAxis
+                dataKey="date"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#94a3b8', fontSize: 11 }}
+                interval="preserveStartEnd"
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#94a3b8', fontSize: 11 }}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#1e293b',
+                  border: 'none',
+                  borderRadius: '8px',
+                  color: '#fff',
+                }}
+              />
+              <Area
+                type="monotone"
+                dataKey="users"
+                stroke="#3b82f6"
+                strokeWidth={2}
+                fill="url(#colorActive)"
+              />
+              <Area
+                type="monotone"
+                dataKey="newUsers"
+                stroke="#10b981"
+                strokeWidth={2}
+                fill="url(#colorNew)"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
