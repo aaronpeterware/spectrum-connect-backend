@@ -1,11 +1,12 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { BookOpen, Layers, FileText, LayoutDashboard, BarChart3 } from 'lucide-react';
+import { BookOpen, Layers, FileText, LayoutDashboard, BarChart3, MessageSquare } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import Modules from './pages/Modules';
 import Lessons from './pages/Lessons';
 import ModuleEditor from './pages/ModuleEditor';
 import LessonEditor from './pages/LessonEditor';
 import Analytics from './pages/Analytics';
+import Feedback from './pages/Feedback';
 
 function App() {
   const location = useLocation();
@@ -13,6 +14,7 @@ function App() {
   const navItems = [
     { path: '/', label: 'Dashboard', icon: LayoutDashboard },
     { path: '/analytics', label: 'Analytics', icon: BarChart3 },
+    { path: '/feedback', label: 'Feedback', icon: MessageSquare },
     { path: '/modules', label: 'Modules', icon: Layers },
     { path: '/lessons', label: 'Lessons', icon: FileText },
   ];
@@ -70,6 +72,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/analytics" element={<Analytics />} />
+          <Route path="/feedback" element={<Feedback />} />
           <Route path="/modules" element={<Modules />} />
           <Route path="/modules/new" element={<ModuleEditor />} />
           <Route path="/modules/:id" element={<ModuleEditor />} />
