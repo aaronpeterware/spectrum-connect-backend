@@ -1,5 +1,5 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
-import { BookOpen, Layers, FileText, HelpCircle, LayoutDashboard, BarChart3 } from 'lucide-react';
+import { BookOpen, Layers, FileText, LayoutDashboard, BarChart3 } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import Modules from './pages/Modules';
 import Lessons from './pages/Lessons';
